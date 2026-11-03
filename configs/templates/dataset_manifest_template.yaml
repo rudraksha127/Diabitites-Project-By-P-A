@@ -1,0 +1,32 @@
+# ==============================================================================
+# MIND-DM: Dataset Manifest Template
+# Conforms to DatasetManifest schema in src/mind_dm/data_platform/provenance.py
+# ==============================================================================
+
+manifest_version: "1.0.0"
+dataset_id: "DATASET_ID_PLACEHOLDER"  # e.g., SHANGHAI_T1DM, DIATREND, UCI_130_HOSPITALS
+source_name: "Originating Academic or Clinical Institution"
+citation_or_url: "https://doi.org/10.xxxx/xxxxxxx"
+dataset_release: "v1.0.0"
+acquisition_date: "2026-11-03"
+access_tier: "Open Research"  # Options: Open Research, Controlled Research, Credentialed DUA, Restricted Institutional
+license_type: "CC-BY-4.0"     # Options: CC-BY-4.0, ODC-By, PhysioNet DUA, Custom Institutional
+cohort_definition: "Detailed inclusion criteria, sample size, setting (outpatient vs inpatient)"
+research_track: "TRACK_A_CGM" # Options: TRACK_A_CGM, TRACK_B_T2D
+preprocessing_version: "0.1.0"
+
+file_inventory:
+  - relative_path: "raw/sample_file_1.csv"
+    sha256_hash: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    size_bytes: 1048576
+    last_modified_utc: "2026-11-03T12:00:00Z"
+
+total_size_bytes: 1048576
+
+known_limitations:
+  - "Sensor warmup period in initial 12 hours exhibits elevated MARD"
+  - "Contains nocturnal pressure-induced sensor attenuation (PISA) compression artefacts"
+  - "Unannounced meal and rescue carbohydrate events are possible in ambulatory records"
+
+# Mandatory Privacy Certification
+contains_no_raw_phi: true

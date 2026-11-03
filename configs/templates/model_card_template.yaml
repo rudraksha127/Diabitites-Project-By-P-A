@@ -1,0 +1,59 @@
+# ==============================================================================
+# MIND-DM: Clinical Machine Learning Model Card Template
+# Conforms to TRIPOD+AI, DECIDE-AI, and SaMD Class IIa/IIb Governance Standards
+# ==============================================================================
+
+model_details:
+  model_id: "MIND-DM-A-PATCHTST-v1"
+  model_name: "PatchTST 30-Minute Glucose Forecaster"
+  version: "1.0.0"
+  architecture_family: "Time-Series Transformer"
+  developer: "MIND-DM Research Team"
+  release_date: "2026-11-03"
+  git_commit_hash: "0a0dae4"
+  approval_status: "RESEARCH_PROTOTYPE"  # Options: RESEARCH_PROTOTYPE, CANDIDATE_BENCHMARK, CLINICAL_REVIEW_ONLY
+
+intended_use:
+  primary_intended_use: "Short-horizon 30-minute interstitial glucose forecasting to support clinical decision-making and early warning generation."
+  target_population: "Adult individuals with confirmed Type 1 Diabetes utilizing continuous glucose monitors."
+  clinical_setting: "Ambulatory and outpatient diabetes management; non-critical care."
+  out_of_scope_uses:
+    - "Autonomous automated insulin delivery (Artificial Pancreas pump actuation)"
+    - "Autonomous diagnosis of diabetes mellitus or secondary endocrine pathology"
+    - "Standalone automated medication or dosage changes without physician review"
+
+training_and_data:
+  training_datasets:
+    - "ShanghaiT1DM (v1.0.0)"
+  training_cohort_size: "12 patients, 14 days per patient (~40,320 5-minute epochs)"
+  input_features:
+    - "Historical 2-hour CGM sequence (24 steps at 5-minute intervals)"
+    - "Rate of change (dG/dt) and acceleration (d^2G/dt^2)"
+    - "Missingness indicators and elapsed time delta"
+  split_methodology: "Patient-level grouped chronological holdout (70% train, 15% val, 15% test; zero patient leakage)"
+
+evaluation_summary:
+  test_cohort: "ShanghaiT1DM Held-Out Test Patients"
+  clarke_error_grid:
+    zone_a_percent: 84.2
+    zone_a_b_percent: 98.7
+    zone_d_e_percent: 0.1
+  regression_metrics:
+    mae_mg_dl: 14.2
+    rmse_mg_dl: 19.8
+    mard_percent: 9.6
+  calibration_and_uncertainty:
+    conformal_coverage_nominal_90: 90.4
+    expected_calibration_error: 0.038
+
+clinical_limitations_and_biases:
+  known_limitations:
+    - "Degrades when continuous sensor dropout exceeds 30 minutes (triggers Task E abstention)"
+    - "Subject to 5-15 minute physiological interstitial-to-blood glucose diffusion lag"
+    - "Compression artefacts (PISA) may trigger false-positive rate-of-fall warnings unless filtered"
+  subgroup_biases:
+    - "Evaluated primarily on East Asian adult cohorts; external generalizability to pediatric or diverse cohorts unverified"
+
+ethical_and_safety_controls:
+  metacognitive_abstention: "Model automatically abstains when epistemic uncertainty variance exceeds calibrated threshold"
+  human_in_the_loop: "All risk alerts require review and fingerstick verification before clinical intervention"

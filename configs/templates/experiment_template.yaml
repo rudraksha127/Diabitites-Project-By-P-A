@@ -1,0 +1,82 @@
+# ==============================================================================
+# MIND-DM: Canonical Experiment Configuration Template
+# Conforms to ExperimentConfig schema in src/mind_dm/mlops/experiment_config.py
+# ==============================================================================
+
+project:
+  project_name: "MIND-DM"
+  research_track: "TRACK_A_CGM"  # Options: TRACK_A_CGM, TRACK_B_T2D
+  experiment_id: "EXP-A01-PATCHTST-30M"
+  description: "Short-horizon 30-minute glucose forecasting using subseries patch transformer"
+  research_question: "RQ4"
+  config_version: "1.0.0"
+
+dataset:
+  dataset_name: "ShanghaiT1DM"
+  dataset_version: "1.0.0"
+  manifest_path: "data/manifests/shanghai_t1dm_manifest.json"
+  cohort_definition: "Confirmed T1D outpatient CGM recordings with meal and insulin tags"
+  population_type: "Type 1 Diabetes"
+  access_tier: "Open Research"
+
+task:
+  task_id: "TASK_A"  # Options: TASK_A (Forecast), TASK_B (Event), TASK_C (Deterioration), TASK_D (Complications), TASK_E (Data Quality)
+  task_type: "REGRESSION"  # Options: REGRESSION, CLASSIFICATION, SURVIVAL
+  target_variable: "glucose_mg_dl"
+  lookback_window_steps: 24  # 2 hours at 5-minute sampling
+  forecast_horizon_steps: 6   # 30 minutes forward (6 steps * 5 min)
+  target_thresholds:
+    hypo_level_1: 70.0
+    hypo_level_2: 54.0
+    hyper_level_1: 180.0
+    hyper_level_2: 250.0
+
+preprocessing:
+  missing_data_strategy: "CONTINUOUS_TIME_DECAY"  # Options: CONTINUOUS_TIME_DECAY, ZERO_FILL, LINEAR_INTERP, FORWARD_FILL, INDICATOR_ONLY
+  missingness_mechanism: "EMPIRICAL"
+  sampling_frequency_minutes: 5
+  irregular_time_representation: "TIME_DELTA"
+  noise_filter_enabled: true
+  scaling_method: "ROBUST_SCALER"
+  split_strategy: "PATIENT_LEVEL_CHRONOLOGICAL"  # Options: PATIENT_LEVEL_CHRONOLOGICAL, PATIENT_GROUPED_K_FOLD, EXTERNAL_DATASET_HOLDOUT
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+model:
+  algorithm_name: "PatchTST"
+  architecture_family: "TRANSFORMER"  # Options: BASELINE, TREE_GBDT, RECURRENT, CONTINUOUS_TIME, TRANSFORMER, ENSEMBLE
+  hyperparameters:
+    patch_len: 8
+    stride: 4
+    d_model: 64
+    n_heads: 4
+    n_layers: 3
+    dropout: 0.1
+    learning_rate: 0.0005
+    batch_size: 64
+    max_epochs: 50
+    early_stopping_patience: 10
+    optimizer: "AdamW"
+    weight_decay: 0.01
+
+evaluation:
+  primary_metric: "mae"
+  regression_metrics:
+    - "mae"
+    - "rmse"
+    - "mard"
+  classification_metrics: []
+  clarke_error_grid: true
+  parkes_error_grid: true
+  evaluate_calibration: true
+  conformal_prediction: true
+  conformal_alpha: 0.10
+  bootstrap_iterations: 1000
+  subgroups:
+    - "nocturnal_hours"
+    - "postprandial_window"
+
+reproducibility:
+  random_seed: 42
+  enforce_deterministic: true
