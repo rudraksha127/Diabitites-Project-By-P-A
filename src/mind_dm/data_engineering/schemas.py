@@ -158,3 +158,33 @@ class ActionableWarningEvent(BaseModel):
     contributing_factors: List[str] = Field(default_factory=list)
     acknowledged_by_clinician: bool = Field(False)
     clinician_action_taken: Optional[str] = Field(None)
+
+
+# Canonical Schema Re-exports (Prompt 09)
+from mind_dm.data_engineering.canonical_schemas import (
+    AdherenceEvidenceEvent,
+    ClinicalObservationRecord,
+    DataQualityRecord,
+    DataQualityStatus,
+    DeviceSensorRecord,
+    DiagnosisRecord,
+    EncounterRecord,
+    EncounterType,
+    EventBase,
+    EventSource,
+    EventType,
+    MedicationAdministrationEvent,
+    MedicationDispensingEvent,
+    MissingnessTypology,
+    OutcomeRecord,
+    PatientRecord,
+    PrescriptionEvent,
+    ProvenanceRecord,
+    ProvenanceType,
+    RefillEvent,
+    RegimenChangeEvent,
+    RegimenChangeType,
+    TimestampPrecision,
+    ValidationStatus,
+)
+

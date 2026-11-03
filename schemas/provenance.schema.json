@@ -1,0 +1,149 @@
+{
+  "$defs": {
+    "ValidationStatus": {
+      "description": "Cryptographic provenance verification state.",
+      "enum": [
+        "CRYPTOGRAPHICALLY_VERIFIED",
+        "SCHEMA_CONFORMANT",
+        "FLAGGED_ANOMALY",
+        "REJECTED"
+      ],
+      "title": "ValidationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Cryptographic provenance record tracing every canonical entity to immutable raw inputs.",
+  "properties": {
+    "provenance_id": {
+      "description": "Unique provenance record identifier (e.g. PROV-01HQ...)",
+      "title": "Provenance Id",
+      "type": "string"
+    },
+    "target_entity_type": {
+      "description": "Entity type: PatientRecord, CGMObservationRecord, etc.",
+      "title": "Target Entity Type",
+      "type": "string"
+    },
+    "target_entity_id": {
+      "description": "Primary key of generated canonical entity",
+      "title": "Target Entity Id",
+      "type": "string"
+    },
+    "source_dataset_id": {
+      "description": "Source dataset identifier (e.g. SHANGHAI_T1DM, UCI_130_US_HOSPITALS)",
+      "title": "Source Dataset Id",
+      "type": "string"
+    },
+    "source_dataset_version": {
+      "default": "v1.0.0",
+      "description": "Dataset freeze version",
+      "title": "Source Dataset Version",
+      "type": "string"
+    },
+    "source_file_path": {
+      "description": "Relative file path in data/raw/",
+      "title": "Source File Path",
+      "type": "string"
+    },
+    "source_table_or_sheet": {
+      "description": "Table name, CSV name, or Excel sheet name",
+      "title": "Source Table Or Sheet",
+      "type": "string"
+    },
+    "source_row_index": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Row index in source spreadsheet or CSV",
+      "title": "Source Row Index"
+    },
+    "source_column_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Original column header name",
+      "title": "Source Column Name"
+    },
+    "source_raw_value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Exact raw string from source record",
+      "title": "Source Raw Value"
+    },
+    "source_raw_unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Exact raw unit string from source record",
+      "title": "Source Raw Unit"
+    },
+    "mapping_rule_version": {
+      "default": "1.0.0",
+      "description": "Version of canonical mapping contract applied",
+      "title": "Mapping Rule Version",
+      "type": "string"
+    },
+    "transformation_description": {
+      "description": "Description of normalization or parsing performed",
+      "title": "Transformation Description",
+      "type": "string"
+    },
+    "transformation_timestamp": {
+      "description": "Timestamp when transformation occurred",
+      "format": "date-time",
+      "title": "Transformation Timestamp",
+      "type": "string"
+    },
+    "pipeline_code_commit_hash": {
+      "description": "Git commit hash of running pipeline code",
+      "title": "Pipeline Code Commit Hash",
+      "type": "string"
+    },
+    "validation_status": {
+      "$ref": "#/$defs/ValidationStatus",
+      "default": "CRYPTOGRAPHICALLY_VERIFIED",
+      "description": "Provenance audit status"
+    }
+  },
+  "required": [
+    "provenance_id",
+    "target_entity_type",
+    "target_entity_id",
+    "source_dataset_id",
+    "source_file_path",
+    "source_table_or_sheet",
+    "transformation_description",
+    "transformation_timestamp",
+    "pipeline_code_commit_hash"
+  ],
+  "title": "ProvenanceRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

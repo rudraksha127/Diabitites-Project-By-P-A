@@ -1,0 +1,101 @@
+{
+  "additionalProperties": false,
+  "description": "Canonical Patient Entity representing a pseudonymous research participant.",
+  "properties": {
+    "patient_key": {
+      "description": "Pseudonymous research identifier (e.g. MIND-PAT-a1b2c3d4)",
+      "pattern": "^MIND-PAT-[a-zA-Z0-9_\\-]+$",
+      "title": "Patient Key",
+      "type": "string"
+    },
+    "source_dataset_id": {
+      "description": "Originating dataset (e.g. SHANGHAI_T1DM, UCI_130_US_HOSPITALS)",
+      "title": "Source Dataset Id",
+      "type": "string"
+    },
+    "source_participant_reference": {
+      "description": "Pseudonymized reference in source data (e.g. T1D_P01)",
+      "title": "Source Participant Reference",
+      "type": "string"
+    },
+    "population_type": {
+      "description": "Clinical population classification (T1D, T2D, INPATIENT_DIABETES)",
+      "title": "Population Type",
+      "type": "string"
+    },
+    "diabetes_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "UNKNOWN",
+      "description": "Documented diabetes etiology: T1D, T2D, or UNKNOWN",
+      "title": "Diabetes Type"
+    },
+    "demographic_attributes": {
+      "additionalProperties": true,
+      "description": "Coarse demographic covariates (age_bracket, gender, race) where legally permissible",
+      "title": "Demographic Attributes",
+      "type": "object"
+    },
+    "first_observation_time": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Earliest recorded observation timestamp",
+      "title": "First Observation Time"
+    },
+    "last_observation_time": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Latest recorded observation timestamp",
+      "title": "Last Observation Time"
+    },
+    "cohort_membership": {
+      "description": "Target experimental cohort assignment",
+      "title": "Cohort Membership",
+      "type": "string"
+    },
+    "record_status": {
+      "default": "ACTIVE",
+      "description": "ACTIVE, SUPERSEDED, or INACTIVE",
+      "title": "Record Status",
+      "type": "string"
+    },
+    "provenance_reference": {
+      "description": "Foreign key linking to ProvenanceRecord",
+      "title": "Provenance Reference",
+      "type": "string"
+    }
+  },
+  "required": [
+    "patient_key",
+    "source_dataset_id",
+    "source_participant_reference",
+    "population_type",
+    "cohort_membership",
+    "provenance_reference"
+  ],
+  "title": "PatientRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

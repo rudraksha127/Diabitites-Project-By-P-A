@@ -1,0 +1,140 @@
+{
+  "additionalProperties": false,
+  "description": "Research Outcome Entity representing formal prediction targets and endpoints.",
+  "properties": {
+    "outcome_id": {
+      "description": "Unique outcome instance identifier",
+      "title": "Outcome Id",
+      "type": "string"
+    },
+    "patient_key": {
+      "description": "Foreign key linking to PatientRecord",
+      "title": "Patient Key",
+      "type": "string"
+    },
+    "outcome_definition_id": {
+      "description": "Standardized target name (e.g. ACUTE_30D_READMISSION, HYPO_ALERT_30M)",
+      "title": "Outcome Definition Id",
+      "type": "string"
+    },
+    "index_timestamp": {
+      "description": "Index time t0 when prediction is generated",
+      "format": "date-time",
+      "title": "Index Timestamp",
+      "type": "string"
+    },
+    "outcome_timestamp": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Timestamp when event occurred (if observed)",
+      "title": "Outcome Timestamp"
+    },
+    "observation_window_start": {
+      "description": "Start of prospective surveillance window",
+      "format": "date-time",
+      "title": "Observation Window Start",
+      "type": "string"
+    },
+    "observation_window_end": {
+      "description": "End of prospective surveillance window",
+      "format": "date-time",
+      "title": "Observation Window End",
+      "type": "string"
+    },
+    "is_observed": {
+      "description": "True if outcome event occurred in window; False otherwise",
+      "title": "Is Observed",
+      "type": "boolean"
+    },
+    "outcome_value_binary": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "1 for event, 0 for non-event",
+      "title": "Outcome Value Binary"
+    },
+    "outcome_value_numeric": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Quantitative continuous outcome",
+      "title": "Outcome Value Numeric"
+    },
+    "outcome_value_category": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Multiclass category (<30, >30, NO)",
+      "title": "Outcome Value Category"
+    },
+    "is_censored": {
+      "default": false,
+      "description": "True if surveillance was truncated",
+      "title": "Is Censored",
+      "type": "boolean"
+    },
+    "censoring_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "END_OF_STUDY_WINDOW, IN_HOSPITAL_MORTALITY, LOSS_TO_FOLLOWUP",
+      "title": "Censoring Reason"
+    },
+    "verification_status": {
+      "default": "CONFIRMED_EHR",
+      "description": "CONFIRMED_EHR, SENSOR_ALGORITHM_DERIVED, ADMINISTRATIVE_CLAIM",
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "label_generation_protocol_ref": {
+      "default": "P08_PREDICTION_WINDOW_PROTOCOL",
+      "description": "Reference protocol",
+      "title": "Label Generation Protocol Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "outcome_id",
+    "patient_key",
+    "outcome_definition_id",
+    "index_timestamp",
+    "observation_window_start",
+    "observation_window_end",
+    "is_observed"
+  ],
+  "title": "OutcomeRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
