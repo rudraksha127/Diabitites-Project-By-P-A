@@ -1,0 +1,28 @@
+# ==============================================================================
+# MIND-DM: Clinical Observation Expectations Configuration
+# Stage: Prompt 11/54 — Deep Missingness Analysis & Representation Engine
+# ==============================================================================
+
+version: "1.0.0"
+
+modalities:
+  continuous_sensor:
+    description: "Ambulatory continuous glucose monitoring telemetry"
+    sampling_grid_minutes: 15.0
+    maximum_gap_before_outage_minutes: 30.0
+    sensor_warmup_duration_hours: 2.0
+    maximum_continuous_wear_days: 14.0
+    expected_daily_readings: 96
+    minimum_acceptable_daily_completeness_ratio: 0.70  # 70% wear time consensus
+
+  inpatient_laboratory:
+    description: "Acute inpatient laboratory testing and clinical chemistry"
+    hba1c_surveillance_interval_days: 90.0
+    inpatient_glucose_monitoring_min_per_day: 1
+    inpatient_glucose_monitoring_intensive_per_day: 4
+    physician_order_governed: true
+
+  episodic_medications:
+    description: "Inpatient prescription and regimen titration logs"
+    titration_evaluation_trigger: "daily_or_discharge"
+    absence_of_order_implies: "NO_ACTIVE_TITRATION"  # Not non-adherence

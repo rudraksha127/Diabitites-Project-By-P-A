@@ -1,0 +1,31 @@
+# ==============================================================================
+# MIND-DM: Missingness Topology & Mechanism Analysis Settings
+# Stage: Prompt 11/54 — Deep Missingness Analysis & Representation Engine
+# ==============================================================================
+
+version: "1.0.0"
+
+topology_thresholds:
+  isolated_missingness:
+    run_length_exact: 1
+    description: "Single missing reading bounded by valid observations"
+
+  consecutive_missingness:
+    min_run_length: 2
+    max_run_length: 7
+    description: "Short run of missing observations (< 2 hours on 15-min grid)"
+
+  block_missingness:
+    min_run_length: 8
+    description: "Contiguous missing period >= 2 hours"
+
+  long_gap_hours: 24.0
+
+statistical_testing:
+  significance_alpha: 0.05
+  enable_clustered_inference: true
+  logistic_regression_iterations: 100
+  test_hypotheses:
+    mcar: "Missingness indicator is conditionally independent of observed covariates"
+    mar: "Missingness indicator is explained by observable clinical history"
+    mnar: "Missingness probability depends systematically on unobserved true value"

@@ -1,0 +1,313 @@
+{
+  "execution_timestamp": "2026-11-03T16:41:25.987162+00:00",
+  "track_a": {
+    "shanghai_t1dm": {
+      "total_records": 15695,
+      "unique_patients": 12,
+      "topology": {
+        "total_observations": 15695,
+        "total_missing_points": 0,
+        "overall_missing_rate": 0.0,
+        "total_missing_episodes": 0,
+        "isolated": {
+          "episode_count": 0,
+          "total_points": 0,
+          "percentage_of_missing": 0.0
+        },
+        "consecutive": {
+          "episode_count": 0,
+          "total_points": 0,
+          "percentage_of_missing": 0.0,
+          "mean_run_length": 0.0
+        },
+        "block": {
+          "episode_count": 0,
+          "total_points": 0,
+          "percentage_of_missing": 0.0,
+          "max_run_length": 0
+        },
+        "run_lengths": []
+      },
+      "gap_summary": {
+        "total_gaps": 10,
+        "total_gap_duration_minutes": 185936.0,
+        "total_gap_duration_hours": 3098.93,
+        "mean_gap_duration_minutes": 18593.6,
+        "max_gap_duration_minutes": 59448.0,
+        "sensor_wear_completeness_ratio": 0.2102,
+        "gap_classifications": {
+          "PROLONGED_SENSOR_DETACHMENT": 8,
+          "MODERATE_SENSOR_GAP": 2
+        }
+      },
+      "mechanism_test": {
+        "sample_size": 15694,
+        "n_prior_to_missing": 0,
+        "n_prior_to_observed": 15694,
+        "mean_glucose_prior_to_missing": null,
+        "mean_glucose_prior_to_observed": 164.75,
+        "t_statistic": null,
+        "p_value": null,
+        "hypothesis_interpretation": "No significant bivariate association between prior glucose and missingness (consistent with MCAR under evaluated model)",
+        "epistemic_limitation": "Statistically rejecting independence does NOT rule out unobserved MNAR drivers (e.g. severe nocturnal drops causing sensor compression)."
+      },
+      "observation_process": {
+        "window_minutes": 120.0,
+        "hypoglycemia_episodes": 1200,
+        "hyperglycemia_episodes": 6079,
+        "mean_readings_post_hypo": 11.69,
+        "mean_readings_post_hyper": 10.33,
+        "mean_readings_post_euglycemia": 8.0,
+        "sampling_frequency_ratio_hypo_vs_baseline": 1.461
+      }
+    },
+    "shanghai_t2dm": {
+      "total_records": 112287,
+      "unique_patients": 100,
+      "topology": {
+        "total_observations": 112287,
+        "total_missing_points": 0,
+        "overall_missing_rate": 0.0,
+        "total_missing_episodes": 0,
+        "isolated": {
+          "episode_count": 0,
+          "total_points": 0,
+          "percentage_of_missing": 0.0
+        },
+        "consecutive": {
+          "episode_count": 0,
+          "total_points": 0,
+          "percentage_of_missing": 0.0,
+          "mean_run_length": 0.0
+        },
+        "block": {
+          "episode_count": 0,
+          "total_points": 0,
+          "percentage_of_missing": 0.0,
+          "max_run_length": 0
+        },
+        "run_lengths": []
+      },
+      "gap_summary": {
+        "total_gaps": 13,
+        "total_gap_duration_minutes": 192903.0,
+        "total_gap_duration_hours": 3215.05,
+        "mean_gap_duration_minutes": 14838.69,
+        "max_gap_duration_minutes": 44421.0,
+        "sensor_wear_completeness_ratio": 0.8855,
+        "gap_classifications": {
+          "PROLONGED_SENSOR_DETACHMENT": 11,
+          "MAJOR_SENSOR_OUTAGE": 2
+        }
+      }
+    }
+  },
+  "track_b": {
+    "uci_130": {
+      "total_encounters": 101766,
+      "unique_patients": 71518,
+      "missing_rates": {
+        "max_glu_serum": 0.9474677200636755,
+        "a1c_result": 0.8327732248491637,
+        "weight": 0.9685847925633315,
+        "race": 0.02233555411434074,
+        "payer_code": 0.39557416032859694,
+        "medical_specialty": 0.4908220820313268
+      },
+      "comissingness_phi": {
+        "max_glu_serum": {
+          "max_glu_serum": 1.0,
+          "a1c_result": -0.0703,
+          "weight": -0.0424,
+          "race": 0.0189,
+          "payer_code": -0.1187,
+          "medical_specialty": 0.0178
+        },
+        "a1c_result": {
+          "max_glu_serum": -0.0703,
+          "a1c_result": 1.0,
+          "weight": -0.0285,
+          "race": -0.0075,
+          "payer_code": -0.0085,
+          "medical_specialty": 0.0182
+        },
+        "weight": {
+          "max_glu_serum": -0.0424,
+          "a1c_result": -0.0285,
+          "weight": 1.0,
+          "race": -0.0254,
+          "payer_code": 0.0441,
+          "medical_specialty": 0.002
+        },
+        "race": {
+          "max_glu_serum": 0.0189,
+          "a1c_result": -0.0075,
+          "weight": -0.0254,
+          "race": 1.0,
+          "payer_code": -0.0483,
+          "medical_specialty": 0.009
+        },
+        "payer_code": {
+          "max_glu_serum": -0.1187,
+          "a1c_result": -0.0085,
+          "weight": 0.0441,
+          "race": -0.0483,
+          "payer_code": 1.0,
+          "medical_specialty": -0.1369
+        },
+        "medical_specialty": {
+          "max_glu_serum": 0.0178,
+          "a1c_result": 0.0182,
+          "weight": 0.002,
+          "race": 0.009,
+          "payer_code": -0.1369,
+          "medical_specialty": 1.0
+        }
+      },
+      "comissingness_jaccard": {
+        "max_glu_serum": {
+          "max_glu_serum": 1.0,
+          "a1c_result": 0.7855,
+          "weight": 0.9161,
+          "race": 0.023,
+          "payer_code": 0.3688,
+          "medical_specialty": 0.4808
+        },
+        "a1c_result": {
+          "max_glu_serum": 0.7855,
+          "a1c_result": 1.0,
+          "weight": 0.8075,
+          "race": 0.0217,
+          "payer_code": 0.3641,
+          "medical_specialty": 0.4522
+        },
+        "weight": {
+          "max_glu_serum": 0.9161,
+          "a1c_result": 0.8075,
+          "weight": 1.0,
+          "race": 0.0216,
+          "payer_code": 0.3959,
+          "medical_specialty": 0.4834
+        },
+        "race": {
+          "max_glu_serum": 0.023,
+          "a1c_result": 0.0217,
+          "weight": 0.0216,
+          "race": 1.0,
+          "payer_code": 0.013,
+          "medical_specialty": 0.0232
+        },
+        "payer_code": {
+          "max_glu_serum": 0.3688,
+          "a1c_result": 0.3641,
+          "weight": 0.3959,
+          "race": 0.013,
+          "payer_code": 1.0,
+          "medical_specialty": 0.2214
+        },
+        "medical_specialty": {
+          "max_glu_serum": 0.4808,
+          "a1c_result": 0.4522,
+          "weight": 0.4834,
+          "race": 0.0232,
+          "payer_code": 0.2214,
+          "medical_specialty": 1.0
+        }
+      },
+      "testing_process": {
+        "total_encounters": 101766,
+        "overall_a1c_testing_rate": 0.1672,
+        "testing_by_admission_type": {
+          "1": {
+            "encounter_count": 53990,
+            "a1c_tested_count": 10368,
+            "testing_rate": 0.192,
+            "mean_lab_procedures": 47.25
+          },
+          "2": {
+            "encounter_count": 18480,
+            "a1c_tested_count": 3193,
+            "testing_rate": 0.1728,
+            "mean_lab_procedures": 40.86
+          },
+          "3": {
+            "encounter_count": 18869,
+            "a1c_tested_count": 1933,
+            "testing_rate": 0.1024,
+            "mean_lab_procedures": 34.97
+          },
+          "4": {
+            "encounter_count": 10,
+            "a1c_tested_count": 2,
+            "testing_rate": 0.2,
+            "mean_lab_procedures": 46.2
+          },
+          "5": {
+            "encounter_count": 4785,
+            "a1c_tested_count": 445,
+            "testing_rate": 0.093,
+            "mean_lab_procedures": 26.77
+          },
+          "6": {
+            "encounter_count": 5291,
+            "a1c_tested_count": 1014,
+            "testing_rate": 0.1916,
+            "mean_lab_procedures": 52.2
+          },
+          "7": {
+            "encounter_count": 21,
+            "a1c_tested_count": 4,
+            "testing_rate": 0.1905,
+            "mean_lab_procedures": 47.86
+          },
+          "8": {
+            "encounter_count": 320,
+            "a1c_tested_count": 59,
+            "testing_rate": 0.1844,
+            "mean_lab_procedures": 44.43
+          }
+        },
+        "mean_total_lab_procedures": 43.1
+      },
+      "chi2_admission_urgency": {
+        "covariate": "admission_type_id",
+        "target": "a1c_result",
+        "contingency_table": {
+          "false": {
+            "1": 10368,
+            "2": 3193,
+            "3": 1933,
+            "4": 2,
+            "5": 445,
+            "6": 1014,
+            "7": 4,
+            "8": 59
+          },
+          "true": {
+            "1": 43622,
+            "2": 15287,
+            "3": 16936,
+            "4": 8,
+            "5": 4340,
+            "6": 4277,
+            "7": 17,
+            "8": 261
+          }
+        },
+        "chi2_statistic": 1024.1621,
+        "degrees_of_freedom": 7,
+        "p_value": 7.242931088518714e-217,
+        "is_statistically_significant": true,
+        "mechanism_commentary": "Missingness of a1c_result varies significantly across admission_type_id categories (MAR candidate)."
+      }
+    }
+  },
+  "figures_generated": [
+    "reports\\figures\\missingness\\fig1_variable_missingness_rates.png",
+    "reports\\figures\\missingness\\fig2_consecutive_missing_run_lengths.png",
+    "reports\\figures\\missingness\\fig3_comissingness_correlation_heatmap.png",
+    "reports\\figures\\missingness\\fig4_elapsed_time_distribution.png",
+    "reports\\figures\\missingness\\fig5_patient_by_time_observation_mask.png",
+    "reports\\figures\\missingness\\fig6_missingness_by_time_of_day.png"
+  ]
+}

@@ -1,0 +1,132 @@
+# ==============================================================================
+# MIND-DM: Variable-Specific Missingness Rules Configuration
+# Stage: Prompt 11/54 — Deep Missingness Analysis & Representation Engine
+# ==============================================================================
+
+version: "1.0.0"
+
+variables:
+  track_a:
+    cgm_glucose:
+      canonical_name: "glucose_canonical_value"
+      variable_type: "continuous_telemetry"
+      expected_frequency: "15_minutes"
+      expected_interval_minutes: 15.0
+      interval_tolerance_minutes: 5.0
+      allow_zero_value: false  # Zero glucose is physiologically fatal / sensor disconnect
+      zero_is_missing: true
+      source_unit: "mg/dL"
+      mask_definition:
+        observed: 1
+        missing: 0
+      missing_states:
+        - "PRESENT"
+        - "SENSOR_GAP"
+        - "SOURCE_FAILURE"
+        - "SUSPECT_SENSOR_JUMP"
+
+    cbg_fingerstick:
+      canonical_name: "cbg_canonical_value"
+      variable_type: "episodic_point_of_care"
+      expected_frequency: "episodic_irregular"
+      expected_interval_minutes: null
+      allow_zero_value: false
+      mask_definition:
+        observed: 1
+        missing: 0
+      missing_states:
+        - "PRESENT"
+        - "NOT_RECORDED"
+        - "NOT_APPLICABLE"
+
+    blood_ketone:
+      canonical_name: "ketone_canonical_value"
+      variable_type: "episodic_point_of_care"
+      expected_frequency: "episodic_irregular"
+      expected_interval_minutes: null
+      allow_zero_value: true  # 0.0 mmol/L is physiological
+      mask_definition:
+        observed: 1
+        missing: 0
+
+    dietary_intake:
+      canonical_name: "dietary_intake_event"
+      variable_type: "episodic_behavioral"
+      expected_frequency: "episodic_irregular"
+      mask_definition:
+        observed: 1
+        missing: 0
+
+  track_b:
+    hba1c_result:
+      canonical_name: "a1c_result"
+      variable_type: "laboratory_chemistry"
+      expected_frequency: "inpatient_admission_order"
+      expected_interval_days: 90.0
+      allow_zero_value: false
+      mask_definition:
+        observed: 1
+        missing: 0
+      missing_states:
+        - "PRESENT"
+        - "NOT_MEASURED"
+
+    max_glu_serum:
+      canonical_name: "max_glu_serum"
+      variable_type: "laboratory_chemistry"
+      expected_frequency: "inpatient_admission_order"
+      expected_interval_days: 1.0
+      allow_zero_value: false
+      mask_definition:
+        observed: 1
+        missing: 0
+      missing_states:
+        - "PRESENT"
+        - "NOT_MEASURED"
+
+    weight:
+      canonical_name: "weight"
+      variable_type: "clinical_anthropometry"
+      expected_frequency: "inpatient_admission_order"
+      allow_zero_value: false
+      mask_definition:
+        observed: 1
+        missing: 0
+      missing_states:
+        - "PRESENT"
+        - "NOT_RECORDED"
+
+    race:
+      canonical_name: "race"
+      variable_type: "demographic_administrative"
+      expected_frequency: "static_baseline"
+      mask_definition:
+        observed: 1
+        missing: 0
+      missing_states:
+        - "PRESENT"
+        - "UNKNOWN"
+
+    payer_code:
+      canonical_name: "payer_code"
+      variable_type: "administrative_billing"
+      expected_frequency: "encounter_billing"
+      mask_definition:
+        observed: 1
+        missing: 0
+
+    medical_specialty:
+      canonical_name: "medical_specialty"
+      variable_type: "clinical_administrative"
+      expected_frequency: "encounter_provider"
+      mask_definition:
+        observed: 1
+        missing: 0
+
+    medication_regimen:
+      canonical_name: "regimen_change"
+      variable_type: "pharmacological_order"
+      expected_frequency: "encounter_discharge"
+      mask_definition:
+        observed: 1
+        missing: 0

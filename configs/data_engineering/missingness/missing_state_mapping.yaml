@@ -1,0 +1,67 @@
+# ==============================================================================
+# MIND-DM: Missing-State Representation Mapping Configuration
+# Stage: Prompt 11/54 — Deep Missingness Analysis & Representation Engine
+# ==============================================================================
+
+version: "1.0.0"
+
+states:
+  PRESENT:
+    indicator_mask: 1
+    state_code: 1
+    description: "Valid observed clinical measurement"
+    imputation_eligible: false
+
+  NOT_MEASURED:
+    indicator_mask: 0
+    state_code: 2
+    description: "Diagnostic test was intentionally not ordered by physician"
+    imputation_eligible: false  # Must retain clinical indication semantics
+
+  NOT_RECORDED:
+    indicator_mask: 0
+    state_code: 3
+    description: "Variable was omitted during clinical data entry"
+    imputation_eligible: true
+
+  UNKNOWN:
+    indicator_mask: 0
+    state_code: 4
+    description: "Ambiguous or unmapped source code"
+    imputation_eligible: false
+
+  NOT_APPLICABLE:
+    indicator_mask: 0
+    state_code: 5
+    description: "Logically inapplicable measurement"
+    imputation_eligible: false
+
+  STRUCTURALLY_UNAVAILABLE:
+    indicator_mask: 0
+    state_code: 6
+    description: "Feature absent from originating study design or EHR system"
+    imputation_eligible: false
+
+  RESTRICTED:
+    indicator_mask: 0
+    state_code: 7
+    description: "Suppressed due to governance, privacy, or DUA constraints"
+    imputation_eligible: false
+
+  SENSOR_GAP:
+    indicator_mask: 0
+    state_code: 8
+    description: "Interstitial telemetry dropout or wireless transmission loss"
+    imputation_eligible: true
+
+  SOURCE_FAILURE:
+    indicator_mask: 0
+    state_code: 9
+    description: "Documented sensor error code or hardware fault"
+    imputation_eligible: false
+
+  UNVERIFIED:
+    indicator_mask: 0
+    state_code: 10
+    description: "Pending provenance or consistency verification"
+    imputation_eligible: false
