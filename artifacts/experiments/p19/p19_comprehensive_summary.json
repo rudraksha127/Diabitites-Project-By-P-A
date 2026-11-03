@@ -1,0 +1,183 @@
+{
+  "timestamp": "2026-11-03T19:45:22Z",
+  "experiment_id": "P19_LSTM_BENCHMARKS",
+  "pytorch_version": "2.15.0+cpu",
+  "device": "cpu",
+  "total_experiments_run": 13,
+  "track_a_regression_summary": [
+    {
+      "dataset": "shanghai_t2dm",
+      "horizon_minutes": 15,
+      "model_family": "lstm",
+      "p16_persistence_mae": 59.59,
+      "best_p18_boosting_mae": 53.64,
+      "p19_lstm_mae": 48.6401,
+      "p19_lstm_rmse": 60.3255,
+      "p19_clarke_zone_a": 29.33,
+      "p19_clarke_zone_b": 62.67,
+      "p19_clarke_zone_ab": 92.0,
+      "delta_mae_vs_p16": 10.9499,
+      "relative_gain_vs_p16_pct": 18.38,
+      "delta_mae_vs_p18": 4.9999,
+      "relative_gain_vs_p18_pct": 9.32
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "horizon_minutes": 30,
+      "model_family": "lstm",
+      "p16_persistence_mae": 60.77,
+      "best_p18_boosting_mae": 53.67,
+      "p19_lstm_mae": 48.5254,
+      "p19_lstm_rmse": 59.0408,
+      "p19_clarke_zone_a": 28.67,
+      "p19_clarke_zone_b": 64.67,
+      "p19_clarke_zone_ab": 93.33,
+      "delta_mae_vs_p16": 12.2446,
+      "relative_gain_vs_p16_pct": 20.15,
+      "delta_mae_vs_p18": 5.1446,
+      "relative_gain_vs_p18_pct": 9.59
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "horizon_minutes": 60,
+      "model_family": "lstm",
+      "p16_persistence_mae": 60.79,
+      "best_p18_boosting_mae": 52.81,
+      "p19_lstm_mae": 48.1062,
+      "p19_lstm_rmse": 59.4418,
+      "p19_clarke_zone_a": 32.0,
+      "p19_clarke_zone_b": 59.33,
+      "p19_clarke_zone_ab": 91.33,
+      "delta_mae_vs_p16": 12.6838,
+      "relative_gain_vs_p16_pct": 20.86,
+      "delta_mae_vs_p18": 4.7038,
+      "relative_gain_vs_p18_pct": 8.91
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "horizon_minutes": 30,
+      "model_family": "lstm",
+      "p16_persistence_mae": 60.77,
+      "best_p18_boosting_mae": 53.67,
+      "p19_lstm_mae": 66.4056,
+      "p19_lstm_rmse": 80.1327,
+      "p19_clarke_zone_a": 24.0,
+      "p19_clarke_zone_b": 54.0,
+      "p19_clarke_zone_ab": 78.0,
+      "delta_mae_vs_p16": -5.6356,
+      "relative_gain_vs_p16_pct": -9.27,
+      "delta_mae_vs_p18": -12.7356,
+      "relative_gain_vs_p18_pct": -23.73
+    }
+  ],
+  "track_b_readmission_summary": [
+    {
+      "model_family": "lstm",
+      "model_variant": "MODEL_A_CLINICAL",
+      "p16_baseline_auroc": 0.6692,
+      "p17_boosting_auroc": 0.6357,
+      "p18_optimized_auroc": 0.6554,
+      "p19_lstm_auroc": 0.7081,
+      "p19_lstm_auprc": 0.2122,
+      "p19_lstm_brier_score": 0.2321,
+      "delta_auroc_vs_p18": 0.0527
+    },
+    {
+      "model_family": "lstm",
+      "model_variant": "MODEL_B_MED_ENRICHED",
+      "p16_baseline_auroc": 0.6748,
+      "p17_boosting_auroc": 0.6698,
+      "p18_optimized_auroc": 0.6776,
+      "p19_lstm_auroc": 0.6763,
+      "p19_lstm_auprc": 0.1774,
+      "p19_lstm_brier_score": 0.2401,
+      "delta_auroc_vs_p18": -0.0013
+    }
+  ],
+  "ablation_summary": [
+    {
+      "model_name": "lstm_shanghai_t2dm_15m",
+      "dataset": "shanghai_t2dm",
+      "horizon_minutes": 15,
+      "input_channels": "all_4_channels",
+      "lookback_steps": 96,
+      "lookback_hours": 24.0,
+      "test_mae": 48.6401,
+      "test_rmse": 60.3255,
+      "clarke_zone_ab_pct": 92.0
+    },
+    {
+      "model_name": "lstm_shanghai_t2dm_30m",
+      "dataset": "shanghai_t2dm",
+      "horizon_minutes": 30,
+      "input_channels": "all_4_channels",
+      "lookback_steps": 96,
+      "lookback_hours": 24.0,
+      "test_mae": 48.5254,
+      "test_rmse": 59.0408,
+      "clarke_zone_ab_pct": 93.33
+    },
+    {
+      "model_name": "lstm_shanghai_t2dm_60m",
+      "dataset": "shanghai_t2dm",
+      "horizon_minutes": 60,
+      "input_channels": "all_4_channels",
+      "lookback_steps": 96,
+      "lookback_hours": 24.0,
+      "test_mae": 48.1062,
+      "test_rmse": 59.4418,
+      "clarke_zone_ab_pct": 91.33
+    },
+    {
+      "model_name": "lstm_shanghai_t1dm_30m",
+      "dataset": "shanghai_t1dm",
+      "horizon_minutes": 30,
+      "input_channels": "all_4_channels",
+      "lookback_steps": 96,
+      "lookback_hours": 24.0,
+      "test_mae": 66.4056,
+      "test_rmse": 80.1327,
+      "clarke_zone_ab_pct": 78.0
+    },
+    {
+      "model_name": "lstm_shanghai_t2dm_30m_raw_glucose_only",
+      "dataset": "shanghai_t2dm",
+      "horizon_minutes": 30,
+      "input_channels": "raw_glucose_only",
+      "lookback_steps": 96,
+      "lookback_hours": 24.0,
+      "test_mae": 52.6798,
+      "test_rmse": 61.4598,
+      "clarke_zone_ab_pct": 93.33
+    },
+    {
+      "model_name": "lstm_shanghai_t2dm_30m_lookback24",
+      "dataset": "shanghai_t2dm",
+      "horizon_minutes": 30,
+      "input_channels": "all_4_channels",
+      "lookback_steps": 24,
+      "lookback_hours": 6.0,
+      "test_mae": 48.4052,
+      "test_rmse": 58.2182,
+      "clarke_zone_ab_pct": 93.33
+    },
+    {
+      "model_name": "lstm_shanghai_t2dm_30m_lookback48",
+      "dataset": "shanghai_t2dm",
+      "horizon_minutes": 30,
+      "input_channels": "all_4_channels",
+      "lookback_steps": 48,
+      "lookback_hours": 12.0,
+      "test_mae": 48.7782,
+      "test_rmse": 58.7013,
+      "clarke_zone_ab_pct": 93.33
+    }
+  ],
+  "task_b1_audit": {
+    "task_id": "TASK_B1",
+    "task_name": "Longitudinal Outpatient HbA1c Trajectory Prediction",
+    "status": "BLOCKED",
+    "clinical_rationale": "The UCI 130-US Hospitals dataset consists exclusively of episodic acute inpatient encounters. Longitudinal quarterly outpatient HbA1c surveillance data across 3, 6, 9, and 12 months is absent from cross-sectional inpatient records. Fabricating trajectory targets on inpatient data violates clinical validity.",
+    "invariant_reference": "GRAVITAS Invariant 6: Report truth over intent"
+  }
+}

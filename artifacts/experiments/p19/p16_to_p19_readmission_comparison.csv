@@ -1,0 +1,3 @@
+model_family,model_variant,p16_baseline_auroc,p17_boosting_auroc,p18_optimized_auroc,p19_lstm_auroc,p19_lstm_auprc,p19_lstm_brier_score,delta_auroc_vs_p18
+lstm,MODEL_A_CLINICAL,0.6692,0.6357,0.6554,0.7081,0.2122,0.2321,0.0527
+lstm,MODEL_B_MED_ENRICHED,0.6748,0.6698,0.6776,0.6763,0.1774,0.2401,-0.0013

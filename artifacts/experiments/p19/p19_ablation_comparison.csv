@@ -1,0 +1,8 @@
+model_name,dataset,horizon_minutes,input_channels,lookback_steps,lookback_hours,test_mae,test_rmse,clarke_zone_ab_pct
+lstm_shanghai_t2dm_15m,shanghai_t2dm,15,all_4_channels,96,24.0,48.6401,60.3255,92.0
+lstm_shanghai_t2dm_30m,shanghai_t2dm,30,all_4_channels,96,24.0,48.5254,59.0408,93.33
+lstm_shanghai_t2dm_60m,shanghai_t2dm,60,all_4_channels,96,24.0,48.1062,59.4418,91.33
+lstm_shanghai_t1dm_30m,shanghai_t1dm,30,all_4_channels,96,24.0,66.4056,80.1327,78.0
+lstm_shanghai_t2dm_30m_raw_glucose_only,shanghai_t2dm,30,raw_glucose_only,96,24.0,52.6798,61.4598,93.33
+lstm_shanghai_t2dm_30m_lookback24,shanghai_t2dm,30,all_4_channels,24,6.0,48.4052,58.2182,93.33
+lstm_shanghai_t2dm_30m_lookback48,shanghai_t2dm,30,all_4_channels,48,12.0,48.7782,58.7013,93.33

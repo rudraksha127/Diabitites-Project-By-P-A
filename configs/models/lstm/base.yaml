@@ -1,0 +1,19 @@
+# Base LSTM Model Configuration
+model:
+  architecture: "BaseLSTMModel"
+  hidden_dim: 64
+  num_layers: 1
+  dropout: 0.1
+  projection_dim: null
+  use_packed_sequence: false
+
+training:
+  optimizer: "AdamW"
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  batch_size: 32
+  epochs: 35
+  patience: 8
+  seed: 42
+  device: "cpu"

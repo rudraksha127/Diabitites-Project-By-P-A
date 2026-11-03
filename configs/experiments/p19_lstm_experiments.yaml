@@ -1,0 +1,30 @@
+# MIND-DM: Prompt 19/54 LSTM Master Experiment Configuration
+experiment_id: "P19_LSTM_BENCHMARKS"
+version: "1.0.0"
+seed: 42
+device: "cpu"
+
+track_a:
+  regression:
+    datasets: ["shanghai_t2dm", "shanghai_t1dm"]
+    horizons: [15, 30, 60]
+    channels:
+      full: [0, 1, 2, 3]  # glucose, delta_t, sin_time, cos_time
+      ablation_raw_glucose: [0]
+    lookback_ablation_steps: [24, 48, 96]  # 6h, 12h, 24h
+  classification:
+    tasks: ["hypo_any_event_30m", "hyper_l1_event_30m"]
+
+track_b:
+  regression:
+    task_b1_status: "BLOCKED"
+    synthetic_verification: true
+  classification:
+    dataset: "uci_130"
+    tasks: ["TASK_B4", "TASK_B3"]
+    variants: ["MODEL_A_CLINICAL", "MODEL_B_MED_ENRICHED"]
+
+outputs:
+  models_dir: "artifacts/models/lstm"
+  experiments_dir: "artifacts/experiments/p19"
+  figures_dir: "reports/figures/lstm"

@@ -1,0 +1,24 @@
+# Track B Inpatient Readmission & Severe Glycemia LSTM
+task: "classification"
+dataset: "uci_130"
+tasks:
+  - "TASK_B4"  # 30-day readmission
+  - "TASK_B3"  # severe glycemic decompensation
+
+variants:
+  - "MODEL_A_CLINICAL"
+  - "MODEL_B_MED_ENRICHED"
+
+model:
+  hidden_dim: 64
+  num_layers: 1
+  dropout: 0.2
+  head_hidden_dim: 32
+
+training:
+  criterion: "BCEWithLogitsLoss"
+  use_pos_weight: true
+  learning_rate: 0.001
+  batch_size: 64
+  epochs: 30
+  patience: 8

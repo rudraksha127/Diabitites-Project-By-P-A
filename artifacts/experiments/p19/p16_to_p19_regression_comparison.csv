@@ -1,0 +1,5 @@
+dataset,horizon_minutes,model_family,p16_persistence_mae,best_p18_boosting_mae,p19_lstm_mae,p19_lstm_rmse,p19_clarke_zone_a,p19_clarke_zone_b,p19_clarke_zone_ab,delta_mae_vs_p16,relative_gain_vs_p16_pct,delta_mae_vs_p18,relative_gain_vs_p18_pct
+shanghai_t2dm,15,lstm,59.59,53.64,48.6401,60.3255,29.33,62.67,92.0,10.9499,18.38,4.9999,9.32
+shanghai_t2dm,30,lstm,60.77,53.67,48.5254,59.0408,28.67,64.67,93.33,12.2446,20.15,5.1446,9.59
+shanghai_t2dm,60,lstm,60.79,52.81,48.1062,59.4418,32.0,59.33,91.33,12.6838,20.86,4.7038,8.91
+shanghai_t1dm,30,lstm,60.77,53.67,66.4056,80.1327,24.0,54.0,78.0,-5.6356,-9.27,-12.7356,-23.73

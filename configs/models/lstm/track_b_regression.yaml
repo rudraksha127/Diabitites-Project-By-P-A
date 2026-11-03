@@ -1,0 +1,11 @@
+# Track B Longitudinal HbA1c Trajectory LSTM
+task: "regression"
+status: "BLOCKED_ON_CLINICAL_DATA"
+rationale: "UCI 130 lacks longitudinal outpatient serial visits across 3, 6, 9, 12 months."
+
+synthetic_verification:
+  enabled: true
+  n_samples: 120
+  seq_len: 4
+  num_features: 8
+  hidden_dim: 32
