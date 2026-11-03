@@ -1,0 +1,28 @@
+# ==============================================================================
+# MIND-DM: Base System Configuration
+# ==============================================================================
+
+system:
+  project_name: "MIND-DM"
+  stage: "Prompt 02 Architecture Foundation"
+  random_seed: 42
+  environment: "development"
+  log_level: "INFO"
+
+paths:
+  data_raw_dir: "./data/raw"
+  data_processed_dir: "./data/processed"
+  data_external_dir: "./data/external"
+  artifacts_dir: "./artifacts"
+  mlruns_dir: "./artifacts/mlruns"
+
+evaluation_thresholds:
+  task_a_cgm:
+    cega_zone_a_min: 80.0
+    cega_zone_a_b_min: 98.0
+    cega_zone_d_e_max: 0.5
+    warning_lead_time_target_min: 20.0
+    alert_density_max_per_day: 2.0
+  task_c_t2d:
+    deterioration_delta_hba1c: 0.5
+    calibration_ece_max: 0.05
