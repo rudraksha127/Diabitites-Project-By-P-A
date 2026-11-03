@@ -1,0 +1,26 @@
+# Task A1: Future Glucose Value Regression
+
+task_id: "TASK_A1_GLUCOSE_REGRESSION"
+task_name: "Future Glucose Value Regression"
+research_track: "TRACK_A"
+dataset_ids: ["SHANGHAI_T1DM", "SHANGHAI_T2DM"]
+population: "Ambulatory T1DM & T2DM patients undergoing CGM monitoring"
+prediction_type: "REGRESSION"
+historical_lookback_steps: 96
+historical_lookback_hours: 24.0
+forecast_horizons_min: [15, 30, 60]
+temporal_tolerances_min:
+  15: 5.0
+  30: 5.0
+  60: 7.5
+target_variable: "glucose_canonical_value"
+target_unit: "mg/dL"
+target_definition: "Observed continuous blood glucose value at target horizon t0 + Delta_t within allowed tolerance"
+label_type: "CONTINUOUS"
+missing_outcome_policy: "EXCLUDE_FROM_TRAINING_WITH_RECORDED_AUDIT"
+interpolation_permitted: false
+validation_strategy: "DISJOINT_PATIENT_PARTITION"
+evaluation_metrics: ["RMSE", "MAE", "MAPE", "CLARKE_ERROR_GRID_ZONE_A_B"]
+clinical_reference: "ADA Standards of Care (2026); ISO 15197 accuracy standards"
+approval_status: "ACTIVE"
+known_limitations: "Sparse or unobserved readings at exact horizon are marked missing rather than interpolated."

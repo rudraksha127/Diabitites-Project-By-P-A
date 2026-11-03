@@ -1,0 +1,15 @@
+# Task B1: Future HbA1c Value Prediction (Continuous Regression)
+
+task_id: "TASK_B1_HBA1C_REGRESSION"
+task_name: "Future Continuous HbA1c Regression"
+research_track: "TRACK_B"
+dataset_ids: ["UCI_130_INPATIENT"]
+population: "Inpatient hospitalizations for diabetic adults"
+prediction_type: "REGRESSION"
+candidate_horizons_months: [3, 6, 12]
+target_variable: "hba1c_continuous_pct"
+target_unit: "% (NGSP) or mmol/mol (IFCC)"
+approval_status: "BLOCKED"
+blocking_reason: "UCI 130 US Hospitals dataset is an episodic inpatient cohort with categorical a1c_result (>7, >8, Norm, None) and lacks longitudinal outpatient continuous HbA1c lab panels over 3, 6, 12 months."
+clinical_reference: "ADA Standards of Care in Diabetes (2026), Section 6: Glycemic Targets"
+known_limitations: "Cannot invent or interpolate continuous laboratory HbA1c from episodic qualitative indicators."

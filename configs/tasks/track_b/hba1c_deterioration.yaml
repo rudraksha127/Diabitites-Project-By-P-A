@@ -1,0 +1,17 @@
+# Task B2 & B3: Longitudinal Glycemic Deterioration & Poor Control
+
+task_id: "TASK_B3_INPATIENT_POOR_GLYCEMIC_CONTROL"
+task_name: "Severe Inpatient Poor Glycemic Control Prediction"
+research_track: "TRACK_B"
+dataset_ids: ["UCI_130_INPATIENT"]
+population: "Inpatient hospitalizations with diabetes diagnosis"
+prediction_type: "BINARY_CLASSIFICATION"
+index_time: "ADMISSION_TIME"
+target_variable: "severe_hyperglycemia_indicator"
+target_definition: "Recorded serum glucose > 300 mg/dL or a1c_result > 8% during admission"
+positive_class: "Severe Poor Glycemic Control"
+negative_class: "Controlled or Mildly Elevated Glycemia"
+approval_status: "ACTIVE"
+clinical_reference: "ADA Standards of Care (2026), Section 16: Diabetes Care in the Hospital"
+evaluation_metrics: ["AUROC", "AUPRC", "SENSITIVITY", "SPECIFICITY", "BRIER_SCORE"]
+known_limitations: "Laboratory tests were ordered at the attending clinician's discretion, introducing clinical indication bias."

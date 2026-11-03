@@ -1,0 +1,99 @@
+# MIND-DM: Master Prediction Task Registry & Feasibility Matrix
+
+tasks:
+  - task_id: "TASK_A1_GLUCOSE_REGRESSION"
+    name: "Future Glucose Value Regression (15m, 30m, 60m)"
+    track: "TRACK_A"
+    type: "REGRESSION"
+    status: "ACTIVE"
+    datasets: ["SHANGHAI_T1DM", "SHANGHAI_T2DM"]
+
+  - task_id: "TASK_A2_SHORT_HORIZON_FORECASTING"
+    name: "Multi-Step Glucose Trajectory Forecasting (60m window)"
+    track: "TRACK_A"
+    type: "SEQUENCE_FORECASTING"
+    status: "ACTIVE"
+    datasets: ["SHANGHAI_T1DM", "SHANGHAI_T2DM"]
+
+  - task_id: "TASK_A3_HYPOGLYCEMIA_PREDICTION"
+    name: "Short-Horizon Hypoglycemia Prediction (Level 1 & Level 2)"
+    track: "TRACK_A"
+    type: "BINARY_CLASSIFICATION"
+    status: "ACTIVE"
+    datasets: ["SHANGHAI_T1DM", "SHANGHAI_T2DM"]
+
+  - task_id: "TASK_A3_LEVEL_3_HYPOGLYCEMIA"
+    name: "Severe Clinical Hypoglycemia Event (Third-Party Assistance)"
+    track: "TRACK_A"
+    type: "BINARY_CLASSIFICATION"
+    status: "BLOCKED"
+    datasets: ["SHANGHAI_T1DM", "SHANGHAI_T2DM"]
+    reason: "Requires documented cognitive/physical third-party assistance logs not present in CGM telemetry"
+
+  - task_id: "TASK_A4_HYPERGLYCEMIA_PREDICTION"
+    name: "Short-Horizon Hyperglycemia Prediction (>180 and >250 mg/dL)"
+    track: "TRACK_A"
+    type: "BINARY_CLASSIFICATION"
+    status: "ACTIVE"
+    datasets: ["SHANGHAI_T1DM", "SHANGHAI_T2DM"]
+
+  - task_id: "TASK_A5_CGM_SUMMARY_ESTIMATION"
+    name: "Future Time-In-Range & Glycemic Profile Estimation"
+    track: "TRACK_A"
+    type: "MULTI_OUTPUT_REGRESSION"
+    status: "ACTIVE"
+    datasets: ["SHANGHAI_T1DM", "SHANGHAI_T2DM"]
+
+  - task_id: "TASK_B1_HBA1C_REGRESSION"
+    name: "Future Continuous HbA1c Regression (3m, 6m, 12m)"
+    track: "TRACK_B"
+    type: "REGRESSION"
+    status: "BLOCKED"
+    datasets: ["UCI_130_INPATIENT"]
+    reason: "UCI 130 is an episodic inpatient cohort with qualitative a1c_result and lacks longitudinal continuous HbA1c lab panels"
+
+  - task_id: "TASK_B2_HBA1C_DETERIORATION"
+    name: "Longitudinal HbA1c Category Deterioration Assessment"
+    track: "TRACK_B"
+    type: "BINARY_CLASSIFICATION"
+    status: "PROPOSED"
+    datasets: ["UCI_130_INPATIENT"]
+    reason: "Requires repeat hospitalizations with tested a1c_result on both visits; sample size highly restricted"
+
+  - task_id: "TASK_B3_INPATIENT_POOR_GLYCEMIC_CONTROL"
+    name: "Severe Inpatient Poor Glycemic Control Prediction"
+    track: "TRACK_B"
+    type: "BINARY_CLASSIFICATION"
+    status: "ACTIVE"
+    datasets: ["UCI_130_INPATIENT"]
+
+  - task_id: "TASK_B4_MEDICATION_AWARE_DETERIORATION"
+    name: "Medication-Aware 30-Day Readmission & Deterioration Risk"
+    track: "TRACK_B"
+    type: "BINARY_CLASSIFICATION"
+    status: "ACTIVE"
+    datasets: ["UCI_130_INPATIENT"]
+
+  - task_id: "TASK_B5_INCIDENT_CARDIOVASCULAR"
+    name: "Incident Major Adverse Cardiovascular Event (MACE) Prediction"
+    track: "TRACK_B"
+    type: "TIME_TO_EVENT"
+    status: "BLOCKED"
+    datasets: ["UCI_130_INPATIENT"]
+    reason: "Episodic hospital records lack baseline disease-free verification and longitudinal outpatient follow-up"
+
+  - task_id: "TASK_B6_INCIDENT_KIDNEY_DISEASE"
+    name: "Incident Chronic Kidney Disease Progression Prediction"
+    track: "TRACK_B"
+    type: "TIME_TO_EVENT"
+    status: "BLOCKED"
+    datasets: ["UCI_130_INPATIENT"]
+    reason: "Requires longitudinal outpatient serum creatinine, eGFR, and uACR trajectory panels"
+
+  - task_id: "TASK_B7_INCIDENT_RETINOPATHY"
+    name: "Incident Diabetic Retinopathy Prediction"
+    track: "TRACK_B"
+    type: "TIME_TO_EVENT"
+    status: "BLOCKED"
+    datasets: ["UCI_130_INPATIENT"]
+    reason: "Requires longitudinal ophthalmology and retinal fundus photography records"

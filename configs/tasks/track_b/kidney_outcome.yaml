@@ -1,0 +1,18 @@
+# Task B6: Incident Chronic Kidney Disease / Diabetic Kidney Disease
+
+task_id: "TASK_B6_INCIDENT_KIDNEY_DISEASE"
+task_name: "Incident Chronic Kidney Disease Progression Prediction"
+research_track: "TRACK_B"
+dataset_ids: ["UCI_130_INPATIENT"]
+prediction_type: "TIME_TO_EVENT / BINARY_CLASSIFICATION"
+target_variable: "incident_dkd_event"
+approval_status: "BLOCKED"
+blocking_reason: "UCI 130 lacks longitudinal outpatient serum creatinine, eGFR, and urinary albumin-to-creatinine ratio (uACR) trajectory panels."
+required_criteria_for_future_cohorts:
+  disease_free_washout_period_months: 12
+  prospective_followup_years: [1, 3, 5]
+  icd9_codes:
+    diabetic_nephropathy: ["250.4x"]
+    chronic_kidney_disease: ["585.x"]
+  laboratory_markers: ["eGFR < 60 mL/min/1.73m2", "uACR >= 30 mg/g"]
+clinical_reference: "2026 ADA Standards of Care Section 11: Chronic Kidney Disease and Risk Management"

@@ -1,0 +1,246 @@
+{
+  "manifest_name": "MIND_DM_PREDICTION_LABELS_MANIFEST",
+  "generation_timestamp": "2026-11-03T18:04:14.531791+00:00",
+  "prompt_stage": "P15_PREDICTION_TARGET_ENGINEERING",
+  "version": "1.0.0",
+  "task_feasibility_matrix": {
+    "TASK_A1_GLUCOSE_REGRESSION": {
+      "task_name": "Future Glucose Value Regression",
+      "research_track": "TRACK_A",
+      "status": "ACTIVE",
+      "blocking_reason": "N/A"
+    },
+    "TASK_A2_SHORT_HORIZON_FORECASTING": {
+      "task_name": "Multi-Step Glucose Trajectory Forecasting",
+      "research_track": "TRACK_A",
+      "status": "ACTIVE",
+      "blocking_reason": "N/A"
+    },
+    "TASK_A3_HYPOGLYCEMIA_PREDICTION": {
+      "task_name": "Short-Horizon Hypoglycemia Event Prediction (Level 1 & 2)",
+      "research_track": "TRACK_A",
+      "status": "ACTIVE",
+      "blocking_reason": "N/A"
+    },
+    "TASK_A3_LEVEL_3_HYPOGLYCEMIA": {
+      "task_name": "Severe Hypoglycemia Event Prediction (Level 3)",
+      "research_track": "TRACK_A",
+      "status": "BLOCKED",
+      "blocking_reason": "Shanghai T1DM/T2DM datasets lack clinical logs of third-party assistance or emergency glucagon administration."
+    },
+    "TASK_A4_HYPERGLYCEMIA_PREDICTION": {
+      "task_name": "Short-Horizon Hyperglycemia Event Prediction (Above Range & Severe)",
+      "research_track": "TRACK_A",
+      "status": "ACTIVE",
+      "blocking_reason": "N/A"
+    },
+    "TASK_A5_CGM_SUMMARY_ESTIMATION": {
+      "task_name": "Future Time-In-Range and Glycemic Profile Estimation",
+      "research_track": "TRACK_A",
+      "status": "ACTIVE",
+      "blocking_reason": "N/A"
+    },
+    "TASK_B1_HBA1C_REGRESSION": {
+      "task_name": "Future Continuous HbA1c Regression (3, 6, 12 Months)",
+      "research_track": "TRACK_B",
+      "status": "BLOCKED",
+      "blocking_reason": "UCI 130 lacks longitudinal outpatient continuous HbA1c laboratory panels."
+    },
+    "TASK_B2_HBA1C_DETERIORATION": {
+      "task_name": "Longitudinal HbA1c Deterioration on Repeat Admission",
+      "research_track": "TRACK_B",
+      "status": "PROPOSED",
+      "blocking_reason": "Statistical power limited by very low double-tested repeat admission sample size."
+    },
+    "TASK_B3_INPATIENT_POOR_GLYCEMIC_CONTROL": {
+      "task_name": "Severe Inpatient Poor Glycemic Control Prediction",
+      "research_track": "TRACK_B",
+      "status": "ACTIVE",
+      "blocking_reason": "N/A"
+    },
+    "TASK_B4_MEDICATION_AWARE_DETERIORATION": {
+      "task_name": "Medication-Aware 30-Day Readmission & Deterioration Risk",
+      "research_track": "TRACK_B",
+      "status": "ACTIVE",
+      "blocking_reason": "N/A"
+    },
+    "TASK_B5_INCIDENT_CARDIOVASCULAR": {
+      "task_name": "Incident Major Adverse Cardiovascular Event (MACE) Prediction",
+      "research_track": "TRACK_B",
+      "status": "BLOCKED",
+      "blocking_reason": "UCI 130 dataset lacks longitudinal outpatient follow-up and baseline disease-free verification."
+    },
+    "TASK_B6_INCIDENT_KIDNEY_DISEASE": {
+      "task_name": "Incident Chronic Kidney Disease Progression Prediction",
+      "research_track": "TRACK_B",
+      "status": "BLOCKED",
+      "blocking_reason": "UCI 130 lacks longitudinal outpatient laboratory markers (eGFR, uACR, serum creatinine)."
+    },
+    "TASK_B7_INCIDENT_RETINOPATHY": {
+      "task_name": "Incident Diabetic Retinopathy Prediction",
+      "research_track": "TRACK_B",
+      "status": "BLOCKED",
+      "blocking_reason": "UCI 130 lacks longitudinal ophthalmology records, retinal imaging, and dilated eye exam documentation."
+    }
+  },
+  "track_a_labels": {
+    "shanghai_t1dm": {
+      "train": {
+        "file_path": "data\\model_ready\\labels\\shanghai_t1dm\\train\\prediction_labels.parquet",
+        "sha256": "440fd3743b615a2c84ef3e82c49606c028d5bba295545f782f41cefbab0c5bf4",
+        "total_windows": 200,
+        "unique_patients": 8,
+        "hypo_60m_class_distribution": {
+          "positive": 13,
+          "negative": 187,
+          "prevalence_pct": 6.5
+        },
+        "hyper_60m_class_distribution": {
+          "positive": 87,
+          "negative": 113,
+          "prevalence_pct": 43.5
+        }
+      },
+      "validation": {
+        "file_path": "data\\model_ready\\labels\\shanghai_t1dm\\validation\\prediction_labels.parquet",
+        "sha256": "76c16e9ecb804f25d3e1fdf5628a1f94b6766294043c38a97e52592458a8b559",
+        "total_windows": 50,
+        "unique_patients": 2,
+        "hypo_60m_class_distribution": {
+          "positive": 0,
+          "negative": 50,
+          "prevalence_pct": 0.0
+        },
+        "hyper_60m_class_distribution": {
+          "positive": 26,
+          "negative": 24,
+          "prevalence_pct": 52.0
+        }
+      },
+      "test": {
+        "file_path": "data\\model_ready\\labels\\shanghai_t1dm\\test\\prediction_labels.parquet",
+        "sha256": "8d0ace7009c285f1286e6bf2af77b0554cae09f0e9bb2460bb73e9c6c33d147c",
+        "total_windows": 50,
+        "unique_patients": 2,
+        "hypo_60m_class_distribution": {
+          "positive": 6,
+          "negative": 44,
+          "prevalence_pct": 12.0
+        },
+        "hyper_60m_class_distribution": {
+          "positive": 18,
+          "negative": 32,
+          "prevalence_pct": 36.0
+        }
+      }
+    },
+    "shanghai_t2dm": {
+      "train": {
+        "file_path": "data\\model_ready\\labels\\shanghai_t2dm\\train\\prediction_labels.parquet",
+        "sha256": "d4c2a4d719ba1812a05a1c8d9f00b83f676de1b11e8722bbecf48eba71a5f908",
+        "total_windows": 700,
+        "unique_patients": 70,
+        "hypo_60m_class_distribution": {
+          "positive": 11,
+          "negative": 689,
+          "prevalence_pct": 1.57
+        },
+        "hyper_60m_class_distribution": {
+          "positive": 266,
+          "negative": 434,
+          "prevalence_pct": 38.0
+        }
+      },
+      "validation": {
+        "file_path": "data\\model_ready\\labels\\shanghai_t2dm\\validation\\prediction_labels.parquet",
+        "sha256": "aa2a476002e4a125b115af7f04760374da7b35a32cc2b2869d794a6569ffe6ac",
+        "total_windows": 150,
+        "unique_patients": 15,
+        "hypo_60m_class_distribution": {
+          "positive": 17,
+          "negative": 133,
+          "prevalence_pct": 11.33
+        },
+        "hyper_60m_class_distribution": {
+          "positive": 24,
+          "negative": 126,
+          "prevalence_pct": 16.0
+        }
+      },
+      "test": {
+        "file_path": "data\\model_ready\\labels\\shanghai_t2dm\\test\\prediction_labels.parquet",
+        "sha256": "cc393bba9d15342af0ed5abd2ad0b4469d19d1806e8bc7398d0097306c0c072d",
+        "total_windows": 150,
+        "unique_patients": 15,
+        "hypo_60m_class_distribution": {
+          "positive": 4,
+          "negative": 146,
+          "prevalence_pct": 2.67
+        },
+        "hyper_60m_class_distribution": {
+          "positive": 62,
+          "negative": 88,
+          "prevalence_pct": 41.33
+        }
+      }
+    }
+  },
+  "track_b_labels": {
+    "uci_130": {
+      "train": {
+        "file_path": "data\\model_ready\\labels\\uci_130\\train\\prediction_labels.parquet",
+        "sha256": "a7c68ad075a20a420c33835bbb39e55169dd8e5cdbfa6b33571892da744667a3",
+        "total_encounters": 1424,
+        "unique_patients": 1240,
+        "readmission_30d_class_distribution": {
+          "positive": 142,
+          "negative": 1259,
+          "prevalence_pct": 10.14
+        },
+        "severe_glycemic_control_class_distribution": {
+          "positive": 220,
+          "negative": 1204,
+          "prevalence_pct": 15.45
+        }
+      },
+      "validation": {
+        "file_path": "data\\model_ready\\labels\\uci_130\\validation\\prediction_labels.parquet",
+        "sha256": "02605d88e4d9ac107c7970ca50f776c92ed11339d472d61aeb00086159fbd55e",
+        "total_encounters": 292,
+        "unique_patients": 266,
+        "readmission_30d_class_distribution": {
+          "positive": 32,
+          "negative": 256,
+          "prevalence_pct": 11.11
+        },
+        "severe_glycemic_control_class_distribution": {
+          "positive": 34,
+          "negative": 258,
+          "prevalence_pct": 11.64
+        }
+      },
+      "test": {
+        "file_path": "data\\model_ready\\labels\\uci_130\\test\\prediction_labels.parquet",
+        "sha256": "18899a0d363dd25ded1808e8ecc8640765af44d5ad6144fc4cb4e1a2e4f42df6",
+        "total_encounters": 284,
+        "unique_patients": 265,
+        "readmission_30d_class_distribution": {
+          "positive": 32,
+          "negative": 248,
+          "prevalence_pct": 11.43
+        },
+        "severe_glycemic_control_class_distribution": {
+          "positive": 32,
+          "negative": 252,
+          "prevalence_pct": 11.27
+        }
+      }
+    }
+  },
+  "safety_verification": {
+    "zero_models_trained": true,
+    "zero_synthetic_interpolation_used": true,
+    "zero_temporal_leakage": true,
+    "zero_patient_split_leakage": true
+  }
+}

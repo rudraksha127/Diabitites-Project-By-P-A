@@ -1,0 +1,28 @@
+# Task B4: Medication-Aware Acute Deterioration & Readmission Risk
+
+task_id: "TASK_B4_MEDICATION_AWARE_DETERIORATION"
+task_name: "Medication-Aware 30-Day Readmission & Deterioration Risk"
+research_track: "TRACK_B"
+dataset_ids: ["UCI_130_INPATIENT"]
+population: "Diabetic adult inpatient admissions with length of stay 1-14 days"
+prediction_type: "BINARY_CLASSIFICATION"
+prediction_index_time: "DISCHARGE_TIME"
+forecast_horizon_days: 30
+target_variable: "readmission_30d_binary"
+label_type: "BINARY"
+positive_class: "Unplanned Inpatient Readmission Within 30 Days"
+negative_class: "No 30-Day Readmission"
+model_comparison_architecture:
+  model_a: "Clinical Demographics + Prior Inpatient Utilization + Glycemic Baseline"
+  model_b: "Model A + Documented Inpatient Regimens (Insulin, Oral Antidiabetics, Treatment Changes)"
+scientific_hypothesis: "Incorporating documented medication management features yields incremental predictive performance (Delta AUROC, Delta AUPRC) over baseline clinical covariates."
+mandatory_constraints:
+  - "Prescription is not proof of ingestion."
+  - "Dispensing is not proof of adherence."
+  - "Treatment change is not automatically deterioration."
+  - "Zero causal efficacy claims permitted."
+approval_status: "ACTIVE"
+validation_strategy: "GROUPED_PATIENT_PARTITION"
+evaluation_metrics: ["AUROC", "AUPRC", "BRIER_SCORE", "DELTA_AUROC_INCREMENT", "CALIBRATION_CURVE"]
+clinical_reference: "Centers for Medicare & Medicaid Services (CMS) Hospital Readmissions Reduction Program"
+known_limitations: "Readmissions to external health systems outside the 130 hospitals are unrecorded."

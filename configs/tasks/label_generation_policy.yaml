@@ -1,0 +1,30 @@
+# MIND-DM: Label Generation & Negative Outcome Policy
+
+policy:
+  version: "1.0.0"
+  caching_enabled: true
+  hash_algorithm: "SHA-256"
+
+temporal_invariants:
+  strict_causal_index: true
+  allow_interpolation: false
+  allow_future_leakage: false
+  max_negative_relative_time_minutes: 0.0
+
+negative_label_states:
+  - id: "VALID_POSITIVE"
+    description: "Qualifying event occurred within prespecified horizon with required persistence."
+  - id: "VALID_NEGATIVE"
+    description: "Sufficient sensor/clinical observation coverage exists without event occurrence."
+  - id: "CENSORED"
+    description: "Follow-up terminated before minimum observation horizon was reached."
+  - id: "INSUFFICIENT_OBSERVATION"
+    description: "Measurement gap exceeds maximum allowable threshold during outcome window."
+  - id: "UNKNOWN"
+    description: "Indeterminate outcome status."
+
+cgm_event_grouping:
+  consecutive_steps_sustained: 2
+  max_gap_between_sustained_steps_min: 20.0
+  pisa_exclusion: false
+  quality_weighting_threshold: 0.4

@@ -1,0 +1,32 @@
+# Task A4: Hyperglycemia Event Prediction
+
+task_id: "TASK_A4_HYPERGLYCEMIA_PREDICTION"
+task_name: "Short-Horizon Hyperglycemia Event Prediction"
+research_track: "TRACK_A"
+dataset_ids: ["SHANGHAI_T1DM", "SHANGHAI_T2DM"]
+population: "Ambulatory T1DM & T2DM patients undergoing CGM monitoring"
+prediction_type: "BINARY_CLASSIFICATION"
+historical_lookback_steps: 96
+historical_lookback_hours: 24.0
+forecast_horizons_min: [30, 60]
+target_variables:
+  level_1_hyper:
+    threshold_mg_dl: 180.0
+    label_type: "BINARY"
+    positive_class: "Above Range (G > 180 mg/dL)"
+    negative_class: "Within or Below Range"
+    subtypes: ["SINGLE_OBSERVATION", "SUSTAINED_EVENT_2_READINGS"]
+    status: "ACTIVE"
+  level_2_hyper:
+    threshold_mg_dl: 250.0
+    label_type: "BINARY"
+    positive_class: "Markedly Elevated Hyperglycemia (G > 250 mg/dL)"
+    negative_class: "Glucose <= 250 mg/dL"
+    subtypes: ["SINGLE_OBSERVATION", "SUSTAINED_EVENT_2_READINGS"]
+    status: "ACTIVE"
+missing_outcome_policy: "INSUFFICIENT_OBSERVATION_IF_GAP_GT_20_MIN"
+validation_strategy: "DISJOINT_PATIENT_PARTITION"
+evaluation_metrics: ["AUROC", "AUPRC", "BALANCED_ACCURACY", "F1_SCORE"]
+clinical_reference: "International Consensus on Time in Range (2019); ADA Standards of Care (2026)"
+approval_status: "ACTIVE"
+known_limitations: "Postprandial spikes depend heavily on unrecorded meal carb contents."

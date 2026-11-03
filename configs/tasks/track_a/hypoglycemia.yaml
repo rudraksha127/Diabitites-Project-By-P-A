@@ -1,0 +1,36 @@
+# Task A3: Hypoglycemia Event Prediction
+
+task_id: "TASK_A3_HYPOGLYCEMIA_PREDICTION"
+task_name: "Short-Horizon Hypoglycemia Event Prediction"
+research_track: "TRACK_A"
+dataset_ids: ["SHANGHAI_T1DM", "SHANGHAI_T2DM"]
+population: "Ambulatory T1DM & T2DM patients undergoing CGM monitoring"
+prediction_type: "BINARY_CLASSIFICATION"
+historical_lookback_steps: 96
+historical_lookback_hours: 24.0
+forecast_horizons_min: [30, 60]
+target_variables:
+  level_1_hypo:
+    threshold_mg_dl: [54.0, 70.0]
+    label_type: "BINARY"
+    positive_class: "Hypoglycemia (Level 1: 54 <= G < 70 mg/dL)"
+    negative_class: "No Hypoglycemia Event"
+    subtypes: ["SINGLE_OBSERVATION", "SUSTAINED_EVENT_2_READINGS"]
+    status: "ACTIVE"
+  level_2_hypo:
+    threshold_mg_dl: 54.0
+    label_type: "BINARY"
+    positive_class: "Severe Hypoglycemia Alert (Level 2: G < 54 mg/dL)"
+    negative_class: "No Level 2 Event"
+    subtypes: ["SINGLE_OBSERVATION", "SUSTAINED_EVENT_2_READINGS"]
+    status: "ACTIVE"
+  level_3_hypo:
+    definition: "Clinical emergency event with third-party cognitive/physical assistance"
+    status: "BLOCKED"
+    reason: "Requires clinical event logs not available in continuous glucose telemetry"
+missing_outcome_policy: "INSUFFICIENT_OBSERVATION_IF_GAP_GT_20_MIN"
+validation_strategy: "DISJOINT_PATIENT_PARTITION"
+evaluation_metrics: ["AUROC", "AUPRC", "SENSITIVITY_AT_90_SPECIFICITY", "F1_SCORE", "BRIER_SCORE"]
+clinical_reference: "ADA Standards of Care in Diabetes (2026), Section 6: Glycemic Targets"
+approval_status: "ACTIVE"
+known_limitations: "Nocturnal sensor compression (PISA) may create false positive candidates; annotated by P13 engine."

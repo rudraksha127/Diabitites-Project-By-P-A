@@ -1,0 +1,60 @@
+# MIND-DM: Clinical Outcome Definitions (ADA 2026 Standards)
+
+hypoglycemia:
+  level_1:
+    name: "Level 1 Hypoglycemia (Hypoglycemia Alert Value)"
+    threshold_mg_dl: [54.0, 70.0]
+    comparison: "glucose >= 54.0 and glucose < 70.0"
+    clinical_reference: "ADA Standards of Care in Diabetes (2026), Section 6"
+    status: "ACTIVE"
+  level_2:
+    name: "Level 2 Hypoglycemia (Clinically Significant Hypoglycemia)"
+    threshold_mg_dl: 54.0
+    comparison: "glucose < 54.0"
+    clinical_reference: "ADA Standards of Care in Diabetes (2026), Section 6"
+    status: "ACTIVE"
+  level_3:
+    name: "Level 3 Hypoglycemia (Severe Hypoglycemia)"
+    definition: "Severe clinical event characterized by altered mental or physical functioning requiring assistance from another person"
+    clinical_reference: "ADA Standards of Care in Diabetes (2026), Section 6"
+    status: "BLOCKED_ON_CGM_ALONE"
+    reason: "Requires documented third-party clinical assistance events not present in pure CGM telemetry"
+
+hyperglycemia:
+  level_1:
+    name: "Level 1 Above Range"
+    threshold_mg_dl: 180.0
+    comparison: "glucose > 180.0"
+    clinical_reference: "International Consensus on Time in Range (2019) / ADA (2026)"
+    status: "ACTIVE"
+  level_2:
+    name: "Level 2 Markedly Elevated (Severe Hyperglycemia)"
+    threshold_mg_dl: 250.0
+    comparison: "glucose > 250.0"
+    clinical_reference: "ADA Standards of Care in Diabetes (2026), Section 6"
+    status: "ACTIVE"
+
+cgm_metrics:
+  tir:
+    name: "Time In Range"
+    range_mg_dl: [70.0, 180.0]
+    clinical_target: "> 70% of readings"
+  tbr:
+    name: "Time Below Range"
+    range_mg_dl: [0.0, 70.0]
+    clinical_target: "< 4% of readings (< 1% for Level 2)"
+  tar:
+    name: "Time Above Range"
+    range_mg_dl: [180.0, 1000.0]
+    clinical_target: "< 25% of readings"
+
+track_b_inpatient:
+  acute_hyperglycemia:
+    name: "Severe Inpatient Hyperglycemia"
+    comparison: "max_glu_serum == '>300' or a1c_result == '>8'"
+    status: "ACTIVE"
+  medication_aware_deterioration:
+    name: "30-Day Unplanned Inpatient Readmission"
+    outcome_variable: "readmission_30d_binary"
+    comparison: "readmission_30d_binary == 1"
+    status: "ACTIVE"
