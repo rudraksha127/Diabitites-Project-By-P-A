@@ -1,6 +1,6 @@
 {
   "manifest_name": "MIND_DM_PREDICTION_LABELS_MANIFEST",
-  "generation_timestamp": "2026-11-03T18:04:14.531791+00:00",
+  "generation_timestamp": "2026-11-03T18:16:38.820824+00:00",
   "prompt_stage": "P15_PREDICTION_TARGET_ENGINEERING",
   "version": "1.0.0",
   "task_feasibility_matrix": {
@@ -189,50 +189,50 @@
     "uci_130": {
       "train": {
         "file_path": "data\\model_ready\\labels\\uci_130\\train\\prediction_labels.parquet",
-        "sha256": "a7c68ad075a20a420c33835bbb39e55169dd8e5cdbfa6b33571892da744667a3",
-        "total_encounters": 1424,
+        "sha256": "990c901e2c0f3a9d448b552cc33a4286eaefa29d3aedbb5080c13683bc88af08",
+        "total_encounters": 1402,
         "unique_patients": 1240,
         "readmission_30d_class_distribution": {
-          "positive": 142,
-          "negative": 1259,
-          "prevalence_pct": 10.14
+          "positive": 141,
+          "negative": 1239,
+          "prevalence_pct": 10.22
         },
         "severe_glycemic_control_class_distribution": {
-          "positive": 220,
-          "negative": 1204,
-          "prevalence_pct": 15.45
+          "positive": 212,
+          "negative": 1190,
+          "prevalence_pct": 15.12
         }
       },
       "validation": {
         "file_path": "data\\model_ready\\labels\\uci_130\\validation\\prediction_labels.parquet",
-        "sha256": "02605d88e4d9ac107c7970ca50f776c92ed11339d472d61aeb00086159fbd55e",
-        "total_encounters": 292,
+        "sha256": "ff3a31c78490ba5a0e0d24690ebb237345b42f484048995c4b9f3aa5d1297e1a",
+        "total_encounters": 304,
         "unique_patients": 266,
         "readmission_30d_class_distribution": {
-          "positive": 32,
+          "positive": 44,
           "negative": 256,
-          "prevalence_pct": 11.11
+          "prevalence_pct": 14.67
         },
         "severe_glycemic_control_class_distribution": {
-          "positive": 34,
-          "negative": 258,
-          "prevalence_pct": 11.64
+          "positive": 44,
+          "negative": 260,
+          "prevalence_pct": 14.47
         }
       },
       "test": {
         "file_path": "data\\model_ready\\labels\\uci_130\\test\\prediction_labels.parquet",
-        "sha256": "18899a0d363dd25ded1808e8ecc8640765af44d5ad6144fc4cb4e1a2e4f42df6",
-        "total_encounters": 284,
+        "sha256": "43912e52b5b974c344e2ed83b96a5f73326fa3a410de4f348fcfef8fb373ff39",
+        "total_encounters": 294,
         "unique_patients": 265,
         "readmission_30d_class_distribution": {
-          "positive": 32,
-          "negative": 248,
-          "prevalence_pct": 11.43
+          "positive": 21,
+          "negative": 268,
+          "prevalence_pct": 7.27
         },
         "severe_glycemic_control_class_distribution": {
-          "positive": 32,
-          "negative": 252,
-          "prevalence_pct": 11.27
+          "positive": 30,
+          "negative": 264,
+          "prevalence_pct": 10.2
         }
       }
     }

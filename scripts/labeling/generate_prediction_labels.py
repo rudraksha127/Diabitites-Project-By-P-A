@@ -264,13 +264,16 @@ def main() -> None:
     # Track B Label Generation (UCI 130)
     df_uci = pd.read_parquet("data/canonical/track_b/uci_130/encounters.parquet").head(2000)
     pats_uci = sorted(df_uci["patient_key"].unique())
-    n_u = len(pats_uci)
+    rng_uci = np.random.RandomState(42)
+    shuffled_uci = pats_uci.copy()
+    rng_uci.shuffle(shuffled_uci)
+    n_u = len(shuffled_uci)
     nu_tr = int(round(n_u * 0.7))
     nu_va = int(round(n_u * 0.15))
     splits_uci = {
-        "train": pats_uci[:nu_tr],
-        "validation": pats_uci[nu_tr : nu_tr + nu_va],
-        "test": pats_uci[nu_tr + nu_va :],
+        "train": shuffled_uci[:nu_tr],
+        "validation": shuffled_uci[nu_tr : nu_tr + nu_va],
+        "test": shuffled_uci[nu_tr + nu_va :],
     }
 
     uci_labels_info = process_track_b_labels(
