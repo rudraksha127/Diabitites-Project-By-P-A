@@ -1,0 +1,148 @@
+# ==============================================================================
+# MIND-DM: Track A Experimental Dataset Freeze Specification
+# Stage: Prompt 08/54 — Cohort Selection & Dataset Freeze
+# Date: 2026-11-03
+# ==============================================================================
+
+track: "TRACK_A_CGM"
+freeze_version: "1.0.0"
+freeze_date: "2026-11-03"
+freeze_status: "FROZEN"
+
+cohorts:
+  shanghai_t1dm:
+    dataset_id: "SHANGHAI_T1DM"
+    version: "v1.0.0"
+    status: "FROZEN"
+    role: "PRIMARY_DEVELOPMENT_AND_EVALUATION"
+    disease_type: "Type 1 Diabetes Mellitus"
+    population:
+      total_participants: 12
+      telemetry_files: 16
+      demographics: "Adults, East Asian (Shanghai, China)"
+      mean_age: 34.2
+      mean_bmi: 21.8
+      setting: "Inpatient and Outpatient"
+    observation_structure:
+      sampling_interval_nominal_minutes: 15
+      total_recorded_points: 15695
+      total_monitored_days: 163.49
+      mean_patient_days: 10.22
+      device: "Abbott FreeStyle Libre"
+      completeness_pct: 100.0
+      nominal_regularity_pct: 99.99
+    glycemic_profile:
+      mean_glucose_mg_dl: 164.75
+      median_glucose_mg_dl: 156.60
+      cv_percent: 43.89
+      iqr_mg_dl: 104.40
+      tir_70_180_pct: 53.62
+      tbr_l1_54_69_pct: 5.28
+      tbr_l2_lt_54_pct: 2.37
+      tar_l1_181_250_pct: 24.19
+      tar_l2_gt_250_pct: 14.54
+      gmi_percent: 7.25
+    eligibility_criteria:
+      min_monitoring_duration_days: 5.0
+      min_observations_count: 480
+      min_window_completeness_pct: 90.0
+      exclude_conflicting_timestamps: true
+    lookback_and_forecast_windows:
+      default_lookback_steps: 96 # 24 hours at 15-min delta
+      ablation_lookback_steps: [8, 16] # 2 hours, 4 hours
+      forecast_horizons_minutes: [15, 30, 45, 60]
+      forecast_horizons_steps: [1, 2, 3, 4]
+    prediction_targets:
+      continuous: "interstitial_glucose_mg_dl_at_t_plus_ph"
+      classification:
+        hypo_alert_lt_70: "any_point_lt_70_in_ph"
+        severe_hypo_alert_lt_54: "any_point_lt_54_in_ph"
+        hyper_alert_gt_180: "any_point_gt_180_in_ph"
+        severe_hyper_alert_gt_250: "any_point_gt_250_in_ph"
+    split_strategy:
+      primary: "DISJOINT_PATIENT"
+      train_participants: 8
+      val_participants: 2
+      test_participants: 2
+      patient_id_partitions:
+        train: ["T1D_P01", "T1D_P02", "T1D_P03", "T1D_P04", "T1D_P05", "T1D_P06", "T1D_P07", "T1D_P08"]
+        validation: ["T1D_P09", "T1D_P10"]
+        test: ["T1D_P11", "T1D_P12"]
+      secondary: "TEMPORAL_BLOCK_SPLIT" # 70% train, 15% val, 15% test within patient
+
+  shanghai_t2dm:
+    dataset_id: "SHANGHAI_T2DM"
+    version: "v1.0.0"
+    status: "FROZEN"
+    role: "PRIMARY_DEVELOPMENT_AND_EVALUATION"
+    disease_type: "Type 2 Diabetes Mellitus"
+    population:
+      total_participants: 105
+      telemetry_files: 109
+      demographics: "Adults, East Asian (Shanghai, China)"
+      mean_age: 58.6
+      mean_bmi: 24.6
+      setting: "Inpatient and Outpatient"
+    observation_structure:
+      sampling_interval_nominal_minutes: 15
+      total_recorded_points: 112287
+      total_monitored_days: 1169.66
+      mean_patient_days: 10.73
+      device: "Abbott FreeStyle Libre"
+      completeness_pct: 100.0
+      nominal_regularity_pct: 99.99
+    glycemic_profile:
+      mean_glucose_mg_dl: 140.16
+      median_glucose_mg_dl: 129.60
+      cv_percent: 36.40
+      iqr_mg_dl: 61.20
+      tir_70_180_pct: 78.73
+      tbr_l1_54_69_pct: 1.83
+      tbr_l2_lt_54_pct: 0.51
+      tar_l1_181_250_pct: 15.51
+      tar_l2_gt_250_pct: 3.42
+      gmi_percent: 6.66
+    eligibility_criteria:
+      min_monitoring_duration_days: 5.0
+      min_observations_count: 480
+      min_window_completeness_pct: 90.0
+      exclude_conflicting_timestamps: true
+    lookback_and_forecast_windows:
+      default_lookback_steps: 96 # 24 hours at 15-min delta
+      ablation_lookback_steps: [8, 16] # 2 hours, 4 hours
+      forecast_horizons_minutes: [15, 30, 45, 60]
+      forecast_horizons_steps: [1, 2, 3, 4]
+    prediction_targets:
+      continuous: "interstitial_glucose_mg_dl_at_t_plus_ph"
+      classification:
+        hypo_alert_lt_70: "any_point_lt_70_in_ph"
+        severe_hypo_alert_lt_54: "any_point_lt_54_in_ph"
+        hyper_alert_gt_180: "any_point_gt_180_in_ph"
+        severe_hyper_alert_gt_250: "any_point_gt_250_in_ph"
+    split_strategy:
+      primary: "DISJOINT_PATIENT"
+      train_ratio: 0.70
+      val_ratio: 0.15
+      test_ratio: 0.15
+      train_participants_count: 73
+      val_participants_count: 16
+      test_participants_count: 16
+      secondary: "TEMPORAL_BLOCK_SPLIT"
+
+external_validation:
+  hupa_ucm:
+    dataset_id: "HUPA_UCM"
+    version: "v1.0.0"
+    status: "APPROVED_SELECTIVE_PULL"
+    role: "EXTERNAL_INDEPENDENT_VALIDATION"
+    disease_type: "Type 1 Diabetes Mellitus"
+    institution: "Hospital Universitario Puerta de Hierro, Madrid, Spain"
+    device: "Medtronic Enlite / Dexcom G4"
+    sampling_interval_minutes: 5
+    rationale: "Tests model transportability across independent European Caucasian population, different device hardware, and 5-min native sampling frequency."
+
+blocked_candidates:
+  diatrend:
+    dataset_id: "DIATREND"
+    status: "BLOCKED"
+    reason: "PhysioNet credentialed DUA required; access not yet finalized."

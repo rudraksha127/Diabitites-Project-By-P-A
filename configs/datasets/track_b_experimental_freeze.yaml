@@ -1,0 +1,105 @@
+# ==============================================================================
+# MIND-DM: Track B Experimental Dataset Freeze Specification
+# Stage: Prompt 08/54 — Cohort Selection & Dataset Freeze
+# Date: 2026-11-03
+# ==============================================================================
+
+track: "TRACK_B_T2D"
+freeze_version: "1.0.0"
+freeze_date: "2026-11-03"
+freeze_status: "FROZEN"
+
+primary_cohort:
+  dataset_id: "UCI_130_US_HOSPITALS"
+  version: "v1.0.0"
+  status: "FROZEN"
+  role: "PRIMARY_INPATIENT_RISK_DEVELOPMENT"
+  care_setting: "Acute Inpatient Hospitalization (130 US Medical Centers, 1999–2008)"
+  population:
+    total_encounters: 101766
+    unique_patients: 71518
+    demographics:
+      race_breakdown_pct:
+        caucasian: 74.78
+        african_american: 18.88
+        hispanic: 2.00
+        other: 1.48
+        asian: 0.63
+        unrecorded: 2.23
+      gender_pct:
+        female: 53.76
+        male: 46.24
+      elderly_60_to_89_pct: 64.61
+  encounter_structure:
+    single_admission_patients: 54745 # 76.54%
+    repeat_admission_patients: 16773 # 23.46%
+    max_encounters_single_patient: 40
+    length_of_stay_days:
+      mean: 4.40
+      median: 4.0
+      std: 2.99
+      iqr: 4.0
+      range: [1, 14]
+  clinical_variables:
+    total_features: 50
+    lab_procedures_per_encounter_mean: 43.10
+    medications_per_encounter_mean: 16.02
+    medication_change_rate_pct: 46.20
+    diabetes_med_prescribed_pct: 76.99
+    hba1c_tested_rate_pct: 16.72
+    glucose_serum_tested_rate_pct: 5.25
+  eligibility_criteria:
+    inclusion:
+      - "Adult diabetic inpatient encounter (age >= 18)"
+      - "Encounter length of stay between 1 and 14 days inclusive"
+      - "Documented diabetic diagnosis (ICD-9 250.xx) or active antidiabetic medication prescription"
+      - "Documented readmission outcome status (<30, >30, NO)"
+    exclusion:
+      - "Discharge disposition ending in in-hospital death or transfer to hospice (discharge_disposition_id in [11, 13, 14, 19, 20, 21]) — readmission biologically impossible (n = 2,274 encounters)"
+  time_windows:
+    index_event: "Hospital admission discharge"
+    lookback_period: "Index hospital stay (1–14 days) + prior 12-month inpatient/ED/outpatient visit counts"
+    prediction_horizon_days: 30
+    outcome_assessment_window: "Discharge date to discharge date + 30 days"
+  target_outcomes:
+    primary_task:
+      name: "acute_30d_readmission_binary"
+      type: "BINARY_CLASSIFICATION"
+      positive_class: "readmitted_within_30_days (<30)"
+      negative_class: "no_readmission_or_readmission_gt_30_days (>30, NO)"
+      prevalence_pct: 11.16
+      positive_events_count: 11357
+    secondary_task:
+      name: "hospital_readmission_3class"
+      type: "MULTICLASS_ORDINAL"
+      classes: ["<30", ">30", "NO"]
+      distribution_pct: {"<30": 11.16, ">30": 34.93, "NO": 53.91}
+  split_strategy:
+    primary: "PATIENT_GROUPED_STRATIFIED"
+    grouping_key: "patient_nbr"
+    cross_validation_folds: 5
+    independent_holdout_test_patients_pct: 20.0
+    zero_leakage_rule: "All hospital admissions for any given patient_nbr must reside exclusively in train or test"
+
+blocked_outpatient_objectives:
+  chronic_hba1c_deterioration:
+    status: "BLOCKED"
+    reason: "UCI 130 lacks post-discharge outpatient HbA1c testing schedules (HbA1c ordered in only 16.72% of acute admissions; no outpatient longitudinal follow-up labs exist)."
+  longitudinal_microvascular_complications:
+    status: "BLOCKED"
+    endpoints: ["retinopathy_incidence", "nephropathy_progression", "neuropathy_onset", "cardiovascular_events"]
+    reason: "UCI 130 captures cross-sectional ICD-9 billing codes per hospitalization, but does not provide outpatient longitudinal time-to-event surveillance. Requires primary care EHR (e.g. SIDIAP) or registry."
+
+blocked_candidate_cohorts:
+  sidiap:
+    dataset_id: "SIDIAP"
+    status: "BLOCKED"
+    reason: "Requires institutional CEIC protocol in Catalonia, Spain; access pending."
+  mimic_iv:
+    dataset_id: "MIMIC_IV"
+    status: "BLOCKED"
+    reason: "PhysioNet credentialed DUA and faculty sponsorship required."
+  diamond_trial:
+    dataset_id: "DIAMOND"
+    status: "BLOCKED"
+    reason: "Vivli Independent Review Panel Statistical Analysis Plan (SAP) required."

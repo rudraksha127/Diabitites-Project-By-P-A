@@ -1,0 +1,126 @@
+# ==============================================================================
+# MIND-DM: Master Experimental Dataset Selection & Freeze Decision
+# Stage: Prompt 08/54 — Cohort Selection & Dataset Freeze
+# Date: 2026-11-03
+# ==============================================================================
+
+selection_version: "1.0.0"
+decision_date: "2026-11-03"
+project: "MIND-DM"
+
+experimental_freeze_summary:
+  total_candidate_datasets_evaluated: 9
+  datasets_frozen: 3
+  datasets_approved_for_selective_pull: 1
+  datasets_proposed_meta_benchmark: 1
+  datasets_blocked: 4
+
+candidate_status_matrix:
+  shanghai_t1dm:
+    dataset_id: "SHANGHAI_T1DM"
+    track: "TRACK_A_CGM"
+    status: "FROZEN"
+    role: "PRIMARY_CGM_T1D"
+    verification_hash_sha256: "0c1b745fb305c755c91ec8e22549d44e5be7a3dfc72bdf27a7c9339e72804b4d"
+    participant_count: 12
+    observation_count: 15695
+    license: "CC-BY-4.0"
+
+  shanghai_t2dm:
+    dataset_id: "SHANGHAI_T2DM"
+    track: "TRACK_A_CGM"
+    status: "FROZEN"
+    role: "PRIMARY_CGM_T2D"
+    verification_hash_sha256: "0c1b745fb305c755c91ec8e22549d44e5be7a3dfc72bdf27a7c9339e72804b4d"
+    participant_count: 105
+    observation_count: 112287
+    license: "CC-BY-4.0"
+
+  uci_130_us_hospitals:
+    dataset_id: "UCI_130_US_HOSPITALS"
+    track: "TRACK_B_T2D"
+    status: "FROZEN"
+    role: "PRIMARY_INPATIENT_RISK_T2D"
+    verification_hash_sha256: "a0928a6fcf746358c2f10b78d22deaa894458f331feea36df5ccb5f002b8bbec"
+    encounter_count: 101766
+    unique_patients: 71518
+    license: "CC-BY-4.0"
+
+  hupa_ucm:
+    dataset_id: "HUPA_UCM"
+    track: "TRACK_A_CGM"
+    status: "APPROVED_SELECTIVE_PULL"
+    role: "EXTERNAL_VALIDATION_CGM_T1D"
+    repository: "Zenodo"
+    license: "CC-BY-4.0"
+    rationale: "Approved for selective pull during external generalizability benchmark"
+
+  glucose_ml:
+    dataset_id: "GLUCOSE_ML"
+    track: "TRACK_A_CGM"
+    status: "PROPOSED_META_BENCHMARK"
+    role: "META_BENCHMARK_REFERENCE"
+    rationale: "Composite aggregate repository; constituent subsets evaluated individually"
+
+  diatrend:
+    dataset_id: "DIATREND"
+    track: "TRACK_A_CGM"
+    status: "BLOCKED"
+    role: "HIGH_DENSITY_CGM"
+    blocker: "PhysioNet credentialed DUA required"
+
+  mimic_iv:
+    dataset_id: "MIMIC_IV"
+    track: "TRACK_B_T2D"
+    status: "BLOCKED"
+    role: "INTENSIVE_CARE_LONGITUDINAL"
+    blocker: "PhysioNet credentialed DUA and faculty sponsorship required"
+
+  sidiap:
+    dataset_id: "SIDIAP"
+    track: "TRACK_B_T2D"
+    status: "BLOCKED"
+    role: "PRIMARY_CARE_CHRONIC_EHR"
+    blocker: "Institutional CEIC ethical review in Catalonia, Spain required"
+
+  diamond_trial:
+    dataset_id: "DIAMOND"
+    track: "TRACK_B_T2D"
+    status: "BLOCKED"
+    role: "CLINICAL_TRIAL_RCT"
+    blocker: "Vivli Independent Review Panel SAP approval required"
+
+research_task_feasibility_matrix:
+  track_a_cgm_forecasting_15_60m:
+    status: "FEASIBLE_AND_FROZEN"
+    primary_dataset: "SHANGHAI_T1DM / SHANGHAI_T2DM"
+    target: "Future glucose level at t+15, t+30, t+45, t+60 min"
+
+  track_a_acute_glycemic_events:
+    status: "FEASIBLE_AND_FROZEN"
+    primary_dataset: "SHANGHAI_T1DM / SHANGHAI_T2DM"
+    target: "Hypoglycemia (<70), Severe Hypo (<54), Hyper (>180), Severe Hyper (>250)"
+
+  track_a_missingness_robustness:
+    status: "FEASIBLE_AND_FROZEN"
+    primary_dataset: "SHANGHAI_T1DM / SHANGHAI_T2DM"
+    methodology: "Natural missingness + Controlled synthetic block-gap simulations"
+
+  track_b_acute_30d_readmission:
+    status: "FEASIBLE_AND_FROZEN"
+    primary_dataset: "UCI_130_US_HOSPITALS"
+    target: "30-day all-cause hospital readmission (<30 vs NOT <30)"
+
+  track_b_inpatient_medication_titration:
+    status: "FEASIBLE_AND_FROZEN"
+    primary_dataset: "UCI_130_US_HOSPITALS"
+    target: "Inpatient drug titration dynamics across 23 antidiabetic agents"
+
+  track_b_outpatient_chronic_hba1c_trajectory:
+    status: "BLOCKED_PENDING_PRIMARY_CARE_EHR"
+    limitation: "UCI 130 lacks post-discharge longitudinal HbA1c testing schedules"
+
+  track_b_longitudinal_microvascular_complications:
+    status: "BLOCKED_PENDING_PRIMARY_CARE_EHR"
+    endpoints: ["Retinopathy", "Nephropathy", "Neuropathy", "Cardiovascular events"]
+    limitation: "Requires long-term outpatient time-to-event EHR (e.g. SIDIAP)"
