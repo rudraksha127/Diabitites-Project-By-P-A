@@ -1,0 +1,153 @@
+# ==============================================================================
+# MIND-DM: Machine-Readable Dataset Acquisition Status Registry
+# Programme Stage: Prompt 05/54 — Dataset Acquisition & Integrity Verification
+# Audit Date: 2026-11-03
+# ==============================================================================
+
+registry_version: "1.0.0"
+last_audit_date: "2026-11-03"
+
+summary:
+  total_candidates: 9
+  category_a_public: 5
+  category_b_credentialed: 2
+  category_c_institutional: 2
+  acquired_and_verified: 3
+  ready_for_selective_pull: 2
+  access_blocked_credentials: 2
+  access_blocked_institutional: 2
+
+status_entries:
+  # ----------------------------------------------------------------------------
+  # CATEGORY A: PUBLIC / OPEN ACCESS DATASETS
+  # ----------------------------------------------------------------------------
+  shanghai_t1dm:
+    id: "SHANGHAI_T1DM"
+    category: "CATEGORY_A_PUBLIC"
+    research_track: "TRACK_A_CGM"
+    status: "ACQUISITION_COMPLETED"
+    license: "CC-BY-4.0"
+    source_repository: "Figshare / Scientific Data"
+    doi: "10.6084/m9.figshare.20444397"
+    local_archive_path: "data/raw/track_a/shanghai/data.zip"
+    extracted_path: "data/raw/track_a/shanghai/extracted"
+    integrity_status: "VERIFIED"
+    verification_hash_sha256: "5ea3d97d189edc38de69a73ab5a7b653085c5cda4691b2eabe2a474295e0d05e"
+    notes: "Acquired via unified Figshare deposit; contains 12 patient records and summary demographics."
+
+  shanghai_t2dm:
+    id: "SHANGHAI_T2DM"
+    category: "CATEGORY_A_PUBLIC"
+    research_track: "TRACK_A_CGM"
+    status: "ACQUISITION_COMPLETED"
+    license: "CC-BY-4.0"
+    source_repository: "Figshare / Scientific Data"
+    doi: "10.6084/m9.figshare.20444397"
+    local_archive_path: "data/raw/track_a/shanghai/data.zip"
+    extracted_path: "data/raw/track_a/shanghai/extracted"
+    integrity_status: "VERIFIED"
+    verification_hash_sha256: "5ea3d97d189edc38de69a73ab5a7b653085c5cda4691b2eabe2a474295e0d05e"
+    notes: "Primary Track A benchmark acquired; contains 105 patient CGM files with meal/medication logs."
+
+  uci_130_us_hospitals:
+    id: "UCI_130_US_HOSPITALS"
+    category: "CATEGORY_A_PUBLIC"
+    research_track: "SUPPLEMENTARY_CLINICAL"
+    status: "ACQUISITION_COMPLETED"
+    license: "CC-BY-4.0"
+    source_repository: "UCI ML Repository"
+    doi: "10.1016/j.compbiomed.2014.05.006"
+    local_archive_path: "data/raw/track_b/uci_diabetes_130/dataset_diabetes.zip"
+    extracted_path: "data/raw/track_b/uci_diabetes_130/extracted"
+    integrity_status: "VERIFIED"
+    verification_hash_sha256: "f82ac129da2ddd2299391ff6fbae3a6a58b3edcf59ac9d7bd480c00fe453112a"
+    notes: "Track B acute inpatient benchmark acquired; contains 101,766 encounters and 50 features."
+
+  hupa_ucm:
+    id: "HUPA_UCM"
+    category: "CATEGORY_A_PUBLIC"
+    research_track: "TRACK_A_CGM"
+    status: "READY_FOR_SELECTIVE_ACQUISITION"
+    license: "CC-BY-4.0"
+    source_repository: "Mendeley Data"
+    doi: "10.17632/3hbcscwz44.1"
+    catalog_api_url: "https://data.mendeley.com/public-api/datasets/3hbcscwz44"
+    total_files_in_catalog: 5697
+    catalog_size_mb: 391.95
+    notes: "Mendeley Data catalog verified (5,697 files). Ingestion scheduled on-demand per cohort needs."
+
+  glucose_ml:
+    id: "GLUCOSE_ML"
+    category: "CATEGORY_A_PUBLIC"
+    research_track: "TRACK_A_CGM"
+    status: "READY_FOR_SELECTIVE_ACQUISITION"
+    license: "Harmonized Open Access"
+    source_repository: "GitHub (Augmented-Health-Lab/Glucose-ML-Project)"
+    doi: "10.48550/arXiv.2507.14077"
+    notes: "Aggregated benchmark containing 10 constituent subsets. Acquired selectively per research sub-question."
+
+  # ----------------------------------------------------------------------------
+  # CATEGORY B: CREDENTIAL-GATED DATASETS
+  # ----------------------------------------------------------------------------
+  diatrend:
+    id: "DIATREND"
+    category: "CATEGORY_B_CREDENTIALED"
+    research_track: "TRACK_A_CGM"
+    status: "ACCESS_BLOCKED_CREDENTIAL_REQUIRED"
+    license: "PhysioNet Credentialed Health Data License"
+    source_repository: "PhysioNet (MIT LCP)"
+    doi: "10.1038/s41597-023-02528-9"
+    access_requirements:
+      - "CITI Program training: 'Data or Specimens Only Research' or 'Human Research Curriculum'"
+      - "PhysioNet Credentialed Researcher account"
+      - "Signed Data Use Agreement (DUA) forbidding re-identification"
+    blocker_description: "Active researcher credentialing required via PhysioNet; download cannot proceed without authorized credentials."
+    action_pathway: "Researcher must complete CITI biomedical certification and submit credentialing application at physionet.org."
+
+  mimic_iv:
+    id: "MIMIC_IV"
+    category: "CATEGORY_B_CREDENTIALED"
+    research_track: "SUPPLEMENTARY_CLINICAL"
+    status: "ACCESS_BLOCKED_CREDENTIAL_REQUIRED"
+    license: "PhysioNet Credentialed Health Data License"
+    source_repository: "PhysioNet (MIT LCP)"
+    doi: "10.1038/s41597-022-01899-x"
+    access_requirements:
+      - "CITI Program training: 'Data or Specimens Only Research'"
+      - "PhysioNet Credentialed Researcher status"
+      - "Signed PhysioNet Credentialed Data Use Agreement v1.5.0"
+    blocker_description: "MIMIC-IV is strictly restricted health data requiring formal human subjects training and PhysioNet verification."
+    action_pathway: "Authorized researcher credentials required. Automated crawler access strictly forbidden."
+
+  # ----------------------------------------------------------------------------
+  # CATEGORY C: INSTITUTIONAL / ETHICS-GATED DATASETS
+  # ----------------------------------------------------------------------------
+  sidiap:
+    id: "SIDIAP"
+    category: "CATEGORY_C_INSTITUTIONAL"
+    research_track: "TRACK_B_T2D"
+    status: "ACCESS_BLOCKED_INSTITUTIONAL_APPROVAL_REQUIRED"
+    license: "Institut Universitari d'Investigació en Atenció Primària Jordi Gol (IDIAPJGol) DUA"
+    source_repository: "SIDIAP Research System (Catalonia, Spain)"
+    doi: "10.1186/1472-6947-12-70"
+    access_requirements:
+      - "Institutional Review Board (IRB / CEIC) formal protocol approval"
+      - "SIDIAP Scientific Advisory Committee evaluation and data extract agreement"
+      - "Secure Research Environment (TRE/VRE) containment"
+    blocker_description: "Real-world population registry of 400,000+ EHR trajectories requiring formal legal research contract."
+    action_pathway: "Submit formal protocol to IDIAPJGol Scientific Committee; mock synthetic schemas used for interface design."
+
+  diamond_trial:
+    id: "DIAMOND"
+    category: "CATEGORY_C_INSTITUTIONAL"
+    research_track: "TRACK_B_T2D"
+    status: "ACCESS_BLOCKED_INSTITUTIONAL_APPROVAL_REQUIRED"
+    license: "Controlled Clinical Trial Data Agreement (Vivli / dbGaP)"
+    source_repository: "Jaeb Center for Health Research / Vivli"
+    doi: "10.1001/jama.2016.19975"
+    access_requirements:
+      - "Statistical Analysis Plan (SAP) submission to Vivli Independent Review Panel"
+      - "Institutional Data Use Agreement signed by authorized official"
+      - "Secure analytical platform execution (no unencrypted raw downloads)"
+    blocker_description: "Clinical trial data gated behind independent scientific review."
+    action_pathway: "Submit research proposal and SAP to Vivli; synthesize schema fixtures for local unit testing."

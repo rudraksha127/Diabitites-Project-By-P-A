@@ -9,6 +9,7 @@ Thumbs.db
 desktop.ini
 *.tmp
 *.bak
+*.log
 
 # Python & Build Artefacts
 __pycache__/

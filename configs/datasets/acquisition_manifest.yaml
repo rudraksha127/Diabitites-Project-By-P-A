@@ -1,0 +1,97 @@
+# ==============================================================================
+# MIND-DM: Machine-Readable Dataset Acquisition Manifest
+# Programme Stage: Prompt 05/54 — Dataset Acquisition & Integrity Verification
+# Audit Date: 2026-11-03
+# ==============================================================================
+
+manifest_version: "1.0.0"
+generated_at: "2026-11-03T14:55:00Z"
+generator: "mind_dm.data_engineering.acquisition"
+verification_standard: "NIST FIPS 180-4 (SHA-256) & RFC 1321 (MD5)"
+
+acquisitions:
+  # ----------------------------------------------------------------------------
+  # TRACK A: CGM TIME-SERIES INTELLIGENCE
+  # ----------------------------------------------------------------------------
+  shanghai_datasets_bundle:
+    dataset_ids:
+      - "SHANGHAI_T1DM"
+      - "SHANGHAI_T2DM"
+    category: "CATEGORY_A_PUBLIC"
+    research_track: "TRACK_A_CGM"
+    source_repository: "Figshare (Scientific Data - Nature Publishing Group)"
+    source_url: "https://ndownloader.figshare.com/files/38259264"
+    doi: "10.6084/m9.figshare.20444397"
+    license: "CC-BY-4.0"
+    archive:
+      filename: "data.zip"
+      local_path: "data/raw/track_a/shanghai/data.zip"
+      size_bytes: 3418039
+      sha256: "5ea3d97d189edc38de69a73ab5a7b653085c5cda4691b2eabe2a474295e0d05e"
+      md5: "ecadc819dd20aeb92d60ce41ceb16fd2"
+      format: "zip"
+      is_valid_archive: true
+      traversal_safe: true
+      uncompressed_size_bytes: 12891929
+      total_files: 130
+      acquired_at: "2026-11-03T14:51:54Z"
+      status: "VERIFIED"
+    extracted_contents:
+      directory: "data/raw/track_a/shanghai/extracted"
+      key_components:
+        - component: "Shanghai_T1DM"
+          description: "Type 1 Diabetes CGM individual sensor trajectories (Abbott FreeStyle Libre, 5-min intervals)"
+          file_count: 19
+          patient_count: 12
+        - component: "Shanghai_T1DM_Summary.xlsx"
+          description: "Baseline demographics, clinical lab biomarkers, and monitoring characteristics for T1D cohort"
+          size_bytes: 16411
+        - component: "Shanghai_T2DM"
+          description: "Type 2 Diabetes CGM trajectories with oral antidiabetic agents and meal logging"
+          file_count: 109
+          patient_count: 105
+        - component: "Shanghai_T2DM_Summary.xlsx"
+          description: "Baseline clinical characteristics, medication regimens, and glycemic metrics for T2D cohort"
+          size_bytes: 35000
+
+  # ----------------------------------------------------------------------------
+  # TRACK B: LONGITUDINAL T2D INTELLIGENCE
+  # ----------------------------------------------------------------------------
+  uci_diabetes_130_hospitals:
+    dataset_ids:
+      - "UCI_130_US_HOSPITALS"
+    category: "CATEGORY_A_PUBLIC"
+    research_track: "SUPPLEMENTARY_CLINICAL"
+    source_repository: "UCI Machine Learning Repository (Dataset ID 296)"
+    source_url: "https://archive.ics.uci.edu/static/public/296/diabetes+130-us+hospitals+for+years+1999-2008.zip"
+    doi: "10.1016/j.compbiomed.2014.05.006"
+    license: "CC-BY-4.0"
+    archive:
+      filename: "dataset_diabetes.zip"
+      local_path: "data/raw/track_b/uci_diabetes_130/dataset_diabetes.zip"
+      size_bytes: 3170254
+      sha256: "f82ac129da2ddd2299391ff6fbae3a6a58b3edcf59ac9d7bd480c00fe453112a"
+      md5: "47100411c9c5ca5d97bd9f21afc02e69"
+      format: "zip"
+      is_valid_archive: true
+      traversal_safe: true
+      uncompressed_size_bytes: 19161930
+      total_files: 2
+      acquired_at: "2026-11-03T14:53:07Z"
+      status: "VERIFIED"
+    extracted_contents:
+      directory: "data/raw/track_b/uci_diabetes_130/extracted"
+      files:
+        - filename: "diabetic_data.csv"
+          size_bytes: 19159383
+          sha256: "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97"
+          delimiter: ","
+          column_count: 50
+          row_count: 101766
+          status: "VERIFIED"
+        - filename: "IDS_mapping.csv"
+          size_bytes: 2547
+          sha256: "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e"
+          delimiter: ","
+          column_count: 2
+          status: "VERIFIED"
