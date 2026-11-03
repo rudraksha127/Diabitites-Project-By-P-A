@@ -1,0 +1,344 @@
+# ==============================================================================
+# MIND-DM: Machine-Readable Candidate Dataset Registry
+# Stage: Prompt 04/54 — Dataset Discovery, Deep Research & Verification
+# Access Dates & Verification: November 2026
+# ==============================================================================
+
+registry_version: "1.0.0"
+last_audit_date: "2026-11-03"
+
+datasets:
+  # ----------------------------------------------------------------------------
+  # TRACK A: CGM TIME-SERIES INTELLIGENCE
+  # ----------------------------------------------------------------------------
+  shanghai_t1dm:
+    id: "SHANGHAI_T1DM"
+    name: "ShanghaiT1DM: Continuous Glucose Monitoring of Type 1 Diabetes in Shanghai"
+    research_track: "TRACK_A_CGM"
+    source_organization: "Shanghai Jiao Tong University Affiliated Sixth People's Hospital"
+    primary_publication: "A continuous glucose monitoring dataset of patients with type 1 diabetes mellitus in Shanghai"
+    journal: "Scientific Data (Nature Publishing Group)"
+    year: 2023
+    doi: "10.1038/s41597-023-02450-0"
+    repository_url: "https://doi.org/10.6084/m9.figshare.22091498"
+    latest_version: "v1.0.0"
+    license: "CC-BY-4.0"
+    access_tier: "TIER_A_PUBLIC"
+    population:
+      diabetes_type: "Type 1 Diabetes"
+      participants: 12
+      setting: "Inpatient and Outpatient"
+      demographics: "Adults, East Asian, Shanghai China"
+    observation_structure:
+      duration_days_per_patient: 14
+      sampling_interval_minutes: 5
+      sensor_hardware: "Abbott FreeStyle Libre"
+      longitudinal_tracking: true
+    key_variables:
+      cgm_glucose: "AVAILABLE"
+      insulin_bolus_basal: "AVAILABLE"
+      meal_carbohydrates: "AVAILABLE"
+      hba1c: "AVAILABLE"
+      heart_rate: "NOT_AVAILABLE"
+    suitability:
+      short_term_forecasting: "HIGH"
+      event_classification: "HIGH"
+      missingness_robustness: "HIGH"
+      medication_aware_t2d: "NOT_APPLICABLE"
+
+  shanghai_t2dm:
+    id: "SHANGHAI_T2DM"
+    name: "ShanghaiT2DM: Continuous Glucose Monitoring of Type 2 Diabetes in Shanghai"
+    research_track: "TRACK_A_CGM"
+    source_organization: "Shanghai Jiao Tong University Affiliated Sixth People's Hospital"
+    primary_publication: "A continuous glucose monitoring dataset of patients with type 2 diabetes mellitus in Shanghai"
+    journal: "Scientific Data (Nature Publishing Group)"
+    year: 2023
+    doi: "10.1038/s41597-023-02451-z"
+    repository_url: "https://doi.org/10.6084/m9.figshare.22091522"
+    latest_version: "v1.0.0"
+    license: "CC-BY-4.0"
+    access_tier: "TIER_A_PUBLIC"
+    population:
+      diabetes_type: "Type 2 Diabetes"
+      participants: 105
+      setting: "Inpatient and Outpatient"
+      demographics: "Adults, East Asian, Shanghai China"
+    observation_structure:
+      duration_days_per_patient: 14
+      sampling_interval_minutes: 5
+      sensor_hardware: "Abbott FreeStyle Libre"
+      longitudinal_tracking: true
+    key_variables:
+      cgm_glucose: "AVAILABLE"
+      oral_medications: "AVAILABLE"
+      insulin_dose: "AVAILABLE"
+      meal_carbohydrates: "AVAILABLE"
+      hba1c: "AVAILABLE"
+      heart_rate: "NOT_AVAILABLE"
+    suitability:
+      short_term_forecasting: "HIGH"
+      event_classification: "HIGH"
+      cross_population_transfer: "HIGH"
+      medication_aware_t2d: "MODERATE_SHORT_TERM"
+
+  diatrend:
+    id: "DIATREND"
+    name: "DiaTrend: A Multimodal Wearable Sensor Dataset for Diabetes Management"
+    research_track: "TRACK_A_CGM"
+    source_organization: "Imperial College London / Stanford University Collaboration"
+    primary_publication: "DiaTrend: a dataset from wearable sensors for diabetes"
+    journal: "Scientific Data (Nature Publishing Group)"
+    year: 2023
+    doi: "10.1038/s41597-023-02528-9"
+    repository_url: "https://physionet.org/content/diatrend/1.0.0/"
+    latest_version: "v1.0.0"
+    license: "PhysioNet Credentialed Health Data License / ODC-BY"
+    access_tier: "TIER_C_CREDENTIALED"
+    population:
+      diabetes_type: "Type 1 Diabetes"
+      participants: 54
+      setting: "Real-World Ambulatory Free-Living"
+      demographics: "Adults, Global Multi-Center"
+    observation_structure:
+      duration_days_total: 27000
+      sampling_interval_minutes: 5
+      sensor_hardware: "Dexcom G6 CGM + Empatica E4 Wristband"
+      longitudinal_tracking: true
+    key_variables:
+      cgm_glucose: "AVAILABLE"
+      heart_rate: "AVAILABLE"
+      electrodermal_activity: "AVAILABLE"
+      skin_temperature: "AVAILABLE"
+      accelerometer: "AVAILABLE"
+      insulin_bolus: "PARTIALLY_AVAILABLE"
+      meal_carbohydrates: "PARTIALLY_AVAILABLE"
+    suitability:
+      short_term_forecasting: "HIGH"
+      sensor_noise_analysis: "HIGH"
+      pisa_artefact_study: "HIGH"
+      missingness_robustness: "HIGH"
+
+  hupa_ucm:
+    id: "HUPA_UCM"
+    name: "HUPA-UCM: Multimodal Type 1 Diabetes Free-Living Dataset"
+    research_track: "TRACK_A_CGM"
+    source_organization: "Hospital Universitario Príncipe de Asturias & Universidad Complutense de Madrid"
+    primary_publication: "HUPA-UCM Diabetes Dataset: Multimodal Monitoring in Real-World T1D"
+    journal: "Mendeley Data / Computer Methods and Programs in Biomedicine"
+    year: 2023
+    doi: "10.17632/m6y2j9b92m.1"
+    repository_url: "https://data.mendeley.com/datasets/m6y2j9b92m/1"
+    latest_version: "v1.0"
+    license: "CC-BY-4.0"
+    access_tier: "TIER_A_PUBLIC"
+    population:
+      diabetes_type: "Type 1 Diabetes"
+      participants: 25
+      setting: "Free-Living Real-World Ambulatory"
+      demographics: "Adults, Spain"
+    observation_structure:
+      duration_days_per_patient: 14
+      sampling_interval_minutes: 5
+      sensor_hardware: "Abbott FreeStyle Libre 2 + Fitbit Ionic"
+      longitudinal_tracking: true
+    key_variables:
+      cgm_glucose: "AVAILABLE"
+      basal_bolus_insulin: "AVAILABLE"
+      meal_carbohydrates: "AVAILABLE"
+      heart_rate: "AVAILABLE"
+      step_count_calories: "AVAILABLE"
+      sleep_metrics: "AVAILABLE"
+    suitability:
+      short_term_forecasting: "HIGH"
+      multimodal_evaluation: "HIGH"
+      event_classification: "HIGH"
+
+  glucose_ml:
+    id: "GLUCOSE_ML"
+    name: "Glucose-ML: Consolidated Benchmark of Longitudinal CGM Datasets"
+    research_track: "TRACK_A_CGM"
+    source_organization: "Cruise Research Group / Augmented Health Lab"
+    primary_publication: "Glucose-ML: A collection of longitudinal diabetes datasets for development of robust AI solutions"
+    journal: "arXiv:2507.14077 / Web Repository"
+    year: 2024
+    doi: "10.48550/arXiv.2507.14077"
+    repository_url: "https://github.com/Augmented-Health-Lab/Glucose-ML-Project"
+    latest_version: "v1.2.0"
+    license: "Various Open / Harmonized Code MIT"
+    access_tier: "TIER_B_PUBLIC_RESTRICTED"
+    population:
+      diabetes_type: "T1D, T2D, Prediabetes, Healthy Controls"
+      participants: 2500
+      setting: "Aggregated Multi-Cohort (10 Constituent Datasets)"
+      demographics: "Global Multi-Center"
+    observation_structure:
+      duration_days_total: 300000
+      total_samples: 38000000
+      sampling_interval_minutes: 5
+      sensor_hardware: "Mixed (Dexcom, FreeStyle Libre, Medtronic)"
+      longitudinal_tracking: true
+    key_variables:
+      cgm_glucose: "AVAILABLE"
+      constituent_subsets:
+        - "OhioT1DM (T1D, N=12)"
+        - "D1NAMO (T1D + Healthy, N=29)"
+        - "Hall et al. 2018 (Healthy/Prediabetes/T2D, N=57)"
+        - "ShanghaiT1DM (T1D, N=12)"
+        - "ShanghaiT2DM (T2D, N=105)"
+        - "T1DEXI (T1D Exercise, N=500+)"
+        - "DiaTrend (T1D + Wearables, N=54)"
+        - "AI-READI (T2D + Wearables, N=1000+)"
+        - "Broll et al. (T1D, N=20)"
+        - "Dubosson et al. (T1D, N=9)"
+    suitability:
+      benchmark_cross_evaluation: "HIGH"
+      missingness_stress_testing: "HIGH"
+
+  # ----------------------------------------------------------------------------
+  # TRACK B: LONGITUDINAL T2D INTELLIGENCE
+  # ----------------------------------------------------------------------------
+  diamond_trial:
+    id: "DIAMOND"
+    name: "DIAMOND: Multiple Daily Injections and Continuous Glucose Monitoring in Diabetes"
+    research_track: "TRACK_B_T2D"
+    source_organization: "Jaeb Center for Health Research / JDRF / Helmsley Trust"
+    primary_publication: "Effect of Continuous Glucose Monitoring on Glycemic Control in Adults With Type 1 and Type 2 Diabetes Using Insulin Injections (DIAMOND Study)"
+    journal: "JAMA / Annals of Internal Medicine"
+    year: 2017
+    doi: "10.1001/jama.2016.19975"
+    repository_url: "https://vivli.org / dbGaP"
+    latest_version: "Study Closeout Archive"
+    license: "Controlled Research Data Use Agreement"
+    access_tier: "TIER_D_AUTHORIZED_INSTITUTIONAL"
+    population:
+      diabetes_type: "Type 1 & Type 2 Diabetes (Adults on MDI Insulin)"
+      participants: 158
+      setting: "Multi-Center Randomized Controlled Clinical Trial"
+      demographics: "Adults >= 35 years, Multi-Center USA"
+    observation_structure:
+      duration_months: 6
+      sampling_interval_minutes: "Quarterly Labs + 5-min CGM epochs"
+      longitudinal_tracking: true
+    key_variables:
+      hba1c_serial: "AVAILABLE"
+      cgm_glucose: "AVAILABLE"
+      insulin_regimen: "AVAILABLE"
+      oral_hypoglycemics: "AVAILABLE"
+      hypoglycemia_adverse_events: "AVAILABLE"
+    suitability:
+      hba1c_deterioration_prediction: "HIGH"
+      hierarchical_track_fusion: "HIGH"
+      immediate_access: "LOW_REQUIRES_PROTCOL_APPROVAL"
+
+  sidiap:
+    id: "SIDIAP"
+    name: "SIDIAP: Information System for Research in Primary Care (Catalonia)"
+    research_track: "TRACK_B_T2D"
+    source_organization: "IDIAP Jordi Gol / Institut Català de la Salut"
+    primary_publication: "The SIDIAP database: electronic health records for research in primary care in Catalonia"
+    journal: "BMC Medical Informatics and Decision Making"
+    year: 2012
+    doi: "10.1186/1472-6947-12-70"
+    repository_url: "https://www.sidiap.net"
+    latest_version: "Continuous Longitudinal Registry"
+    license: "Institutional Ethics & Scientific Committee Protocol"
+    access_tier: "TIER_D_AUTHORIZED_INSTITUTIONAL"
+    population:
+      diabetes_type: "Type 2 Diabetes (Outpatient Primary Care Cohort)"
+      participants: 400000
+      setting: "Population-Based Outpatient Primary Care"
+      demographics: "Catalan Population (Spain), All adult ages"
+    observation_structure:
+      duration_years: 15
+      sampling_interval: "Encounter-Based (Monthly to Annual)"
+      longitudinal_tracking: true
+    key_variables:
+      hba1c_longitudinal: "AVAILABLE"
+      prescription_records: "AVAILABLE"
+      pharmacy_dispensing_atc: "AVAILABLE"
+      microvascular_complications: "AVAILABLE"
+      cardiovascular_mace: "AVAILABLE"
+      renal_egfr_uacr: "AVAILABLE"
+      retinopathy_icd: "AVAILABLE"
+      mortality: "AVAILABLE"
+    suitability:
+      longitudinal_deterioration: "GOLD_STANDARD"
+      medication_transition_risk: "GOLD_STANDARD"
+      complication_survival_models: "GOLD_STANDARD"
+      immediate_access: "BLOCKED_REQUIRES_IRB_DUA"
+
+  # ----------------------------------------------------------------------------
+  # ADDITIONAL CLINICAL BENCHMARKS
+  # ----------------------------------------------------------------------------
+  mimic_iv:
+    id: "MIMIC_IV"
+    name: "MIMIC-IV: Medical Information Mart for Intensive Care (v2.2 / v3.0)"
+    research_track: "SUPPLEMENTARY_CLINICAL"
+    source_organization: "MIT PhysioNet / Beth Israel Deaconess Medical Center"
+    primary_publication: "MIMIC-IV, a freely accessible electronic health record dataset"
+    journal: "Scientific Data (Nature Publishing Group)"
+    year: 2023
+    doi: "10.1038/s41597-022-01899-x"
+    repository_url: "https://physionet.org/content/mimiciv/2.2/"
+    latest_version: "v2.2 / v3.0"
+    license: "PhysioNet Credentialed Health Data License"
+    access_tier: "TIER_C_CREDENTIALED"
+    population:
+      diabetes_type: "High-Acuity ICU / Emergency Diabetic Inpatients"
+      participants: 50000
+      setting: "Inpatient Intensive Care Units & Emergency Department"
+      demographics: "Adult Inpatients, Boston USA"
+    observation_structure:
+      duration_days: "ICU Stay Duration (Days to Weeks)"
+      sampling_interval: "Irregular Hours (POC Bedside + Lab Blood Gases)"
+      longitudinal_tracking: "Encounter-level with subject_id linkage"
+    key_variables:
+      blood_glucose: "AVAILABLE"
+      emar_iv_insulin_infusion: "AVAILABLE"
+      subcutaneous_insulin: "AVAILABLE"
+      icu_vital_signs: "AVAILABLE"
+      laboratory_chemistry: "AVAILABLE"
+      in_hospital_mortality: "AVAILABLE"
+      hba1c: "PARTIALLY_AVAILABLE"
+      outpatient_longitudinal_tracking: "NOT_AVAILABLE"
+    suitability:
+      acute_inpatient_glycemic_instability: "HIGH"
+      iv_insulin_response: "HIGH"
+      outpatient_deterioration: "UNSUITABLE"
+
+  uci_130_us_hospitals:
+    id: "UCI_130_US_HOSPITALS"
+    name: "Diabetes 130-US Hospitals (1999–2008)"
+    research_track: "SUPPLEMENTARY_CLINICAL"
+    source_organization: "Center for Clinical and Translational Research, VCU"
+    primary_publication: "Impact of HbA1c Measurement on Hospital Readmission Rates: Analysis of 70,000 Clinical Database Patient Records"
+    journal: "Computers in Biology and Medicine"
+    year: 2014
+    doi: "10.1016/j.compbiomed.2014.05.006"
+    repository_url: "https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008"
+    latest_version: "v1.0 (UCI ML Repository)"
+    license: "CC-BY-4.0"
+    access_tier: "TIER_A_PUBLIC"
+    population:
+      diabetes_type: "Diabetic Inpatients (Type 2 Majority, Type 1 Present)"
+      participants: 71518
+      encounters: 101766
+      setting: "Inpatient Acute Care across 130 US Hospitals"
+      demographics: "US Inpatients (1999–2008)"
+    observation_structure:
+      duration_days: "Length of Hospital Stay (1–14 days)"
+      sampling_interval: "Encounter Level (Cross-Sectional / Tabular)"
+      longitudinal_tracking: "Partial (patient_nbr allows identifying repeat readmissions)"
+    key_variables:
+      medication_change_indicators: "AVAILABLE (23 antidiabetic agents: Up, Down, Steady, No)"
+      hba1c_test_result: "PARTIALLY_AVAILABLE (Categorical: >8, >7, Norm, None)"
+      readmission_30_days: "AVAILABLE (<30, >30, NO)"
+      continuous_glucose: "NOT_AVAILABLE"
+      exact_drug_dosages: "NOT_AVAILABLE"
+      long_term_complication_tracking: "NOT_AVAILABLE"
+    suitability:
+      inpatient_medication_change_analysis: "HIGH"
+      readmission_risk_benchmark: "HIGH"
+      short_term_cgm_forecasting: "UNSUITABLE"
+      outpatient_hba1c_deterioration: "UNSUITABLE"
