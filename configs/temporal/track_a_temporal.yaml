@@ -1,0 +1,35 @@
+# ==============================================================================
+# MIND-DM: Track A Temporal Configuration (Continuous CGM Telemetry)
+# Stage: Prompt 12/54 — Irregular Time-Series Processing & Sequence Engineering
+# ==============================================================================
+
+version: "1.0.0"
+track: "track_a"
+description: "High-frequency ambulatory continuous glucose monitoring temporal pipeline"
+
+temporal_parameters:
+  nominal_sampling_interval_minutes: 15.0
+  sampling_tolerance_minutes: 5.0
+  max_sensor_session_days: 14.0
+  session_boundary_gap_threshold_hours: 24.0
+  intra_session_outage_threshold_hours: 2.0
+
+historical_lookback_windows:
+  primary_window_hours: 24.0
+  primary_expected_steps: 96
+  ablation_windows_hours:
+    - 4.0
+    - 2.0
+  min_completeness_ratio: 0.70  # International consensus wear time
+
+temporal_encodings:
+  elapsed_time_units: "minutes"
+  enable_relative_time_from_index: true
+  enable_time_of_day_cyclical: true  # sin/cos transformation of 24h clock
+  enable_day_of_week: true
+  enable_log_transformed_deltas: true
+
+anti_leakage:
+  enforce_as_of_time: true
+  prevent_future_interpolation: true
+  max_interpolation_gap_minutes: 30.0  # Only within lookback window, never future

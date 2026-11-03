@@ -1,0 +1,26 @@
+# ==============================================================================
+# MIND-DM: Sequence Construction & Anti-Leakage Configuration
+# Stage: Prompt 12/54 — Irregular Time-Series Processing & Sequence Engineering
+# ==============================================================================
+
+version: "1.0.0"
+
+padding_and_batching:
+  padding_value: 0.0
+  padding_side: "right"
+  generate_padding_mask: true
+  generate_attention_mask: true
+  batch_by_sequence_length: true
+
+truncation_policy:
+  mode: "tail"  # Retain most recent historical observations preceding t0
+  record_truncation_metadata: true
+  prevent_future_leakage: true
+
+track_a_sequences:
+  max_sequence_length_steps: 96  # 24 hours at 15-minute intervals
+  min_valid_steps_required: 16   # At least 4 hours of observations
+
+track_b_sequences:
+  max_event_tokens: 150
+  token_ordering: "chronological_stable"

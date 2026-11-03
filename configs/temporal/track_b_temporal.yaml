@@ -1,0 +1,36 @@
+# ==============================================================================
+# MIND-DM: Track B Temporal Configuration (Longitudinal Clinical Encounters)
+# Stage: Prompt 12/54 — Irregular Time-Series Processing & Sequence Engineering
+# ==============================================================================
+
+version: "1.0.0"
+track: "track_b"
+description: "Longitudinal inpatient hospital encounters and asynchronous medication events"
+
+temporal_parameters:
+  timestamp_precision: "DATE_ONLY"
+  network_timezone: "America/New_York"
+  length_of_stay_min_days: 1.0
+  length_of_stay_max_days: 14.0
+  max_prior_utilization_history_days: 365.0
+
+event_modalities:
+  encounter_episodes:
+    granularity: "admission_discharge"
+    clock_time_default: "00:00:00"
+  laboratory_chemistry:
+    expected_order_frequency: "inpatient_order_driven"
+    a1c_surveillance_interval_days: 90.0
+  medication_regimens:
+    expected_cadence: "encounter_discharge_or_titration"
+    number_of_antidiabetic_agents: 23
+
+historical_lookback_windows:
+  index_stay_coverage: "complete_encounter"  # Length of stay [t0 - LOS, t0]
+  prior_longitudinal_lookback_days: 365.0   # Prior 12 months utilization
+
+anti_leakage:
+  index_timestamp_definition: "hospital_discharge_timestamp"
+  exclude_in_hospital_mortality: true
+  exclude_hospice_discharges: true
+  prevent_unobserved_intervisit_interpolation: true

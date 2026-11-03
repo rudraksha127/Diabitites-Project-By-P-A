@@ -1,0 +1,54 @@
+{
+  "execution_timestamp": "2026-11-03T16:55:35.161028+00:00",
+  "track_a": {
+    "shanghai_t1dm": {
+      "total_records": 15695,
+      "unique_patients": 12,
+      "simultaneous_events_count": 0,
+      "mean_consecutive_delta_minutes": 53.03,
+      "total_sessions_detected": 16,
+      "sample_lookback_extracted": true,
+      "sample_sequence_length": 97,
+      "sliding_windows_generated": 161,
+      "rep_c_grid_slots": 96,
+      "rep_c_multiple_collisions": 0
+    },
+    "shanghai_t2dm": {
+      "total_records": 112287,
+      "unique_patients": 100,
+      "simultaneous_events_count": 0,
+      "mean_consecutive_delta_minutes": 46.28,
+      "total_sessions_detected": 109
+    }
+  },
+  "track_b": {
+    "uci_130": {
+      "total_encounters": 101766,
+      "unique_patients": 71518,
+      "sample_patient_encounters": 40,
+      "sample_patient_clinical_tokens": 124,
+      "token_types_present": [
+        "REGIMEN_CHANGE_EVENT",
+        "ENCOUNTER_DISCHARGE",
+        "ENCOUNTER_ADMISSION",
+        "LABORATORY_OBSERVATION"
+      ]
+    }
+  },
+  "information_loss_audit": {
+    "track_a_t1d_lossless": true,
+    "track_a_t2d_lossless": true,
+    "track_b_enc_lossless": true,
+    "sample_sequence_anti_leakage_audit_passed": true,
+    "sample_sequence_audit_errors": [],
+    "unexplained_event_loss": 0
+  },
+  "figures_generated": [
+    "reports\\figures\\temporal\\fig1_sampling_interval_distribution.png",
+    "reports\\figures\\temporal\\fig2_lookback_sequence_example.png",
+    "reports\\figures\\temporal\\fig3_multivariate_asynchronous_timeline.png",
+    "reports\\figures\\temporal\\fig4_sequence_length_distribution.png",
+    "reports\\figures\\temporal\\fig5_track_a_vs_track_b_temporal_structure.png",
+    "reports\\figures\\temporal\\fig6_cyclical_time_of_day_encoding.png"
+  ]
+}

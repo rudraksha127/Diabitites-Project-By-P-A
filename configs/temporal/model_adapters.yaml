@@ -1,0 +1,27 @@
+# ==============================================================================
+# MIND-DM: Model Adapters & Irregular Time-Series Representation Mapping
+# Stage: Prompt 12/54 — Irregular Time-Series Processing & Sequence Engineering
+# ==============================================================================
+
+version: "1.0.0"
+
+representation_schemas:
+  representation_a_raw_stream:
+    description: "Raw event stream preserving source timestamps, types, values, and quality flags"
+    target_models: ["Rule-based", "Event Auditing", "Event Point Process"]
+
+  representation_b_masked_irregular:
+    description: "Masked irregular sequence with continuous elapsed time and explicit missingness masks"
+    target_models: ["GRU-D", "BRITS", "SAITS", "Time-aware LSTM", "Time-aware Transformers"]
+    tensor_structure: "[N, T, (X + M + Delta + S)]"
+
+  representation_c_fixed_grid:
+    description: "Discretized uniform grid adapter with explicit unobserved mask (disabled by default)"
+    enabled_by_default: false
+    target_frequency_minutes: 15.0
+    multiple_values_policy: "mean_or_last"
+    target_models: ["Standard LSTM", "Standard GRU", "Standard Transformer", "ResNet1D"]
+
+  representation_d_clinical_tokens:
+    description: "Sparse asynchronous clinical event tokens for longitudinal EHR"
+    target_models: ["EHR Transformers", "Medication Embedding RNNs", "GBDT Inpatient Predictors"]
