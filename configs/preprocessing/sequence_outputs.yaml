@@ -1,0 +1,38 @@
+# MIND-DM: Window & Sequence Output Specifications
+# Stage: Prompt 14/54
+
+sequence_definitions:
+  track_a:
+    lookback_hours: 24.0
+    nominal_cadence_minutes: 15.0
+    max_sequence_length: 96
+    min_sequence_length: 16
+    padding_side: "right"
+    padding_value: 0.0
+    truncation_mode: "tail"
+    sliding_window_stride_steps: 4  # 1 hour stride
+    output_tensors:
+      - "X_observed"       # Raw or normalized glucose
+      - "M_mask"           # Binary observation mask
+      - "Delta_step"       # Consecutive elapsed intervals
+      - "S_variable_delta" # Variable elapsed intervals
+      - "Q_temporal"       # Sin/cos time-of-day, day-of-week, rel_time, log_delta
+      - "Q_quality"        # Quality status and confidence
+      - "Attn_mask"        # Integer attention mask (1=valid, 0=padded)
+      - "Pad_mask"         # Boolean padding mask (True=padded)
+
+  track_b:
+    max_encounter_tokens: 150
+    padding_side: "right"
+    padding_token_id: 0
+    token_vocab_size: 500
+    output_tensors:
+      - "token_ids"
+      - "token_types"
+      - "relative_days"
+      - "numeric_values"
+      - "attention_mask"
+
+future_label_generation:
+  enabled: false  # STRICTLY RESERVED FOR PROMPT 15
+  notes: "Zero future prediction labels are emitted in Prompt 14."

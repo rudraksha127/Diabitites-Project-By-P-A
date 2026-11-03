@@ -1,0 +1,54 @@
+# MIND-DM: Track A (CGM) Integrated Preprocessing Configuration
+# Stage: Prompt 14/54
+
+track_id: "track_a"
+version: "1.0.0"
+
+cohorts:
+  shanghai_t1dm:
+    dataset_id: "SHANGHAI_T1DM"
+    canonical_path: "data/canonical/track_a/shanghai_t1dm/telemetry.parquet"
+    split_protocol: "DISJOINT_PATIENT"
+    split_ratios:
+      train: 0.67
+      validation: 0.17
+      test: 0.16
+    lookback_hours: 24.0
+    nominal_cadence_minutes: 15.0
+    expected_steps: 96
+    min_steps_required: 16
+    stride_steps: 4  # 1 hour stride for sliding window extraction
+    signal_quality_conditioning:
+      enabled: true
+      exclude_suspected_pisa_from_baselines: false  # Preserved as raw, annotated
+      flag_unconfirmed_issues: true
+
+  shanghai_t2dm:
+    dataset_id: "SHANGHAI_T2DM"
+    canonical_path: "data/canonical/track_a/shanghai_t2dm/telemetry.parquet"
+    split_protocol: "DISJOINT_PATIENT"
+    split_ratios:
+      train: 0.70
+      validation: 0.15
+      test: 0.15
+    lookback_hours: 24.0
+    nominal_cadence_minutes: 15.0
+    expected_steps: 96
+    min_steps_required: 16
+    stride_steps: 4
+    signal_quality_conditioning:
+      enabled: true
+
+feature_generation:
+  temporal:
+    sin_cos_time_of_day: true
+    sin_cos_day_of_week: true
+    relative_time_to_index: true
+    log_elapsed_delta: true
+  missingness:
+    observation_mask: true
+    variable_specific_deltas: true
+  quality:
+    composite_score: true
+    status_one_hot: true
+    extreme_flags: true

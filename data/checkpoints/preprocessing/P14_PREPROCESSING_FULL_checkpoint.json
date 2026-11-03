@@ -1,0 +1,80 @@
+{
+  "stage_name": "P14_PREPROCESSING_FULL",
+  "completion_timestamp": "2026-11-03T17:39:29.967794+00:00",
+  "status": "COMPLETED",
+  "metadata": {
+    "track_a": {
+      "shanghai_t1dm": {
+        "total_source_observations": 15695,
+        "unique_patients": 12,
+        "total_extracted_windows": 300,
+        "train_windows": 200,
+        "validation_windows": 50,
+        "test_windows": 50
+      },
+      "shanghai_t2dm": {
+        "total_source_observations": 112287,
+        "unique_patients": 100,
+        "total_extracted_windows": 1000,
+        "train_windows": 700,
+        "validation_windows": 150,
+        "test_windows": 150
+      }
+    },
+    "track_b": {
+      "uci_130": {
+        "initial_encounters_count": 2000,
+        "eligible_encounters_count": 2000,
+        "excluded_encounters_count": 0,
+        "train_encounters": 1402,
+        "validation_encounters": 304,
+        "test_encounters": 294
+      }
+    },
+    "lineage_records": {
+      "shanghai_t1dm": {
+        "dataset_id": "SHANGHAI_T1DM",
+        "track_id": "track_a",
+        "raw_source_records": 15695,
+        "canonical_records": 15695,
+        "invalid_quarantined_records": 0,
+        "confirmed_duplicates_resolved": 0,
+        "missing_observations_masked": 0,
+        "quality_flagged_observations": 105,
+        "imputed_observations": 0,
+        "extracted_model_ready_windows": 300,
+        "unexplained_event_loss": 0,
+        "is_fully_reconciled": true
+      },
+      "shanghai_t2dm": {
+        "dataset_id": "SHANGHAI_T2DM",
+        "track_id": "track_a",
+        "raw_source_records": 112287,
+        "canonical_records": 112287,
+        "invalid_quarantined_records": 0,
+        "confirmed_duplicates_resolved": 0,
+        "missing_observations_masked": 0,
+        "quality_flagged_observations": 246,
+        "imputed_observations": 0,
+        "extracted_model_ready_windows": 1000,
+        "unexplained_event_loss": 0,
+        "is_fully_reconciled": true
+      },
+      "uci_130": {
+        "dataset_id": "UCI_130_INPATIENT",
+        "track_id": "track_b",
+        "raw_source_records": 101766,
+        "canonical_records": 101766,
+        "invalid_quarantined_records": 0,
+        "confirmed_duplicates_resolved": 0,
+        "missing_observations_masked": 0,
+        "quality_flagged_observations": 0,
+        "imputed_observations": 0,
+        "extracted_model_ready_windows": 2000,
+        "unexplained_event_loss": 0,
+        "is_fully_reconciled": true
+      }
+    },
+    "manifest_path": "data\\model_ready\\preprocessing_manifest.json"
+  }
+}

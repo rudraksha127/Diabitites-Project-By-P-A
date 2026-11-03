@@ -1,0 +1,58 @@
+# MIND-DM: Track B (Longitudinal Inpatient & EHR) Preprocessing Configuration
+# Stage: Prompt 14/54
+
+track_id: "track_b"
+version: "1.0.0"
+
+cohort:
+  dataset_id: "UCI_130_US_HOSPITALS"
+  canonical_encounters_path: "data/canonical/track_b/uci_130/encounters.parquet"
+  canonical_medications_path: "data/canonical/track_b/uci_130/medications.parquet"
+  split_protocol: "PATIENT_GROUPED_STRATIFIED"
+  grouping_key: "patient_key"
+  split_ratios:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+  zero_patient_leakage: true
+
+eligibility_filters:
+  min_los_days: 1
+  max_los_days: 14
+  admission_glucose_plausible_range: [20.0, 1000.0]
+  exclude_terminal_disposition: true  # in-hospital death / hospice transfer
+
+feature_encoding:
+  numeric_features:
+    - "time_in_hospital_days"
+    - "num_lab_procedures"
+    - "num_procedures"
+    - "num_medications"
+    - "number_outpatient"
+    - "number_emergency"
+    - "number_inpatient"
+    - "number_diagnoses"
+  categorical_features:
+    - "race"
+    - "gender"
+    - "age_group"
+    - "admission_type"
+    - "discharge_disposition"
+    - "admission_source"
+    - "medical_specialty"
+    - "primary_diagnosis_group"
+    - "secondary_diagnosis_group"
+    - "tertiary_diagnosis_group"
+    - "max_glu_serum"
+    - "a1c_result"
+    - "diabetes_med_prescribed"
+    - "change_in_meds"
+  medication_tokens:
+    antidiabetic_agents: 23
+    states: ["No", "Steady", "Up", "Down"]
+
+adapters:
+  supported:
+    - "tabular_ml"
+    - "event_based"
+    - "transformer"

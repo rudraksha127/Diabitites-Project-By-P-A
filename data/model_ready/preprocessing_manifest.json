@@ -1,0 +1,144 @@
+{
+  "pipeline_name": "MIND_DM_INTEGRATED_PREPROCESSING",
+  "pipeline_version": "1.0.0",
+  "generation_timestamp": "2026-11-03T17:39:29.967794+00:00",
+  "pipeline_config": {
+    "pipeline": {
+      "name": "MIND_DM_INTEGRATED_PREPROCESSING",
+      "version": "1.0.0",
+      "random_seed": 42,
+      "execution_mode": "STRICT_VALIDATION",
+      "fail_fast": true,
+      "idempotent_outputs": true
+    },
+    "stages": [
+      {
+        "id": "01_SCHEMA_VALIDATION",
+        "module": "mind_dm.data_engineering.pipeline.validation",
+        "enabled": true
+      },
+      {
+        "id": "02_CANONICAL_MAPPING",
+        "module": "mind_dm.data_engineering.transformation_pipeline",
+        "enabled": true
+      },
+      {
+        "id": "03_TIMESTAMP_UNIT_NORMALIZATION",
+        "module": "mind_dm.data_engineering.normalize_timestamps",
+        "enabled": true
+      },
+      {
+        "id": "04_MISSINGNESS_REPRESENTATION",
+        "module": "mind_dm.data_engineering.missingness",
+        "enabled": true
+      },
+      {
+        "id": "05_TEMPORAL_SEQUENCE_ENGINEERING",
+        "module": "mind_dm.data_engineering.temporal",
+        "enabled": true
+      },
+      {
+        "id": "06_SIGNAL_QUALITY_ASSESSMENT",
+        "module": "mind_dm.data_engineering.signal_quality",
+        "enabled": true
+      },
+      {
+        "id": "07_SPLIT_AWARE_NORMALIZATION",
+        "module": "mind_dm.data_engineering.normalization",
+        "enabled": true
+      },
+      {
+        "id": "08_MODEL_READY_ADAPTER_DISPATCH",
+        "module": "mind_dm.data_engineering.adapters",
+        "enabled": true
+      },
+      {
+        "id": "09_MANIFEST_AND_LINEAGE",
+        "module": "mind_dm.data_engineering.pipeline.artifact_manager",
+        "enabled": true
+      }
+    ],
+    "paths": {
+      "canonical_root": "data/canonical",
+      "model_ready_root": "data/model_ready",
+      "manifest_output": "data/model_ready/preprocessing_manifest.json",
+      "figures_output": "reports/figures/preprocessing"
+    }
+  },
+  "track_a": {
+    "shanghai_t1dm": {
+      "train": {
+        "tabular_parquet": "data\\model_ready\\track_a\\shanghai_t1dm\\train\\tabular_features.parquet",
+        "tabular_sha256": "0173fe19209400a7d0b78dc2471b0d3fad118f4a71f863d7d3880cf6fe534dfc",
+        "tabular_rows": 200,
+        "tensors_npz": "data\\model_ready\\track_a\\shanghai_t1dm\\train\\sequence_tensors.npz",
+        "tensors_sha256": "631b3540be6fd29fb64450d53c84bfbeabd81b43bd7b031c9ab795ad7552d87d",
+        "sequence_count": 200
+      },
+      "validation": {
+        "tabular_parquet": "data\\model_ready\\track_a\\shanghai_t1dm\\validation\\tabular_features.parquet",
+        "tabular_sha256": "e3d7b787bb163708fa77ffd201855dbde9df008780766490e7900d0848df562e",
+        "tabular_rows": 50,
+        "tensors_npz": "data\\model_ready\\track_a\\shanghai_t1dm\\validation\\sequence_tensors.npz",
+        "tensors_sha256": "0fa700a441e730a48b62f7db505299921137e436bfd3b91321f9053a6e0ca891",
+        "sequence_count": 50
+      },
+      "test": {
+        "tabular_parquet": "data\\model_ready\\track_a\\shanghai_t1dm\\test\\tabular_features.parquet",
+        "tabular_sha256": "7f27e9d4ab05fd2c426f4aa698cb8cdaff9b9583adc008f852b1f902a8e93973",
+        "tabular_rows": 50,
+        "tensors_npz": "data\\model_ready\\track_a\\shanghai_t1dm\\test\\sequence_tensors.npz",
+        "tensors_sha256": "763a25eff22644b7dc8a389929367b685e12d5004f2f4a1f2470a73e6e3c6656",
+        "sequence_count": 50
+      }
+    },
+    "shanghai_t2dm": {
+      "train": {
+        "tabular_parquet": "data\\model_ready\\track_a\\shanghai_t2dm\\train\\tabular_features.parquet",
+        "tabular_sha256": "756d8786e76a3d76c92e8bb16c6481df82db426f4def285b6334517779a8ebd9",
+        "tabular_rows": 700,
+        "tensors_npz": "data\\model_ready\\track_a\\shanghai_t2dm\\train\\sequence_tensors.npz",
+        "tensors_sha256": "7316cd615a7c89bfd3d941e45294927a4e4d1151fd700644724e50101d94fa56",
+        "sequence_count": 700
+      },
+      "validation": {
+        "tabular_parquet": "data\\model_ready\\track_a\\shanghai_t2dm\\validation\\tabular_features.parquet",
+        "tabular_sha256": "e6f7df22dd9a858a091072ff0a39712336428b4050ae607cd31aecdf1ce7fb42",
+        "tabular_rows": 150,
+        "tensors_npz": "data\\model_ready\\track_a\\shanghai_t2dm\\validation\\sequence_tensors.npz",
+        "tensors_sha256": "218cd3d18ee72bd5ede1a8f1db0bdf0f56268e327ce2efe6e12939ba6107db7f",
+        "sequence_count": 150
+      },
+      "test": {
+        "tabular_parquet": "data\\model_ready\\track_a\\shanghai_t2dm\\test\\tabular_features.parquet",
+        "tabular_sha256": "9cbe1932960eecf0437c718c72a54fdfd040aa51e5284e1a0dd9d28053de4800",
+        "tabular_rows": 150,
+        "tensors_npz": "data\\model_ready\\track_a\\shanghai_t2dm\\test\\sequence_tensors.npz",
+        "tensors_sha256": "02a977f5d2375aeb0b78138a7d9df15ed7e1d36ac9fcc28f91074220d736abdc",
+        "sequence_count": 150
+      }
+    }
+  },
+  "track_b": {
+    "uci_130": {
+      "train": {
+        "tabular_parquet": "data\\model_ready\\track_b\\uci_130\\train\\tabular_encounters.parquet",
+        "tabular_sha256": "4b206ac5ce328818161db741519bf73afb79df0d021321d7788f84985797f844",
+        "encounter_count": 1402,
+        "feature_count": 70
+      },
+      "validation": {
+        "tabular_parquet": "data\\model_ready\\track_b\\uci_130\\validation\\tabular_encounters.parquet",
+        "tabular_sha256": "261686fe61bbc4b7a1476e966c1f566c656437362d76d50ecb03e1d43721b1c5",
+        "encounter_count": 304,
+        "feature_count": 70
+      },
+      "test": {
+        "tabular_parquet": "data\\model_ready\\track_b\\uci_130\\test\\tabular_encounters.parquet",
+        "tabular_sha256": "4f052e177935881a7e2e8caeeb1d3ec8741da5c01af403863ef65d45c729abd6",
+        "encounter_count": 294,
+        "feature_count": 70
+      }
+    }
+  }
+}

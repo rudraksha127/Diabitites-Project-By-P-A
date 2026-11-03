@@ -1,0 +1,102 @@
+# MIND-DM: Imputation Strategy Registry
+# Stage: Prompt 14/54
+
+default_strategy: "NONE"
+strict_training_fit_only: true
+preserve_original_masks: true
+store_imputations_separately: true
+
+methods:
+  NONE:
+    name: "Native Missingness Handling / No Imputation"
+    is_default: true
+    track: ["track_a", "track_b"]
+    data_types: ["continuous", "categorical", "event_stream"]
+    sampling_assumptions: "Arbitrary / irregular"
+    missingness_assumptions: "MCAR, MAR, MNAR"
+    required_inputs: ["X_raw", "M_mask", "Delta_t"]
+    information_loss_risk: "None (zero distortion of biological signals)"
+    training_data_requirements: "None"
+    notes: "Primary baseline. Models natively process (X, M, Delta, S) without synthetic values."
+
+  FORWARD_FILL:
+    name: "Last Observation Carried Forward (LOCF)"
+    is_default: false
+    track: ["track_a"]
+    data_types: ["continuous"]
+    sampling_assumptions: "Uniform or near-regular short intervals"
+    missingness_assumptions: "Physiological state remains static during gap"
+    max_allowable_gap_minutes: 30.0  # Gaps > 30 min cannot be forward-filled
+    information_loss_risk: "Severe risk of masking sudden hypoglycemic drops or spikes"
+    training_data_requirements: "None"
+    notes: "Restricted to micro-drop spans <= 30 min if approved by experiment config."
+
+  LINEAR_INTERPOLATION:
+    name: "Time-Weighted Linear Interpolation"
+    is_default: false
+    track: ["track_a"]
+    data_types: ["continuous"]
+    sampling_assumptions: "Linear rate of change between adjacent measurements"
+    missingness_assumptions: "MAR / MCAR over short intervals"
+    max_allowable_gap_minutes: 45.0
+    information_loss_risk: "Introduces look-ahead leakage if future anchor is used in causal real-time setting"
+    training_data_requirements: "None"
+    notes: "Permitted strictly for retrospective analysis, never for online look-ahead forecasting."
+
+  MEDIAN_MEAN:
+    name: "Empirical Median / Mean Imputation"
+    is_default: false
+    track: ["track_a", "track_b"]
+    data_types: ["continuous"]
+    sampling_assumptions: "Cross-sectional or tabular features"
+    missingness_assumptions: "MCAR"
+    required_inputs: ["Training partition observations"]
+    information_loss_risk: "Artificially deflates feature variance and distorts covariance structures"
+    training_data_requirements: "Fitted strictly on training partition medians"
+    notes: "Used primarily for static tabular baselines."
+
+  KNN_IMPUTATION:
+    name: "K-Nearest Neighbors Imputation"
+    is_default: false
+    track: ["track_b"]
+    data_types: ["tabular_numeric"]
+    sampling_assumptions: "Dense tabular feature vectors"
+    missingness_assumptions: "MAR"
+    k_neighbors: 5
+    information_loss_risk: "High computational cost on large cohorts; distance metric distortion"
+    training_data_requirements: "Fitted on training fold; applies fitted neighbor graph"
+    notes: "Applicable to Track B clinical laboratory profiles."
+
+  ITERATIVE_MICE:
+    name: "Multivariate Imputation by Chained Equations (MICE)"
+    is_default: false
+    track: ["track_b"]
+    data_types: ["tabular_numeric"]
+    sampling_assumptions: "Multivariate normal or linear relationships"
+    missingness_assumptions: "MAR"
+    max_iter: 10
+    information_loss_risk: "Underestimates uncertainty if single imputation is extracted"
+    training_data_requirements: "Chained regressors fit on training fold only"
+    notes: "Experimental tabular adapter option."
+
+  BRITS:
+    name: "Bidirectional Recurrent Imputation for Time Series (BRITS)"
+    is_default: false
+    track: ["track_a"]
+    data_types: ["multivariate_time_series"]
+    sampling_assumptions: "Correlated temporal dynamics across recurrent hidden states"
+    missingness_assumptions: "MAR / MNAR"
+    requires_neural_training: true
+    training_data_requirements: "Requires deep neural training on training split"
+    notes: "Future neural imputation candidate for Prompt 22+."
+
+  SAITS:
+    name: "Self-Attention-based Imputation for Time Series (SAITS)"
+    is_default: false
+    track: ["track_a"]
+    data_types: ["multivariate_time_series"]
+    sampling_assumptions: "Cross-time and cross-variable attention self-consistency"
+    missingness_assumptions: "MAR / MNAR"
+    requires_neural_training: true
+    training_data_requirements: "Requires transformer pre-training on training split"
+    notes: "Future transformer imputation candidate for Prompt 22+."

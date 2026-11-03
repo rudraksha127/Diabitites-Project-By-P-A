@@ -1,0 +1,45 @@
+# MIND-DM: End-to-End Integrated Preprocessing Pipeline Configuration
+# Stage: Prompt 14/54
+
+pipeline:
+  name: "MIND_DM_INTEGRATED_PREPROCESSING"
+  version: "1.0.0"
+  random_seed: 42
+  execution_mode: "STRICT_VALIDATION"
+  fail_fast: true
+  idempotent_outputs: true
+
+stages:
+  - id: "01_SCHEMA_VALIDATION"
+    module: "mind_dm.data_engineering.pipeline.validation"
+    enabled: true
+  - id: "02_CANONICAL_MAPPING"
+    module: "mind_dm.data_engineering.transformation_pipeline"
+    enabled: true
+  - id: "03_TIMESTAMP_UNIT_NORMALIZATION"
+    module: "mind_dm.data_engineering.normalize_timestamps"
+    enabled: true
+  - id: "04_MISSINGNESS_REPRESENTATION"
+    module: "mind_dm.data_engineering.missingness"
+    enabled: true
+  - id: "05_TEMPORAL_SEQUENCE_ENGINEERING"
+    module: "mind_dm.data_engineering.temporal"
+    enabled: true
+  - id: "06_SIGNAL_QUALITY_ASSESSMENT"
+    module: "mind_dm.data_engineering.signal_quality"
+    enabled: true
+  - id: "07_SPLIT_AWARE_NORMALIZATION"
+    module: "mind_dm.data_engineering.normalization"
+    enabled: true
+  - id: "08_MODEL_READY_ADAPTER_DISPATCH"
+    module: "mind_dm.data_engineering.adapters"
+    enabled: true
+  - id: "09_MANIFEST_AND_LINEAGE"
+    module: "mind_dm.data_engineering.pipeline.artifact_manager"
+    enabled: true
+
+paths:
+  canonical_root: "data/canonical"
+  model_ready_root: "data/model_ready"
+  manifest_output: "data/model_ready/preprocessing_manifest.json"
+  figures_output: "reports/figures/preprocessing"

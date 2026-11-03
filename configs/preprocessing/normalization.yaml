@@ -1,0 +1,40 @@
+# MIND-DM: Data Normalization & Feature Scaling Configuration
+# Stage: Prompt 14/54
+
+strict_training_fit_only: true
+preserve_canonical_values: true
+never_clip_clinical_extremes: true
+
+track_a_scaling:
+  glucose:
+    method: "ROBUST_SCALER"  # Median and IQR scaling to avoid distortion from outliers
+    alternative_method: "STANDARD_SCALER"
+    clip_extremes: false
+    fit_on: "train_only"
+  temporal_features:
+    sin_cos_time_of_day: "NONE"  # Already bounded in [-1.0, 1.0]
+    sin_cos_day_of_week: "NONE"  # Already bounded in [-1.0, 1.0]
+    log_elapsed_delta: "STANDARD_SCALER"
+    relative_time_to_index: "MIN_MAX_SCALER"  # Scaled to [-1.0, 0.0]
+
+track_b_scaling:
+  numeric_features:
+    time_in_hospital_days: "STANDARD_SCALER"
+    num_lab_procedures: "STANDARD_SCALER"
+    num_procedures: "STANDARD_SCALER"
+    num_medications: "STANDARD_SCALER"
+    number_diagnoses: "STANDARD_SCALER"
+    number_outpatient: "ROBUST_SCALER"
+    number_emergency: "ROBUST_SCALER"
+    number_inpatient: "ROBUST_SCALER"
+    admission_glucose_mg_dl: "ROBUST_SCALER"
+
+encoding:
+  categorical_encoding: "ONE_HOT_WITH_UNKNOWN"
+  handle_unseen_in_test: "ASSIGN_UNKNOWN_TOKEN"
+  medication_states:
+    mapping:
+      "No": 0
+      "Steady": 1
+      "Up": 2
+      "Down": 3

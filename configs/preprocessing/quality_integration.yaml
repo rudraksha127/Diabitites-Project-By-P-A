@@ -1,0 +1,33 @@
+# MIND-DM: Signal Quality Integration & Conditioning Configuration
+# Stage: Prompt 14/54
+
+quality_integration_version: "1.0.0"
+source_stage: "P13_SIGNAL_QUALITY"
+
+output_representations:
+  original_observations:
+    enabled: true
+    description: "Exact unmodified canonical values (X_raw)"
+    channel_index: 0
+  
+  quality_annotated_observations:
+    enabled: true
+    description: "Canonical values coupled with 10-dimensional quality scores and assigned status"
+    dimensions_included: 10
+    status_one_hot: true
+
+  quality_conditioned_input:
+    enabled: true
+    description: "Input sequences enriched with quality confidence weights for loss-weighting"
+    confidence_weight_channel: true
+
+  denoised_experimental_variant:
+    enabled: false  # Strictly disabled by default; requires explicit approval
+    description: "Optional model-based denoised signal stored in isolated namespace"
+    reversibility_guaranteed: true
+
+safety_controls:
+  allow_artefact_value_replacement: false
+  allow_extreme_suppression: false
+  protect_hypoglycemia_lt_70: true
+  protect_hyperglycemia_gt_250: true
