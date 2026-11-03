@@ -1,0 +1,29 @@
+ridge:
+  model_id: "BASELINE_RIDGE_REGRESSION"
+  model_name: "Ridge L2 Regularized Regression"
+  description: "L2 regularized linear model to prevent multicollinearity in clinical predictors"
+  parameters:
+    alpha: 1.0
+    fit_intercept: true
+  applicable_tracks: ["track_a", "track_b"]
+
+lasso:
+  model_id: "BASELINE_LASSO_REGRESSION"
+  model_name: "Lasso L1 Regularized Regression"
+  description: "L1 regularized sparse linear model for automatic feature selection"
+  parameters:
+    alpha: 0.1
+    max_iter: 2000
+    fit_intercept: true
+  applicable_tracks: ["track_a", "track_b"]
+
+elastic_net:
+  model_id: "BASELINE_ELASTIC_NET"
+  model_name: "ElasticNet Regularized Regression"
+  description: "Combined L1 and L2 penalty for robust regularization with correlated clinical variables"
+  parameters:
+    alpha: 0.1
+    l1_ratio: 0.5
+    max_iter: 2000
+    fit_intercept: true
+  applicable_tracks: ["track_a", "track_b"]

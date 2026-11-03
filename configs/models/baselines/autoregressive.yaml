@@ -1,0 +1,8 @@
+autoregressive:
+  model_id: "BASELINE_AUTOREGRESSIVE"
+  model_name: "Autoregressive AR(p) Model"
+  description: "Lagged linear autoregressive forecasting on regularly spaced glucose sequences"
+  parameters:
+    order_p: 4
+    fit_intercept: true
+  applicable_tracks: ["track_a"]

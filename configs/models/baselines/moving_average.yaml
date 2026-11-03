@@ -1,0 +1,17 @@
+moving_average:
+  model_id: "BASELINE_MOVING_AVERAGE"
+  model_name: "Simple Moving Average"
+  description: "Computes unweighted arithmetic mean over trailing historical observations"
+  parameters:
+    window_sizes_minutes: [15, 30, 60]
+    min_observations: 2
+  applicable_tracks: ["track_a"]
+
+weighted_average:
+  model_id: "BASELINE_WEIGHTED_AVERAGE"
+  model_name: "Weighted Moving Average"
+  description: "Applies linearly or exponentially decaying weights to historical observations"
+  parameters:
+    weighting_type: "exponential"
+    decay_rate: 0.1
+  applicable_tracks: ["track_a"]

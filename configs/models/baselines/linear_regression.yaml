@@ -1,0 +1,8 @@
+linear_regression:
+  model_id: "BASELINE_LINEAR_REGRESSION"
+  model_name: "Ordinary Least Squares Multiple Linear Regression"
+  description: "Standard OLS linear regression fitted on historical summary features"
+  parameters:
+    fit_intercept: true
+    positive: false
+  applicable_tracks: ["track_a", "track_b"]

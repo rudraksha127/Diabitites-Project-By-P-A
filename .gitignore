@@ -105,12 +105,16 @@ data/quarantine/*
 # Allow data manifests and schema definitions
 !data/manifests/
 !data/manifests/**
+!artifacts/baselines/
+!artifacts/baselines/baseline_benchmark_results.json
 
 # Experiment Checkpoints, Model Weights & Heavy Artefacts
 artifacts/*
 !artifacts/.gitkeep
 !artifacts/profiling/
 !artifacts/profiling/**
+!artifacts/baselines/
+!artifacts/baselines/**
 models/checkpoints/
 *.pt
 *.pth

@@ -1,0 +1,8 @@
+ridge:
+  model_id: "BASELINE_RIDGE_REGRESSION"
+  model_name: "Ridge L2 Regularized Regression"
+  description: "L2 regularized linear model to prevent multicollinearity in clinical predictors"
+  parameters:
+    alpha: 1.0
+    fit_intercept: true
+  applicable_tracks: ["track_a", "track_b"]

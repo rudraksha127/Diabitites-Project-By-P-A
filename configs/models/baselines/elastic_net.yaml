@@ -1,0 +1,10 @@
+elastic_net:
+  model_id: "BASELINE_ELASTIC_NET"
+  model_name: "ElasticNet Regularized Regression"
+  description: "Combined L1 and L2 penalty for robust regularization with correlated clinical variables"
+  parameters:
+    alpha: 0.1
+    l1_ratio: 0.5
+    max_iter: 2000
+    fit_intercept: true
+  applicable_tracks: ["track_a", "track_b"]

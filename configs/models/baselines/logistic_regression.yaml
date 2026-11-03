@@ -1,0 +1,38 @@
+rule_based:
+  model_id: "BASELINE_RULE_BASED"
+  model_name: "Clinical Threshold Rule-Based Classifier"
+  description: "Dichotomous heuristic classification based on current glucose level"
+  parameters:
+    hypo_threshold_mgdl: 80.0
+    hyper_threshold_mgdl: 170.0
+
+logistic_regression:
+  model_id: "BASELINE_LOGISTIC_REGRESSION"
+  model_name: "Standard Logistic Regression"
+  description: "Unweighted binomial logistic regression"
+  parameters:
+    penalty: "l2"
+    C: 1.0
+    solver: "lbfgs"
+    max_iter: 1000
+
+regularized_logistic:
+  model_id: "BASELINE_REGULARIZED_LOGISTIC"
+  model_name: "L1 Regularized Logistic Regression"
+  description: "Sparse regularized logistic regression for clinical risk screening"
+  parameters:
+    penalty: "l1"
+    C: 0.5
+    solver: "saga"
+    max_iter: 1000
+
+class_weighted_logistic:
+  model_id: "BASELINE_CLASS_WEIGHTED_LOGISTIC"
+  model_name: "Class-Weighted Balanced Logistic Regression"
+  description: "Inverse-prevalence weighted logistic regression for imbalanced glycemic events"
+  parameters:
+    penalty: "l2"
+    C: 1.0
+    class_weight: "balanced"
+    solver: "lbfgs"
+    max_iter: 1000

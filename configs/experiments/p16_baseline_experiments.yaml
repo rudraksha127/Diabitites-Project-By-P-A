@@ -1,0 +1,72 @@
+experiment_suite:
+  prompt_stage: "P16_STATISTICAL_BASELINES"
+  version: "1.0.0"
+  random_seed: 42
+  bootstrap_iterations: 1000
+  confidence_level: 0.95
+
+track_a_experiments:
+  datasets: ["shanghai_t1dm", "shanghai_t2dm"]
+  horizons_minutes: [15, 30, 60]
+  regression_tasks:
+    - task_id: "TASK_A1"
+      name: "Glucose Trajectory Regression"
+      models:
+        - "persistence"
+        - "moving_average"
+        - "weighted_average"
+        - "linear_trend"
+        - "linear_regression"
+        - "ridge"
+        - "lasso"
+        - "elastic_net"
+        - "autoregressive"
+  classification_tasks:
+    - task_id: "TASK_A3"
+      name: "Hypoglycemia Event Prediction"
+      targets: ["hypo_any_event_30m", "hypo_any_event_60m"]
+      models:
+        - "rule_based"
+        - "logistic_regression"
+        - "regularized_logistic"
+        - "class_weighted_logistic"
+    - task_id: "TASK_A4"
+      name: "Hyperglycemia Event Prediction"
+      targets: ["hyper_l1_event_30m", "hyper_l1_event_60m"]
+      models:
+        - "rule_based"
+        - "logistic_regression"
+        - "regularized_logistic"
+        - "class_weighted_logistic"
+
+track_b_experiments:
+  datasets: ["uci_130"]
+  regression_tasks:
+    - task_id: "TASK_B1"
+      name: "HbA1c Continuous Regression"
+      status: "BLOCKED"
+      reason: "UCI 130 is an acute episodic inpatient dataset lacking serial longitudinal outpatient panels."
+  classification_tasks:
+    - task_id: "TASK_B3"
+      name: "Inpatient Severe Glycemic Control"
+      target: "severe_glycemic_control_event"
+      models:
+        - "rule_based"
+        - "logistic_regression"
+        - "regularized_logistic"
+        - "class_weighted_logistic"
+    - task_id: "TASK_B4"
+      name: "Medication-Aware 30-Day Readmission Risk"
+      target: "readmission_30d_target"
+      variants:
+        model_a: "Clinical/demographic baseline covariates only"
+        model_b: "Enriched with 23 diabetes medications and regimens"
+      models:
+        - "rule_based"
+        - "logistic_regression"
+        - "regularized_logistic"
+        - "class_weighted_logistic"
+
+complication_tasks:
+  status: "BLOCKED"
+  reason: "MACE (B5), DKD (B6), Retinopathy (B7) lack longitudinal follow-up and pre-index washout windows in UCI 130."

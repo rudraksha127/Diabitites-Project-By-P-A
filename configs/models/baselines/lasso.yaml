@@ -1,0 +1,9 @@
+lasso:
+  model_id: "BASELINE_LASSO_REGRESSION"
+  model_name: "Lasso L1 Regularized Regression"
+  description: "L1 regularized sparse linear model for automatic feature selection"
+  parameters:
+    alpha: 0.1
+    max_iter: 2000
+    fit_intercept: true
+  applicable_tracks: ["track_a", "track_b"]

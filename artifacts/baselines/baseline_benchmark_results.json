@@ -1,0 +1,2743 @@
+{
+  "execution_timestamp": "2026-11-03T18:30:04.810747+00:00",
+  "prompt_stage": "P16_STATISTICAL_BASELINES",
+  "random_seed": 42,
+  "figures_generated": [
+    "reports\\figures\\baselines\\fig1_track_a_horizon_progression.png",
+    "reports\\figures\\baselines\\fig2_track_a_regression_leaderboard.png",
+    "reports\\figures\\baselines\\fig3_track_a_actual_vs_predicted.png",
+    "reports\\figures\\baselines\\fig4_track_a_residual_distributions.png",
+    "reports\\figures\\baselines\\fig5_track_a_classification_roc_prc.png",
+    "reports\\figures\\baselines\\fig6_track_a_classification_calibration.png",
+    "reports\\figures\\baselines\\fig7_track_b_readmission_model_a_vs_b.png",
+    "reports\\figures\\baselines\\fig8_track_b_severe_glycemia_roc_prc.png",
+    "reports\\figures\\baselines\\fig9_track_b_classification_calibration.png",
+    "reports\\figures\\baselines\\fig10_error_analysis_glucose_variability.png",
+    "reports\\figures\\baselines\\fig11_patient_level_error_distributions.png",
+    "reports\\figures\\baselines\\fig12_comprehensive_baseline_leaderboard.png"
+  ],
+  "task_b1_feasibility": {
+    "task_id": "TASK_B1",
+    "task_name": "Continuous Outpatient HbA1c Regression (3, 6, 12 months)",
+    "dataset": "uci_130",
+    "track": "track_b",
+    "status": "BLOCKED",
+    "reason": "UCI 130 is an acute episodic inpatient dataset lacking serial longitudinal outpatient panels. Only 18.1% of encounters have an entry HbA1c measured, and 0.0% have prospective follow-up panels. Predicting continuous prospective HbA1c without longitudinal linkage would require fabricating outcomes, violating scientific validity and project invariants.",
+    "recommendation": "Maintain BLOCKED status until an outpatient longitudinal cohort (e.g. CPRD or UK Biobank) is integrated."
+  },
+  "task_b1_synthetic_verification": [
+    {
+      "dataset": "synthetic_clinical_cohort",
+      "track": "track_b",
+      "task_id": "TASK_B1_SYNTHETIC_VERIFICATION",
+      "model_id": "BASELINE_LINEAR_REGRESSION",
+      "model_name": "Multiple Linear Regression",
+      "n_samples": 150,
+      "mae": 12.7659,
+      "rmse": 12.8211,
+      "r2": -115.3951
+    },
+    {
+      "dataset": "synthetic_clinical_cohort",
+      "track": "track_b",
+      "task_id": "TASK_B1_SYNTHETIC_VERIFICATION",
+      "model_id": "BASELINE_RIDGE_REGRESSION",
+      "model_name": "Ridge L2 Regularized Regression",
+      "n_samples": 150,
+      "mae": 12.7659,
+      "rmse": 12.8211,
+      "r2": -115.3951
+    },
+    {
+      "dataset": "synthetic_clinical_cohort",
+      "track": "track_b",
+      "task_id": "TASK_B1_SYNTHETIC_VERIFICATION",
+      "model_id": "BASELINE_LASSO_REGRESSION",
+      "model_name": "Lasso L1 Regularized Regression",
+      "n_samples": 150,
+      "mae": 12.7659,
+      "rmse": 12.8211,
+      "r2": -115.3951
+    },
+    {
+      "dataset": "synthetic_clinical_cohort",
+      "track": "track_b",
+      "task_id": "TASK_B1_SYNTHETIC_VERIFICATION",
+      "model_id": "BASELINE_ELASTIC_NET",
+      "model_name": "ElasticNet Regularized Regression",
+      "n_samples": 150,
+      "mae": 12.7659,
+      "rmse": 12.8211,
+      "r2": -115.3951
+    }
+  ],
+  "track_a_regression_results": [
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_PERSISTENCE",
+      "model_name": "Last-Value Persistence",
+      "n_samples": 50,
+      "mae": 83.376,
+      "rmse": 101.5136,
+      "mse": 10305.0144,
+      "r2": -0.593,
+      "median_ae": 72.9,
+      "clarke_zone_a_pct": 20.0,
+      "clarke_zone_b_pct": 74.0,
+      "ci_95_mae": [
+        71.424,
+        95.328
+      ],
+      "ci_95_rmse": [
+        95.9587,
+        106.7799
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_MOVING_AVERAGE",
+      "model_name": "Simple Moving Average",
+      "n_samples": 50,
+      "mae": 77.6032,
+      "rmse": 96.7602,
+      "mse": 9362.529,
+      "r2": -0.4473,
+      "median_ae": 71.9639,
+      "clarke_zone_a_pct": 26.0,
+      "clarke_zone_b_pct": 66.0,
+      "ci_95_mae": [
+        57.0352,
+        98.1712
+      ],
+      "ci_95_rmse": [
+        82.7032,
+        109.0195
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_WEIGHTED_AVERAGE",
+      "model_name": "Weighted Moving Average",
+      "n_samples": 50,
+      "mae": 78.3381,
+      "rmse": 97.5747,
+      "mse": 9520.8211,
+      "r2": -0.4717,
+      "median_ae": 70.3178,
+      "clarke_zone_a_pct": 24.0,
+      "clarke_zone_b_pct": 74.0,
+      "ci_95_mae": [
+        65.6968,
+        90.9794
+      ],
+      "ci_95_rmse": [
+        91.1084,
+        103.6383
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_LINEAR_TREND",
+      "model_name": "Linear Trend Extrapolation",
+      "n_samples": 50,
+      "mae": 92.736,
+      "rmse": 111.6087,
+      "mse": 12456.504,
+      "r2": -0.9255,
+      "median_ae": 82.8,
+      "clarke_zone_a_pct": 12.0,
+      "clarke_zone_b_pct": 78.0,
+      "ci_95_mae": [
+        79.956,
+        105.516
+      ],
+      "ci_95_rmse": [
+        103.1045,
+        119.5093
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_LINEAR_REGRESSION",
+      "model_name": "Multiple Linear Regression",
+      "n_samples": 50,
+      "mae": 65.2652,
+      "rmse": 79.5229,
+      "mse": 6323.8845,
+      "r2": 0.0224,
+      "median_ae": 59.5301,
+      "clarke_zone_a_pct": 34.0,
+      "clarke_zone_b_pct": 62.0,
+      "ci_95_mae": [
+        56.6664,
+        73.864
+      ],
+      "ci_95_rmse": [
+        67.548,
+        89.9168
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_RIDGE_REGRESSION",
+      "model_name": "Ridge L2 Regularized Regression",
+      "n_samples": 50,
+      "mae": 66.1303,
+      "rmse": 80.6072,
+      "mse": 6497.525,
+      "r2": -0.0044,
+      "median_ae": 58.1677,
+      "clarke_zone_a_pct": 28.0,
+      "clarke_zone_b_pct": 68.0,
+      "ci_95_mae": [
+        53.8404,
+        78.4201
+      ],
+      "ci_95_rmse": [
+        63.894,
+        94.4066
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_LASSO_REGRESSION",
+      "model_name": "Lasso L1 Regularized Regression",
+      "n_samples": 50,
+      "mae": 62.6003,
+      "rmse": 75.7641,
+      "mse": 5740.1932,
+      "r2": 0.1127,
+      "median_ae": 58.548,
+      "clarke_zone_a_pct": 28.0,
+      "clarke_zone_b_pct": 68.0,
+      "ci_95_mae": [
+        50.7917,
+        74.4089
+      ],
+      "ci_95_rmse": [
+        61.3523,
+        87.8424
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_ELASTIC_NET",
+      "model_name": "ElasticNet Regularized Regression",
+      "n_samples": 50,
+      "mae": 68.9958,
+      "rmse": 84.0091,
+      "mse": 7057.5262,
+      "r2": -0.091,
+      "median_ae": 65.3221,
+      "clarke_zone_a_pct": 26.0,
+      "clarke_zone_b_pct": 68.0,
+      "ci_95_mae": [
+        56.4687,
+        81.5229
+      ],
+      "ci_95_rmse": [
+        66.2894,
+        98.5939
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_AUTOREGRESSIVE",
+      "model_name": "Autoregressive AR(4) Model",
+      "n_samples": 50,
+      "mae": 69.3057,
+      "rmse": 81.5644,
+      "mse": 6652.7448,
+      "r2": -0.0284,
+      "median_ae": 75.0266,
+      "clarke_zone_a_pct": 30.0,
+      "clarke_zone_b_pct": 70.0,
+      "ci_95_mae": [
+        65.2788,
+        73.3325
+      ],
+      "ci_95_rmse": [
+        74.376,
+        88.1686
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_PERSISTENCE",
+      "model_name": "Last-Value Persistence",
+      "n_samples": 50,
+      "mae": 84.024,
+      "rmse": 102.3926,
+      "mse": 10484.2512,
+      "r2": -0.6291,
+      "median_ae": 70.2,
+      "clarke_zone_a_pct": 22.0,
+      "clarke_zone_b_pct": 72.0,
+      "ci_95_mae": [
+        74.304,
+        93.744
+      ],
+      "ci_95_rmse": [
+        99.6687,
+        105.046
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_MOVING_AVERAGE",
+      "model_name": "Simple Moving Average",
+      "n_samples": 50,
+      "mae": 76.758,
+      "rmse": 95.5703,
+      "mse": 9133.6893,
+      "r2": -0.4192,
+      "median_ae": 69.6291,
+      "clarke_zone_a_pct": 28.0,
+      "clarke_zone_b_pct": 68.0,
+      "ci_95_mae": [
+        57.6489,
+        95.8672
+      ],
+      "ci_95_rmse": [
+        84.4954,
+        105.4889
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_WEIGHTED_AVERAGE",
+      "model_name": "Weighted Moving Average",
+      "n_samples": 50,
+      "mae": 78.8904,
+      "rmse": 97.8654,
+      "mse": 9577.635,
+      "r2": -0.4882,
+      "median_ae": 65.4738,
+      "clarke_zone_a_pct": 24.0,
+      "clarke_zone_b_pct": 74.0,
+      "ci_95_mae": [
+        67.7319,
+        90.0489
+      ],
+      "ci_95_rmse": [
+        94.3328,
+        101.2748
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LINEAR_TREND",
+      "model_name": "Linear Trend Extrapolation",
+      "n_samples": 50,
+      "mae": 104.448,
+      "rmse": 125.0609,
+      "mse": 15640.2336,
+      "r2": -1.4303,
+      "median_ae": 96.3,
+      "clarke_zone_a_pct": 12.0,
+      "clarke_zone_b_pct": 74.0,
+      "ci_95_mae": [
+        92.792,
+        116.104
+      ],
+      "ci_95_rmse": [
+        116.3693,
+        133.1866
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LINEAR_REGRESSION",
+      "model_name": "Multiple Linear Regression",
+      "n_samples": 50,
+      "mae": 66.5867,
+      "rmse": 79.6844,
+      "mse": 6349.6032,
+      "r2": 0.0134,
+      "median_ae": 59.4001,
+      "clarke_zone_a_pct": 26.0,
+      "clarke_zone_b_pct": 72.0,
+      "ci_95_mae": [
+        57.9534,
+        75.22
+      ],
+      "ci_95_rmse": [
+        68.135,
+        89.7598
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_RIDGE_REGRESSION",
+      "model_name": "Ridge L2 Regularized Regression",
+      "n_samples": 50,
+      "mae": 66.4202,
+      "rmse": 79.5487,
+      "mse": 6327.9928,
+      "r2": 0.0167,
+      "median_ae": 57.5352,
+      "clarke_zone_a_pct": 28.0,
+      "clarke_zone_b_pct": 70.0,
+      "ci_95_mae": [
+        54.8569,
+        77.9834
+      ],
+      "ci_95_rmse": [
+        63.9341,
+        92.5657
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LASSO_REGRESSION",
+      "model_name": "Lasso L1 Regularized Regression",
+      "n_samples": 50,
+      "mae": 63.7907,
+      "rmse": 75.5656,
+      "mse": 5710.1529,
+      "r2": 0.1127,
+      "median_ae": 56.5295,
+      "clarke_zone_a_pct": 26.0,
+      "clarke_zone_b_pct": 72.0,
+      "ci_95_mae": [
+        51.7223,
+        75.8591
+      ],
+      "ci_95_rmse": [
+        61.6524,
+        87.2886
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_ELASTIC_NET",
+      "model_name": "ElasticNet Regularized Regression",
+      "n_samples": 50,
+      "mae": 68.6705,
+      "rmse": 82.5084,
+      "mse": 6807.6339,
+      "r2": -0.0578,
+      "median_ae": 61.4728,
+      "clarke_zone_a_pct": 32.0,
+      "clarke_zone_b_pct": 66.0,
+      "ci_95_mae": [
+        57.4831,
+        79.858
+      ],
+      "ci_95_rmse": [
+        66.2056,
+        96.0837
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_AUTOREGRESSIVE",
+      "model_name": "Autoregressive AR(4) Model",
+      "n_samples": 50,
+      "mae": 69.9155,
+      "rmse": 81.2029,
+      "mse": 6593.9036,
+      "r2": -0.0246,
+      "median_ae": 66.9909,
+      "clarke_zone_a_pct": 24.0,
+      "clarke_zone_b_pct": 76.0,
+      "ci_95_mae": [
+        66.2786,
+        73.5524
+      ],
+      "ci_95_rmse": [
+        74.4947,
+        87.3976
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_PERSISTENCE",
+      "model_name": "Last-Value Persistence",
+      "n_samples": 50,
+      "mae": 84.348,
+      "rmse": 104.3749,
+      "mse": 10894.1112,
+      "r2": -0.7766,
+      "median_ae": 77.4,
+      "clarke_zone_a_pct": 20.0,
+      "clarke_zone_b_pct": 70.0,
+      "ci_95_mae": [
+        78.552,
+        90.144
+      ],
+      "ci_95_rmse": [
+        102.5937,
+        106.1261
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_MOVING_AVERAGE",
+      "model_name": "Simple Moving Average",
+      "n_samples": 50,
+      "mae": 76.0953,
+      "rmse": 95.666,
+      "mse": 9151.9926,
+      "r2": -0.4925,
+      "median_ae": 65.8523,
+      "clarke_zone_a_pct": 28.0,
+      "clarke_zone_b_pct": 64.0,
+      "ci_95_mae": [
+        58.9747,
+        93.2159
+      ],
+      "ci_95_rmse": [
+        85.0961,
+        105.1791
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_WEIGHTED_AVERAGE",
+      "model_name": "Weighted Moving Average",
+      "n_samples": 50,
+      "mae": 79.5407,
+      "rmse": 99.348,
+      "mse": 9870.028,
+      "r2": -0.6096,
+      "median_ae": 66.9386,
+      "clarke_zone_a_pct": 24.0,
+      "clarke_zone_b_pct": 68.0,
+      "ci_95_mae": [
+        72.1319,
+        86.9495
+      ],
+      "ci_95_rmse": [
+        96.6611,
+        101.9641
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LINEAR_TREND",
+      "model_name": "Linear Trend Extrapolation",
+      "n_samples": 50,
+      "mae": 117.956,
+      "rmse": 144.2146,
+      "mse": 20797.844,
+      "r2": -2.3916,
+      "median_ae": 110.7,
+      "clarke_zone_a_pct": 16.0,
+      "clarke_zone_b_pct": 60.0,
+      "ci_95_mae": [
+        109.752,
+        126.16
+      ],
+      "ci_95_rmse": [
+        136.3285,
+        151.6912
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LINEAR_REGRESSION",
+      "model_name": "Multiple Linear Regression",
+      "n_samples": 50,
+      "mae": 64.1999,
+      "rmse": 78.5379,
+      "mse": 6168.2088,
+      "r2": -0.0059,
+      "median_ae": 57.7579,
+      "clarke_zone_a_pct": 36.0,
+      "clarke_zone_b_pct": 60.0,
+      "ci_95_mae": [
+        55.8142,
+        72.5856
+      ],
+      "ci_95_rmse": [
+        65.716,
+        89.5423
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_RIDGE_REGRESSION",
+      "model_name": "Ridge L2 Regularized Regression",
+      "n_samples": 50,
+      "mae": 63.4342,
+      "rmse": 77.3218,
+      "mse": 5978.6568,
+      "r2": 0.025,
+      "median_ae": 54.1171,
+      "clarke_zone_a_pct": 26.0,
+      "clarke_zone_b_pct": 70.0,
+      "ci_95_mae": [
+        51.9086,
+        74.9599
+      ],
+      "ci_95_rmse": [
+        60.5223,
+        91.0734
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LASSO_REGRESSION",
+      "model_name": "Lasso L1 Regularized Regression",
+      "n_samples": 50,
+      "mae": 61.5701,
+      "rmse": 73.9269,
+      "mse": 5465.1893,
+      "r2": 0.1088,
+      "median_ae": 56.1253,
+      "clarke_zone_a_pct": 30.0,
+      "clarke_zone_b_pct": 66.0,
+      "ci_95_mae": [
+        50.1882,
+        72.952
+      ],
+      "ci_95_rmse": [
+        59.0067,
+        86.3052
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_ELASTIC_NET",
+      "model_name": "ElasticNet Regularized Regression",
+      "n_samples": 50,
+      "mae": 65.6636,
+      "rmse": 80.0226,
+      "mse": 6403.6159,
+      "r2": -0.0443,
+      "median_ae": 58.4822,
+      "clarke_zone_a_pct": 30.0,
+      "clarke_zone_b_pct": 66.0,
+      "ci_95_mae": [
+        53.67,
+        77.6572
+      ],
+      "ci_95_rmse": [
+        62.2347,
+        94.5202
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_AUTOREGRESSIVE",
+      "model_name": "Autoregressive AR(4) Model",
+      "n_samples": 50,
+      "mae": 66.9213,
+      "rmse": 78.965,
+      "mse": 6235.4762,
+      "r2": -0.0168,
+      "median_ae": 73.243,
+      "clarke_zone_a_pct": 32.0,
+      "clarke_zone_b_pct": 68.0,
+      "ci_95_mae": [
+        63.3697,
+        70.473
+      ],
+      "ci_95_rmse": [
+        71.603,
+        85.6969
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_PERSISTENCE",
+      "model_name": "Last-Value Persistence",
+      "n_samples": 150,
+      "mae": 59.592,
+      "rmse": 79.3882,
+      "mse": 6302.4912,
+      "r2": -0.9571,
+      "median_ae": 47.7,
+      "clarke_zone_a_pct": 30.0,
+      "clarke_zone_b_pct": 66.0,
+      "ci_95_mae": [
+        42.546,
+        77.0643
+      ],
+      "ci_95_rmse": [
+        55.5788,
+        101.1707
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_MOVING_AVERAGE",
+      "model_name": "Simple Moving Average",
+      "n_samples": 150,
+      "mae": 58.7577,
+      "rmse": 75.9921,
+      "mse": 5774.8039,
+      "r2": -0.7932,
+      "median_ae": 49.2353,
+      "clarke_zone_a_pct": 32.67,
+      "clarke_zone_b_pct": 66.67,
+      "ci_95_mae": [
+        42.0809,
+        74.2719
+      ],
+      "ci_95_rmse": [
+        54.0622,
+        94.4454
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_WEIGHTED_AVERAGE",
+      "model_name": "Weighted Moving Average",
+      "n_samples": 150,
+      "mae": 55.2014,
+      "rmse": 74.6352,
+      "mse": 5570.4108,
+      "r2": -0.7297,
+      "median_ae": 41.5456,
+      "clarke_zone_a_pct": 35.33,
+      "clarke_zone_b_pct": 63.33,
+      "ci_95_mae": [
+        38.5851,
+        71.36
+      ],
+      "ci_95_rmse": [
+        51.5706,
+        96.1714
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_LINEAR_TREND",
+      "model_name": "Linear Trend Extrapolation",
+      "n_samples": 150,
+      "mae": 69.7767,
+      "rmse": 91.6803,
+      "mse": 8405.2801,
+      "r2": -1.61,
+      "median_ae": 55.8,
+      "clarke_zone_a_pct": 30.0,
+      "clarke_zone_b_pct": 62.0,
+      "ci_95_mae": [
+        51.1458,
+        86.7246
+      ],
+      "ci_95_rmse": [
+        65.8241,
+        114.1887
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_LINEAR_REGRESSION",
+      "model_name": "Multiple Linear Regression",
+      "n_samples": 150,
+      "mae": 54.05,
+      "rmse": 61.6536,
+      "mse": 3801.1646,
+      "r2": -0.1803,
+      "median_ae": 52.2053,
+      "clarke_zone_a_pct": 28.67,
+      "clarke_zone_b_pct": 71.33,
+      "ci_95_mae": [
+        45.4849,
+        62.0286
+      ],
+      "ci_95_rmse": [
+        52.1229,
+        70.1246
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_RIDGE_REGRESSION",
+      "model_name": "Ridge L2 Regularized Regression",
+      "n_samples": 150,
+      "mae": 52.6855,
+      "rmse": 60.8958,
+      "mse": 3708.3042,
+      "r2": -0.1515,
+      "median_ae": 50.8738,
+      "clarke_zone_a_pct": 26.0,
+      "clarke_zone_b_pct": 74.0,
+      "ci_95_mae": [
+        44.5772,
+        61.6876
+      ],
+      "ci_95_rmse": [
+        51.9274,
+        70.7896
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_LASSO_REGRESSION",
+      "model_name": "Lasso L1 Regularized Regression",
+      "n_samples": 150,
+      "mae": 52.6518,
+      "rmse": 60.9808,
+      "mse": 3718.6632,
+      "r2": -0.1547,
+      "median_ae": 51.1259,
+      "clarke_zone_a_pct": 25.33,
+      "clarke_zone_b_pct": 74.67,
+      "ci_95_mae": [
+        44.4731,
+        61.6642
+      ],
+      "ci_95_rmse": [
+        51.7147,
+        71.065
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_ELASTIC_NET",
+      "model_name": "ElasticNet Regularized Regression",
+      "n_samples": 150,
+      "mae": 52.7089,
+      "rmse": 61.0936,
+      "mse": 3732.4305,
+      "r2": -0.159,
+      "median_ae": 51.6847,
+      "clarke_zone_a_pct": 24.67,
+      "clarke_zone_b_pct": 75.33,
+      "ci_95_mae": [
+        44.4124,
+        61.7068
+      ],
+      "ci_95_rmse": [
+        51.7267,
+        71.2496
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 15,
+      "model_id": "BASELINE_AUTOREGRESSIVE",
+      "model_name": "Autoregressive AR(4) Model",
+      "n_samples": 150,
+      "mae": 50.8257,
+      "rmse": 58.9034,
+      "mse": 3469.6136,
+      "r2": -0.0774,
+      "median_ae": 48.2779,
+      "clarke_zone_a_pct": 28.67,
+      "clarke_zone_b_pct": 71.33,
+      "ci_95_mae": [
+        41.2566,
+        59.1539
+      ],
+      "ci_95_rmse": [
+        48.1037,
+        67.435
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_PERSISTENCE",
+      "model_name": "Last-Value Persistence",
+      "n_samples": 150,
+      "mae": 60.768,
+      "rmse": 80.5685,
+      "mse": 6491.2752,
+      "r2": -0.9447,
+      "median_ae": 44.1,
+      "clarke_zone_a_pct": 29.33,
+      "clarke_zone_b_pct": 66.67,
+      "ci_95_mae": [
+        43.4994,
+        77.5095
+      ],
+      "ci_95_rmse": [
+        56.3157,
+        103.1631
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_MOVING_AVERAGE",
+      "model_name": "Simple Moving Average",
+      "n_samples": 150,
+      "mae": 59.9836,
+      "rmse": 76.8026,
+      "mse": 5898.6331,
+      "r2": -0.7672,
+      "median_ae": 51.4185,
+      "clarke_zone_a_pct": 28.67,
+      "clarke_zone_b_pct": 70.67,
+      "ci_95_mae": [
+        43.5348,
+        76.0311
+      ],
+      "ci_95_rmse": [
+        54.7707,
+        95.955
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_WEIGHTED_AVERAGE",
+      "model_name": "Weighted Moving Average",
+      "n_samples": 150,
+      "mae": 56.4846,
+      "rmse": 75.7609,
+      "mse": 5739.7084,
+      "r2": -0.7196,
+      "median_ae": 44.4274,
+      "clarke_zone_a_pct": 36.0,
+      "clarke_zone_b_pct": 62.67,
+      "ci_95_mae": [
+        40.2816,
+        72.0759
+      ],
+      "ci_95_rmse": [
+        51.8625,
+        97.7452
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LINEAR_TREND",
+      "model_name": "Linear Trend Extrapolation",
+      "n_samples": 150,
+      "mae": 81.4347,
+      "rmse": 104.1269,
+      "mse": 10842.4123,
+      "r2": -2.2483,
+      "median_ae": 68.4,
+      "clarke_zone_a_pct": 24.0,
+      "clarke_zone_b_pct": 64.0,
+      "ci_95_mae": [
+        60.1713,
+        100.0664
+      ],
+      "ci_95_rmse": [
+        78.8657,
+        125.668
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LINEAR_REGRESSION",
+      "model_name": "Multiple Linear Regression",
+      "n_samples": 150,
+      "mae": 54.8889,
+      "rmse": 62.3143,
+      "mse": 3883.0781,
+      "r2": -0.1633,
+      "median_ae": 53.0395,
+      "clarke_zone_a_pct": 23.33,
+      "clarke_zone_b_pct": 76.67,
+      "ci_95_mae": [
+        46.2581,
+        63.2985
+      ],
+      "ci_95_rmse": [
+        52.0766,
+        71.7184
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_RIDGE_REGRESSION",
+      "model_name": "Ridge L2 Regularized Regression",
+      "n_samples": 150,
+      "mae": 53.2879,
+      "rmse": 61.311,
+      "mse": 3759.0341,
+      "r2": -0.1262,
+      "median_ae": 50.617,
+      "clarke_zone_a_pct": 27.33,
+      "clarke_zone_b_pct": 72.67,
+      "ci_95_mae": [
+        45.2171,
+        62.2519
+      ],
+      "ci_95_rmse": [
+        52.0792,
+        71.0926
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LASSO_REGRESSION",
+      "model_name": "Lasso L1 Regularized Regression",
+      "n_samples": 150,
+      "mae": 53.2404,
+      "rmse": 61.384,
+      "mse": 3767.9898,
+      "r2": -0.1289,
+      "median_ae": 49.2805,
+      "clarke_zone_a_pct": 27.33,
+      "clarke_zone_b_pct": 72.67,
+      "ci_95_mae": [
+        45.0696,
+        62.1741
+      ],
+      "ci_95_rmse": [
+        51.9206,
+        71.3419
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_ELASTIC_NET",
+      "model_name": "ElasticNet Regularized Regression",
+      "n_samples": 150,
+      "mae": 53.3151,
+      "rmse": 61.4888,
+      "mse": 3780.8778,
+      "r2": -0.1327,
+      "median_ae": 50.297,
+      "clarke_zone_a_pct": 28.0,
+      "clarke_zone_b_pct": 72.0,
+      "ci_95_mae": [
+        45.0118,
+        62.3036
+      ],
+      "ci_95_rmse": [
+        51.6009,
+        71.2743
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_AUTOREGRESSIVE",
+      "model_name": "Autoregressive AR(4) Model",
+      "n_samples": 150,
+      "mae": 52.0038,
+      "rmse": 59.6751,
+      "mse": 3561.1209,
+      "r2": -0.0669,
+      "median_ae": 51.1059,
+      "clarke_zone_a_pct": 29.33,
+      "clarke_zone_b_pct": 70.67,
+      "ci_95_mae": [
+        42.456,
+        60.3932
+      ],
+      "ci_95_rmse": [
+        47.9645,
+        68.6127
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_PERSISTENCE",
+      "model_name": "Last-Value Persistence",
+      "n_samples": 150,
+      "mae": 60.792,
+      "rmse": 81.9357,
+      "mse": 6713.4528,
+      "r2": -0.9808,
+      "median_ae": 45.0,
+      "clarke_zone_a_pct": 33.33,
+      "clarke_zone_b_pct": 62.67,
+      "ci_95_mae": [
+        41.6022,
+        78.9345
+      ],
+      "ci_95_rmse": [
+        55.3125,
+        105.7544
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_MOVING_AVERAGE",
+      "model_name": "Simple Moving Average",
+      "n_samples": 150,
+      "mae": 60.25,
+      "rmse": 78.6167,
+      "mse": 6180.5871,
+      "r2": -0.8236,
+      "median_ae": 49.0829,
+      "clarke_zone_a_pct": 32.67,
+      "clarke_zone_b_pct": 66.67,
+      "ci_95_mae": [
+        43.4398,
+        77.7095
+      ],
+      "ci_95_rmse": [
+        55.4719,
+        98.8473
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_WEIGHTED_AVERAGE",
+      "model_name": "Weighted Moving Average",
+      "n_samples": 150,
+      "mae": 56.8547,
+      "rmse": 77.3293,
+      "mse": 5979.8189,
+      "r2": -0.7644,
+      "median_ae": 40.7234,
+      "clarke_zone_a_pct": 36.0,
+      "clarke_zone_b_pct": 62.0,
+      "ci_95_mae": [
+        38.9516,
+        73.0353
+      ],
+      "ci_95_rmse": [
+        50.9488,
+        100.6472
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LINEAR_TREND",
+      "model_name": "Linear Trend Extrapolation",
+      "n_samples": 150,
+      "mae": 96.4653,
+      "rmse": 118.9209,
+      "mse": 14142.1805,
+      "r2": -3.1727,
+      "median_ae": 82.7,
+      "clarke_zone_a_pct": 16.67,
+      "clarke_zone_b_pct": 69.33,
+      "ci_95_mae": [
+        73.9508,
+        116.8854
+      ],
+      "ci_95_rmse": [
+        90.2427,
+        141.5931
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LINEAR_REGRESSION",
+      "model_name": "Multiple Linear Regression",
+      "n_samples": 150,
+      "mae": 53.2953,
+      "rmse": 61.7566,
+      "mse": 3813.8822,
+      "r2": -0.1253,
+      "median_ae": 49.7722,
+      "clarke_zone_a_pct": 24.0,
+      "clarke_zone_b_pct": 76.0,
+      "ci_95_mae": [
+        44.446,
+        62.582
+      ],
+      "ci_95_rmse": [
+        51.224,
+        72.0642
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_RIDGE_REGRESSION",
+      "model_name": "Ridge L2 Regularized Regression",
+      "n_samples": 150,
+      "mae": 51.9221,
+      "rmse": 60.964,
+      "mse": 3716.6111,
+      "r2": -0.0966,
+      "median_ae": 47.4283,
+      "clarke_zone_a_pct": 27.33,
+      "clarke_zone_b_pct": 72.67,
+      "ci_95_mae": [
+        43.5163,
+        61.5865
+      ],
+      "ci_95_rmse": [
+        50.5836,
+        71.5921
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LASSO_REGRESSION",
+      "model_name": "Lasso L1 Regularized Regression",
+      "n_samples": 150,
+      "mae": 51.902,
+      "rmse": 61.0183,
+      "mse": 3723.2332,
+      "r2": -0.0986,
+      "median_ae": 47.4897,
+      "clarke_zone_a_pct": 28.0,
+      "clarke_zone_b_pct": 72.0,
+      "ci_95_mae": [
+        43.3681,
+        61.2138
+      ],
+      "ci_95_rmse": [
+        50.6964,
+        71.8041
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_ELASTIC_NET",
+      "model_name": "ElasticNet Regularized Regression",
+      "n_samples": 150,
+      "mae": 52.0488,
+      "rmse": 61.164,
+      "mse": 3741.03,
+      "r2": -0.1038,
+      "median_ae": 47.3134,
+      "clarke_zone_a_pct": 27.33,
+      "clarke_zone_b_pct": 72.67,
+      "ci_95_mae": [
+        43.5564,
+        61.2488
+      ],
+      "ci_95_rmse": [
+        50.7456,
+        72.0738
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A1",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_AUTOREGRESSIVE",
+      "model_name": "Autoregressive AR(4) Model",
+      "n_samples": 150,
+      "mae": 50.394,
+      "rmse": 59.5023,
+      "mse": 3540.5191,
+      "r2": -0.0446,
+      "median_ae": 47.6576,
+      "clarke_zone_a_pct": 31.33,
+      "clarke_zone_b_pct": 68.67,
+      "ci_95_mae": [
+        40.3858,
+        59.7881
+      ],
+      "ci_95_rmse": [
+        46.7366,
+        70.1283
+      ]
+    }
+  ],
+  "track_a_classification_results": [
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_RULE_BASED_HYPOGLYCEMIA",
+      "model_name": "Rule-Based Hypoglycemia Classifier",
+      "n_samples": 50,
+      "n_pos": 4,
+      "n_neg": 46,
+      "prevalence_pct": 8.0,
+      "accuracy": 0.66,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.7174,
+      "f1_score": 0.0,
+      "auroc": 0.3587,
+      "auprc": 0.04,
+      "brier_score": 0.2617,
+      "log_loss": 0.7668,
+      "expected_calibration_error": 0.264,
+      "ci_95_auroc": [
+        0.3587,
+        0.5
+      ],
+      "ci_95_auprc": [
+        0.04,
+        0.58
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LOGISTIC_l2_unweighted",
+      "model_name": "Logistic Regression",
+      "n_samples": 50,
+      "n_pos": 4,
+      "n_neg": 46,
+      "prevalence_pct": 8.0,
+      "accuracy": 0.92,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1_score": 0.0,
+      "auroc": 0.3207,
+      "auprc": 0.0552,
+      "brier_score": 0.0799,
+      "log_loss": 0.3939,
+      "expected_calibration_error": 0.0635,
+      "ci_95_auroc": [
+        0.3207,
+        0.369
+      ],
+      "ci_95_auprc": [
+        0.0552,
+        0.1184
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LOGISTIC_l1_unweighted",
+      "model_name": "L1 Regularized Logistic Regression",
+      "n_samples": 50,
+      "n_pos": 4,
+      "n_neg": 46,
+      "prevalence_pct": 8.0,
+      "accuracy": 0.92,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1_score": 0.0,
+      "auroc": 0.4946,
+      "auprc": 0.3259,
+      "brier_score": 0.0769,
+      "log_loss": 0.3265,
+      "expected_calibration_error": 0.0382,
+      "ci_95_auroc": [
+        0.4946,
+        0.5238
+      ],
+      "ci_95_auprc": [
+        0.3259,
+        0.3876
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LOGISTIC_l2_balanced",
+      "model_name": "Class-Weighted Logistic Regression",
+      "n_samples": 50,
+      "n_pos": 4,
+      "n_neg": 46,
+      "prevalence_pct": 8.0,
+      "accuracy": 0.52,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.5652,
+      "f1_score": 0.0,
+      "auroc": 0.2174,
+      "auprc": 0.0479,
+      "brier_score": 0.2524,
+      "log_loss": 0.7574,
+      "expected_calibration_error": 0.4002,
+      "ci_95_auroc": [
+        0.2174,
+        0.3452
+      ],
+      "ci_95_auprc": [
+        0.0479,
+        0.1144
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_RULE_BASED_HYPOGLYCEMIA",
+      "model_name": "Rule-Based Hypoglycemia Classifier",
+      "n_samples": 50,
+      "n_pos": 6,
+      "n_neg": 44,
+      "prevalence_pct": 12.0,
+      "accuracy": 0.62,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.7045,
+      "f1_score": 0.0,
+      "auroc": 0.3523,
+      "auprc": 0.06,
+      "brier_score": 0.2977,
+      "log_loss": 0.8845,
+      "expected_calibration_error": 0.304,
+      "ci_95_auroc": [
+        0.3523,
+        0.5
+      ],
+      "ci_95_auprc": [
+        0.06,
+        0.62
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LOGISTIC_l2_unweighted",
+      "model_name": "Logistic Regression",
+      "n_samples": 50,
+      "n_pos": 6,
+      "n_neg": 44,
+      "prevalence_pct": 12.0,
+      "accuracy": 0.88,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1_score": 0.0,
+      "auroc": 0.8144,
+      "auprc": 0.2801,
+      "brier_score": 0.1047,
+      "log_loss": 0.3585,
+      "expected_calibration_error": 0.0558,
+      "ci_95_auroc": [
+        0.5702,
+        0.8144
+      ],
+      "ci_95_auprc": [
+        0.2801,
+        0.2801
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LOGISTIC_l1_unweighted",
+      "model_name": "L1 Regularized Logistic Regression",
+      "n_samples": 50,
+      "n_pos": 6,
+      "n_neg": 44,
+      "prevalence_pct": 12.0,
+      "accuracy": 0.88,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1_score": 0.0,
+      "auroc": 0.3598,
+      "auprc": 0.0904,
+      "brier_score": 0.1106,
+      "log_loss": 0.4053,
+      "expected_calibration_error": 0.033,
+      "ci_95_auroc": [
+        0.3598,
+        0.4737
+      ],
+      "ci_95_auprc": [
+        0.0904,
+        0.3835
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LOGISTIC_l2_balanced",
+      "model_name": "Class-Weighted Logistic Regression",
+      "n_samples": 50,
+      "n_pos": 6,
+      "n_neg": 44,
+      "prevalence_pct": 12.0,
+      "accuracy": 0.78,
+      "precision": 0.2222,
+      "recall": 0.3333,
+      "specificity": 0.8409,
+      "f1_score": 0.2667,
+      "auroc": 0.5189,
+      "auprc": 0.1716,
+      "brier_score": 0.1945,
+      "log_loss": 0.5792,
+      "expected_calibration_error": 0.296,
+      "ci_95_auroc": [
+        0.4737,
+        0.5189
+      ],
+      "ci_95_auprc": [
+        0.1716,
+        0.2412
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_RULE_BASED_HYPERGLYCEMIA",
+      "model_name": "Rule-Based Hyperglycemia Classifier",
+      "n_samples": 50,
+      "n_pos": 18,
+      "n_neg": 32,
+      "prevalence_pct": 36.0,
+      "accuracy": 0.52,
+      "precision": 0.3125,
+      "recall": 0.2778,
+      "specificity": 0.6562,
+      "f1_score": 0.2941,
+      "auroc": 0.467,
+      "auprc": 0.4251,
+      "brier_score": 0.3969,
+      "log_loss": 1.2341,
+      "expected_calibration_error": 0.398,
+      "ci_95_auroc": [
+        0.3701,
+        0.4722
+      ],
+      "ci_95_auprc": [
+        0.14,
+        0.5139
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LOGISTIC_l2_unweighted",
+      "model_name": "Logistic Regression",
+      "n_samples": 50,
+      "n_pos": 18,
+      "n_neg": 32,
+      "prevalence_pct": 36.0,
+      "accuracy": 0.62,
+      "precision": 0.4783,
+      "recall": 0.6111,
+      "specificity": 0.625,
+      "f1_score": 0.5366,
+      "auroc": 0.6632,
+      "auprc": 0.4178,
+      "brier_score": 0.255,
+      "log_loss": 0.7611,
+      "expected_calibration_error": 0.287,
+      "ci_95_auroc": [
+        0.5,
+        0.6632
+      ],
+      "ci_95_auprc": [
+        0.2855,
+        0.4178
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LOGISTIC_l1_unweighted",
+      "model_name": "L1 Regularized Logistic Regression",
+      "n_samples": 50,
+      "n_pos": 18,
+      "n_neg": 32,
+      "prevalence_pct": 36.0,
+      "accuracy": 0.64,
+      "precision": 0.5,
+      "recall": 0.5556,
+      "specificity": 0.6875,
+      "f1_score": 0.5263,
+      "auroc": 0.625,
+      "auprc": 0.4016,
+      "brier_score": 0.2547,
+      "log_loss": 0.7469,
+      "expected_calibration_error": 0.2414,
+      "ci_95_auroc": [
+        0.4444,
+        0.625
+      ],
+      "ci_95_auprc": [
+        0.2366,
+        0.4016
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LOGISTIC_l2_balanced",
+      "model_name": "Class-Weighted Logistic Regression",
+      "n_samples": 50,
+      "n_pos": 18,
+      "n_neg": 32,
+      "prevalence_pct": 36.0,
+      "accuracy": 0.6,
+      "precision": 0.4737,
+      "recall": 1.0,
+      "specificity": 0.375,
+      "f1_score": 0.6429,
+      "auroc": 0.6597,
+      "auprc": 0.4161,
+      "brier_score": 0.2785,
+      "log_loss": 0.8398,
+      "expected_calibration_error": 0.3005,
+      "ci_95_auroc": [
+        0.5,
+        0.6597
+      ],
+      "ci_95_auprc": [
+        0.2823,
+        0.4161
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_RULE_BASED_HYPERGLYCEMIA",
+      "model_name": "Rule-Based Hyperglycemia Classifier",
+      "n_samples": 50,
+      "n_pos": 18,
+      "n_neg": 32,
+      "prevalence_pct": 36.0,
+      "accuracy": 0.52,
+      "precision": 0.3125,
+      "recall": 0.2778,
+      "specificity": 0.6562,
+      "f1_score": 0.2941,
+      "auroc": 0.467,
+      "auprc": 0.4251,
+      "brier_score": 0.3969,
+      "log_loss": 1.2341,
+      "expected_calibration_error": 0.398,
+      "ci_95_auroc": [
+        0.3701,
+        0.4722
+      ],
+      "ci_95_auprc": [
+        0.14,
+        0.5139
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LOGISTIC_l2_unweighted",
+      "model_name": "Logistic Regression",
+      "n_samples": 50,
+      "n_pos": 18,
+      "n_neg": 32,
+      "prevalence_pct": 36.0,
+      "accuracy": 0.64,
+      "precision": 0.5,
+      "recall": 0.8889,
+      "specificity": 0.5,
+      "f1_score": 0.64,
+      "auroc": 0.6753,
+      "auprc": 0.4275,
+      "brier_score": 0.2653,
+      "log_loss": 0.855,
+      "expected_calibration_error": 0.2721,
+      "ci_95_auroc": [
+        0.4935,
+        0.6753
+      ],
+      "ci_95_auprc": [
+        0.2986,
+        0.4275
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LOGISTIC_l1_unweighted",
+      "model_name": "L1 Regularized Logistic Regression",
+      "n_samples": 50,
+      "n_pos": 18,
+      "n_neg": 32,
+      "prevalence_pct": 36.0,
+      "accuracy": 0.58,
+      "precision": 0.44,
+      "recall": 0.6111,
+      "specificity": 0.5625,
+      "f1_score": 0.5116,
+      "auroc": 0.6458,
+      "auprc": 0.4135,
+      "brier_score": 0.2673,
+      "log_loss": 0.8239,
+      "expected_calibration_error": 0.2795,
+      "ci_95_auroc": [
+        0.487,
+        0.6458
+      ],
+      "ci_95_auprc": [
+        0.2538,
+        0.4135
+      ]
+    },
+    {
+      "dataset": "shanghai_t1dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LOGISTIC_l2_balanced",
+      "model_name": "Class-Weighted Logistic Regression",
+      "n_samples": 50,
+      "n_pos": 18,
+      "n_neg": 32,
+      "prevalence_pct": 36.0,
+      "accuracy": 0.6,
+      "precision": 0.4737,
+      "recall": 1.0,
+      "specificity": 0.375,
+      "f1_score": 0.6429,
+      "auroc": 0.6771,
+      "auprc": 0.4283,
+      "brier_score": 0.2816,
+      "log_loss": 0.9118,
+      "expected_calibration_error": 0.3156,
+      "ci_95_auroc": [
+        0.4935,
+        0.6771
+      ],
+      "ci_95_auprc": [
+        0.3026,
+        0.4283
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_RULE_BASED_HYPOGLYCEMIA",
+      "model_name": "Rule-Based Hypoglycemia Classifier",
+      "n_samples": 150,
+      "n_pos": 3,
+      "n_neg": 147,
+      "prevalence_pct": 2.0,
+      "accuracy": 0.8467,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.8639,
+      "f1_score": 0.0,
+      "auroc": 0.432,
+      "auprc": 0.01,
+      "brier_score": 0.1165,
+      "log_loss": 0.3563,
+      "expected_calibration_error": 0.1367,
+      "ci_95_auroc": [
+        0.3792,
+        0.4831
+      ],
+      "ci_95_auprc": [
+        0.0033,
+        0.0233
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LOGISTIC_l2_unweighted",
+      "model_name": "Logistic Regression",
+      "n_samples": 150,
+      "n_pos": 3,
+      "n_neg": 147,
+      "prevalence_pct": 2.0,
+      "accuracy": 0.98,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1_score": 0.0,
+      "auroc": 0.2585,
+      "auprc": 0.013,
+      "brier_score": 0.02,
+      "log_loss": 0.11,
+      "expected_calibration_error": 0.005,
+      "ci_95_auroc": [
+        0.0978,
+        0.4428
+      ],
+      "ci_95_auprc": [
+        0.0038,
+        0.0322
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LOGISTIC_l1_unweighted",
+      "model_name": "L1 Regularized Logistic Regression",
+      "n_samples": 150,
+      "n_pos": 3,
+      "n_neg": 147,
+      "prevalence_pct": 2.0,
+      "accuracy": 0.98,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1_score": 0.0,
+      "auroc": 0.8073,
+      "auprc": 0.4515,
+      "brier_score": 0.0189,
+      "log_loss": 0.0848,
+      "expected_calibration_error": 0.0028,
+      "ci_95_auroc": [
+        0.3806,
+        0.9899
+      ],
+      "ci_95_auprc": [
+        0.0058,
+        0.6625
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LOGISTIC_l2_balanced",
+      "model_name": "Class-Weighted Logistic Regression",
+      "n_samples": 150,
+      "n_pos": 3,
+      "n_neg": 147,
+      "prevalence_pct": 2.0,
+      "accuracy": 0.6733,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.6871,
+      "f1_score": 0.0,
+      "auroc": 0.1429,
+      "auprc": 0.0113,
+      "brier_score": 0.1951,
+      "log_loss": 0.5759,
+      "expected_calibration_error": 0.3313,
+      "ci_95_auroc": [
+        0.0067,
+        0.277
+      ],
+      "ci_95_auprc": [
+        0.0034,
+        0.0274
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_RULE_BASED_HYPOGLYCEMIA",
+      "model_name": "Rule-Based Hypoglycemia Classifier",
+      "n_samples": 150,
+      "n_pos": 4,
+      "n_neg": 146,
+      "prevalence_pct": 2.67,
+      "accuracy": 0.84,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.863,
+      "f1_score": 0.0,
+      "auroc": 0.4315,
+      "auprc": 0.0133,
+      "brier_score": 0.1225,
+      "log_loss": 0.3759,
+      "expected_calibration_error": 0.13,
+      "ci_95_auroc": [
+        0.3792,
+        0.483
+      ],
+      "ci_95_auprc": [
+        0.0067,
+        0.0333
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LOGISTIC_l2_unweighted",
+      "model_name": "Logistic Regression",
+      "n_samples": 150,
+      "n_pos": 4,
+      "n_neg": 146,
+      "prevalence_pct": 2.67,
+      "accuracy": 0.9733,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1_score": 0.0,
+      "auroc": 0.2089,
+      "auprc": 0.0166,
+      "brier_score": 0.0266,
+      "log_loss": 0.1427,
+      "expected_calibration_error": 0.0086,
+      "ci_95_auroc": [
+        0.0749,
+        0.37
+      ],
+      "ci_95_auprc": [
+        0.0074,
+        0.0418
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LOGISTIC_l1_unweighted",
+      "model_name": "L1 Regularized Logistic Regression",
+      "n_samples": 150,
+      "n_pos": 4,
+      "n_neg": 146,
+      "prevalence_pct": 2.67,
+      "accuracy": 0.9733,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1_score": 0.0,
+      "auroc": 0.7483,
+      "auprc": 0.3267,
+      "brier_score": 0.0252,
+      "log_loss": 0.112,
+      "expected_calibration_error": 0.0049,
+      "ci_95_auroc": [
+        0.438,
+        0.9883
+      ],
+      "ci_95_auprc": [
+        0.0133,
+        0.6625
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A3",
+      "event_type": "hypoglycemia",
+      "target_variable": "hypo_any_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LOGISTIC_l2_balanced",
+      "model_name": "Class-Weighted Logistic Regression",
+      "n_samples": 150,
+      "n_pos": 4,
+      "n_neg": 146,
+      "prevalence_pct": 2.67,
+      "accuracy": 0.6933,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.7123,
+      "f1_score": 0.0,
+      "auroc": 0.0908,
+      "auprc": 0.0142,
+      "brier_score": 0.1985,
+      "log_loss": 0.5966,
+      "expected_calibration_error": 0.3287,
+      "ci_95_auroc": [
+        0.0,
+        0.2436
+      ],
+      "ci_95_auprc": [
+        0.0067,
+        0.0351
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_RULE_BASED_HYPERGLYCEMIA",
+      "model_name": "Rule-Based Hyperglycemia Classifier",
+      "n_samples": 150,
+      "n_pos": 56,
+      "n_neg": 94,
+      "prevalence_pct": 37.33,
+      "accuracy": 0.6333,
+      "precision": 0.5128,
+      "recall": 0.3571,
+      "specificity": 0.7979,
+      "f1_score": 0.4211,
+      "auroc": 0.5775,
+      "auprc": 0.555,
+      "brier_score": 0.3124,
+      "log_loss": 1.0066,
+      "expected_calibration_error": 0.2907,
+      "ci_95_auroc": [
+        0.4583,
+        0.6921
+      ],
+      "ci_95_auprc": [
+        0.3005,
+        0.7384
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LOGISTIC_l2_unweighted",
+      "model_name": "Logistic Regression",
+      "n_samples": 150,
+      "n_pos": 56,
+      "n_neg": 94,
+      "prevalence_pct": 37.33,
+      "accuracy": 0.5533,
+      "precision": 0.1765,
+      "recall": 0.0536,
+      "specificity": 0.8511,
+      "f1_score": 0.0822,
+      "auroc": 0.4516,
+      "auprc": 0.321,
+      "brier_score": 0.2646,
+      "log_loss": 0.7275,
+      "expected_calibration_error": 0.1508,
+      "ci_95_auroc": [
+        0.3111,
+        0.6214
+      ],
+      "ci_95_auprc": [
+        0.1839,
+        0.5089
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LOGISTIC_l1_unweighted",
+      "model_name": "L1 Regularized Logistic Regression",
+      "n_samples": 150,
+      "n_pos": 56,
+      "n_neg": 94,
+      "prevalence_pct": 37.33,
+      "accuracy": 0.54,
+      "precision": 0.1579,
+      "recall": 0.0536,
+      "specificity": 0.8298,
+      "f1_score": 0.08,
+      "auroc": 0.4198,
+      "auprc": 0.3133,
+      "brier_score": 0.2677,
+      "log_loss": 0.7351,
+      "expected_calibration_error": 0.1503,
+      "ci_95_auroc": [
+        0.2865,
+        0.5886
+      ],
+      "ci_95_auprc": [
+        0.1729,
+        0.5043
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_30m",
+      "horizon_minutes": 30,
+      "model_id": "BASELINE_LOGISTIC_l2_balanced",
+      "model_name": "Class-Weighted Logistic Regression",
+      "n_samples": 150,
+      "n_pos": 56,
+      "n_neg": 94,
+      "prevalence_pct": 37.33,
+      "accuracy": 0.4667,
+      "precision": 0.3235,
+      "recall": 0.3929,
+      "specificity": 0.5106,
+      "f1_score": 0.3548,
+      "auroc": 0.4546,
+      "auprc": 0.3224,
+      "brier_score": 0.2853,
+      "log_loss": 0.7779,
+      "expected_calibration_error": 0.153,
+      "ci_95_auroc": [
+        0.3128,
+        0.6175
+      ],
+      "ci_95_auprc": [
+        0.1839,
+        0.5093
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_RULE_BASED_HYPERGLYCEMIA",
+      "model_name": "Rule-Based Hyperglycemia Classifier",
+      "n_samples": 150,
+      "n_pos": 62,
+      "n_neg": 88,
+      "prevalence_pct": 41.33,
+      "accuracy": 0.6067,
+      "precision": 0.5385,
+      "recall": 0.3387,
+      "specificity": 0.7955,
+      "f1_score": 0.4158,
+      "auroc": 0.5671,
+      "auprc": 0.5753,
+      "brier_score": 0.3377,
+      "log_loss": 1.0932,
+      "expected_calibration_error": 0.3173,
+      "ci_95_auroc": [
+        0.4446,
+        0.6898
+      ],
+      "ci_95_auprc": [
+        0.3225,
+        0.7717
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LOGISTIC_l2_unweighted",
+      "model_name": "Logistic Regression",
+      "n_samples": 150,
+      "n_pos": 62,
+      "n_neg": 88,
+      "prevalence_pct": 41.33,
+      "accuracy": 0.5,
+      "precision": 0.24,
+      "recall": 0.0968,
+      "specificity": 0.7841,
+      "f1_score": 0.1379,
+      "auroc": 0.4551,
+      "auprc": 0.361,
+      "brier_score": 0.2678,
+      "log_loss": 0.7319,
+      "expected_calibration_error": 0.129,
+      "ci_95_auroc": [
+        0.2857,
+        0.6557
+      ],
+      "ci_95_auprc": [
+        0.2038,
+        0.542
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LOGISTIC_l1_unweighted",
+      "model_name": "L1 Regularized Logistic Regression",
+      "n_samples": 150,
+      "n_pos": 62,
+      "n_neg": 88,
+      "prevalence_pct": 41.33,
+      "accuracy": 0.5,
+      "precision": 0.24,
+      "recall": 0.0968,
+      "specificity": 0.7841,
+      "f1_score": 0.1379,
+      "auroc": 0.408,
+      "auprc": 0.3494,
+      "brier_score": 0.2742,
+      "log_loss": 0.7465,
+      "expected_calibration_error": 0.1251,
+      "ci_95_auroc": [
+        0.2492,
+        0.5851
+      ],
+      "ci_95_auprc": [
+        0.2012,
+        0.5252
+      ]
+    },
+    {
+      "dataset": "shanghai_t2dm",
+      "track": "track_a",
+      "task_id": "TASK_A4",
+      "event_type": "hyperglycemia",
+      "target_variable": "hyper_l1_event_60m",
+      "horizon_minutes": 60,
+      "model_id": "BASELINE_LOGISTIC_l2_balanced",
+      "model_name": "Class-Weighted Logistic Regression",
+      "n_samples": 150,
+      "n_pos": 62,
+      "n_neg": 88,
+      "prevalence_pct": 41.33,
+      "accuracy": 0.4533,
+      "precision": 0.3837,
+      "recall": 0.5323,
+      "specificity": 0.3977,
+      "f1_score": 0.4459,
+      "auroc": 0.4573,
+      "auprc": 0.362,
+      "brier_score": 0.2811,
+      "log_loss": 0.7633,
+      "expected_calibration_error": 0.1479,
+      "ci_95_auroc": [
+        0.2821,
+        0.6571
+      ],
+      "ci_95_auprc": [
+        0.204,
+        0.558
+      ]
+    }
+  ],
+  "track_b_classification_results": [
+    {
+      "dataset": "uci_130",
+      "track": "track_b",
+      "task_id": "TASK_B3",
+      "model_variant": "ALL_FEATURES",
+      "event_type": "severe_glycemic_control",
+      "model_id": "BASELINE_RULE_BASED_SEVERE_GLYCEMIA",
+      "model_name": "Rule-Based Severe_glycemia Classifier",
+      "n_samples": 294,
+      "n_pos": 30,
+      "n_neg": 264,
+      "prevalence_pct": 10.2,
+      "accuracy": 0.898,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1_score": 0.0,
+      "auroc": 0.5,
+      "auprc": 0.551,
+      "brier_score": 0.0916,
+      "expected_calibration_error": 0.002
+    },
+    {
+      "dataset": "uci_130",
+      "track": "track_b",
+      "task_id": "TASK_B3",
+      "model_variant": "ALL_FEATURES",
+      "event_type": "severe_glycemic_control",
+      "model_id": "BASELINE_LOGISTIC_l2_unweighted",
+      "model_name": "Logistic Regression",
+      "n_samples": 294,
+      "n_pos": 30,
+      "n_neg": 264,
+      "prevalence_pct": 10.2,
+      "accuracy": 0.9014,
+      "precision": 0.5556,
+      "recall": 0.1667,
+      "specificity": 0.9848,
+      "f1_score": 0.2564,
+      "auroc": 0.7269,
+      "auprc": 0.2904,
+      "brier_score": 0.0882,
+      "expected_calibration_error": 0.0416
+    },
+    {
+      "dataset": "uci_130",
+      "track": "track_b",
+      "task_id": "TASK_B3",
+      "model_variant": "ALL_FEATURES",
+      "event_type": "severe_glycemic_control",
+      "model_id": "BASELINE_LOGISTIC_l1_unweighted",
+      "model_name": "L1 Regularized Logistic Regression",
+      "n_samples": 294,
+      "n_pos": 30,
+      "n_neg": 264,
+      "prevalence_pct": 10.2,
+      "accuracy": 0.9014,
+      "precision": 0.5714,
+      "recall": 0.1333,
+      "specificity": 0.9886,
+      "f1_score": 0.2162,
+      "auroc": 0.7388,
+      "auprc": 0.3111,
+      "brier_score": 0.0856,
+      "expected_calibration_error": 0.047
+    },
+    {
+      "dataset": "uci_130",
+      "track": "track_b",
+      "task_id": "TASK_B3",
+      "model_variant": "ALL_FEATURES",
+      "event_type": "severe_glycemic_control",
+      "model_id": "BASELINE_LOGISTIC_l2_balanced",
+      "model_name": "Class-Weighted Logistic Regression",
+      "n_samples": 294,
+      "n_pos": 30,
+      "n_neg": 264,
+      "prevalence_pct": 10.2,
+      "accuracy": 0.7075,
+      "precision": 0.1957,
+      "recall": 0.6,
+      "specificity": 0.7197,
+      "f1_score": 0.2951,
+      "auroc": 0.7245,
+      "auprc": 0.316,
+      "brier_score": 0.1851,
+      "expected_calibration_error": 0.265
+    },
+    {
+      "dataset": "uci_130",
+      "track": "track_b",
+      "task_id": "TASK_B4",
+      "model_variant": "MODEL_A_CLINICAL",
+      "event_type": "readmission_30d",
+      "model_id": "BASELINE_RULE_BASED_READMISSION",
+      "model_name": "Rule-Based Readmission Classifier",
+      "n_features": 62,
+      "n_samples": 289,
+      "n_pos": 21,
+      "n_neg": 268,
+      "prevalence_pct": 7.27,
+      "accuracy": 0.7924,
+      "precision": 0.1695,
+      "recall": 0.4762,
+      "specificity": 0.8172,
+      "f1_score": 0.25,
+      "auroc": 0.6467,
+      "auprc": 0.3419,
+      "brier_score": 0.1246,
+      "expected_calibration_error": 0.1498,
+      "ci_95_auroc": [
+        0.5307,
+        0.7534
+      ],
+      "ci_95_auprc": [
+        0.1851,
+        0.481
+      ]
+    },
+    {
+      "dataset": "uci_130",
+      "track": "track_b",
+      "task_id": "TASK_B4",
+      "model_variant": "MODEL_A_CLINICAL",
+      "event_type": "readmission_30d",
+      "model_id": "BASELINE_LOGISTIC_l2_unweighted",
+      "model_name": "Logistic Regression",
+      "n_features": 62,
+      "n_samples": 289,
+      "n_pos": 21,
+      "n_neg": 268,
+      "prevalence_pct": 7.27,
+      "accuracy": 0.9239,
+      "precision": 0.3333,
+      "recall": 0.0476,
+      "specificity": 0.9925,
+      "f1_score": 0.0833,
+      "auroc": 0.6615,
+      "auprc": 0.1665,
+      "brier_score": 0.0688,
+      "expected_calibration_error": 0.0405,
+      "ci_95_auroc": [
+        0.4986,
+        0.7935
+      ],
+      "ci_95_auprc": [
+        0.0792,
+        0.3157
+      ]
+    },
+    {
+      "dataset": "uci_130",
+      "track": "track_b",
+      "task_id": "TASK_B4",
+      "model_variant": "MODEL_A_CLINICAL",
+      "event_type": "readmission_30d",
+      "model_id": "BASELINE_LOGISTIC_l1_unweighted",
+      "model_name": "L1 Regularized Logistic Regression",
+      "n_features": 62,
+      "n_samples": 289,
+      "n_pos": 21,
+      "n_neg": 268,
+      "prevalence_pct": 7.27,
+      "accuracy": 0.9239,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.9963,
+      "f1_score": 0.0,
+      "auroc": 0.6676,
+      "auprc": 0.1739,
+      "brier_score": 0.0675,
+      "expected_calibration_error": 0.0374,
+      "ci_95_auroc": [
+        0.5153,
+        0.803
+      ],
+      "ci_95_auprc": [
+        0.0851,
+        0.2922
+      ]
+    },
+    {
+      "dataset": "uci_130",
+      "track": "track_b",
+      "task_id": "TASK_B4",
+      "model_variant": "MODEL_A_CLINICAL",
+      "event_type": "readmission_30d",
+      "model_id": "BASELINE_LOGISTIC_l2_balanced",
+      "model_name": "Class-Weighted Logistic Regression",
+      "n_features": 62,
+      "n_samples": 289,
+      "n_pos": 21,
+      "n_neg": 268,
+      "prevalence_pct": 7.27,
+      "accuracy": 0.6747,
+      "precision": 0.1237,
+      "recall": 0.5714,
+      "specificity": 0.6828,
+      "f1_score": 0.2034,
+      "auroc": 0.6692,
+      "auprc": 0.1627,
+      "brier_score": 0.2269,
+      "expected_calibration_error": 0.3805,
+      "ci_95_auroc": [
+        0.5163,
+        0.7876
+      ],
+      "ci_95_auprc": [
+        0.0741,
+        0.2616
+      ]
+    },
+    {
+      "dataset": "uci_130",
+      "track": "track_b",
+      "task_id": "TASK_B4",
+      "model_variant": "MODEL_B_MED_ENRICHED",
+      "event_type": "readmission_30d",
+      "model_id": "BASELINE_RULE_BASED_READMISSION",
+      "model_name": "Rule-Based Readmission Classifier",
+      "n_features": 70,
+      "n_samples": 289,
+      "n_pos": 21,
+      "n_neg": 268,
+      "prevalence_pct": 7.27,
+      "accuracy": 0.7924,
+      "precision": 0.1695,
+      "recall": 0.4762,
+      "specificity": 0.8172,
+      "f1_score": 0.25,
+      "auroc": 0.6467,
+      "auprc": 0.3419,
+      "brier_score": 0.1246,
+      "expected_calibration_error": 0.1498,
+      "ci_95_auroc": [
+        0.5307,
+        0.7534
+      ],
+      "ci_95_auprc": [
+        0.1851,
+        0.481
+      ]
+    },
+    {
+      "dataset": "uci_130",
+      "track": "track_b",
+      "task_id": "TASK_B4",
+      "model_variant": "MODEL_B_MED_ENRICHED",
+      "event_type": "readmission_30d",
+      "model_id": "BASELINE_LOGISTIC_l2_unweighted",
+      "model_name": "Logistic Regression",
+      "n_features": 70,
+      "n_samples": 289,
+      "n_pos": 21,
+      "n_neg": 268,
+      "prevalence_pct": 7.27,
+      "accuracy": 0.917,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.9888,
+      "f1_score": 0.0,
+      "auroc": 0.6587,
+      "auprc": 0.1396,
+      "brier_score": 0.0713,
+      "expected_calibration_error": 0.0409,
+      "ci_95_auroc": [
+        0.4902,
+        0.7844
+      ],
+      "ci_95_auprc": [
+        0.0686,
+        0.2389
+      ]
+    },
+    {
+      "dataset": "uci_130",
+      "track": "track_b",
+      "task_id": "TASK_B4",
+      "model_variant": "MODEL_B_MED_ENRICHED",
+      "event_type": "readmission_30d",
+      "model_id": "BASELINE_LOGISTIC_l1_unweighted",
+      "model_name": "L1 Regularized Logistic Regression",
+      "n_features": 70,
+      "n_samples": 289,
+      "n_pos": 21,
+      "n_neg": 268,
+      "prevalence_pct": 7.27,
+      "accuracy": 0.9204,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.9925,
+      "f1_score": 0.0,
+      "auroc": 0.6679,
+      "auprc": 0.1649,
+      "brier_score": 0.069,
+      "expected_calibration_error": 0.0411,
+      "ci_95_auroc": [
+        0.5042,
+        0.7985
+      ],
+      "ci_95_auprc": [
+        0.0767,
+        0.2833
+      ]
+    },
+    {
+      "dataset": "uci_130",
+      "track": "track_b",
+      "task_id": "TASK_B4",
+      "model_variant": "MODEL_B_MED_ENRICHED",
+      "event_type": "readmission_30d",
+      "model_id": "BASELINE_LOGISTIC_l2_balanced",
+      "model_name": "Class-Weighted Logistic Regression",
+      "n_features": 70,
+      "n_samples": 289,
+      "n_pos": 21,
+      "n_neg": 268,
+      "prevalence_pct": 7.27,
+      "accuracy": 0.6505,
+      "precision": 0.1078,
+      "recall": 0.5238,
+      "specificity": 0.6604,
+      "f1_score": 0.1789,
+      "auroc": 0.6748,
+      "auprc": 0.1525,
+      "brier_score": 0.2304,
+      "expected_calibration_error": 0.3816,
+      "ci_95_auroc": [
+        0.5112,
+        0.7924
+      ],
+      "ci_95_auprc": [
+        0.0712,
+        0.2496
+      ]
+    }
+  ],
+  "summary": {
+    "total_track_a_regression_runs": 54,
+    "total_track_a_classification_runs": 32,
+    "total_track_b_runs": 12,
+    "best_track_a_regression_model_30m": "Persistence / Ridge",
+    "best_track_b_readmission_model": "Regularized Logistic (Model B)"
+  }
+}

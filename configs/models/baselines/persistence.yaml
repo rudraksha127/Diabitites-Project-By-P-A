@@ -1,0 +1,8 @@
+persistence:
+  model_id: "BASELINE_PERSISTENCE"
+  model_name: "Last-Value Persistence"
+  description: "Predicts future glucose as the most recent valid observation at index timestamp t0"
+  lookback_required_points: 1
+  parameters:
+    use_last_valid: true
+  applicable_tracks: ["track_a"]
