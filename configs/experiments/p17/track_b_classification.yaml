@@ -1,0 +1,19 @@
+experiment:
+  track: "track_b"
+  name: "Inpatient Glycemia & Readmission Risk via Gradient Boosting"
+  dataset: "uci_130"
+  tasks:
+    - task_id: "TASK_B3"
+      name: "Inpatient Severe Glycemic Control"
+      target: "severe_glycemic_control_event"
+      variants: ["ALL_FEATURES"]
+    - task_id: "TASK_B4"
+      name: "Medication-Aware 30-Day Readmission Risk"
+      target: "readmission_30d_target"
+      variants:
+        model_a: "Clinical Baseline Covariates Only (d=62)"
+        model_b: "Medication-Enriched Covariates (d=70)"
+  models:
+    - "xgboost"
+    - "catboost"
+    - "lightgbm"

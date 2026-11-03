@@ -1,0 +1,27 @@
+experiment_suite:
+  prompt_stage: "P17_ADVANCED_GRADIENT_BOOSTING"
+  version: "1.0.0"
+  random_seed: 42
+  model_families:
+    - "xgboost"
+    - "catboost"
+    - "lightgbm"
+  track_a:
+    datasets: ["shanghai_t1dm", "shanghai_t2dm"]
+    horizons_minutes: [15, 30, 60]
+    tasks: ["TASK_A1", "TASK_A3", "TASK_A4"]
+  track_b:
+    datasets: ["uci_130"]
+    tasks:
+      - task_id: "TASK_B1"
+        status: "BLOCKED"
+        reason: "Acute inpatient dataset lacking longitudinal outpatient panels"
+      - task_id: "TASK_B3"
+        status: "ACTIVE"
+      - task_id: "TASK_B4"
+        status: "ACTIVE"
+        comparison: "MODEL_A_CLINICAL vs MODEL_B_MED_ENRICHED"
+  complications:
+    tasks: ["TASK_B5", "TASK_B6", "TASK_B7"]
+    status: "BLOCKED"
+    reason: "Lack of longitudinal linkage and 12-month pre-index washout windows"

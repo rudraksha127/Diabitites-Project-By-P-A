@@ -1,0 +1,27 @@
+catboost_regressor:
+  model_id: "BOOSTING_CATBOOST_REGRESSOR"
+  model_name: "CatBoost Regressor"
+  loss_function: "RMSE"
+  eval_metric: "RMSE"
+  parameters:
+    iterations: 150
+    learning_rate: 0.05
+    depth: 5
+    l2_leaf_reg: 3.0
+    random_seed: 42
+    verbose: false
+    thread_count: 4
+
+catboost_classifier:
+  model_id: "BOOSTING_CATBOOST_CLASSIFIER"
+  model_name: "CatBoost Classifier"
+  loss_function: "Logloss"
+  eval_metric: "Logloss"
+  parameters:
+    iterations: 150
+    learning_rate: 0.05
+    depth: 5
+    l2_leaf_reg: 3.0
+    random_seed: 42
+    verbose: false
+    thread_count: 4

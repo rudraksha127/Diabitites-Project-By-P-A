@@ -1,0 +1,12 @@
+experiment:
+  track: "track_b"
+  task_id: "TASK_B1"
+  name: "Longitudinal Outpatient Continuous HbA1c Regression"
+  dataset: "uci_130"
+  status: "BLOCKED"
+  reason: "UCI 130 is an acute episodic inpatient dataset lacking serial longitudinal outpatient panels."
+  verification_mode: "synthetic_clinical_benchmark"
+  models:
+    - "xgboost"
+    - "catboost"
+    - "lightgbm"

@@ -1,0 +1,26 @@
+experiment:
+  track: "track_a"
+  task_ids: ["TASK_A3", "TASK_A4"]
+  name: "CGM Acute Glycemic Event Classification via Gradient Boosting"
+  datasets: ["shanghai_t1dm", "shanghai_t2dm"]
+  horizons_minutes: [30, 60]
+  targets:
+    hypoglycemia: ["hypo_any_event_30m", "hypo_any_event_60m"]
+    hyperglycemia: ["hyper_l1_event_30m", "hyper_l1_event_60m"]
+  models:
+    - "xgboost"
+    - "catboost"
+    - "lightgbm"
+  imbalance_handling:
+    use_scale_pos_weight: true
+    use_class_weights: true
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "specificity"
+    - "f1_score"
+    - "auroc"
+    - "auprc"
+    - "brier_score"
+    - "expected_calibration_error"

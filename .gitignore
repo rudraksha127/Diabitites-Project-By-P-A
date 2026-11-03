@@ -45,6 +45,7 @@ venv.bak/
 
 # Testing & Quality Tooling
 .pytest_cache/
+catboost_info/
 .coverage
 .coverage.*
 htmlcov/

@@ -1,0 +1,21 @@
+experiment:
+  track: "track_a"
+  task_id: "TASK_A1"
+  name: "CGM Continuous Glucose Forecasting via Gradient Boosting"
+  datasets: ["shanghai_t1dm", "shanghai_t2dm"]
+  horizons_minutes: [15, 30, 60]
+  models:
+    - "xgboost"
+    - "catboost"
+    - "lightgbm"
+  metrics:
+    - "mae"
+    - "rmse"
+    - "mse"
+    - "r2"
+    - "median_ae"
+    - "clarke_zone_a_pct"
+    - "clarke_zone_b_pct"
+  clamping:
+    min_mgdl: 20.0
+    max_mgdl: 600.0

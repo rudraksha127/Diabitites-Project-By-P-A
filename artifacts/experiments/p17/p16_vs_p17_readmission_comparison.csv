@@ -1,0 +1,7 @@
+model_variant,boosting_model,p17_auroc,p17_auprc,p17_brier,best_p16_model,best_p16_auroc,best_p16_auprc,delta_auroc,delta_auprc
+MODEL_A_CLINICAL,XGBoost Classifier,0.6242,0.1326,0.1701,Class-Weighted Logistic Regression,0.6692,0.1627,-0.045,-0.0301
+MODEL_A_CLINICAL,CatBoost Classifier,0.6357,0.1372,0.2374,Class-Weighted Logistic Regression,0.6692,0.1627,-0.0335,-0.0255
+MODEL_A_CLINICAL,LightGBM Classifier,0.5949,0.1307,0.2067,Class-Weighted Logistic Regression,0.6692,0.1627,-0.0743,-0.032
+MODEL_B_MED_ENRICHED,XGBoost Classifier,0.6404,0.1203,0.1612,Class-Weighted Logistic Regression,0.6748,0.1525,-0.0344,-0.0322
+MODEL_B_MED_ENRICHED,CatBoost Classifier,0.6698,0.1419,0.2314,Class-Weighted Logistic Regression,0.6748,0.1525,-0.005,-0.0106
+MODEL_B_MED_ENRICHED,LightGBM Classifier,0.5942,0.1008,0.1943,Class-Weighted Logistic Regression,0.6748,0.1525,-0.0806,-0.0517

@@ -1,0 +1,91 @@
+{
+  "horizon_decay_analysis": {
+    "xgboost": {
+      "horizons": [
+        15,
+        30,
+        60
+      ],
+      "mae_by_horizon": [
+        54.9737,
+        54.384,
+        52.2172
+      ],
+      "rmse_by_horizon": [
+        63.9672,
+        62.8728,
+        61.8081
+      ],
+      "mae_decay_pct": [
+        0.0,
+        -1.0726947418002666,
+        -5.01421579747742
+      ]
+    },
+    "catboost": {
+      "horizons": [
+        15,
+        30,
+        60
+      ],
+      "mae_by_horizon": [
+        50.4944,
+        54.9661,
+        53.6899
+      ],
+      "rmse_by_horizon": [
+        59.158,
+        63.6897,
+        63.4463
+      ],
+      "mae_decay_pct": [
+        0.0,
+        8.855833342789825,
+        6.328424412837381
+      ]
+    },
+    "lightgbm": {
+      "horizons": [
+        15,
+        30,
+        60
+      ],
+      "mae_by_horizon": [
+        54.1545,
+        54.9537,
+        53.3456
+      ],
+      "rmse_by_horizon": [
+        62.5975,
+        63.3633,
+        63.9336
+      ],
+      "mae_decay_pct": [
+        0.0,
+        1.4757776089562695,
+        -1.4936893241800924
+      ]
+    }
+  },
+  "glycemic_variability_threshold": 36.0,
+  "complication_feasibility_audits": [
+    {
+      "task_id": "TASK_B5",
+      "name": "Incident Major Adverse Cardiovascular Events (MACE)",
+      "status": "BLOCKED",
+      "reason": "UCI 130 lacks longitudinal post-discharge ambulatory linkage, verified 12-month pre-index disease-free washout, and prospective serial ECG/troponin monitoring. Training gradient boosting on unlinked inpatient records violates clinical validity."
+    },
+    {
+      "task_id": "TASK_B6",
+      "name": "Incident Diabetic Kidney Disease (DKD)",
+      "status": "BLOCKED",
+      "reason": "Requires serial longitudinal eGFR and uACR surveillance across outpatient encounters. Inpatient snapshot records cannot distinguish pre-existing nephropathy from incident disease."
+    },
+    {
+      "task_id": "TASK_B7",
+      "name": "Incident Diabetic Retinopathy Progression",
+      "status": "BLOCKED",
+      "reason": "Zero serial fundus photography or outpatient ophthalmologic staging available in UCI 130."
+    }
+  ]
+}
