@@ -1,0 +1,1088 @@
+dictionary_version: 1.0.0
+generated_by: scripts.datasets.build_data_dictionary
+datasets:
+  SHANGHAI_CGM_TRAJECTORIES:
+    dataset_name: Shanghai T1D and T2D CGM Time-Series
+    track: TRACK_A_CGM
+    acquisition_status: ACQUIRED_AND_VERIFIED
+    total_fields: 11
+    fields:
+    - field_name: Date
+      table: patient_cgm_timeseries
+      dataset_id: SHANGHAI_CGM_TRAJECTORIES
+      data_type: datetime
+      semantic_domain: TIMESTAMP_DATE
+      unit: ISO 8601 (YYYY-MM-DD hh:mm)
+      temporal_granularity: 15_MINUTE_DISCRETE_EPOCH
+      is_mandatory: true
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Timestamp of continuous glucose sensor reading (Abbott FreeStyle
+        Libre).
+    - field_name: CGM (mg / dl)
+      table: patient_cgm_timeseries
+      dataset_id: SHANGHAI_CGM_TRAJECTORIES
+      data_type: float
+      semantic_domain: GLUCOSE_MEASUREMENT
+      unit: mg/dL
+      temporal_granularity: 15_MINUTE_CONTINUOUS
+      is_mandatory: true
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Subcutaneous interstitial glucose concentration measured by FreeStyle
+        Libre flash sensor.
+    - field_name: CBG (mg / dl)
+      table: patient_cgm_timeseries
+      dataset_id: SHANGHAI_CGM_TRAJECTORIES
+      data_type: float
+      semantic_domain: GLUCOSE_MEASUREMENT
+      unit: mg/dL
+      temporal_granularity: INTERMITTENT_EVENT_DRIVEN
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Capillary blood glucose measurement from reference fingerstick
+        test.
+    - field_name: Blood Ketone (mmol / L)
+      table: patient_cgm_timeseries
+      dataset_id: SHANGHAI_CGM_TRAJECTORIES
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: mmol/L
+      temporal_granularity: INTERMITTENT_EVENT_DRIVEN
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Blood ketone concentration monitored for diabetic ketoacidosis
+        risk.
+    - field_name: Dietary intake
+      table: patient_cgm_timeseries
+      dataset_id: SHANGHAI_CGM_TRAJECTORIES
+      data_type: string
+      semantic_domain: ACTIVITY_MEAL_INFO
+      unit: text (food description / meal timing)
+      temporal_granularity: MEAL_EVENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Meal composition and food intake description logged in English.
+    - field_name: "\u996E\u98DF"
+      table: patient_cgm_timeseries
+      dataset_id: SHANGHAI_CGM_TRAJECTORIES
+      data_type: string
+      semantic_domain: ACTIVITY_MEAL_INFO
+      unit: text (Chinese language food log)
+      temporal_granularity: MEAL_EVENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Primary clinical food log recorded in Simplified Chinese.
+    - field_name: Insulin dose - s.c.
+      table: patient_cgm_timeseries
+      dataset_id: SHANGHAI_CGM_TRAJECTORIES
+      data_type: float
+      semantic_domain: MEDICATION_DOSAGE
+      unit: IU (International Units)
+      temporal_granularity: INJECTION_EVENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Subcutaneous injection insulin dosage.
+    - field_name: Non-insulin hypoglycemic agents
+      table: patient_cgm_timeseries
+      dataset_id: SHANGHAI_CGM_TRAJECTORIES
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: text (drug name and dosage)
+      temporal_granularity: ADMINISTRATION_EVENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Oral hypoglycemic agents administered during monitoring (e.g. Metformin,
+        Acarbose).
+    - field_name: CSII - bolus insulin (Novolin R, IU)
+      table: patient_cgm_timeseries
+      dataset_id: SHANGHAI_CGM_TRAJECTORIES
+      data_type: float
+      semantic_domain: MEDICATION_DOSAGE
+      unit: IU
+      temporal_granularity: BOLUS_EVENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Continuous Subcutaneous Insulin Infusion (CSII pump) prandial bolus
+        dose.
+    - field_name: CSII - basal insulin (Novolin R, IU / H)
+      table: patient_cgm_timeseries
+      dataset_id: SHANGHAI_CGM_TRAJECTORIES
+      data_type: float
+      semantic_domain: MEDICATION_DOSAGE
+      unit: IU/hour
+      temporal_granularity: CONTINUOUS_HOURLY_RATE
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Continuous Subcutaneous Insulin Infusion (CSII pump) programmed
+        basal rate.
+    - field_name: Insulin dose - i.v.
+      table: patient_cgm_timeseries
+      dataset_id: SHANGHAI_CGM_TRAJECTORIES
+      data_type: float
+      semantic_domain: MEDICATION_DOSAGE
+      unit: IU
+      temporal_granularity: INFUSION_EVENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Intravenous insulin administered during acute inpatient glycemic
+        stabilization.
+  SHANGHAI_CLINICAL_SUMMARY:
+    dataset_name: Shanghai T1D and T2D Clinical Summary Tables
+    track: TRACK_A_CGM / TRACK_B_T2D
+    acquisition_status: ACQUIRED_AND_VERIFIED
+    total_fields: 33
+    fields:
+    - field_name: Patient Number
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: string
+      semantic_domain: PATIENT_IDENTIFIER
+      unit: categorical
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: true
+      is_sensitive: true
+      verification_status: VERIFIED
+      description: Unique participant cohort identifier.
+    - field_name: Gender (Female=1, Male=2)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: integer
+      semantic_domain: DEMOGRAPHIC_VARIABLE
+      unit: binary code (1=Female, 2=Male)
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: true
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Biological sex.
+    - field_name: Age (years)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: integer
+      semantic_domain: DEMOGRAPHIC_VARIABLE
+      unit: years
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: true
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Participant age at baseline.
+    - field_name: Height (m)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: DEMOGRAPHIC_VARIABLE
+      unit: meters
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: true
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Standing height.
+    - field_name: Weight (kg)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: DEMOGRAPHIC_VARIABLE
+      unit: kilograms
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: true
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Body weight.
+    - field_name: BMI (kg/m2)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: DEMOGRAPHIC_VARIABLE
+      unit: kg/m^2
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: true
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Body Mass Index.
+    - field_name: Smoking History (pack year)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: DEMOGRAPHIC_VARIABLE
+      unit: pack-years
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Lifetime cumulative tobacco exposure.
+    - field_name: Alcohol Drinking History (drinker/non-drinker)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: string
+      semantic_domain: DEMOGRAPHIC_VARIABLE
+      unit: categorical
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Alcohol intake status.
+    - field_name: Type of Diabetes
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: string
+      semantic_domain: CLINICAL_DIAGNOSIS
+      unit: categorical (T1DM / T2DM)
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: true
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Clinical diabetes classification.
+    - field_name: Duration of Diabetes  (years)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: CLINICAL_DIAGNOSIS
+      unit: years
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Years elapsed since formal diagnosis.
+    - field_name: Acute Diabetic Complications
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: string
+      semantic_domain: CLINICAL_DIAGNOSIS
+      unit: text / none
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Presence of DKA, HHS, or severe hypoglycemia.
+    - field_name: Diabetic Macrovascular  Complications
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: string
+      semantic_domain: CLINICAL_DIAGNOSIS
+      unit: text / none
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Coronary artery disease, stroke, or PAD.
+    - field_name: Diabetic Microvascular Complications
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: string
+      semantic_domain: CLINICAL_DIAGNOSIS
+      unit: text / none
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Diabetic kidney disease, neuropathy, retinopathy.
+    - field_name: Comorbidities
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: string
+      semantic_domain: CLINICAL_DIAGNOSIS
+      unit: text
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Hypertension, dyslipidemia, fatty liver, etc.
+    - field_name: Hypoglycemic Agents
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: text
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Baseline antidiabetic therapy regimen.
+    - field_name: Other Agents
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: text
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Antihypertensives, statins, antiplatelet therapy.
+    - field_name: Fasting Plasma Glucose (mg/dl)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: mg/dL
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: FPG measured after overnight fast.
+    - field_name: 2-hour Postprandial Plasma Glucose (mg/dl)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: mg/dL
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: 2h PG during standard meal tolerance.
+    - field_name: Fasting C-peptide (nmol/L)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: nmol/L
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Endogenous pancreatic beta-cell reserve biomarker.
+    - field_name: 2-hour Postprandial C-peptide (nmol/L)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: nmol/L
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Post-stimulation pancreatic C-peptide.
+    - field_name: Fasting Insulin (pmol/L)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: pmol/L
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Fasting serum insulin concentration.
+    - field_name: 2-hour Postprandial Insulin (pmol/L)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: pmol/L
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Post-challenge serum insulin concentration.
+    - field_name: HbA1c (mmol/mol)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: mmol/mol
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: true
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Glycated hemoglobin (IFCC standard).
+    - field_name: Glycated Albumin (%)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: percentage
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Intermediate-term (2-3 week) glycemic indicator.
+    - field_name: Total Cholesterol (mmol/L)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: mmol/L
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Serum total cholesterol.
+    - field_name: Triglyceride (mmol/L)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: mmol/L
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Serum triglycerides.
+    - field_name: High-Density Lipoprotein Cholesterol (mmol/L)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: mmol/L
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Serum HDL-C.
+    - field_name: Low-Density Lipoprotein Cholesterol (mmol/L)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: mmol/L
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Serum LDL-C.
+    - field_name: Creatinine (umol/L)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: umol/L
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Serum creatinine (renal biomarker).
+    - field_name: 'Estimated Glomerular Filtration Rate  (ml/min/1.73m2) '
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: ml/min/1.73m^2
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: eGFR calculated by CKD-EPI formula.
+    - field_name: Uric Acid (mmol/L)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: mmol/L
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: Serum uric acid.
+    - field_name: Blood Urea Nitrogen (mmol/L)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: float
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: mmol/L
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: BUN concentration.
+    - field_name: Hypoglycemia (yes/no)
+      table: patient_clinical_summary
+      dataset_id: SHANGHAI_CLINICAL_SUMMARY
+      data_type: string
+      semantic_domain: CLINICAL_OUTCOME
+      unit: categorical (yes/no)
+      temporal_granularity: BASELINE_ENROLLMENT
+      is_mandatory: false
+      is_sensitive: false
+      verification_status: VERIFIED
+      description: History of documented clinical hypoglycemia.
+  UCI_130_US_HOSPITALS:
+    dataset_name: UCI Diabetes 130-US Hospitals Inpatient Registry
+    track: SUPPLEMENTARY_CLINICAL / TRACK_B_BASELINE
+    acquisition_status: ACQUIRED_AND_VERIFIED
+    total_fields: 50
+    fields:
+    - field_name: encounter_id
+      data_type: integer
+      semantic_domain: ENCOUNTER_IDENTIFIER
+      unit: nominal ID
+      is_mandatory: true
+      is_sensitive: true
+      description: Unique identifier for hospital encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: patient_nbr
+      data_type: integer
+      semantic_domain: PATIENT_IDENTIFIER
+      unit: nominal ID
+      is_mandatory: true
+      is_sensitive: true
+      description: Unique identifier for individual patient across multiple readmissions.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: race
+      data_type: string
+      semantic_domain: DEMOGRAPHIC_VARIABLE
+      unit: categorical
+      is_mandatory: false
+      is_sensitive: false
+      description: Patient racial background (Caucasian, AfricanAmerican, Asian, Hispanic,
+        Other, ?).
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: gender
+      data_type: string
+      semantic_domain: DEMOGRAPHIC_VARIABLE
+      unit: categorical
+      is_mandatory: true
+      is_sensitive: false
+      description: Patient biological sex (Female, Male, Unknown/Invalid).
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: age
+      data_type: string
+      semantic_domain: DEMOGRAPHIC_VARIABLE
+      unit: 10-year age band
+      is_mandatory: true
+      is_sensitive: false
+      description: 10-year grouped age bin (e.g. [0-10), [10-20), ..., [90-100)).
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: weight
+      data_type: string
+      semantic_domain: DEMOGRAPHIC_VARIABLE
+      unit: 25-pound bin
+      is_mandatory: false
+      is_sensitive: false
+      description: Weight grouped into 25-pound bins; high missingness (97% '?').
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: admission_type_id
+      data_type: integer
+      semantic_domain: ENCOUNTER_IDENTIFIER
+      unit: categorical code
+      is_mandatory: true
+      is_sensitive: false
+      description: Type of admission (Emergency, Urgent, Elective, Newborn, Trauma).
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: discharge_disposition_id
+      data_type: integer
+      semantic_domain: ENCOUNTER_IDENTIFIER
+      unit: categorical code
+      is_mandatory: true
+      is_sensitive: false
+      description: Discharge destination disposition (Home, SNF, Hospice, Expired).
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: admission_source_id
+      data_type: integer
+      semantic_domain: ENCOUNTER_IDENTIFIER
+      unit: categorical code
+      is_mandatory: true
+      is_sensitive: false
+      description: Source of admission (Physician referral, Emergency Room, Transfer).
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: time_in_hospital
+      data_type: integer
+      semantic_domain: TIMESTAMP_DATE
+      unit: days
+      is_mandatory: true
+      is_sensitive: false
+      description: Length of hospital stay in days (integer 1-14).
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: payer_code
+      data_type: string
+      semantic_domain: ADMINISTRATIVE_VARIABLE
+      unit: categorical
+      is_mandatory: false
+      is_sensitive: false
+      description: Payer / insurer code (Blue Cross, Medicare, Medicaid, ?).
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: medical_specialty
+      data_type: string
+      semantic_domain: ADMINISTRATIVE_VARIABLE
+      unit: categorical
+      is_mandatory: false
+      is_sensitive: false
+      description: Admitting physician clinical medical specialty.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: num_lab_procedures
+      data_type: integer
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: count
+      is_mandatory: true
+      is_sensitive: false
+      description: Number of lab tests performed during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: num_procedures
+      data_type: integer
+      semantic_domain: ADMINISTRATIVE_VARIABLE
+      unit: count
+      is_mandatory: true
+      is_sensitive: false
+      description: Number of non-lab medical procedures performed.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: num_medications
+      data_type: integer
+      semantic_domain: MEDICATION_EVENT
+      unit: count
+      is_mandatory: true
+      is_sensitive: false
+      description: Total distinct medications administered during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: number_outpatient
+      data_type: integer
+      semantic_domain: ADMINISTRATIVE_VARIABLE
+      unit: count
+      is_mandatory: true
+      is_sensitive: false
+      description: Number of outpatient visits in the preceding 12 months.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: number_emergency
+      data_type: integer
+      semantic_domain: ADMINISTRATIVE_VARIABLE
+      unit: count
+      is_mandatory: true
+      is_sensitive: false
+      description: Number of emergency room visits in the preceding 12 months.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: number_inpatient
+      data_type: integer
+      semantic_domain: ADMINISTRATIVE_VARIABLE
+      unit: count
+      is_mandatory: true
+      is_sensitive: false
+      description: Number of inpatient hospital admissions in preceding 12 months.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: diag_1
+      data_type: string
+      semantic_domain: CLINICAL_DIAGNOSIS
+      unit: ICD-9 code
+      is_mandatory: false
+      is_sensitive: false
+      description: Primary admitting diagnosis in ICD-9 format.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: diag_2
+      data_type: string
+      semantic_domain: CLINICAL_DIAGNOSIS
+      unit: ICD-9 code
+      is_mandatory: false
+      is_sensitive: false
+      description: Secondary diagnosis in ICD-9 format.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: diag_3
+      data_type: string
+      semantic_domain: CLINICAL_DIAGNOSIS
+      unit: ICD-9 code
+      is_mandatory: false
+      is_sensitive: false
+      description: Additional secondary comorbidity in ICD-9 format.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: number_diagnoses
+      data_type: integer
+      semantic_domain: CLINICAL_DIAGNOSIS
+      unit: count
+      is_mandatory: true
+      is_sensitive: false
+      description: Total diagnoses entered into system for encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: max_glu_serum
+      data_type: string
+      semantic_domain: GLUCOSE_MEASUREMENT
+      unit: categorical (>300, >200, Norm, None)
+      is_mandatory: true
+      is_sensitive: false
+      description: Max blood glucose test result during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: A1Cresult
+      data_type: string
+      semantic_domain: LABORATORY_MEASUREMENT
+      unit: categorical (>8, >7, Norm, None)
+      is_mandatory: true
+      is_sensitive: false
+      description: HbA1c test result category during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: metformin
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for metformin during
+        encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: repaglinide
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for repaglinide
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: nateglinide
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for nateglinide
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: chlorpropamide
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for chlorpropamide
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: glimepiride
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for glimepiride
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: acetohexamide
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for acetohexamide
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: glipizide
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for glipizide during
+        encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: glyburide
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for glyburide during
+        encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: tolbutamide
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for tolbutamide
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: pioglitazone
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for pioglitazone
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: rosiglitazone
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for rosiglitazone
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: acarbose
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for acarbose during
+        encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: miglitol
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for miglitol during
+        encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: troglitazone
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for troglitazone
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: tolazamide
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for tolazamide during
+        encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: examide
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for examide during
+        encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: citoglipton
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for citoglipton
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: insulin
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for insulin during
+        encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: glyburide-metformin
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for glyburide-metformin
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: glipizide-metformin
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for glipizide-metformin
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: glimepiride-pioglitazone
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for glimepiride-pioglitazone
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: metformin-rosiglitazone
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for metformin-rosiglitazone
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: metformin-pioglitazone
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Up, Down, Steady, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Medication administration and change indicator for metformin-pioglitazone
+        during encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: change
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Ch, No)
+      is_mandatory: true
+      is_sensitive: false
+      description: Indicates if any diabetic medication dosage was adjusted during
+        encounter.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: diabetesMed
+      data_type: string
+      semantic_domain: MEDICATION_EVENT
+      unit: categorical (Y, N)
+      is_mandatory: true
+      is_sensitive: false
+      description: Indicates if any diabetic medication was prescribed/administered.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED
+    - field_name: readmitted
+      data_type: string
+      semantic_domain: CLINICAL_OUTCOME
+      unit: categorical (<30, >30, NO)
+      is_mandatory: true
+      is_sensitive: false
+      description: 30-day all-cause hospital readmission status.
+      table: diabetic_data
+      dataset_id: UCI_130_US_HOSPITALS
+      temporal_granularity: ENCOUNTER_CROSS_SECTIONAL
+      verification_status: VERIFIED

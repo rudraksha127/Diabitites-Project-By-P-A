@@ -196,7 +196,6 @@ if __name__ == "__main__":
     parser.add_argument("--target", type=str, required=True, help="Destination file path")
     parser.add_argument("--expected-hash", type=str, default=None, help="Expected hash")
     parser.add_argument("--algorithm", type=str, default="sha256", help="Hash algorithm (sha256/md5)")
-    parser.add_argument("--extract-to", type=str, default=None, help="Optional directory to extract archive")
     args = parser.parse_args()
 
     res = download_file(
@@ -205,13 +204,4 @@ if __name__ == "__main__":
         expected_hash=args.expected_hash,
         hash_algorithm=args.algorithm,
     )
-
-    if res.get("verified", False) and args.extract_to:
-        extract_dir = Path(args.extract_to)
-        logger.info(f"Extracting archive to {extract_dir}...")
-        extracted = safe_extract_zip(Path(args.target), extract_dir)
-        res["extracted_file_count"] = len(extracted)
-        res["extract_dir"] = str(extract_dir)
-
     print(json.dumps(res, indent=2))
-

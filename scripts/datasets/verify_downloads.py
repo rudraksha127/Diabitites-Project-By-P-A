@@ -158,3 +158,4 @@ if __name__ == "__main__":
     elif p.suffix.lower() in [".csv", ".tsv", ".txt"]:
         tab = inspect_tabular_file(p)
         print("Tabular Inspection:", json.dumps(tab, indent=2))
+

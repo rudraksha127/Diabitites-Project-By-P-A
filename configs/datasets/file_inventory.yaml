@@ -1,0 +1,146 @@
+# ==============================================================================
+# MIND-DM: Comprehensive Dataset File & Directory Inventory
+# Programme Stage: Prompt 06/54 — Schema Inspection & Canonical Variable Mapping
+# Audit Date: 2026-11-03
+# ==============================================================================
+
+inventory_version: "1.0.0"
+audit_date: "2026-11-03"
+audited_by: "mind_dm.data_engineering.inventory"
+
+summary:
+  total_physical_files_in_raw: 134
+  total_compressed_archives: 2
+  total_tabular_extracted_files: 132
+  format_distribution:
+    csv: 2
+    xlsx: 29
+    xls: 101
+    zip: 2
+  tracks:
+    track_a_cgm_files: 131
+    track_b_t2d_files: 3
+
+acquired_datasets:
+  # ----------------------------------------------------------------------------
+  # TRACK A: CGM TIME-SERIES INTELLIGENCE
+  # ----------------------------------------------------------------------------
+  shanghai_cgm_bundle:
+    dataset_ids:
+      - "SHANGHAI_T1DM"
+      - "SHANGHAI_T2DM"
+    category: "CATEGORY_A_PUBLIC"
+    base_directory: "data/raw/track_a/shanghai"
+    distribution_archive:
+      filename: "data.zip"
+      format: "zip"
+      size_bytes: 3418039
+      sha256: "5ea3d97d189edc38de69a73ab5a7b653085c5cda4691b2eabe2a474295e0d05e"
+    extracted_structure:
+      root_directory: "data/raw/track_a/shanghai/extracted"
+      total_files: 130
+      subdirectories:
+        - name: "Shanghai_T1DM"
+          description: "Type 1 Diabetes CGM patient trajectories"
+          file_count: 19
+          formats: ["xlsx", "xls"]
+          patient_count: 12
+          sampling_interval: "15_MINUTES"
+        - name: "Shanghai_T2DM"
+          description: "Type 2 Diabetes CGM trajectories with oral medication logs"
+          file_count: 109
+          formats: ["xlsx", "xls"]
+          patient_count: 105
+          sampling_interval: "15_MINUTES"
+      summary_tables:
+        - filename: "Shanghai_T1DM_Summary.xlsx"
+          format: "xlsx"
+          size_bytes: 16411
+          columns: 33
+          description: "Type 1 Diabetes demographic baselines, lab markers, and insulin therapy"
+        - filename: "Shanghai_T2DM_Summary.xlsx"
+          format: "xlsx"
+          size_bytes: 38688
+          columns: 33
+          description: "Type 2 Diabetes clinical baselines, oral medications, and glycemic panels"
+
+  # ----------------------------------------------------------------------------
+  # TRACK B: LONGITUDINAL T2D BASELINE
+  # ----------------------------------------------------------------------------
+  uci_diabetes_130_hospitals:
+    dataset_ids:
+      - "UCI_130_US_HOSPITALS"
+    category: "CATEGORY_A_PUBLIC"
+    base_directory: "data/raw/track_b/uci_diabetes_130"
+    distribution_archive:
+      filename: "dataset_diabetes.zip"
+      format: "zip"
+      size_bytes: 3170254
+      sha256: "f82ac129da2ddd2299391ff6fbae3a6a58b3edcf59ac9d7bd480c00fe453112a"
+    extracted_structure:
+      root_directory: "data/raw/track_b/uci_diabetes_130/extracted"
+      total_files: 2
+      files:
+        - filename: "diabetic_data.csv"
+          format: "csv"
+          size_bytes: 19159383
+          sha256: "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97"
+          delimiter: ","
+          columns: 50
+          rows: 101766
+          unique_patients: 71518
+          description: "10-year multicenter clinical inpatient records with 23 antidiabetic medications"
+        - filename: "IDS_mapping.csv"
+          format: "csv"
+          size_bytes: 2547
+          sha256: "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e"
+          delimiter: ","
+          columns: 2
+          sections: 3
+          description: "Clinical ID mapping dictionary for admission types, discharge dispositions, and admission sources"
+
+documented_non_acquired_catalogs:
+  hupa_ucm:
+    id: "HUPA_UCM"
+    category: "CATEGORY_A_PUBLIC_CATALOG_VERIFIED"
+    status: "READY_FOR_SELECTIVE_ACQUISITION"
+    catalog_api: "https://data.mendeley.com/public-api/datasets/3hbcscwz44"
+    total_files_cataloged: 5697
+    total_size_mb: 391.95
+    primary_formats: ["csv"]
+    description: "Multimodal FreeStyle Libre 2 CGM + Fitbit Ionic actigraphy telemetry (steps, calories, sleep, heart rate)"
+
+  diatrend:
+    id: "DIATREND"
+    category: "CATEGORY_B_CREDENTIALED"
+    status: "ACCESS_BLOCKED_CREDENTIAL_REQUIRED"
+    repository: "PhysioNet (v1.0.0)"
+    participants: 54
+    documented_formats: ["csv", "json"]
+    description: "Dexcom G6 5-minute CGM paired with Empatica E4 physiological telemetry"
+
+  mimic_iv:
+    id: "MIMIC_IV"
+    category: "CATEGORY_B_CREDENTIALED"
+    status: "ACCESS_BLOCKED_CREDENTIAL_REQUIRED"
+    repository: "PhysioNet (v2.2 / v3.0)"
+    documented_formats: ["csv.gz", "parquet"]
+    description: "ICU bedside telemetry, eMAR IV insulin infusions, and laboratory tests"
+
+  sidiap:
+    id: "SIDIAP"
+    category: "CATEGORY_C_INSTITUTIONAL"
+    status: "ACCESS_BLOCKED_INSTITUTIONAL_APPROVAL_REQUIRED"
+    repository: "SIDIAP Primary Care Clinical Information System (Catalonia)"
+    participants: 400000
+    documented_formats: ["omop_cdm_relational_tables"]
+    description: "Longitudinal primary care EHR with 15-year serial HbA1c, retail pharmacy ATC dispensations, and complication diagnoses"
+
+  diamond_trial:
+    id: "DIAMOND"
+    category: "CATEGORY_C_INSTITUTIONAL"
+    status: "ACCESS_BLOCKED_INSTITUTIONAL_APPROVAL_REQUIRED"
+    repository: "Vivli / dbGaP"
+    participants: 158
+    documented_formats: ["sas7bdat", "csv"]
+    description: "Randomized clinical trial with serial quarterly HbA1c and 5-minute CGM epochs"
