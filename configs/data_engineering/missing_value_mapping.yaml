@@ -1,0 +1,36 @@
+# ==============================================================================
+# MIND-DM: Missing-Value Mapping Registry
+# Stage: Prompt 10/54 — Canonical Data Transformation
+# ==============================================================================
+
+version: "1.0.0"
+pipeline_stage: "MISSINGNESS_NORMALIZATION"
+
+source_missing_encodings:
+  uci_130_us_hospitals:
+    race:
+      "?": "UNKNOWN"
+    payer_code:
+      "?": "UNKNOWN"
+    medical_specialty:
+      "?": "UNKNOWN"
+    weight:
+      "?": "NOT_RECORDED"
+    max_glu_serum:
+      "None": "NOT_MEASURED"
+    A1Cresult:
+      "None": "NOT_MEASURED"
+
+  shanghai_cgm:
+    empty_cell:
+      cbg: "NOT_APPLICABLE" # Fingerstick optional
+      ketone: "NOT_APPLICABLE"
+      meal: "NOT_APPLICABLE"
+      insulin_sc: "NOT_APPLICABLE"
+      csii_bolus: "NOT_APPLICABLE"
+    telemetry_dropout:
+      glucose: "SENSOR_GAP"
+
+global_principles:
+  zero_imputation_mandate: "NO_FORWARD_FILL_NO_BACKWARD_FILL_NO_INTERPOLATION_IN_P10"
+  explicit_absence_preservation: "RETAIN_MISSINGNESS_TYPOLOGY_STATUS"

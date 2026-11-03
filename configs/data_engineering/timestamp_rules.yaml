@@ -1,0 +1,70 @@
+# ==============================================================================
+# MIND-DM: Timestamp Normalization Rules
+# Stage: Prompt 10/54 — Canonical Data Transformation
+# ==============================================================================
+
+version: "1.0.0"
+pipeline_stage: "TIMESTAMP_NORMALIZATION"
+
+temporal_fields_classification:
+  event_time:
+    definition: "Physical or biological moment the measurement/event occurred"
+    precedence: "PRIMARY_TIME_AXIS"
+    required: true
+  recorded_time:
+    definition: "Administrative moment the record was logged/committed in EHR"
+    precedence: "SECONDARY_AUDIT_AXIS"
+    required: false
+  effective_start_time:
+    definition: "Clinical start of treatment window or hospital stay"
+    precedence: "EPISODIC_BOUND"
+    required: false
+  effective_end_time:
+    definition: "Clinical end of treatment window or hospital stay"
+    precedence: "EPISODIC_BOUND"
+    required: false
+
+supported_precisions:
+  EXACT_TIMESTAMP:
+    description: "Sub-second or second precision with documented clock time"
+    example: "2021-05-04T08:15:00+08:00"
+  MINUTE_ONLY:
+    description: "Exact minute precision (e.g. CGM 15-minute telemetry grid)"
+    example: "2021-05-04 08:15"
+  HOUR_ONLY:
+    description: "Hour-level clinical scheduling timestamp"
+    example: "2021-05-04 08:00"
+  DATE_ONLY:
+    description: "Calendar date without clock time (e.g. inpatient stay days)"
+    example: "2004-03-12"
+    prohibition: "DO NOT INVENT 00:00:00 OR 12:00:00"
+  UNKNOWN:
+    description: "Timestamp missing or completely unresolvable"
+    action: "ROUTE_TO_QUARANTINE"
+
+dataset_timezone_mappings:
+  SHANGHAI_T1DM:
+    timezone_documented: "Asia/Shanghai"
+    utc_offset: "+08:00"
+    source_format: "EXCEL_DATETIME_OR_ISO"
+    nominal_step_minutes: 15
+  SHANGHAI_T2DM:
+    timezone_documented: "Asia/Shanghai"
+    utc_offset: "+08:00"
+    source_format: "EXCEL_DATETIME_OR_ISO"
+    nominal_step_minutes: 15
+  UCI_130_US_HOSPITALS:
+    timezone_documented: "America/New_York" # Primary reporting network
+    utc_offset: "VARIABLE_US"
+    source_format: "INTEGER_DAYS_EPISODIC"
+    timestamp_precision: "DATE_ONLY"
+  HUPA_UCM:
+    timezone_documented: "Europe/Madrid"
+    utc_offset: "+01:00"
+    source_format: "ISO_8601"
+    nominal_step_minutes: 5
+
+ambiguity_handling:
+  daylight_saving_ambiguity: "PRESERVE_LOCAL_AND_FLAG_AMBIGUOUS"
+  unknown_timezone: "PRESERVE_LOCAL_AS_UNVERIFIED_DO_NOT_DEFAULT_UTC"
+  invalid_date_encoding: "ROUTE_TO_QUARANTINE_REASON_INVALID_TIMESTAMP"

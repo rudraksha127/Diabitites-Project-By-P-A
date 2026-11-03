@@ -1,0 +1,105 @@
+# ==============================================================================
+# MIND-DM: Versioned Clinical Unit Conversion Registry
+# Stage: Prompt 10/54 — Canonical Data Transformation
+# ==============================================================================
+
+registry_version: "1.0.0"
+pipeline_stage: "UNIT_HARMONIZATION"
+
+conversions:
+  glucose:
+    canonical_unit: "mg/dL"
+    valid_range: [20.0, 600.0]
+    rules:
+      mmol_l_to_mg_dl:
+        source_unit: "mmol/L"
+        target_unit: "mg/dL"
+        formula: "value * 18.0182"
+        inverse_formula: "value / 18.0182"
+        conversion_factor: 18.0182
+        rounding_decimals: 2
+        reference: "Clinical Chemistry Standard Molar Mass for D-Glucose (C6H12O6 = 180.156 g/mol)"
+      mg_dl_identity:
+        source_unit: "mg/dL"
+        target_unit: "mg/dL"
+        formula: "value * 1.0"
+        conversion_factor: 1.0
+        rounding_decimals: 2
+
+  hba1c:
+    canonical_unit: "%"
+    valid_range: [3.0, 20.0]
+    rules:
+      ifcc_to_ngsp:
+        source_unit: "mmol/mol"
+        target_unit: "%"
+        formula: "0.09148 * value + 2.152"
+        inverse_formula: "(value - 2.152) / 0.09148"
+        rounding_decimals: 2
+        reference: "IFCC-NGSP Master Equation (Hoelzel et al., Clin Chem 2004)"
+      ngsp_identity:
+        source_unit: "%"
+        target_unit: "%"
+        formula: "value * 1.0"
+        rounding_decimals: 2
+
+  creatinine:
+    canonical_unit: "μmol/L"
+    valid_range: [10.0, 1500.0]
+    rules:
+      mg_dl_to_umol_l:
+        source_unit: "mg/dL"
+        target_unit: "μmol/L"
+        formula: "value * 88.4"
+        inverse_formula: "value / 88.4"
+        conversion_factor: 88.4
+        rounding_decimals: 1
+        reference: "Standard SI Biochemical Conversion for Creatinine (MW = 113.12 g/mol)"
+      umol_l_identity:
+        source_unit: "μmol/L"
+        target_unit: "μmol/L"
+        formula: "value * 1.0"
+        rounding_decimals: 1
+
+  weight:
+    canonical_unit: "kg"
+    valid_range: [1.0, 450.0]
+    rules:
+      g_to_kg:
+        source_unit: "g"
+        target_unit: "kg"
+        formula: "value / 1000.0"
+        inverse_formula: "value * 1000.0"
+        conversion_factor: 0.001
+        rounding_decimals: 2
+      lbs_to_kg:
+        source_unit: "lbs"
+        target_unit: "kg"
+        formula: "value * 0.45359237"
+        rounding_decimals: 2
+      kg_identity:
+        source_unit: "kg"
+        target_unit: "kg"
+        formula: "value * 1.0"
+        rounding_decimals: 2
+
+  height:
+    canonical_unit: "cm"
+    valid_range: [30.0, 250.0]
+    rules:
+      m_to_cm:
+        source_unit: "m"
+        target_unit: "cm"
+        formula: "value * 100.0"
+        rounding_decimals: 1
+      cm_identity:
+        source_unit: "cm"
+        target_unit: "cm"
+        formula: "value * 1.0"
+        rounding_decimals: 1
+
+unsupported_or_ambiguous_policy:
+  unknown_source_unit:
+    status: "UNIT_NOT_VERIFIED"
+    action: "DO_NOT_CONVERT_PRESERVE_RAW_VALUE"
+  gmi_vs_hba1c_rule: "DO_NOT_EQUATE_GMI_TO_LAB_HBA1C"

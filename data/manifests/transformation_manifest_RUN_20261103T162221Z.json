@@ -1,0 +1,32 @@
+{
+  "run_id": "RUN_20261103T162221Z",
+  "track": "track_a",
+  "started_at": "2026-11-03T16:22:21.881392+00:00",
+  "track_a": {
+    "datasets": {
+      "SHANGHAI_T1DM": {
+        "files_processed": 16,
+        "raw_observations": 15695,
+        "canonical_observations": 15695,
+        "quarantined_observations": 0,
+        "clinical_extremes_preserved": 2559,
+        "duplicate_records_filtered": 0,
+        "output_parquet": "data\\canonical\\track_a\\shanghai_t1dm\\telemetry.parquet"
+      },
+      "SHANGHAI_T2DM": {
+        "files_processed": 109,
+        "raw_observations": 112379,
+        "canonical_observations": 112287,
+        "quarantined_observations": 0,
+        "clinical_extremes_preserved": 5185,
+        "duplicate_records_filtered": 0,
+        "output_parquet": "data\\canonical\\track_a\\shanghai_t2dm\\telemetry.parquet"
+      }
+    }
+  },
+  "track_b": {},
+  "quarantine_count": 3,
+  "status": "SUCCESS",
+  "completed_at": "2026-11-03T16:22:27.673690+00:00",
+  "quarantine_manifest": "data\\quarantine\\quarantine_manifest_RUN_20261103T162221Z.json"
+}

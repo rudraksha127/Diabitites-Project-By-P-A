@@ -1,0 +1,21 @@
+{
+  "run_id": "RUN_20261103T162132Z",
+  "track": "track_b",
+  "started_at": "2026-11-03T16:21:32.268989+00:00",
+  "track_a": {},
+  "track_b": {
+    "dataset_id": "UCI_130_US_HOSPITALS",
+    "total_raw_encounters": 101766,
+    "canonical_encounters": 101766,
+    "canonical_medication_events": 120054,
+    "mortality_hospice_quarantined": 2423,
+    "los_out_of_bounds": 0,
+    "duplicate_encounters_filtered": 0,
+    "encounters_parquet": "data\\canonical\\track_b\\uci_130\\encounters.parquet",
+    "medications_parquet": "data\\canonical\\track_b\\uci_130\\medications.parquet"
+  },
+  "quarantine_count": 2423,
+  "status": "SUCCESS",
+  "completed_at": "2026-11-03T16:21:59.871869+00:00",
+  "quarantine_manifest": "data\\quarantine\\quarantine_manifest_RUN_20261103T162132Z.json"
+}

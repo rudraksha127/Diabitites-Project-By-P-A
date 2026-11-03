@@ -1,0 +1,37 @@
+# ==============================================================================
+# MIND-DM: Canonical Transformation Pipeline Configuration
+# Stage: Prompt 10/54 — Canonical Data Transformation
+# ==============================================================================
+
+version: "1.0.0"
+pipeline_name: "mind_dm_canonical_transformation_pipeline"
+
+paths:
+  raw_base: "data/raw"
+  staging_base: "data/staging"
+  canonical_base: "data/canonical"
+  quarantine_base: "data/quarantine"
+  manifests_base: "data/manifests"
+
+execution_parameters:
+  chunk_size: 10000
+  compression_codec: "snappy"
+  output_format: "parquet"
+  enforce_read_only_raw: true
+  enable_cryptographic_provenance: true
+
+tracks:
+  track_a:
+    datasets:
+      - id: "SHANGHAI_T1DM"
+        raw_path: "data/raw/track_a/shanghai/extracted/*/Shanghai_T1DM"
+        canonical_dest: "data/canonical/track_a/shanghai_t1dm"
+      - id: "SHANGHAI_T2DM"
+        raw_path: "data/raw/track_a/shanghai/extracted/*/Shanghai_T2DM"
+        canonical_dest: "data/canonical/track_a/shanghai_t2dm"
+
+  track_b:
+    datasets:
+      - id: "UCI_130_US_HOSPITALS"
+        raw_path: "data/raw/track_b/uci_diabetes_130/extracted/diabetic_data.csv"
+        canonical_dest: "data/canonical/track_b/uci_130"

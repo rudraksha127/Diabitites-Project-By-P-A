@@ -84,6 +84,12 @@ data/processed/*
 data/external/*
 !data/external/.gitkeep
 data/interim/
+data/staging/*
+!data/staging/.gitkeep
+data/canonical/*
+!data/canonical/.gitkeep
+data/quarantine/*
+!data/quarantine/.gitkeep
 *.csv
 *.parquet
 *.feather

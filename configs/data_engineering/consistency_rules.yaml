@@ -1,0 +1,48 @@
+# ==============================================================================
+# MIND-DM: Data Consistency & Clinical Plausibility Rules
+# Stage: Prompt 10/54 — Canonical Data Transformation
+# ==============================================================================
+
+version: "1.0.0"
+pipeline_stage: "DATA_CONSISTENCY_VALIDATION"
+
+structural_rules:
+  required_fields:
+    patient: ["patient_key", "source_dataset_id", "cohort_membership"]
+    cgm_observation: ["event_id", "patient_key", "event_time", "glucose_canonical_value"]
+    clinical_observation: ["event_id", "patient_key", "event_time", "measurement_name"]
+    encounter: ["encounter_id", "patient_key", "admit_time", "discharge_time", "length_of_stay_days"]
+  schema_validation:
+    extra_fields: "FORBID"
+    strict_typing: true
+
+temporal_rules:
+  encounter_chronology:
+    rule: "discharge_time >= admit_time"
+    action_on_violation: "ROUTE_TO_QUARANTINE_REASON_INVALID_CHRONOLOGY"
+  effective_window_chronology:
+    rule: "effective_end_time >= effective_start_time"
+    action_on_violation: "ROUTE_TO_QUARANTINE_REASON_INVALID_CHRONOLOGY"
+  cgm_monotonicity:
+    rule: "event_time strictly ascending per patient series"
+    action_on_violation: "SORT_WITH_PROVENANCE_LOG"
+
+clinical_plausibility_rules:
+  glucose:
+    valid_bounds_mg_dl: [20.0, 600.0]
+    extreme_hypo_threshold_mg_dl: 54.0
+    extreme_hyper_threshold_mg_dl: 250.0
+    max_physical_rate_of_change_mg_dl_min: 5.0
+    handling_of_extremes: "PRESERVE_UNALTERED_DO_NOT_CLIP_DO_NOT_DELETE"
+    handling_of_spikes: "FLAG_SUSPECT_SENSOR_JUMP_RETAIN_GROUND_TRUTH"
+
+  length_of_stay:
+    valid_bounds_days: [1.0, 14.0]
+    handling: "ENFORCE_INCLUSION_CRITERIA"
+
+  hba1c:
+    valid_bounds_percent: [3.0, 20.0]
+
+medication_consistency_rules:
+  valid_titration_status: ["No", "Steady", "Up", "Down"]
+  action_on_invalid: "ROUTE_TO_QUARANTINE_REASON_UNSUPPORTED_VALUE"

@@ -1,0 +1,36 @@
+# ==============================================================================
+# MIND-DM: Duplicate Detection & Record Reconciliation Policy
+# Stage: Prompt 10/54 — Canonical Data Transformation
+# ==============================================================================
+
+version: "1.0.0"
+pipeline_stage: "DUPLICATE_DETECTION"
+
+duplicate_tiers:
+  level_1_file_duplicates:
+    mechanism: "SHA-256 byte-identical hash comparison"
+    scope: "Raw archives and extracted files"
+    action: "FLAG_AND_PREVENT_DOUBLE_INGESTION"
+
+  level_2_exact_record_duplicates:
+    mechanism: "All source columns identical across row"
+    scope: "Row-level in single table/file"
+    action: "CONFIRMED_EXACT_DUPLICATE_DEDUPLICATE_ANALYTICAL_VIEW_PRESERVE_RAW"
+
+  level_3_candidate_semantic_duplicates:
+    mechanism: "Identical patient_key, event_time, measurement_name, and value"
+    scope: "Cross-file or intra-session observations"
+    action: "CANDIDATE_DUPLICATE_FLAG_FOR_AUDIT"
+
+  level_4_conflicting_records:
+    mechanism: "Same patient_key and event_time, but conflicting measurement values or units"
+    scope: "Independent laboratory strips vs central lab orders"
+    action: "PRESERVE_BOTH_WITH_DISTINCT_EVENT_SOURCES_ROUTE_TO_AUDIT"
+
+clinical_distinction_invariants:
+  cgm_identical_values:
+    rule: "Identical glucose values at different timestamps are VALID_REPEATED_OBSERVATIONS"
+  repeated_prescriptions:
+    rule: "Repeated medication orders represent distinct clinical titration/refill events"
+  cross_dataset_matching:
+    rule: "Matching values across distinct datasets must NEVER be merged without verified master patient index"
