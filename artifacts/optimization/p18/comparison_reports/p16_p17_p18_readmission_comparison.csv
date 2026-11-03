@@ -1,0 +1,7 @@
+model_family,model_variant,best_p16_auroc,p17_default_auroc,p18_optimized_auroc,p18_optimized_auprc,p18_brier_score,delta_auroc_vs_p17
+catboost,MODEL_A_CLINICAL,0.6692,0.6357,0.6455,0.1316,0.228,0.0098
+xgboost,MODEL_A_CLINICAL,0.6692,0.6242,0.6391,0.1508,0.2094,0.0149
+lightgbm,MODEL_A_CLINICAL,0.6692,0.5949,0.6554,0.1921,0.2211,0.0605
+catboost,MODEL_B_MED_ENRICHED,0.6748,0.6698,0.6776,0.1542,0.2318,0.0078
+xgboost,MODEL_B_MED_ENRICHED,0.6748,0.6404,0.6544,0.1377,0.1895,0.014
+lightgbm,MODEL_B_MED_ENRICHED,0.6748,0.5942,0.6422,0.1221,0.2209,0.048

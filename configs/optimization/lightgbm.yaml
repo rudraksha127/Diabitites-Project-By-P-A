@@ -1,0 +1,50 @@
+# ==============================================================================
+# MIND-DM: LightGBM Search Space Configuration
+# Prompt 18/54: Bounded parameter ranges for LightGBM Regressor and Classifier
+# ==============================================================================
+
+model_family: "lightgbm"
+parameters:
+  n_estimators:
+    type: "int"
+    low: 50
+    high: 250
+    step: 25
+  learning_rate:
+    type: "float"
+    low: 0.01
+    high: 0.15
+    log: true
+  max_depth:
+    type: "int"
+    low: 3
+    high: 6
+  num_leaves:
+    type: "int"
+    low: 7
+    high: 63
+  subsample:
+    type: "float"
+    low: 0.60
+    high: 1.00
+    step: 0.10
+  colsample_bytree:
+    type: "float"
+    low: 0.60
+    high: 1.00
+    step: 0.10
+  min_child_samples:
+    type: "int"
+    low: 5
+    high: 30
+    step: 5
+  reg_alpha:
+    type: "float"
+    low: 0.001
+    high: 10.0
+    log: true
+  reg_lambda:
+    type: "float"
+    low: 0.01
+    high: 10.0
+    log: true

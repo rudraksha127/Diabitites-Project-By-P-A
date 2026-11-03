@@ -1,0 +1,28 @@
+# ==============================================================================
+# MIND-DM: Track B Classification Optimization Experiment Configuration
+# Prompt 18/54: Inpatient severe glycemia & 30-day readmission optimization
+# ==============================================================================
+
+track: "track_b"
+task_type: "classification"
+dataset: "uci_130"
+tasks:
+  - task_id: "TASK_B3"
+    name: "Inpatient Severe Poor Glycemic Control"
+    primary_objective: "auroc"
+  - task_id: "TASK_B4"
+    name: "30-Day All-Cause Readmission"
+    primary_objective: "auroc"
+    variants:
+      - "MODEL_A_CLINICAL"
+      - "MODEL_B_MED_ENRICHED"
+models:
+  - "catboost"
+  - "xgboost"
+  - "lightgbm"
+direction: "maximize"
+optimization_budget:
+  n_trials: 15
+  early_stopping_rounds: 20
+  trial_timeout_seconds: 60.0
+  study_timeout_seconds: 240.0

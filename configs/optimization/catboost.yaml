@@ -1,0 +1,34 @@
+# ==============================================================================
+# MIND-DM: CatBoost Search Space Configuration
+# Prompt 18/54: Bounded parameter ranges for CatBoost Regressor and Classifier
+# ==============================================================================
+
+model_family: "catboost"
+parameters:
+  iterations:
+    type: "int"
+    low: 50
+    high: 250
+    step: 25
+  learning_rate:
+    type: "float"
+    low: 0.01
+    high: 0.15
+    log: true
+  depth:
+    type: "int"
+    low: 3
+    high: 6
+  l2_leaf_reg:
+    type: "float"
+    low: 1.0
+    high: 10.0
+    log: true
+  random_strength:
+    type: "float"
+    low: 0.001
+    high: 5.0
+    log: true
+  border_count:
+    type: "categorical"
+    choices: [32, 64, 128]

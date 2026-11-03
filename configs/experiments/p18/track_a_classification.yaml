@@ -1,0 +1,28 @@
+# ==============================================================================
+# MIND-DM: Track A Classification Optimization Experiment Configuration
+# Prompt 18/54: Acute hypoglycemia & hyperglycemia event optimization
+# ==============================================================================
+
+track: "track_a"
+task_type: "classification"
+tasks:
+  - task_id: "TASK_A3"
+    target_event: "hypo_any_30m"
+    horizon_minutes: 30
+    primary_objective: "auroc"
+  - task_id: "TASK_A4"
+    target_event: "hyper_l1_30m"
+    horizon_minutes: 30
+    primary_objective: "auroc"
+datasets:
+  - "shanghai_t2dm"
+models:
+  - "xgboost"
+  - "catboost"
+  - "lightgbm"
+direction: "maximize"
+optimization_budget:
+  n_trials: 15
+  early_stopping_rounds: 20
+  trial_timeout_seconds: 45.0
+  study_timeout_seconds: 180.0

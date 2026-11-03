@@ -1,0 +1,27 @@
+# ==============================================================================
+# MIND-DM: Track A Regression Optimization Experiment Configuration
+# Prompt 18/54: Continuous prospective glucose forecasting hyperparameter search
+# ==============================================================================
+
+track: "track_a"
+task_type: "regression"
+task_id: "TASK_A1"
+datasets:
+  - "shanghai_t2dm"
+  - "shanghai_t1dm"
+horizons_minutes: [15, 30, 60]
+models:
+  - "xgboost"
+  - "catboost"
+  - "lightgbm"
+primary_objective: "mae"
+direction: "minimize"
+optimization_budget:
+  n_trials: 15
+  early_stopping_rounds: 20
+  trial_timeout_seconds: 45.0
+  study_timeout_seconds: 180.0
+selection_policy:
+  primary_metric: "validation_mae"
+  max_generalization_gap_ratio: 0.50
+  complexity_tolerance_margin: 0.01

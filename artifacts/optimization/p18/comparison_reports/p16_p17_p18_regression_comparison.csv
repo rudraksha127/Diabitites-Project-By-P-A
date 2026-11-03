@@ -1,0 +1,10 @@
+dataset,horizon_minutes,model_family,persistence_p16_mae,p17_default_mae,p18_optimized_mae,p18_rmse,p18_clarke_zone_a,p18_clarke_zone_b,delta_mae_vs_p17,relative_gain_vs_p17_pct,delta_mae_vs_persistence,relative_gain_vs_pers_pct
+shanghai_t2dm,15,catboost,59.592,50.4944,53.6395,63.3335,28.67,71.33,-3.145,-6.23,5.953,9.99
+shanghai_t2dm,15,xgboost,59.592,54.9737,57.7217,67.9154,27.33,72.0,-2.748,-5.0,1.87,3.14
+shanghai_t2dm,15,lightgbm,59.592,54.1545,55.2123,65.2026,32.0,67.33,-1.058,-1.95,4.38,7.35
+shanghai_t2dm,30,catboost,60.768,54.9661,58.4793,68.7751,26.0,74.0,-3.513,-6.39,2.289,3.77
+shanghai_t2dm,30,xgboost,60.768,54.384,55.2144,64.4474,26.67,73.33,-0.83,-1.53,5.554,9.14
+shanghai_t2dm,30,lightgbm,60.768,54.9537,53.6687,62.146,27.33,72.0,1.285,2.34,7.099,11.68
+shanghai_t2dm,60,catboost,60.792,53.6899,54.047,63.7705,28.67,71.33,-0.357,-0.67,6.745,11.1
+shanghai_t2dm,60,xgboost,60.792,52.2172,52.8086,63.5406,30.67,69.33,-0.591,-1.13,7.983,13.13
+shanghai_t2dm,60,lightgbm,60.792,53.3456,55.8675,66.8202,30.67,69.33,-2.522,-4.73,4.925,8.1

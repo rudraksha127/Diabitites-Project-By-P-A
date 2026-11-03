@@ -1,0 +1,15 @@
+# ==============================================================================
+# MIND-DM: Track B Regression Optimization Feasibility Configuration
+# Prompt 18/54: Longitudinal outpatient HbA1c trajectory status
+# ==============================================================================
+
+track: "track_b"
+task_type: "regression"
+task_id: "TASK_B1"
+dataset: "uci_130"
+status: "BLOCKED"
+blocking_rationale: "UCI 130 lacks longitudinal outpatient serial panels."
+optimization_eligible: false
+synthetic_verification:
+  enabled: true
+  n_trials: 5

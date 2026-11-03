@@ -1,0 +1,19 @@
+# ==============================================================================
+# MIND-DM: Master Hyperparameter Optimization Pipeline Manifest
+# Prompt 18/54: Full experimental orchestration across Track A and Track B
+# ==============================================================================
+
+pipeline: "P18_HYPERPARAMETER_OPTIMIZATION_AND_MODEL_SELECTION"
+global_budget_ref: "configs/optimization/global_budget.yaml"
+modules:
+  - "configs/experiments/p18/track_a_regression.yaml"
+  - "configs/experiments/p18/track_a_classification.yaml"
+  - "configs/experiments/p18/track_b_regression.yaml"
+  - "configs/experiments/p18/track_b_classification.yaml"
+
+reporting:
+  figures_dir: "reports/figures/optimization"
+  study_summaries_dir: "artifacts/optimization/p18/study_summaries"
+  comparison_reports_dir: "artifacts/optimization/p18/comparison_reports"
+  selected_models_dir: "artifacts/optimization/p18/selected_models"
+  final_models_dir: "artifacts/models/optimized"

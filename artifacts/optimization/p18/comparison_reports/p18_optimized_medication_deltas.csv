@@ -1,0 +1,4 @@
+model_family,model_name,model_a_auroc,model_b_auroc,delta_auroc,relative_auroc_gain_pct,model_a_auprc,model_b_auprc,delta_auprc,clinical_benefit_confirmed
+catboost,Optimized CatBoost Classifier,0.6455,0.6776,0.0321,4.97,0.1316,0.1542,0.0226,True
+xgboost,Optimized XGBoost Classifier,0.6391,0.6544,0.0153,2.39,0.1508,0.1377,-0.0131,True
+lightgbm,Optimized LightGBM Classifier,0.6554,0.6422,-0.0132,-2.01,0.1921,0.1221,-0.07,False

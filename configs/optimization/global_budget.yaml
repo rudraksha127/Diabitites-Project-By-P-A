@@ -1,0 +1,38 @@
+# ==============================================================================
+# MIND-DM: Global Hyperparameter Optimization Budget & Resource Manifest
+# Prompt 18/54: Resource bounds, trial allocations, and computational constraints
+# ==============================================================================
+
+version: "1.0.0"
+stage: "P18_HYPERPARAMETER_OPTIMIZATION"
+random_seed: 42
+
+study_settings:
+  storage_backend: "sqlite"
+  db_path: "artifacts/optimization/p18/study_summaries/optuna_p18.db"
+  sampler: "TPESampler"
+  pruner: "MedianPruner"
+  n_startup_trials: 5
+  n_warmup_steps: 10
+
+trial_budgets:
+  track_a_regression:
+    n_trials: 15
+    trial_timeout_seconds: 45.0
+    study_timeout_seconds: 180.0
+  track_a_classification:
+    n_trials: 15
+    trial_timeout_seconds: 45.0
+    study_timeout_seconds: 180.0
+  track_b_classification:
+    n_trials: 15
+    trial_timeout_seconds: 60.0
+    study_timeout_seconds: 240.0
+  track_b_regression:
+    status: "BLOCKED"
+    reason: "UCI 130 lacks longitudinal outpatient panels"
+
+hardware_constraints:
+  max_cpus: 4
+  memory_limit_mb: 8192
+  execution_environment: "Python 3.12 (Windows 11)"
