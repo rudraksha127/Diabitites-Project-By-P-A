@@ -1,0 +1,58 @@
+{
+  "analysis_version": "1.0.0",
+  "track_a_cgm_missingness": {
+    "shanghai_t1dm": {
+      "patient_count": 16,
+      "mean_nominal_15m_regularity_pct": 99.99,
+      "patients_with_zero_large_gaps": 16,
+      "patients_with_large_gaps_gt_60m": 0,
+      "total_large_gaps_gt_60m_count": 0,
+      "mean_max_gap_hours": 0.27,
+      "worst_case_max_gap_hours": 0.5
+    },
+    "shanghai_t2dm": {
+      "patient_count": 109,
+      "mean_nominal_15m_regularity_pct": 99.99,
+      "patients_with_zero_large_gaps": 109,
+      "patients_with_large_gaps_gt_60m": 0,
+      "total_large_gaps_gt_60m_count": 0,
+      "mean_max_gap_hours": 0.27,
+      "worst_case_max_gap_hours": 1.0
+    }
+  },
+  "track_b_clinical_missingness": {
+    "total_encounters": 101766,
+    "variables_missingness": {
+      "weight": {
+        "missing_pct": 96.86,
+        "typology": "OBSERVATIONAL_UNRECORDED",
+        "clinical_explanation": "Inpatient weight omitted in acute emergency or non-ambulatory beds."
+      },
+      "medical_specialty": {
+        "missing_pct": 49.08,
+        "typology": "ADMINISTRATIVE_UNMAPPED",
+        "clinical_explanation": "Admitting physician specialty not specified in administrative claims."
+      },
+      "payer_code": {
+        "missing_pct": 39.56,
+        "typology": "ADMINISTRATIVE_UNMAPPED",
+        "clinical_explanation": "Insurance reimbursement code not captured or self-pay."
+      },
+      "max_glu_serum": {
+        "missing_pct": 94.75,
+        "typology": "CLINICAL_TEST_NOT_ORDERED",
+        "clinical_explanation": "Serum glucose test not clinically ordered during encounter (not missing data; reflect clinical practice)."
+      },
+      "A1Cresult": {
+        "missing_pct": 83.28,
+        "typology": "CLINICAL_TEST_NOT_ORDERED",
+        "clinical_explanation": "HbA1c test not ordered during hospital admission (test ordering is informative)."
+      }
+    },
+    "mechanism_assessment": {
+      "MCAR_evidence": "REJECTED. Test ordering (A1Cresult, max_glu_serum) and demographic capture (weight, race) are strongly correlated with patient acuity and stay length.",
+      "MAR_evidence": "PARTIALLY_SUPPORTED. Likelihood of receiving an HbA1c test is correlated with observed admission type, length of stay, and prior emergency admissions.",
+      "MNAR_evidence": "HIGH_PROBABILITY. Patients admitted for acute diabetic ketoacidosis or uncontrolled hyperglycemic crises are systematically more likely to receive point-of-care glucose monitoring than stable patients admitted for elective surgery."
+    }
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "track": "TRACK_B_T2D",
+  "uci_diabetes_130": {
+    "dataset_id": "UCI_130_US_HOSPITALS",
+    "total_encounters": 101766,
+    "unique_patients": 71518,
+    "encounters_per_patient": {
+      "mean": 1.42,
+      "median": 1,
+      "max": 40,
+      "patients_with_1_admission": 54745,
+      "patients_with_2_admissions": 10434,
+      "patients_with_3plus_admissions": 6339
+    },
+    "time_in_hospital_days": {
+      "mean": 4.4,
+      "median": 4,
+      "std": 2.99,
+      "p25": 2,
+      "p75": 6,
+      "min": 1,
+      "max": 14
+    },
+    "medications_count_per_encounter": {
+      "mean": 16.02,
+      "median": 15,
+      "p25": 10,
+      "p75": 20,
+      "min": 1,
+      "max": 81
+    },
+    "lab_procedures_per_encounter": {
+      "mean": 43.1,
+      "median": 44,
+      "min": 1,
+      "max": 132
+    },
+    "demographics": {
+      "race_breakdown": {
+        "Caucasian": 76099,
+        "AfricanAmerican": 19210,
+        "?": 2273,
+        "Other": 1506,
+        "Asian": 641,
+        "Hispanic": 2037
+      },
+      "gender_breakdown": {
+        "Female": 54708,
+        "Male": 47055,
+        "Unknown/Invalid": 3
+      },
+      "age_breakdown": {
+        "[0-10)": 161,
+        "[10-20)": 691,
+        "[20-30)": 1657,
+        "[30-40)": 3775,
+        "[40-50)": 9685,
+        "[50-60)": 17256,
+        "[60-70)": 22483,
+        "[70-80)": 26068,
+        "[80-90)": 17197,
+        "[90-100)": 2793
+      },
+      "weight_missingness_pct": 96.86
+    },
+    "glycemic_testing": {
+      "a1c_result_breakdown": {
+        "None": 84748,
+        ">7": 3812,
+        ">8": 8216,
+        "Norm": 4990
+      },
+      "a1c_tested_pct": 16.72,
+      "max_glu_serum_breakdown": {
+        "None": 96420,
+        ">300": 1264,
+        "Norm": 2597,
+        ">200": 1485
+      }
+    },
+    "outcomes": {
+      "readmitted_30d_breakdown": {
+        "NO": 54864,
+        ">30": 35545,
+        "<30": 11357
+      },
+      "readmitted_lt_30d_pct": 11.16,
+      "readmitted_gt_30d_pct": 34.93,
+      "no_readmission_pct": 53.91
+    },
+    "medication_dynamics": {
+      "regimen_changed_pct": 46.2,
+      "diabetes_med_prescribed_pct": 77.0,
+      "individual_drugs_frequency": {
+        "metformin": {
+          "No": 81778,
+          "Steady": 18346,
+          "Up": 1067,
+          "Down": 575
+        },
+        "repaglinide": {
+          "No": 100227,
+          "Up": 110,
+          "Steady": 1384,
+          "Down": 45
+        },
+        "nateglinide": {
+          "No": 101063,
+          "Steady": 668,
+          "Down": 11,
+          "Up": 24
+        },
+        "chlorpropamide": {
+          "No": 101680,
+          "Steady": 79,
+          "Down": 1,
+          "Up": 6
+        },
+        "glimepiride": {
+          "No": 96575,
+          "Steady": 4670,
+          "Down": 194,
+          "Up": 327
+        },
+        "acetohexamide": {
+          "No": 101765,
+          "Steady": 1
+        },
+        "glipizide": {
+          "No": 89080,
+          "Steady": 11356,
+          "Up": 770,
+          "Down": 560
+        },
+        "glyburide": {
+          "No": 91116,
+          "Steady": 9274,
+          "Up": 812,
+          "Down": 564
+        },
+        "tolbutamide": {
+          "No": 101743,
+          "Steady": 23
+        },
+        "pioglitazone": {
+          "No": 94438,
+          "Steady": 6976,
+          "Up": 234,
+          "Down": 118
+        },
+        "rosiglitazone": {
+          "No": 95401,
+          "Steady": 6100,
+          "Up": 178,
+          "Down": 87
+        },
+        "acarbose": {
+          "No": 101458,
+          "Steady": 295,
+          "Up": 10,
+          "Down": 3
+        },
+        "miglitol": {
+          "No": 101728,
+          "Steady": 31,
+          "Down": 5,
+          "Up": 2
+        },
+        "troglitazone": {
+          "No": 101763,
+          "Steady": 3
+        },
+        "tolazamide": {
+          "No": 101727,
+          "Steady": 38,
+          "Up": 1
+        },
+        "examide": {
+          "No": 101766
+        },
+        "citoglipton": {
+          "No": 101766
+        },
+        "insulin": {
+          "No": 47383,
+          "Up": 11316,
+          "Steady": 30849,
+          "Down": 12218
+        },
+        "glyburide-metformin": {
+          "No": 101060,
+          "Steady": 692,
+          "Down": 6,
+          "Up": 8
+        },
+        "glipizide-metformin": {
+          "No": 101753,
+          "Steady": 13
+        },
+        "glimepiride-pioglitazone": {
+          "No": 101765,
+          "Steady": 1
+        },
+        "metformin-rosiglitazone": {
+          "No": 101764,
+          "Steady": 2
+        },
+        "metformin-pioglitazone": {
+          "No": 101765,
+          "Steady": 1
+        }
+      }
+    },
+    "missingness_summary": {
+      "weight": 96.86,
+      "max_glu_serum": 94.75,
+      "A1Cresult": 83.28,
+      "medical_specialty": 49.08,
+      "payer_code": 39.56,
+      "race": 2.23,
+      "diag_3": 1.4,
+      "diag_2": 0.35,
+      "diag_1": 0.02
+    }
+  },
+  "shanghai_clinical_baselines": {
+    "t1dm": {
+      "cohort": "ShanghaiT1DM",
+      "patient_count": 19,
+      "demographics": {
+        "age_years": {
+          "count": 16,
+          "mean": 59.0,
+          "median": 58.5,
+          "std": 9.83,
+          "min": 37.0,
+          "max": 73.0,
+          "p25": 56.0,
+          "p75": 67.25
+        },
+        "bmi": {
+          "count": 16,
+          "mean": 21.19,
+          "median": 20.95,
+          "std": 3.43,
+          "min": 13.67,
+          "max": 27.51,
+          "p25": 20.01,
+          "p75": 22.88
+        },
+        "duration_years": {
+          "count": 16,
+          "mean": 11.57,
+          "median": 8.5,
+          "std": 8.91,
+          "min": 0.04,
+          "max": 26.0,
+          "p25": 5.25,
+          "p75": 17.75
+        }
+      },
+      "glycemic_biomarkers": {
+        "fpg_mg_dl": {
+          "count": 16,
+          "mean": 193.23,
+          "median": 181.8,
+          "std": 83.74,
+          "min": 80.28,
+          "max": 352.8,
+          "p25": 117.0,
+          "p75": 252.23
+        },
+        "hba1c_mmol_mol": {
+          "count": 15,
+          "mean": 83.32,
+          "median": 69.41,
+          "std": 31.64,
+          "min": 54.1,
+          "max": 165.59,
+          "p25": 63.39,
+          "p75": 96.73
+        },
+        "fasting_c_peptide_nmol_l": {
+          "count": 15,
+          "mean": 0.05,
+          "median": 0.02,
+          "std": 0.05,
+          "min": 0.01,
+          "max": 0.15,
+          "p25": 0.02,
+          "p75": 0.08
+        },
+        "fasting_insulin_pmol_l": {
+          "count": 11,
+          "mean": 169.74,
+          "median": 61.55,
+          "std": 199.85,
+          "min": 7.28,
+          "max": 543.38,
+          "p25": 19.35,
+          "p75": 274.93
+        }
+      },
+      "renal_function": {
+        "egfr_ml_min_1_73m2": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    "t2dm": {
+      "cohort": "ShanghaiT2DM",
+      "patient_count": 109,
+      "demographics": {
+        "age_years": {
+          "count": 109,
+          "mean": 60.3,
+          "median": 63.0,
+          "std": 13.94,
+          "min": 22.0,
+          "max": 97.0,
+          "p25": 51.0,
+          "p75": 68.0
+        },
+        "bmi": {
+          "count": 109,
+          "mean": 24.09,
+          "median": 23.6,
+          "std": 3.3,
+          "min": 17.09,
+          "max": 36.73,
+          "p25": 22.22,
+          "p75": 25.47
+        },
+        "duration_years": {
+          "count": 109,
+          "mean": 8.69,
+          "median": 7.0,
+          "std": 8.22,
+          "min": 0.01,
+          "max": 40.0,
+          "p25": 1.0,
+          "p75": 14.0
+        }
+      },
+      "glycemic_biomarkers": {
+        "fpg_mg_dl": {
+          "count": 106,
+          "mean": 164.87,
+          "median": 158.4,
+          "std": 62.45,
+          "min": 55.8,
+          "max": 432.0,
+          "p25": 126.0,
+          "p75": 186.3
+        },
+        "hba1c_mmol_mol": {
+          "count": 101,
+          "mean": 74.65,
+          "median": 67.22,
+          "std": 26.43,
+          "min": 23.5,
+          "max": 144.82,
+          "p25": 53.01,
+          "p75": 94.54
+        },
+        "fasting_c_peptide_nmol_l": {
+          "count": 86,
+          "mean": 0.47,
+          "median": 0.41,
+          "std": 0.27,
+          "min": 0.04,
+          "max": 1.24,
+          "p25": 0.27,
+          "p75": 0.61
+        },
+        "fasting_insulin_pmol_l": {
+          "count": 76,
+          "mean": 111.99,
+          "median": 61.95,
+          "std": 255.39,
+          "min": 10.73,
+          "max": 2089.8,
+          "p25": 35.75,
+          "p75": 95.53
+        }
+      },
+      "renal_function": {
+        "egfr_ml_min_1_73m2": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  }
+}

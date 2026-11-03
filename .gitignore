@@ -103,6 +103,8 @@ data/interim/
 # Experiment Checkpoints, Model Weights & Heavy Artefacts
 artifacts/*
 !artifacts/.gitkeep
+!artifacts/profiling/
+!artifacts/profiling/**
 models/checkpoints/
 *.pt
 *.pth
