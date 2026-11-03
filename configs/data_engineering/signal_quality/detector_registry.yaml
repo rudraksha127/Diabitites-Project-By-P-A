@@ -1,0 +1,75 @@
+# MIND-DM: Signal Quality & Artefact Detector Registry
+# Prompt 13 Configuration
+
+detectors:
+  rate_of_change:
+    name: "RateOfChangeDetector"
+    enabled: true
+    track: ["track_a"]
+    category: "CATEGORY_B_ISOLATED_SPIKE_OR_C_DROP"
+    description: "Evaluates time-normalized first differences against physiological velocity bounds."
+    requires_regular_grid: false
+    produces_suspicion: true
+
+  robust_hampel:
+    name: "RobustHampelDetector"
+    enabled: true
+    track: ["track_a"]
+    category: "CATEGORY_A_POTENTIAL_RANDOM_NOISE"
+    description: "Rolling median and MAD identifier for irregular time series."
+    requires_regular_grid: false
+    produces_suspicion: true
+
+  rolling_residual:
+    name: "RollingResidualDetector"
+    enabled: true
+    track: ["track_a"]
+    category: "CATEGORY_K_UNKNOWN_ANOMALY"
+    description: "Quantifies observation deviation from robust local neighborhood fit."
+    requires_regular_grid: false
+    produces_suspicion: true
+
+  plateau_stuck_signal:
+    name: "PlateauDetector"
+    enabled: true
+    track: ["track_a"]
+    category: "CATEGORY_E_PLATEAU_STUCK_SIGNAL"
+    description: "Identifies prolonged identical readings and unphysiological zero-variance spans."
+    requires_regular_grid: false
+    produces_suspicion: true
+
+  change_point_screener:
+    name: "ChangePointDetector"
+    enabled: true
+    track: ["track_a"]
+    category: "CATEGORY_G_DISCONTINUITY"
+    description: "Detects structural shifts in local mean or volatility without preceding trend."
+    requires_regular_grid: false
+    produces_suspicion: true
+
+  drift_screener:
+    name: "SensorDriftDetector"
+    enabled: true
+    track: ["track_a"]
+    category: "CATEGORY_F_SENSOR_DRIFT"
+    description: "Monitors monotonic baseline shifts across multi-day wear sessions."
+    requires_regular_grid: false
+    produces_suspicion: true
+
+  pisa_candidate_screener:
+    name: "PISACandidateDetector"
+    enabled: true
+    track: ["track_a"]
+    category: "CATEGORY_D_PRESSURE_INDUCED_ATTENUATION"
+    description: "Detects rapid drop-nadir-rebound signature with nocturnal timing heuristics."
+    requires_regular_grid: false
+    produces_suspicion: true
+
+  track_b_consistency:
+    name: "TrackBConsistencyDetector"
+    enabled: true
+    track: ["track_b"]
+    category: "CATEGORY_K_UNKNOWN_ANOMALY"
+    description: "Detects clinical laboratory contradictions, duplicate mismatches, and implausible ranges."
+    requires_regular_grid: false
+    produces_suspicion: true

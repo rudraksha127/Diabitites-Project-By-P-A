@@ -1,0 +1,61 @@
+# MIND-DM: Sensor & Measurement Device Specifications
+# Prompt 13 Configuration
+
+devices:
+  abbott_freestyle_libre:
+    sensor_type: "Electrochemical subcutaneous interstitial"
+    nominal_sampling_minutes: 15.0
+    sensor_lifespan_days: 14.0
+    calibration_mode: "Factory calibrated"
+    physiological_lag_typical_minutes: 8.0
+    physiological_lag_range_minutes: [4.0, 12.0]
+    internal_filtering: "Moving average with proprietary trend filtering"
+    known_artefact_vulnerabilities:
+      - "Pressure-induced sensor attenuation (PISA) during sleep"
+      - "Day 1 insertion trauma / warm-up instability (first 12-24 hours)"
+      - "End-of-life biofouling / enzymatic sensitivity loss (days 12-14)"
+    datasets_using_device:
+      - "SHANGHAI_T1DM"
+      - "SHANGHAI_T2DM"
+
+  dexcom_g6:
+    sensor_type: "Electrochemical subcutaneous interstitial"
+    nominal_sampling_minutes: 5.0
+    sensor_lifespan_days: 10.0
+    calibration_mode: "Factory calibrated (optional user calibration)"
+    physiological_lag_typical_minutes: 6.0
+    physiological_lag_range_minutes: [3.0, 10.0]
+    internal_filtering: "Linear Kalman filter and smoothing"
+    known_artefact_vulnerabilities:
+      - "PISA / compression dips"
+      - "Transmitter disconnect dropouts"
+    datasets_using_device:
+      - "DIATREND"
+      - "GLUCOSE_ML"
+
+  medtronic_guardian:
+    sensor_type: "Electrochemical subcutaneous interstitial"
+    nominal_sampling_minutes: 5.0
+    sensor_lifespan_days: 7.0
+    calibration_mode: "User blood glucose calibration (twice daily)"
+    physiological_lag_typical_minutes: 9.0
+    physiological_lag_range_minutes: [5.0, 15.0]
+    internal_filtering: "FIR filter"
+    known_artefact_vulnerabilities:
+      - "Calibration shock (sudden baseline jumps on user SMBG entry)"
+      - "ISIG signal loss"
+    datasets_using_device:
+      - "HUPA_UCM"
+
+  hospital_laboratory_analyzer:
+    sensor_type: "Enzymatic hexokinase / glucose oxidase automated clinical chemistry"
+    nominal_sampling_minutes: null  # Episodic / discrete event
+    calibration_mode: "Standard NIST traceable reference materials"
+    physiological_lag_typical_minutes: 0.0  # Direct venous/plasma specimen
+    reporting_delay_hours: [0.5, 4.0]  # Phlebotomy to chart posting
+    known_artefact_vulnerabilities:
+      - "Delayed specimen handling / in vitro glycolysis"
+      - "Sample hemolyzation"
+      - "Post-hoc administrative charting corrections"
+    datasets_using_device:
+      - "UCI_130_INPATIENT"

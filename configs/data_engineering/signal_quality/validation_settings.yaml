@@ -1,0 +1,36 @@
+# MIND-DM: Signal Quality Validation & Benchmark Settings
+# Prompt 13 Configuration
+
+validation_settings:
+  true_extreme_preservation:
+    min_hypo_preservation_ratio: 1.00  # 100% of true hypo must remain preserved
+    min_hyper_preservation_ratio: 1.00  # 100% of true hyper must remain preserved
+    min_rapid_physiological_change_preservation: 1.00
+
+  synthetic_fixtures:
+    random_seed: 42
+    n_synthetic_patients: 10
+    n_days_per_synthetic_patient: 7
+    artefacts_to_synthesize:
+      - "ISOLATED_SPIKE"
+      - "ISOLATED_DROP"
+      - "PRESSURE_INDUCED_ATTENUATION"
+      - "STUCK_PLATEAU"
+      - "DISCONTINUITY"
+      - "BASELINE_DRIFT"
+
+  evaluation_metrics:
+    - "precision"
+    - "recall"
+    - "specificity"
+    - "f1_score"
+    - "false_alarms_per_day"
+    - "detection_delay_minutes"
+    - "clinical_extreme_preservation_rate"
+
+  dataset_auditing:
+    track_a_datasets:
+      - "SHANGHAI_T1DM"
+      - "SHANGHAI_T2DM"
+    track_b_datasets:
+      - "UCI_130_INPATIENT"

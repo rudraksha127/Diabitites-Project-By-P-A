@@ -1,0 +1,74 @@
+# MIND-DM: Signal Quality Scoring Rules & Status Mapping
+# Prompt 13 Configuration
+
+quality_dimensions:
+  measurement_consistency:
+    description: "Physical plausibility within biological human survival limits [20, 600] mg/dL."
+    weight: 0.15
+  local_temporal_consistency:
+    description: "Rate of change consistency with human physiological glucose transport limits."
+    weight: 0.15
+  sampling_continuity:
+    description: "Regularity of elapsed observation intervals preceding current measurement."
+    weight: 0.10
+  signal_stability:
+    description: "Absence of erratic high-frequency switching or quantization jitter."
+    weight: 0.10
+  sensor_session_integrity:
+    description: "Distance from wear session start (warm-up) and session expiration (>14d)."
+    weight: 0.10
+  source_reported_quality:
+    description: "Native flags provided by sensor hardware or clinical reporting system."
+    weight: 0.10
+  timestamp_reliability:
+    description: "Monotonicity and validity of event and recorded timestamps."
+    weight: 0.10
+  artefact_suspicion:
+    description: "Inverse score penalizing isolated spikes, drops, or suspected PISA patterns."
+    weight: 0.10
+  reference_availability:
+    description: "Presence of synchronous or near-synchronous reference capillary blood glucose."
+    weight: 0.05
+  overall_evidence_sufficiency:
+    description: "Adequacy of surrounding temporal neighborhood to support quality inference."
+    weight: 0.05
+
+status_decision_tree:
+  high_confidence:
+    min_composite_score: 0.85
+    max_artefact_suspicion: 0.10
+    requires_session_validity: true
+    requires_plausible_glucose: true
+
+  acceptable_signal:
+    min_composite_score: 0.70
+    max_artefact_suspicion: 0.30
+    requires_plausible_glucose: true
+
+  review_recommended:
+    min_composite_score: 0.50
+    conditions:
+      - "Clinical extreme reading (glucose < 54 or glucose > 300) without high confidence confirmation"
+      - "Marginal rate of change [3.5, 4.5] mg/dL/min"
+
+  suspected_artefact:
+    conditions:
+      - "PISA pattern detected with confidence >= 0.60"
+      - "Unphysiological rate of change > 4.5 mg/dL/min"
+      - "Hampel outlier with sigma > 4.0"
+
+  unconfirmed_sensor_issue:
+    conditions:
+      - "Prolonged flat plateau outside euglycemia for > 90 minutes"
+      - "Continuous high residual across >= 3 consecutive timesteps"
+
+  insufficient_evidence:
+    conditions:
+      - "Isolated observation with no prior or subsequent data within 120 minutes"
+      - "Sequence length < 5 observations"
+
+safety_invariants:
+  suppress_hypo_alarms_on_suspected_artefact: false
+  suppress_hyper_alarms_on_suspected_artefact: false
+  allow_automatic_deletion: false
+  allow_automatic_imputation: false

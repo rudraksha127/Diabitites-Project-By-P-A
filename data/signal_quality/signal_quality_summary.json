@@ -1,0 +1,58 @@
+{
+  "execution_timestamp": "2026-11-03T17:19:11.378733+00:00",
+  "prompt_stage": "P13_SIGNAL_QUALITY_AND_ARTEFACTS",
+  "track_a": {
+    "shanghai_t1dm": {
+      "patient_evaluated": "MIND-PAT-SHA-1001",
+      "total_observations": 658,
+      "status_distribution": {
+        "HIGH_CONFIDENCE_OBSERVATION": 521,
+        "ACCEPTABLE_SIGNAL": 125,
+        "SUSPECTED_ARTEFACT": 1,
+        "UNCONFIRMED_SENSOR_ISSUE": 11
+      },
+      "artefact_candidates_detected": 105,
+      "clinical_extremes_preserved": {
+        "audit_passed": true,
+        "total_hypoglycemic_events": 5,
+        "total_severe_hyperglycemic_events": 107,
+        "deleted_clinical_extremes": 0,
+        "suppressed_warnings_count": 0,
+        "preservation_ratio": 1.0,
+        "safety_invariant_verified": true
+      }
+    },
+    "shanghai_t2dm": {
+      "patient_evaluated": "MIND-PAT-SHA-2000",
+      "total_observations": 1339,
+      "artefact_candidates_detected": 246
+    }
+  },
+  "track_b": {
+    "uci_130": {
+      "sample_encounters_evaluated": 1000,
+      "inconsistency_evidence_records": 0
+    }
+  },
+  "safety_audit": {
+    "zero_raw_values_mutated": true,
+    "zero_raw_values_deleted": true,
+    "hypoglycemia_alarms_suppressed": 0,
+    "hyperglycemia_alarms_suppressed": 0,
+    "clinical_extreme_preservation_ratio": 1.0
+  },
+  "visualizations_generated": [
+    "reports\\figures\\signal_quality\\fig1_cgm_flagged_intervals.png",
+    "reports\\figures\\signal_quality\\fig2_rate_of_change_bounds.png",
+    "reports\\figures\\signal_quality\\fig3_robust_statistics_envelope.png",
+    "reports\\figures\\signal_quality\\fig4_spike_drop_case_studies.png",
+    "reports\\figures\\signal_quality\\fig5_plateau_case_studies.png",
+    "reports\\figures\\signal_quality\\fig6_pisa_compression_signature.png",
+    "reports\\figures\\signal_quality\\fig7_signal_discontinuity.png",
+    "reports\\figures\\signal_quality\\fig8_session_transition_dynamics.png",
+    "reports\\figures\\signal_quality\\fig9_quality_dimension_radar.png",
+    "reports\\figures\\signal_quality\\fig10_detector_overlap_matrix.png",
+    "reports\\figures\\signal_quality\\fig11_raw_vs_flagged_view.png",
+    "reports\\figures\\signal_quality\\fig12_track_a_vs_b_quality.png"
+  ]
+}
