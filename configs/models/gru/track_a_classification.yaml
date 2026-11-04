@@ -1,0 +1,21 @@
+# Track A Glycemic Event Risk Classification GRU
+task: "classification"
+dataset: "shanghai_t2dm"
+targets: ["hypo_any_event_30m", "hyper_l1_event_30m"]
+
+model:
+  input_dim: 4
+  hidden_dim: 64
+  num_layers: 1
+  dropout: 0.1
+  head_hidden_dim: 32
+  out_features: 1
+
+training:
+  criterion: "BCEWithLogitsLoss"
+  optimizer: "AdamW"
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 32
+  epochs: 35
+  patience: 8

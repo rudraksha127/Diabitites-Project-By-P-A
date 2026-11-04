@@ -1,0 +1,17 @@
+# Track B Longitudinal HbA1c Trajectory GRU
+task: "regression"
+dataset: "synthetic_harness"
+audit_status: "BLOCKED_ON_CLINICAL_DATA"
+
+model:
+  input_dim: 8
+  hidden_dim: 32
+  num_layers: 1
+  dropout: 0.1
+
+training:
+  criterion: "SmoothL1Loss"
+  optimizer: "AdamW"
+  learning_rate: 0.01
+  batch_size: 16
+  epochs: 10

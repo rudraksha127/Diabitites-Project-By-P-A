@@ -71,3 +71,11 @@ class LSTMCheckpointManager:
         payload = torch.load(path, map_location=device)
         model.load_state_dict(payload["model_state_dict"])
         return payload
+
+
+class GRUCheckpointManager(LSTMCheckpointManager):
+    """Manages atomic saving and loading of GRU model checkpoints with metadata."""
+
+    def __init__(self, checkpoints_dir: Union[str, Path] = Path("artifacts/models/gru")):
+        super().__init__(checkpoints_dir=checkpoints_dir)
+

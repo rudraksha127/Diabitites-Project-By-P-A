@@ -1,0 +1,55 @@
+# MIND-DM: Prompt 20 GRU Experiment Plan & Execution Configuration
+experiment_id: "P20_GRU_BENCHMARKS"
+stage: "P20"
+framework: "PyTorch"
+random_seed: 42
+device: "cpu"
+
+track_a_experiments:
+  datasets:
+    - name: "shanghai_t2dm"
+      horizons_minutes: [15, 30, 60]
+      channels: 4
+      lookback_steps: 96
+    - name: "shanghai_t1dm"
+      horizons_minutes: [30]
+      channels: 4
+      lookback_steps: 96
+  ablations:
+    channel_ablation:
+      baseline: "4_channels (glucose + delta_t + sin_hour + cos_hour)"
+      ablated: "1_channel (raw glucose only)"
+      horizon_minutes: 30
+    lookback_ablation:
+      evaluated_steps: [24, 48, 96]
+      evaluated_hours: [6, 12, 24]
+      horizon_minutes: 30
+  classification_tasks:
+    - "hypo_any_event_30m"
+    - "hyper_l1_event_30m"
+
+track_b_experiments:
+  uci_130_tasks:
+    - task: "TASK_B4"
+      target: "readmission_30d_target"
+      variants: ["MODEL_A_CLINICAL", "MODEL_B_MED_ENRICHED"]
+    - task: "TASK_B3"
+      target: "severe_glycemic_control_event"
+      variants: ["MODEL_B_MED_ENRICHED"]
+  blocked_tasks:
+    - task: "TASK_B1"
+      name: "Longitudinal Outpatient HbA1c Trajectory"
+      reason: "Episodic inpatient EHR lacks longitudinal outpatient visit sequences"
+    - task: "TASK_B2"
+      name: "Longitudinal HbA1c Deterioration"
+      reason: "Episodic inpatient EHR lacks longitudinal outpatient visit sequences"
+    - task: "TASK_B5_B6_B7"
+      name: "Microvascular & Macrovascular Complications"
+      reason: "Unlinked cross-sectional registries lack incident follow-up"
+
+comparative_benchmarks:
+  p16_baselines: "Statistical (Persistence, Linear, Logistic, Ridge)"
+  p17_gradient_boosting: "Default XGBoost, CatBoost, LightGBM"
+  p18_optimized_boosting: "Optuna Tuned Gradient Boosting"
+  p19_deep_learning: "Unidirectional LSTM Recurrent Neural Network"
+  p20_deep_learning: "Unidirectional GRU Recurrent Neural Network"

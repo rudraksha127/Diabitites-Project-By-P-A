@@ -1,0 +1,21 @@
+# Track B Inpatient Readmission & Severe Glycemia GRU
+task: "classification"
+dataset: "uci_130"
+tasks: ["TASK_B4", "TASK_B3"]
+variants: ["MODEL_A_CLINICAL", "MODEL_B_MED_ENRICHED"]
+
+model:
+  hidden_dim: 64
+  num_layers: 1
+  dropout: 0.2
+  head_hidden_dim: 32
+  out_features: 1
+
+training:
+  criterion: "BCEWithLogitsLoss"
+  optimizer: "AdamW"
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 64
+  epochs: 30
+  patience: 8
