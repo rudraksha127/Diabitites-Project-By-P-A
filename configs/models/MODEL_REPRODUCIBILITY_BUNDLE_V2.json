@@ -1,0 +1,79 @@
+{
+  "model_metadata": {
+    "model_name": "MIND-DM-CHAMPION-TRIAL-01",
+    "model_version": "v2.0-parsimonious-catboost-trial01",
+    "architecture": "CatBoostClassifier",
+    "hyperparameters": {
+      "depth": 3,
+      "iterations": 75,
+      "learning_rate": 0.03,
+      "l2_leaf_reg": 3.0,
+      "random_seed": 42
+    },
+    "calibrator": {
+      "method": "temperature_scaling",
+      "temperature": 0.849,
+      "fit_split": "validation_only"
+    },
+    "feature_set": [
+      "age",
+      "gender",
+      "systolic_bp",
+      "diastolic_bp",
+      "baseline_hba1c",
+      "mean_fasting_glucose",
+      "std_fasting_glucose",
+      "hba1c_drift_pre_index",
+      "pre_index_visit_count",
+      "mean_inter_visit_days",
+      "has_metformin",
+      "has_sglt2i",
+      "has_agi",
+      "has_su",
+      "has_insulin",
+      "has_dpp4i",
+      "polypharmacy_count",
+      "pdc_adherence_180d",
+      "adherence_binary_80",
+      "adherence_posterior_mean",
+      "adherence_posterior_var",
+      "adherence_ci_width_95",
+      "tier1_prescription_count",
+      "tier2_dispensing_count",
+      "tier3_administration_count",
+      "tier4_self_report_count",
+      "tier5_verified_ingestion_count",
+      "total_medication_events",
+      "weighted_evidence_score",
+      "is_primary_non_adherent",
+      "dispense_to_prescription_ratio",
+      "self_report_to_dispense_ratio",
+      "semantic_tier_entropy",
+      "recency_days_med_event",
+      "regimen_tenure_days",
+      "medication_switch_count"
+    ],
+    "feature_count": 36
+  },
+  "dataset_lineage": {
+    "dataset_name": "SYNTH_INDIA_T2D",
+    "format": "Parquet",
+    "total_patients": 5000,
+    "split_hash": "V2-P23-SPLIT-FROZEN-SEED42",
+    "train_n": 3500,
+    "val_n": 750,
+    "test_n": 750
+  },
+  "performance_benchmark": {
+    "test_auroc": 0.9567,
+    "test_auprc": 0.9755,
+    "test_brier": 0.0748,
+    "test_ece": 0.0245,
+    "temporal_auroc_prospective": 0.9661
+  },
+  "reproducibility_environment": {
+    "python_version": "3.12.10",
+    "os": "Windows NT",
+    "timestamp": "2026-11-07T14:01:15.619258+00:00"
+  }
+}

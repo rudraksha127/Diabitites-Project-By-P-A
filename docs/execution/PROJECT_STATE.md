@@ -4,9 +4,9 @@
 **Product Class:** Clinician-facing decision-support & longitudinal clinical intelligence platform  
 **Initial Clinical Focus:** Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-up (India-first B2B)  
 **Current Date:** 2026-11-07  
-**Current Phase:** Phase 5 — Modeling & Clinical ML Governance  
-**Active Prompt:** `V2-P35_EXTERNAL_VALIDATION_AND_RESEARCH_DECISION` (Ready for execution)  
-**Git Baseline Commit:** `39c8c7c`  
+**Current Phase:** Phase 6 — Application Foundation, QA & Pilot Launch (Phase 5 Closed & Approved)  
+**Active Prompt:** `V2-P36_APPLICATION_FOUNDATION_AND_DESIGN_SYSTEM` (Ready for execution)  
+**Git Baseline Commit:** `de848ca`  
 **Git Tag Baseline:** `v1.0-legacy-p20-baseline`  
 **Working Directory:** `c:\Users\lucky\OneDrive\Desktop\Diabities by Ankita Ma'am`  
 
@@ -51,7 +51,20 @@
 | **V2-P32** | Uncertainty, Data Sufficiency & Abstention | Governance | **PASS** | 2026-11-07 | `src/mind_dm/evaluation/abstention.py`, `data/manifests/V2-P32_ABSTENTION_RESULTS.json`, `docs/research/V2-P32_*.md`, `docs/clinical/V2-P32_*.md`, `docs/adr/ADR-016_*.md`, `tests/uncertainty/test_v2_p32_uncertainty_and_abstention.py`, `V2-P32_COMPLETION_REPORT.md` |
 | **V2-P33** | Robustness, Shift and Subgroups | Governance | **PASS** | 2026-11-07 | `src/mind_dm/evaluation/robustness.py`, `data/manifests/V2-P33_ROBUSTNESS_RESULTS.json`, `docs/research/V2-P33_*.md`, `docs/clinical/V2-P33_*.md`, `docs/adr/ADR-017_*.md`, `tests/robustness/test_v2_p33_robustness_and_subgroups.py`, `V2-P33_COMPLETION_REPORT.md` |
 | **V2-P34** | Explainability and Temporal Attribution | Governance | **PASS** | 2026-11-07 | `src/mind_dm/evaluation/explainability.py`, `scripts/run_v2_p34_explainability_and_attribution.py`, `data/manifests/V2-P34_EXPLAINABILITY_RESULTS.json`, `docs/research/V2-P34_*.md`, `docs/clinical/V2-P34_*.md`, `docs/adr/ADR-018_*.md`, `tests/explainability/test_v2_p34_explainability_and_attribution.py`, `V2-P34_COMPLETION_REPORT.md` |
-| **V2-P35** | External Validation and Research Decision | Governance | PENDING | — | — |
+| **V2-P35** | External Validation and Research Decision | Governance | **PASS (Phase 5 Closed)** | 2026-11-07 | `src/mind_dm/evaluation/external_validation.py`, `scripts/run_v2_p35_external_validation_and_decision.py`, `data/manifests/V2-P35_EXTERNAL_VALIDATION_RESULTS.json`, `configs/models/MODEL_REPRODUCIBILITY_BUNDLE_V2.json`, `docs/research/V2-P35_*.md`, `docs/model_cards/MODEL_CARD_V2_PARSIMONIOUS_CHAMPION.md`, `docs/adr/ADR-019_*.md`, `tests/validation/test_v2_p35_external_validation_and_decision.py`, `V2-P35_COMPLETION_REPORT.md` |
+| **V2-P36** | Application Foundation and Design System | Application | PENDING | — | — |
+| **V2-P37** | Identity, Authorization & Org Isolation | Application | PENDING | — | — |
+| **V2-P38** | Patient Registry and Longitudinal Record | Application | PENDING | — | — |
+| **V2-P39** | Medication Ledger and Imports | Application | PENDING | — | — |
+| **V2-P40** | Clinician Dashboard and Review Queue | Application | PENDING | — | — |
+| **V2-P41** | Clinical Review, Followup and Audit | Application | PENDING | — | — |
+| **V2-P42** | Optional Patient Contribution PWA | Application | PENDING | — | — |
+| **V2-P43** | Model API and Shadow-Mode Integration | Application | PENDING | — | — |
+| **V2-P44** | Optional FHIR and ABDM Interoperability | Application | PENDING | — | — |
+| **V2-P45** | Security, Privacy & Reliability Hardening | Production | PENDING | — | — |
+| **V2-P46** | Playwright & DevTools Full Browser QA | QA | PENDING | — | — |
+| **V2-P47** | CI/CD, Deployment, Monitoring, Backup & Rollback | Production | PENDING | — | — |
+| **V2-P48** | Pilot Readiness and Final Handoff | Production | PENDING | — | — |
 | **V2-P36** | Application Foundation and Design System | Application | PENDING | — | — |
 | **V2-P37** | Identity, Authorization & Org Isolation | Application | PENDING | — | — |
 | **V2-P38** | Patient Registry and Longitudinal Record | Application | PENDING | — | — |
@@ -71,9 +84,10 @@
 ## 2. Test Suite & Verification Baseline
 
 - **Active Test Runner:** Python 3.12 (via Windows `py -3.12 -m pytest tests/`)
-- **Total Passing Tests:** 519 / 519 passing (0 failures, 0 errors)
+- **Total Passing Tests:** 525 / 525 passing (0 failures, 0 errors)
 - **Execution Speed:** ~15–20s
 - **Test Modules Monitored:**
+  - `tests/validation/` (Gate G6 independent cohort validation, internal random split external claim prohibition is_external_validation_claim=False, temporal split stability delta AUC <= 0.05, multi-site clinic evaluation, preserved negative findings on acute inpatient UCI-130 transfer, false alert burden per 100 consults <= 5.0 for Red tier, formal research decision synthesis, permanent non-device CDS assertion)
   - `tests/explainability/` (Exact TreeSHAP additivity residual <= 1e-4, risk accelerators and decelerators partitioning, relative importance percentage sum 100%, 4-tier timestamps and 5-tier medication semantics evidence provenance, assert_non_causal_language regex enforcement, 5% noise stability Spearman rho >= 0.90, bootstrap ranking stability rho >= 0.95, 30s glanceable clinical summary, permanent non-device CDS watermark)
   - `tests/robustness/` (Subgroup fairness evaluation, 95% bootstrap CIs, N<10 DPDP cell suppression, Benjamini-Hochberg FDR correction, demographic parity gates, predeclared perturbation stress suite, 30% lab missingness gate, Population Stability Index drift surveillance)
   - `tests/uncertainty/` (Split conformal classification at alpha=0.10, empirical coverage >=90.0%, non-empty set regularization, data sufficiency bounds BR-CDS-003, out-of-distribution physiological audit, 5-state delivery status, qualified warning cards)

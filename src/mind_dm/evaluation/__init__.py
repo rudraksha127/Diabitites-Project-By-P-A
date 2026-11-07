@@ -1,4 +1,4 @@
-"""MIND-DM: Clinical Evaluation, Calibration, Conformal Uncertainty, Decision Curve Analysis, Robustness, and Explainability Engine."""
+"""MIND-DM: Clinical Evaluation, Calibration, Conformal Uncertainty, Decision Curve Analysis, Robustness, Explainability, and External Validation Engine."""
 
 from mind_dm.evaluation.abstention import (
     AbstentionDecisionEngine,
@@ -36,6 +36,14 @@ from mind_dm.evaluation.explainability import (
     StabilityMetrics,
     TreeShapExplainer,
     assert_non_causal_language,
+)
+from mind_dm.evaluation.external_validation import (
+    CohortValidationResult,
+    CohortValidationType,
+    ExternalValidationEngine,
+    FalseAlertBurdenMetrics,
+    FormalResearchDecision,
+    ResearchRecommendation,
 )
 from mind_dm.evaluation.robustness import (
     DriftAndShiftMonitor,
@@ -94,4 +102,11 @@ __all__ = [
     "StabilityMetrics",
     "TreeShapExplainer",
     "assert_non_causal_language",
+    # External Validation & Research Decision
+    "CohortValidationResult",
+    "CohortValidationType",
+    "ExternalValidationEngine",
+    "FalseAlertBurdenMetrics",
+    "FormalResearchDecision",
+    "ResearchRecommendation",
 ]

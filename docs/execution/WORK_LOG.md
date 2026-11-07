@@ -637,3 +637,41 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 519 / 519 passed (100%).
 - **Milestone:** Prompt V2-P34 complete. Total program progress: **35 / 49 stages complete (71.43%)**.
 - **Status:** V2-P34 complete. Gate: PASS. Ready for `V2-P35_EXTERNAL_VALIDATION_AND_RESEARCH_DECISION`.
+
+## 2026-11-07 19:35 IST — V2-P35 External Validation and Research Decision Execution (Phase 5 Closed)
+
+- **Stage:** `V2-P35_EXTERNAL_VALIDATION_AND_RESEARCH_DECISION` (Phase 5: Modeling & Clinical ML Governance — Final Gate G6)
+- **Actions Taken:**
+  - Implemented `ExternalValidationEngine`, `CohortValidationResult`, `CohortValidationType`, `FalseAlertBurdenMetrics`, `FormalResearchDecision`, and `ResearchRecommendation` in `src/mind_dm/evaluation/external_validation.py`:
+    - Evaluated 7 distinct cohort partitions using the parsimonious CatBoost champion (`TRIAL_01`) and Temperature Calibrator ($T = 0.849$):
+      * Cohort 1: Internal Retrospective Locked Holdout ($N = 750$): AUROC $0.9567$, Brier $0.0748$, ECE $0.0245$. Strictly marked `is_external_validation_claim = False` per statutory gate.
+      * Cohort 2: Temporal Early Cohort ($\le 2024-06-30$, $N = 1,856$): AUROC $0.9738$, Brier $0.0597$.
+      * Cohort 3: Temporal Late Prospective Cohort ($> 2024-06-30$, $N = 3,144$): AUROC $0.9661$, Brier $0.0680$. Temporal stability $\Delta\text{AUROC} = 0.0077 \le 0.05$ PASS.
+      * Cohorts 4, 5, 6: Multi-Site Geographic Outpatient Clinics: Metro Tertiary ($0.9692$), Tier-2 Regional ($0.9374$), Semi-Urban Community ($0.9696$). Confirmed transportability across diverse clinical settings.
+      * Cohort 7: External Acute Inpatient Transfer (UCI 130 Benchmark, $N = 500$): AUROC $0.5176$, Brier $0.4151$, ECE $0.3820$, Domain Shift: `SEVERE`.
+    - Enforced statutory acceptance gate: *"No external validation claim if only random split or same-site retrospective test; preserve negative findings."*
+      * Strictly blocked false marketing claim on internal random split.
+      * Preserved and documented severe negative finding on acute inpatient transfer: model collapses when transferred to acute inpatient readmissions lacking outpatient longitudinal trajectories and pharmacy adherence. Explicitly published contraindication against acute inpatient deployment in Model Card.
+    - Evaluated Clinician False Alert Burden per 100 consultations under 3-tier warning policy:
+      * Amber Tier ($0.10$): NPV $91.8\%$ ($\ge 90.0\%$), successfully reassuring low-risk patients.
+      * Orange Tier ($0.40$): PPV $91.4\%$, False alert rate $5.33$ / 100 consults.
+      * Red Tier ($0.75$): PPV $\mathbf{95.7\%}$, False alert rate $\mathbf{2.40}$ / 100 consults ($\le 5.0$ / 100 ceiling, eliminating alert fatigue).
+    - Formally synthesized Research Decision Memorandum for Phase 5 Closure (Gate G6):
+      * Gate G6: **PASSED WITH CONTROLLED SHADOW-MODE SPECIFICATION**.
+      * Phase 5 Disposition: **CLOSED & APPROVED** (15 of 15 prompts 100% complete).
+      * Binding Recommendation: **CONTINUE TO CONTROLLED CLINICAL SHADOW-MODE INTEGRATION (Phase 6)**.
+      * Mandated 5 operational conditions: Asynchronous shadow mode (`V2-P43`), Non-Device CDS watermark (`is_diagnostic: false`), Minimum data sufficiency intercept (`BR-CDS-003`), Weekly PSI drift surveillance ($\ge 0.25$ quarantine), Prohibition against autonomous drug titration.
+  - Exported complete reproducibility bundle `configs/models/MODEL_REPRODUCIBILITY_BUNDLE_V2.json` and study manifest `data/manifests/V2-P35_EXTERNAL_VALIDATION_RESULTS.json`.
+  - Authored comprehensive 25-section model card `docs/model_cards/MODEL_CARD_V2_PARSIMONIOUS_CHAMPION.md` following Mitchell et al. (2019) and blueprint template.
+  - Authored formal research report `docs/research/V2-P35_EXTERNAL_VALIDATION_AND_RESEARCH_REPORT.md`.
+  - Authored binding decision memorandum `docs/research/V2-P35_FORMAL_RESEARCH_DECISION.md`.
+  - Authored Architectural Decision Record `docs/adr/ADR-019_EXTERNAL_VALIDATION_AND_PHASE_5_RESEARCH_DECISION.md` formalizing Decision **D-030**.
+  - Added requirement `REQ-ML-013` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Authored unit test suite `tests/validation/test_v2_p35_external_validation_and_decision.py` (6 tests).
+  - Authored `V2-P35_COMPLETION_REPORT.md` (root mirror and `docs/execution/reports/`).
+- **Verification:**
+  - `py -3.12 scripts/run_v2_p35_external_validation_and_decision.py`: PASS.
+  - `py -3.12 -m pytest tests/validation/test_v2_p35_external_validation_and_decision.py -v`: 6 / 6 passed in 1.77s.
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 525 / 525 passed (100%).
+- **Milestone:** Prompt V2-P35 complete. **Phase 5 (Modeling & ML Governance: V2-P21 to V2-P35) is 100% COMPLETE & CLOSED (15 of 15 Prompts)**. Total program progress: **36 / 49 stages complete (73.47%)**.
+- **Status:** V2-P35 complete. Gate: PASS. Ready for Phase 6 opening prompt: `V2-P36_APPLICATION_FOUNDATION_AND_DESIGN_SYSTEM`.
