@@ -3,9 +3,9 @@
 **Clinician-Facing Longitudinal Clinical Intelligence & Decision Support Platform**  
 *Focus: Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-Up (India-First B2B)*
 
-[![Program Progress](https://img.shields.io/badge/Program%20Progress-59.2%25%20(29%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
+[![Program Progress](https://img.shields.io/badge/Program%20Progress-61.2%25%20(30%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
 [![Specification Baseline](https://img.shields.io/badge/Specification%20Baseline-v1.0%20FROZEN-blue.svg?style=for-the-badge&logo=git)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
-[![Automated Verification](https://img.shields.io/badge/Tests-443%20Passed%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
+[![Automated Verification](https://img.shields.io/badge/Tests-452%20Passed%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
 [![Regulatory Class](https://img.shields.io/badge/Regulatory-Non--Device%20CDS%20(FDA%20520(o)%20%7C%20CDSCO)-purple.svg?style=for-the-badge)](docs/regulatory/V2-P03_REGULATORY_CLASSIFICATION.md)
 [![Data Privacy](https://img.shields.io/badge/Data%20Privacy-DPDP%20Act%202023%20%7C%20NMC%20Compliant-orange.svg?style=for-the-badge)](docs/security/V2-P12_PRIVACY_IMPACT_ASSESSMENT.md)
 [![Hosting](https://img.shields.io/badge/Sovereign%20Cloud-AWS%20Mumbai%20(ap--south--1)-232F3E.svg?style=for-the-badge&logo=amazon-aws)](docs/architecture/V2-P09_SYSTEM_ARCHITECTURE.md)
@@ -21,9 +21,9 @@
 ========================================================================================================
                                      OVERALL PROGRAM PROGRESS SCORECARD
 ========================================================================================================
-[█████████████████████████████░░░░░░░░░░░░░░░░░░░] 59.18% COMPLETED
-Completed: 29 Stages (Prompts V2-P00 to V2-P28)   │   Remaining: 20 Stages (Prompts V2-P29 to V2-P48)
-Phases 1-4: 100% CLOSED | Phase 5: IN PROGRESS    │   Deterministic Tests: 443/443 PASSING (100%)
+[██████████████████████████████░░░░░░░░░░░░░░░░░░] 61.22% COMPLETED
+Completed: 30 Stages (Prompts V2-P00 to V2-P29)   │   Remaining: 19 Stages (Prompts V2-P30 to V2-P48)
+Phases 1-4: 100% CLOSED | Phase 5: IN PROGRESS    │   Deterministic Tests: 452/452 PASSING (100%)
 ========================================================================================================
 ```
 
@@ -48,13 +48,13 @@ MIND-DM is developed across **6 strategic phases comprising 49 rigorous prompts*
 | **Phase 2** | **Product & UX Specification** | `V2-P04` – `V2-P08` | 5 | **5** | 0 | **100.0%** | **PASS (Closed)** |
 | **Phase 3** | **Architecture & System Design**| `V2-P09` – `V2-P14` | 6 | **6** | 0 | **100.0%** | **PASS (Closed / Frozen)** |
 | **Phase 4** | **Data Platform Pipeline** | `V2-P15` – `V2-P20` | 6 | **6** | **0** | **100.0%** | **PASS (Closed)** |
-| **Phase 5** | **Modeling & ML Governance** | `V2-P21` – `V2-P35` | 15 | **8** | **7** | **53.3%** | **ACTIVE (In Progress)** |
+| **Phase 5** | **Modeling & ML Governance** | `V2-P21` – `V2-P35` | 15 | **9** | **6** | **60.0%** | **ACTIVE (In Progress)** |
 | **Phase 6** | **Application, QA & Pilot** | `V2-P36` – `V2-P48` | 13 | 0 | **13** | 0.0% | *Queued* |
-| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **29** | **20** | **59.18%** | **Active Pipeline** |
+| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **30** | **19** | **61.22%** | **Active Pipeline** |
 
 ---
 
-### Detailed Stage Breakdown: Completed Stages (Prompts V2-P00 to V2-P28 — 29 Stages Complete)
+### Detailed Stage Breakdown: Completed Stages (Prompts V2-P00 to V2-P29 — 30 Stages Complete)
 
 Every completed stage is documented with exhaustive technical specifications and verified by automated test suites:
 
@@ -89,12 +89,13 @@ Every completed stage is documented with exhaustive technical specifications and
 | **V2-P26** | **Missingness Imputation Baselines**| [`src/mind_dm/data_engineering/imputation/`](src/mind_dm/data_engineering/imputation/), [`docs/research/`](docs/research/), [`docs/adr/ADR-010_MISSINGNESS_IMPUTATION_STRATEGY.md`](docs/adr/ADR-010_MISSINGNESS_IMPUTATION_STRATEGY.md) | Multi-modal missingness matrix, separate reconstruction (NRMSE 0.533 LOCF on CGM) from downstream risk (AUROC 0.712 CatBoost), complete case failure (61.7% dropped); 10 tests added (426/426 passing). | **COMPLETE** |
 | **V2-P27** | **Recurrent Temporal Models** | [`src/mind_dm/models/recurrent/`](src/mind_dm/models/recurrent/), [`docs/research/`](docs/research/), [`docs/adr/ADR-011_RECURRENT_MODEL_DISPOSITION_AND_PROMOTION_GATE.md`](docs/adr/ADR-011_RECURRENT_MODEL_DISPOSITION_AND_PROMOTION_GATE.md) | GRU (-24.9% params vs LSTM), GRU-D continuous decay (RMSE 17.82 mg/dL), promotion gate denies production serving per ADR-011; 9 tests added (435/435 passing). | **COMPLETE** |
 | **V2-P28** | **Irregular Time Model Comparison** | [`src/mind_dm/models/irregular_time/`](src/mind_dm/models/irregular_time/), [`docs/research/`](docs/research/), [`docs/adr/ADR-012_IRREGULAR_TIME_REPRESENTATION_AND_MODELING_STRATEGY.md`](docs/adr/ADR-012_IRREGULAR_TIME_REPRESENTATION_AND_MODELING_STRATEGY.md) | mTAN continuous attention (AUROC 0.708), Cadence-Augmented Trees (AUROC 0.718, 0.22ms latency), fixed-grid sparsity audit (72.5-80% empty); 8 tests added (443/443 passing). | **COMPLETE** |
+| **V2-P29** | **Medication-Aware Temporal Fusion** | [`src/mind_dm/models/fusion/`](src/mind_dm/models/fusion/), [`docs/research/`](docs/research/), [`docs/adr/ADR-013_MEDICATION_AWARE_TEMPORAL_FUSION_STRATEGY.md`](docs/adr/ADR-013_MEDICATION_AWARE_TEMPORAL_FUSION_STRATEGY.md) | 5-tier semantic segregation, Beta-Binomial adherence uncertainty (RQ8), discordance metrics, 5-way ablation (Brier 0.0757 <= 0.12), +/-20% stability bound (RQ9); 9 tests added (452/452 passing). | **COMPLETE** |
 
 ---
 
-### Detailed Stage Breakdown: Remaining Stages (Prompts V2-P28 to V2-P48 — 42.86% Remaining)
+### Detailed Stage Breakdown: Remaining Stages (Prompts V2-P30 to V2-P48 — 38.78% Remaining)
 
-The remaining 21 prompts represent advanced irregular time modeling, medication-aware fusion, clinical governance, and production application:
+The remaining 19 prompts represent advanced hyperparameter tuning, conformal calibration, clinical governance, and production application:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -109,8 +110,9 @@ The remaining 21 prompts represent advanced irregular time modeling, medication-
 │   ├── [x] V2-P26: Missingness Imputation Baselines (LOCF, MICE, Masks; Complete: 426 tests)      │
 │   ├── [x] V2-P27: Recurrent Temporal Models (LSTM, GRU, GRU-D; Complete: 435 tests)              │
 │   ├── [x] V2-P28: Irregular Time Model Comparison (Continuous Decay vs Fixed Grid; 443 tests)    │
-│   ├── [ ] V2-P29: Medication-Aware Temporal Fusion (Prescription + Adherence Embedding) — Up Next │
-│   ├── V2-P30 to V2-P32: Hyperparameter Tuning, Conformal Calibration (Brier <= 0.12, Coverage 90%)│
+│   ├── [x] V2-P29: Medication-Aware Temporal Fusion (Prescription + Adherence Embedding; 452 tests)│
+│   ├── [ ] V2-P30: Hyperparameter Tuning & Systematic Ablation Studies — Up Next                  │
+│   ├── V2-P31 to V2-P32: Conformal Calibration (Brier <= 0.12, Coverage 90%), Uncertainty Gating │
 │   └── V2-P33 to V2-P35: Subgroup Fairness (Age/Gender Parity), Explainability (SHAP) & Validation│
 │                                                                                                  │
 │ Phase 6: Application Foundation, QA & Pilot Launch (Prompts V2-P36 to V2-P48)                     │

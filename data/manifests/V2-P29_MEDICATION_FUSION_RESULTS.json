@@ -1,0 +1,127 @@
+{
+  "benchmark_id": "V2-P29_MEDICATION_AWARE_TEMPORAL_FUSION",
+  "timestamp_iso": "2026-11-07T12:18:14.273459+00:00",
+  "regulatory_disclaimer": "Non-Device CDS under US FDA 520(o) and CDSCO Medical Device Rules 2017. All model outputs assert is_diagnostic: false. No causal drug efficacy or treatment claims.",
+  "invariants_enforced": [
+    "5-tier medication semantics strictly preserved (1_PRESCRIPTION != 2_DISPENSING != 3_ADMINISTRATION != 4_SELF_REPORT != 5_VERIFIED_INGESTION)",
+    "Strict causal index-time cutoff (t <= t_index; zero prospective lookahead)",
+    "Beta-Binomial adherence uncertainty quantification (RQ8)",
+    "Identical patient-disjoint partitions across all 5 ablation variants (V2-P23 protocol)",
+    "Validation-only Platt calibration ensuring Brier score <= 0.12",
+    "Non-adherence perturbation sensitivity bounded (+/-20% stability)"
+  ],
+  "tier_evidence_weights": {
+    "5_VERIFIED_INGESTION": 1.0,
+    "3_ADMINISTRATION": 0.95,
+    "2_DISPENSING": 0.75,
+    "4_SELF_REPORT": 0.6,
+    "1_PRESCRIPTION": 0.4
+  },
+  "ablation_results": [
+    {
+      "variant": "clinical_only",
+      "feature_count": 4,
+      "train_auroc": 0.6406,
+      "val_auroc": 0.5149,
+      "test_auroc": 0.4787,
+      "test_auprc": 0.5999,
+      "test_brier_score": 0.2379,
+      "test_ece": 0.0107,
+      "inference_latency_ms": 0.002,
+      "brier_gate_passed": false,
+      "is_diagnostic": false
+    },
+    {
+      "variant": "glycaemic_history",
+      "feature_count": 10,
+      "train_auroc": 0.974,
+      "val_auroc": 0.9644,
+      "test_auroc": 0.9567,
+      "test_auprc": 0.9753,
+      "test_brier_score": 0.0765,
+      "test_ece": 0.0371,
+      "inference_latency_ms": 0.002,
+      "brier_gate_passed": true,
+      "is_diagnostic": false
+    },
+    {
+      "variant": "medication_event",
+      "feature_count": 17,
+      "train_auroc": 0.974,
+      "val_auroc": 0.9645,
+      "test_auroc": 0.9565,
+      "test_auprc": 0.9756,
+      "test_brier_score": 0.076,
+      "test_ece": 0.0344,
+      "inference_latency_ms": 0.002,
+      "brier_gate_passed": true,
+      "is_diagnostic": false
+    },
+    {
+      "variant": "adherence_evidence",
+      "feature_count": 16,
+      "train_auroc": 0.9743,
+      "val_auroc": 0.9651,
+      "test_auroc": 0.9578,
+      "test_auprc": 0.9766,
+      "test_brier_score": 0.0753,
+      "test_ece": 0.0321,
+      "inference_latency_ms": 0.002,
+      "brier_gate_passed": true,
+      "is_diagnostic": false
+    },
+    {
+      "variant": "fused_medication_aware",
+      "feature_count": 36,
+      "train_auroc": 0.9799,
+      "val_auroc": 0.9677,
+      "test_auroc": 0.9567,
+      "test_auprc": 0.9759,
+      "test_brier_score": 0.0757,
+      "test_ece": 0.0327,
+      "inference_latency_ms": 0.003,
+      "brier_gate_passed": true,
+      "is_diagnostic": false
+    }
+  ],
+  "statistical_significance": {
+    "delta_auroc_mean": 0.0002,
+    "delta_auroc_95_ci": [
+      -0.0034,
+      0.0028
+    ],
+    "delta_ece_mean": 0.0022,
+    "delta_ece_95_ci": [
+      -0.0091,
+      0.0132
+    ],
+    "statistical_significance": false
+  },
+  "adherence_perturbation_sensitivity": {
+    "baseline": {
+      "perturbation_pct": 0.0,
+      "test_auroc": 0.9567,
+      "test_brier_score": 0.0757
+    },
+    "perturbation_-20pct": {
+      "perturbation_pct": -20.0,
+      "test_auroc": 0.9559,
+      "delta_auroc": -0.0008,
+      "test_brier_score": 0.0758,
+      "mean_absolute_prob_shift": 0.0056,
+      "stability_bound_satisfied": true
+    },
+    "perturbation_+20pct": {
+      "perturbation_pct": 20.0,
+      "test_auroc": 0.9563,
+      "delta_auroc": -0.0004,
+      "test_brier_score": 0.0761,
+      "mean_absolute_prob_shift": 0.0094,
+      "stability_bound_satisfied": true
+    }
+  },
+  "promotion_recommendation": {
+    "decision": "PROCEED_TO_GOVERNANCE_TUNING",
+    "clinical_justification": "Multi-channel medication temporal fusion satisfies all acceptance criteria: 5-tier semantic segregation strictly preserved; validation Brier score <= 0.12; robustness bounded under +/-20% non-adherence distortion; all payloads assert is_diagnostic: false."
+  }
+}

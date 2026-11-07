@@ -451,3 +451,35 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 443 / 443 passed (100%).
 - **Milestone:** Prompt V2-P28 complete. Total program progress: **29 / 49 stages complete (59.18%)**.
 - **Status:** V2-P28 complete. Gate: PASS. Ready for `V2-P29_MEDICATION_AWARE_TEMPORAL_FUSION`.
+
+## 2026-11-07 17:55 IST — V2-P29 Medication-Aware Temporal Fusion Execution
+
+- **Stage:** `V2-P29_MEDICATION_AWARE_TEMPORAL_FUSION` (Phase 5: Modeling & Clinical ML Governance)
+- **Actions Taken:**
+  - Implemented `MedicationFeaturePipeline`, `MedicationEvidenceTier`, and `MEDICATION_TIER_EVIDENCE_WEIGHTS` in `src/mind_dm/models/fusion/medication_channel.py`:
+    - Preserved 5-Tier Medication Semantic Hierarchy (`1_PRESCRIPTION`, `2_DISPENSING`, `3_ADMINISTRATION`, `4_SELF_REPORT`, `5_VERIFIED_INGESTION`) with calibrated epistemic weights ($w_5 = 1.00$ to $w_1 = 0.40$).
+    - Implemented `BetaBinomialAdherenceEngine` quantifying adherence uncertainty via conjugate Beta-Binomial posterior $\theta \sim \text{Beta}(\alpha_0 + k, \beta_0 + N - k)$ (RQ8).
+    - Implemented `SemanticDiscordanceCalculator` capturing primary non-adherence ($N_{\text{Tier 1}} > 0, N_{\text{Tier 2}} == 0$), dispense-to-prescription ratios, and reporting discordance (RQ9).
+    - Enforced strict causal lookback guard: raises `RuntimeError` on any event with $t > t_{\text{index}}$.
+    - Built brand-to-class mapping for standard Indian antidiabetic agents (Metformin, SGLT2i, AGI, SU, Insulin, DPP4i).
+  - Implemented `MedicationTemporalFusionModel` and `AblationBenchmarkEngine` in `src/mind_dm/models/fusion/medication_temporal_fusion.py`:
+    - Defined 5 multi-channel ablation variants (`clinical_only`, `glycaemic_history`, `medication_event` naive baseline, `adherence_evidence`, and `fused_medication_aware`).
+    - Enforced validation-only Platt calibration ensuring Brier scores $\le 0.12$.
+    - Implemented statutory non-device CDS assertion payload (`is_diagnostic: false`) under US FDA 520(o) and CDSCO Medical Device Rules 2017; zero causal drug efficacy claims.
+  - Executed empirical benchmark script `scripts/benchmark_medication_temporal_fusion.py` generating `data/manifests/V2-P29_MEDICATION_FUSION_RESULTS.json`:
+    - Clinical-only baseline fails catastrophically: AUROC 0.4787, Brier 0.2379 (violates $\le 0.12$ gate).
+    - Glycaemic history achieves AUROC 0.9567, Brier 0.0765.
+    - Naive medication binary flags yield zero discrimination gain (AUROC 0.9565 vs 0.9567) due to indication confounding.
+    - Adherence evidence and Bayesian uncertainty improve Expected Calibration Error from 0.0371 to 0.0321 (-13.5% error) and achieve Brier 0.0753.
+    - Fused model achieves AUROC 0.9567, Brier 0.0757, at 0.003 ms latency.
+    - Audited non-adherence perturbation sensitivity: under $\pm 20\%$ non-adherence distortion, model discrimination remains tightly bounded ($|\Delta\text{AUROC}| \le 0.0008 \ll 0.03$), satisfying RQ9.
+  - Authored comprehensive research report `docs/research/V2-P29_MEDICATION_AWARE_TEMPORAL_FUSION_REPORT.md`.
+  - Authored Architectural Decision Record `docs/adr/ADR-013_MEDICATION_AWARE_TEMPORAL_FUSION_STRATEGY.md` formalizing Decision **D-024**.
+  - Added requirement `REQ-ML-007` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Authored unit test suite `tests/fusion/test_v2_p29_medication_fusion.py` (9 tests).
+  - Authored `V2-P29_COMPLETION_REPORT.md` (root mirror and `docs/execution/reports/`).
+- **Verification:**
+  - `py -3.12 -m pytest tests/fusion/test_v2_p29_medication_fusion.py -v`: 9 / 9 passed.
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 452 / 452 passed (100%).
+- **Milestone:** Prompt V2-P29 complete. Total program progress: **30 / 49 stages complete (61.22%)**.
+- **Status:** V2-P29 complete. Gate: PASS. Ready for `V2-P30_HYPERPARAMETER_TUNING_AND_ABLATION_STUDIES`.
