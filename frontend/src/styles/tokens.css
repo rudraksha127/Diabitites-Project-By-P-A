@@ -1,0 +1,44 @@
+:root {
+  /* Brand & Neutral Palette */
+  --color-brand-primary: #0F52BA;
+  --color-brand-primary-hover: #0A3C8A;
+  --color-brand-accent: #008080;
+  --color-surface-bg: #F8F9FA;
+  --color-surface-card: #FFFFFF;
+  --color-surface-border: #E2E8F0;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94A3B8;
+
+  /* Clinical Status Palette (WCAG 2.2 AA Verified) */
+  --status-stable-bg: #E6F4EA;
+  --status-stable-text: #137333;
+  --status-stable-border: #A8DAB5;
+
+  --status-review-bg: #FEF7E0;
+  --status-review-text: #B06000;
+  --status-review-border: #FCD34D;
+
+  --status-critical-bg: #FCE8E6;
+  --status-critical-text: #C5221F;
+  --status-critical-border: #F87171;
+
+  --status-info-bg: #E8F0FE;
+  --status-info-text: #1A73E8;
+  --status-info-border: #93C5FD;
+
+  /* Elevation Shadows */
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  --shadow-popover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  /* Border Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

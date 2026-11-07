@@ -1,0 +1,99 @@
+"""MIND-DM Core Configuration Module.
+
+Provides type-safe, environment-aware configuration via Pydantic Settings.
+Guarantees strict secret redaction and fails fast if insecure settings are
+detected in production.
+"""
+
+from __future__ import annotations
+
+import os
+from enum import Enum
+from typing import Any, List
+from pydantic import Field, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class EnvironmentEnum(str, Enum):
+    """Execution environment tiers."""
+    DEVELOPMENT = "development"
+    TEST = "test"
+    STAGING = "staging"
+    PRODUCTION = "production"
+
+
+class Settings(BaseSettings):
+    """Application settings conforming to 12-factor application methodology."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=True,
+        extra="ignore",
+    )
+
+    # Application Metadata
+    APP_NAME: str = "MIND-DM"
+    APP_VERSION: str = "2.0.0"
+    API_V1_STR: str = "/api/v1"
+    ENVIRONMENT: EnvironmentEnum = EnvironmentEnum.DEVELOPMENT
+    DEBUG: bool = False
+
+    # Server Networking
+    HOST: str = "0.0.0.0"
+    PORT: int = 8000
+    CORS_ORIGINS: List[str] = Field(
+        default_factory=lambda: [
+            "http://localhost:3000",
+            "http://localhost:5173",
+            "https://app.mind-dm.in",
+        ]
+    )
+
+    # Security & Cryptography
+    SECRET_KEY: str = Field(
+        default="insecure-dev-secret-key-change-in-production-min32chars",
+        description="Secret key for JWT token signing. Must be replaced in production.",
+    )
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
+
+    # Data Platform & Cloud Topology
+    DATABASE_URL: str = "postgresql://mind_dm_app:change_me@localhost:5432/mind_dm_prod"
+    AWS_REGION: str = "ap-south-1"  # Sovereign AWS Mumbai region per DPDP Act 2023
+
+    # Regulatory & Clinical Invariants
+    NON_DEVICE_CDS_DISCLAIMER: str = (
+        "Informational Decision Support Only. Treat the Patient, Not the Prediction. "
+        "Not an autonomous diagnostic device under US FDA 520(o) and CDSCO Medical Device Rules 2017."
+    )
+    IS_DIAGNOSTIC: bool = False
+
+    # Observability
+    LOG_LEVEL: str = "INFO"
+
+    @field_validator("SECRET_KEY")
+    @classmethod
+    def validate_production_secret(cls, v: str, info: Any) -> str:
+        """Prevent insecure placeholder keys from being used in production."""
+        values = info.data
+        env = values.get("ENVIRONMENT", EnvironmentEnum.DEVELOPMENT)
+        if env == EnvironmentEnum.PRODUCTION:
+            if len(v) < 32 or "insecure" in v.lower() or "change" in v.lower():
+                raise ValueError(
+                    "FATAL SECURITY VIOLATION: Production requires a cryptographically strong "
+                    "SECRET_KEY of at least 32 characters without placeholder tokens."
+                )
+        return v
+
+    def __repr__(self) -> str:
+        """Redact sensitive fields from string representation."""
+        return (
+            f"Settings(APP_NAME='{self.APP_NAME}', APP_VERSION='{self.APP_VERSION}', "
+            f"ENVIRONMENT='{self.ENVIRONMENT.value}', SECRET_KEY='[REDACTED]', "
+            f"AWS_REGION='{self.AWS_REGION}')"
+        )
+
+
+# Global singleton instance
+settings = Settings()

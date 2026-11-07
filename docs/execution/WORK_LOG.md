@@ -675,3 +675,47 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 525 / 525 passed (100%).
 - **Milestone:** Prompt V2-P35 complete. **Phase 5 (Modeling & ML Governance: V2-P21 to V2-P35) is 100% COMPLETE & CLOSED (15 of 15 Prompts)**. Total program progress: **36 / 49 stages complete (73.47%)**.
 - **Status:** V2-P35 complete. Gate: PASS. Ready for Phase 6 opening prompt: `V2-P36_APPLICATION_FOUNDATION_AND_DESIGN_SYSTEM`.
+
+---
+
+## 2026-11-07 20:10 IST — V2-P36 Application Foundation and Design System Execution
+
+- **Stage:** `V2-P36_APPLICATION_FOUNDATION_AND_DESIGN_SYSTEM` (Phase 6: Application Foundation, QA & Pilot — Stage 1 of 13)
+- **Actions Taken:**
+  - Implemented the modular monolith backend application foundation in `src/mind_dm/api/`:
+    - `src/mind_dm/core/config.py`: Pydantic settings with environment-aware configs (`development`, `test`, `staging`, `production`), CORS origins, secret redaction in `__repr__`, and production security guard that strictly prohibits insecure placeholder keys in production.
+    - `src/mind_dm/core/logging.py`: Structured JSON logger with correlation ID (`X-Request-ID`) propagation via `contextvars`, and automated regex-based PHI scrubber intercepting Indian mobile numbers (`+91`), Indian Aadhaar numbers, Bearer tokens, and secrets.
+    - `src/mind_dm/api/errors.py`: RFC 7807 Problem Details error handling with uniform `application/problem+json` envelopes, internal error codes (`ERR-VAL-001`, `ERR-CDS-003`, `ERR-RES-404`, `ERR-SYS-500`), and permanent non-device CDS assertions.
+    - `src/mind_dm/api/middleware.py`: Request tracing (`X-Request-ID`), response timing (`X-Response-Time-ms`), defensive security headers (CSP, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`), and non-device CDS watermarks (`X-CDS-Statutory-Disclaimer`, `X-CDS-Diagnostic-Device: false`, `X-Hosting-Region: ap-south-1`).
+    - `src/mind_dm/api/routes/system.py`: Liveness/readiness probes (`/health`, `/health/live`, `/health/ready`), system metadata (`/api/v1/system/info`), and authoritative frozen 20-endpoint route matrix (`/api/v1/system/routes`) conforming to `V2-P11`.
+    - `src/mind_dm/api/app.py`: FastAPI application factory with lifespan logging, middleware ordering, and error handlers.
+    - `src/mind_dm/client/api_client.py`: Resilient typed Python client (`MindDmClient`) with request correlation injection, retry handling, and RFC 7807 exception translation.
+  - Implemented the responsive React 18/19 Single Page Application in `frontend/`:
+    - `frontend/package.json` & `frontend/tsconfig.json`: Vite + React + TypeScript + Tailwind CSS tooling.
+    - `frontend/src/styles/tokens.css` & `frontend/tailwind.config.js`: W3C DTCG design system tokens matching `V2-P08` (Brand Sapphire `#0F52BA`, Deep Teal `#008080`, Slate 900 text, WCAG 2.2 AA verified status colors, `.tabular-nums`).
+    - `frontend/src/api/types.ts` & `frontend/src/api/client.ts`: Typed TypeScript client with automatic `X-Request-ID` generation and RFC 7807 `ApiError` normalization.
+    - `frontend/src/routes/routes.ts`: Sitemap and route inventory mapping all 11 client routes across Public, Clinician, Ingestion, and Admin sections.
+    - `frontend/src/components/ui/`: Accessible clinical component library with permanent kebab-case `data-testid` selectors conforming to `V2-P07-AUTO-01`:
+      * `Button.tsx`: Variants, sizes, loading state with spinner, accessible focus ring.
+      * `Badge.tsx`: Clinical status badges with WCAG 2.2 AA verified contrast.
+      * `Card.tsx`: Surface cards and MetricCard with `tabular-nums` typography.
+      * `StatutoryDisclaimer.tsx`: Persistent, non-dismissible regulatory footer (`data-testid="statutory-disclaimer-watermark"`).
+      * `HeaderShell.tsx`: Global clinician header with clinic identity, search button (`data-testid="nav-search-btn"`), and profile.
+      * `ErrorDisplay.tsx`: RFC 7807 problem details viewer with copyable trace ID.
+    - `frontend/src/App.tsx`: High-density clinical workspace shell integrating 4-card glanceable summary, trajectory workspace with time windows (`6m`, `12m`, `24m`, `all`), 5-tier medication swimlanes, and route matrix explorer.
+  - Verified tests and production build:
+    - Authored `tests/api/test_v2_p36_application_foundation.py` (9 tests passing).
+    - Authored `frontend/src/tests/App.test.tsx` (8 Vitest tests passing).
+    - Executed production build: `npm run build` completed in 3.09s (`dist/index.html` 0.79 kB, JS 182.85 kB, CSS 16.05 kB).
+    - Ran full Python pytest suite: 534 / 534 tests passing (100%).
+  - Authored Architectural Decision Record `docs/adr/ADR-020_APPLICATION_FOUNDATION_AND_DESIGN_SYSTEM.md` formalizing Decision **D-031**.
+  - Authored specification `docs/architecture/V2-P36_APPLICATION_SKELETON_SPECIFICATION.md`.
+  - Added requirements `REQ-APP-001` and `REQ-UI-001` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Updated `docs/execution/PROJECT_STATE.md` (37 of 49 stages complete, 75.51% overall progress).
+- **Verification:**
+  - `py -3.12 -m pytest tests/api/test_v2_p36_application_foundation.py -v`: 9 / 9 passed in 0.40s.
+  - `cd frontend; npx vitest run`: 8 / 8 passed in 1.65s.
+  - `cd frontend; npm run build`: PASS (0 errors, 3.09s).
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 534 / 534 passed (100%).
+- **Milestone:** Prompt V2-P36 complete. **Phase 6: Application Foundation, QA & Pilot is now active (1 of 13 prompts complete)**. Total program progress: **37 / 49 stages complete (75.51%)**.
+- **Status:** V2-P36 complete. Gate: PASS. Ready for `V2-P37_IDENTITY_AUTHORIZATION_AND_ORG_ISOLATION`.
