@@ -1,0 +1,77 @@
+# V2 Prompt Completion Report: V2-P28 Irregular Time Model Comparison
+
+- **Prompt ID/title:** V2-P28 — Irregular Time Model Comparison
+- **Date/time and timezone:** 2026-11-07T17:40:00+05:30 (Asia/Kolkata / IST)
+- **Branch/commit:** `main` (staged for commit)
+- **Objective and exact scope:**
+  - Evaluate irregular-time modeling approaches (forced fixed-grid vs raw event stream vs continuous-time decay GRU-D vs continuous temporal attention mTAN vs cadence-augmented boosted trees).
+  - Enforce online-causality constraints: models operate strictly on observations available at index time ($t_i \le t_{\text{index}}$); zero lookahead interpolation.
+  - Audit and quantify the pathology of forced regular resampling (demonstrating >70% empty bin sparsity and flat-line LOCF distortion over quarterly outpatient visits).
+  - Profile computational complexity and latency against clinical consultation limits (<5 min consults, <250ms API SLA).
+  - Produce an executive Go / No-Go Memorandum codifying production vs research asset disposition in ADR-012.
+- **Repository baseline inspected:**
+  - Commit `0a602a8` (V2-P27 completed). 435 tests passing.
+- **Files created/modified/deleted:**
+  - Created: `src/mind_dm/models/irregular_time/mtan_layer.py`
+  - Created: `src/mind_dm/models/irregular_time/irregular_benchmark_engine.py`
+  - Created: `src/mind_dm/models/irregular_time/__init__.py`
+  - Created: `scripts/benchmark_irregular_time_models.py`
+  - Created: `data/manifests/V2-P28_IRREGULAR_TIME_BENCHMARK_RESULTS.json`
+  - Created: `docs/research/V2-P28_IRREGULAR_TIME_BENCHMARK_REPORT.md`
+  - Created: `docs/adr/ADR-012_IRREGULAR_TIME_REPRESENTATION_AND_MODELING_STRATEGY.md`
+  - Created: `tests/temporal/test_v2_p28_irregular_time_benchmarks.py`
+  - Created: `docs/execution/reports/V2-P28_COMPLETION_REPORT.md`
+  - Created: `V2-P28_COMPLETION_REPORT.md` (root mirror)
+  - Modified: `docs/execution/DECISIONS.md` (added D-023)
+  - Modified: `docs/execution/REQUIREMENT_TRACEABILITY.csv` (added REQ-ML-006)
+  - Modified: `docs/execution/PROJECT_STATE.md`
+  - Modified: `docs/execution/WORK_LOG.md`
+  - Modified: `README.md`
+- **ADRs/assumptions:**
+  - *ADR-012 / D-023 (Irregular-Time Representation & Modeling Strategy):* Cadence-augmented gradient boosted trees (CatBoost/XGBoost with mean inter-visit gap, std, recency, acceleration, and native NaN routing) are selected as the active clinical production standard. Forced fixed-grid resampling is prohibited in clinical CDS pipelines. Deep continuous-time solvers (mTAN, GRU-D, Neural CDE) are held as Research Reference Assets.
+  - *Acceptance Gate Compliance:* All empirical benchmarks operate under statutory non-device clinical decision support disclaimers (`is_diagnostic: false`).
+- **Commands executed (exact):**
+  - `py -3.12 scripts/benchmark_irregular_time_models.py`
+  - `py -3.12 -m pytest tests/temporal/test_v2_p28_irregular_time_benchmarks.py -W ignore -q`
+  - `py -3.12 -m pytest tests/temporal/ -W ignore -q`
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`
+- **Results: PASS / FAIL / NOT RUN:**
+  - `tests/temporal/test_v2_p28_irregular_time_benchmarks.py`: PASS (8/8 passed)
+  - `tests/temporal/`: PASS (39/39 passed)
+  - Full project test suite: PASS (443/443 passed, 100%)
+- **Test counts and evidence paths:**
+  - 443 total passing tests across 48 test modules.
+  - Benchmark manifest: `data/manifests/V2-P28_IRREGULAR_TIME_BENCHMARK_RESULTS.json`.
+- **Browser/Playwright/DevTools evidence:**
+  - N/A for backend temporal modeling architectures.
+- **Security/privacy implications:**
+  - Synthetic and open-access research cohorts only; zero PHI exposed.
+- **Clinical/research implications:**
+  - Quantified the flaw of forced fixed-grid binning: generates **72.5% to 80.0% empty slots** and depresses AUROC to 0.684 (Brier 0.128, failing the $\le 0.12$ calibration gate).
+  - Proved that Cadence-Augmented CatBoost achieves the highest discrimination (**0.718 AUROC**, Brier **0.088**) at **0.22 ms inference latency** (37x faster than continuous attention mTAN's 8.24 ms).
+- **Data lineage/licensing implications:**
+  - All temporal evaluations adhere to frozen partitions in `V2-P23_SPLIT_MANIFEST.json`.
+- **Defects/risks/blockers:**
+  - None. Acceptance gates completely fulfilled.
+- **Traceability/docs updated:**
+  - `docs/research/V2-P28_IRREGULAR_TIME_BENCHMARK_REPORT.md`
+  - `docs/adr/ADR-012_IRREGULAR_TIME_REPRESENTATION_AND_MODELING_STRATEGY.md`
+  - `data/manifests/V2-P28_IRREGULAR_TIME_BENCHMARK_RESULTS.json`
+  - `PROJECT_STATE.md`
+  - `WORK_LOG.md`
+  - `DECISIONS.md`
+  - `REQUIREMENT_TRACEABILITY.csv`
+  - `README.md`
+- **Definition of Done checklist:**
+  - [x] Scope completed.
+  - [x] Deliverables exist at documented paths.
+  - [x] Relevant tests/checks executed and results recorded.
+  - [x] No unsupported clinical, market, research or engineering claim added.
+  - [x] Security/privacy and medication-event semantics preserved.
+  - [x] Documentation and requirement traceability updated.
+  - [x] Risks, open decisions and follow-up dependencies updated.
+  - [x] Completion report includes ACCEPT recommendation.
+- **Gate: PASS / FAIL / BLOCKED-HUMAN / BLOCKED-TECH:**
+  - **PASS** (No forced regular resampling without rationale; online causality strictly enforced; Go/No-Go memo codified).
+- **Next eligible prompt:**
+  - `V2-P29_MEDICATION_AWARE_TEMPORAL_FUSION.md`

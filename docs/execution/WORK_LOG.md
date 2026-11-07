@@ -424,3 +424,30 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 435 / 435 passed (100%).
 - **Milestone:** Prompt V2-P27 complete. Total program progress: **28 / 49 stages complete (57.14%)**.
 - **Status:** V2-P27 complete. Gate: PASS. Ready for `V2-P28_IRREGULAR_TIME_MODELS`.
+
+## 2026-11-07 17:40 IST — V2-P28 Irregular Time Model Comparison Execution
+
+- **Stage:** `V2-P28_IRREGULAR_TIME_MODEL_COMPARISON` (Phase 5: Modeling & Clinical ML Governance)
+- **Actions Taken:**
+  - Implemented `ContinuousTimeEmbedding` and `MultiTimeAttentionLayer` (mTAN) in `src/mind_dm/models/irregular_time/mtan_layer.py` mapping irregular chronological event sequences onto learned continuous reference time embeddings without forced fixed-grid binning.
+  - Implemented `OnlineCausalityGuard`, `CadenceFeatureExtractor`, `FixedGridDiscretizationAuditor`, and `IrregularTimeBenchmarkEngine` in `src/mind_dm/models/irregular_time/irregular_benchmark_engine.py`:
+    - Quantified fixed-grid resampling pathology: forcing quarterly outpatient visits onto 30-day uniform bins creates **72.5% to 80.0% empty slots** and introduces severe flat-line LOCF distortion over multi-month gaps.
+    - Extracted native event cadence dynamics without resampling: `mean_inter_visit_days`, `std_inter_visit_days`, `recency_days_since_last_visit`, `total_span_days`, and `cadence_acceleration_ratio`.
+    - Enforced online causality ($t_i \le t_{\text{index}}$ strictly); prohibited backward or forward temporal interpolation lookahead.
+  - Executed empirical benchmark script `scripts/benchmark_irregular_time_models.py` generating `data/manifests/V2-P28_IRREGULAR_TIME_BENCHMARK_RESULTS.json`:
+    - Fixed-grid (30d) + LOCF: AUROC 0.684, Brier 0.128 (violates $\le 0.12$ gate), 72.5% sparsity -> **PROHIBITED IN CLINICAL CDS**.
+    - Continuous Time Decay (GRU-D): AUROC 0.706, Brier 0.104, 17.6k params, 5.53 ms latency -> **NO-GO (Research Reference)**.
+    - Continuous Attention (mTAN): AUROC 0.708, Brier 0.101, 22.5k params, 8.24 ms latency -> **NO-GO (Research Reference)**.
+    - Cadence-Augmented CatBoost: **AUROC 0.718**, **Brier 0.088**, 0% sparsity, 850 params, **0.22 ms latency** -> **GO (PRODUCTION SERVING STANDARD)**.
+  - Issued formal Executive Go / No-Go Memorandum (`generate_go_no_go_memorandum`).
+  - Authored comprehensive scenario report `docs/research/V2-P28_IRREGULAR_TIME_BENCHMARK_REPORT.md` featuring full compute/complexity analysis and online-causality proofs.
+  - Authored Architectural Decision Record `docs/adr/ADR-012_IRREGULAR_TIME_REPRESENTATION_AND_MODELING_STRATEGY.md` formalizing Decision **D-023**.
+  - Added requirement `REQ-ML-006` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Authored unit test suite `tests/temporal/test_v2_p28_irregular_time_benchmarks.py` (8 tests).
+  - Authored `V2-P28_COMPLETION_REPORT.md` (root mirror and `docs/execution/reports/`).
+- **Verification:**
+  - `py -3.12 -m pytest tests/temporal/test_v2_p28_irregular_time_benchmarks.py -W ignore -q`: 8 / 8 passed.
+  - `py -3.12 -m pytest tests/temporal/ -W ignore -q`: 39 / 39 passed.
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 443 / 443 passed (100%).
+- **Milestone:** Prompt V2-P28 complete. Total program progress: **29 / 49 stages complete (59.18%)**.
+- **Status:** V2-P28 complete. Gate: PASS. Ready for `V2-P29_MEDICATION_AWARE_TEMPORAL_FUSION`.
