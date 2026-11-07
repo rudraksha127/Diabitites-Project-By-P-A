@@ -1,0 +1,20 @@
+MIND-DM IEEE-STYLE MANUSCRIPT — SUBMISSION NOTES
+
+Files
+- IEEE_MIND_DM_Research_Protocol.pdf : compiled IEEEtran conference-style PDF
+- IEEE_MIND_DM_Research_Protocol.tex : editable LaTeX source
+
+Manuscript status
+This is a methods/framework and evaluation-protocol manuscript. It explicitly reports no empirical performance results. MIND-DM is a candidate architecture, not a validated or proven novel algorithm. The manuscript is not an accepted/published paper and no venue acceptance is guaranteed.
+
+Before submission
+1. Replace the author affiliation placeholder with the author's real institution/department and a valid corresponding-author email, or use the venue's permitted anonymous-submission format.
+2. Check the target venue's current call for papers, scope, page limits, template version, reference style and research-integrity requirements.
+3. Perform a fresh systematic search for related work and verify every bibliographic entry and claim against the full paper.
+4. If submitting as a methodological proposal/protocol, choose a venue that explicitly accepts such article types. Many IEEE conferences expect original methods and/or experiments; this draft may be rejected as insufficiently validated if submitted unchanged.
+5. For an empirical research article, implement the proposed method and run pre-specified experiments on legally accessible, appropriate longitudinal data. Report sample sizes, splits, baselines, hyperparameters, confidence intervals, calibration, ablations, robustness tests, and all results—including negative findings. Do not invent results or imply experiments were run when they were not.
+6. Add applicable ethics approval/waiver, data availability, code availability, funding, conflict-of-interest, and author-contribution statements where required. Do not claim approval or access unless obtained.
+7. Ensure all authors approve the final version and that any AI-use disclosure follows the target venue's current policy.
+
+Scientific integrity
+The current paper deliberately distinguishes prior work from proposed contributions and says that novelty, performance gains, and clinical utility remain unestablished until tested. Its value at this stage is a specific problem formulation, candidate framework, and reproducible evaluation plan.

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIND-DM — Longitudinal Clinician Review Prototype</title>
+  <style>
+    /* Design Tokens */
+    :root {
+      --color-brand: #0F52BA;
+      --color-brand-hover: #0A3C8A;
+      --color-bg: #F8F9FA;
+      --color-surface: #FFFFFF;
+      --color-border: #E2E8F0;
+      --color-text-main: #0F172A;
+      --color-text-muted: #64748B;
+      --status-stable-bg: #E6F4EA;
+      --status-stable-text: #137333;
+      --status-review-bg: #FEF7E0;
+      --status-review-text: #B06000;
+      --status-critical-bg: #FCE8E6;
+      --status-critical-text: #C5221F;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text-main);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Top Prototype Notice */
+    .prototype-banner {
+      background-color: #312E81;
+      color: #E0E7FF;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 6px 16px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* Global Header */
+    header {
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+    .header-left { display: flex; align-items: center; gap: 16px; }
+    .logo { font-weight: 700; font-size: 16px; color: var(--color-brand); letter-spacing: -0.5px; }
+    .tenant-badge {
+      background: #EFF6FF;
+      color: var(--color-brand);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .header-right { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+    .user-pill { display: flex; align-items: center; gap: 6px; font-weight: 500; }
+
+    /* Patient Banner */
+    .patient-banner {
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .patient-identity { display: flex; align-items: baseline; gap: 12px; }
+    .patient-name { font-size: 18px; font-weight: 700; }
+    .patient-demographics { color: var(--color-text-muted); font-size: 13px; }
+
+    /* Layout Grid */
+    .workspace-grid {
+      max-width: 1440px;
+      margin: 16px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 8fr 4fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Glanceable Cards Grid */
+    .glance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .glance-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .glance-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .glance-title { font-size: 12px; color: var(--color-text-muted); font-weight: 600; text-transform: uppercase; margin-bottom: 4px; }
+    .glance-value-row { display: flex; align-items: baseline; justify-content: space-between; }
+    .glance-value { font-size: 22px; font-weight: 700; }
+    .glance-unit { font-size: 13px; font-weight: 500; color: var(--color-text-muted); margin-left: 2px; }
+    .glance-subtext { font-size: 12px; margin-top: 4px; color: var(--color-text-muted); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .status-stable { background: var(--status-stable-bg); color: var(--status-stable-text); }
+    .status-review { background: var(--status-review-bg); color: var(--status-review-text); }
+    .status-critical { background: var(--status-critical-bg); color: var(--status-critical-text); }
+
+    /* Canvas Container */
+    .canvas-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      margin-bottom: 16px;
+    }
+    .canvas-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .canvas-title { font-size: 14px; font-weight: 700; }
+    .zoom-btn-group { display: flex; gap: 4px; }
+    .zoom-btn {
+      background: #F1F5F9;
+      border: 1px solid var(--color-border);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .zoom-btn.active {
+      background: var(--color-brand);
+      color: white;
+      border-color: var(--color-brand);
+    }
+
+    /* SVG Timeline */
+    .svg-container {
+      width: 100%;
+      height: 260px;
+      position: relative;
+    }
+    svg text { font-family: inherit; }
+
+    /* Interactive Data Point Nodes */
+    .obs-node {
+      cursor: pointer;
+      transition: r 0.15s ease, stroke-width 0.15s ease;
+    }
+    .obs-node:hover {
+      r: 7;
+      stroke-width: 3;
+    }
+
+    /* Assistive CDS Card */
+    .cds-card {
+      background: var(--status-review-bg);
+      border-left: 4px solid var(--status-review-text);
+      border: 1px solid #FCD34D;
+      border-left-width: 4px;
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .cds-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .cds-title { font-weight: 700; color: var(--status-review-text); display: flex; align-items: center; gap: 6px; }
+    .cds-body { font-size: 13px; color: #78350F; margin-bottom: 10px; }
+    .cds-actions { display: flex; gap: 8px; }
+    .btn-cds-ack {
+      background: #15803D;
+      color: white;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-cds-dismiss {
+      background: white;
+      color: #78350F;
+      border: 1px solid #D97706;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Right Column: Consultation Note */
+    .consultation-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      flex-col;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-label { font-size: 12px; font-weight: 600; color: var(--color-text-muted); }
+    textarea, select {
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: 8px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    textarea:focus, select:focus {
+      outline: 2px solid var(--color-brand);
+    }
+    .btn-sign {
+      background: var(--color-brand);
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-sign:hover { background: var(--color-brand-hover); }
+
+    /* Provenance Modal Popover */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(2px);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: white;
+      border-radius: 8px;
+      width: 440px;
+      max-width: 90%;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+    }
+    .modal-header {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--color-border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-title { font-weight: 700; font-size: 14px; }
+    .modal-close { background: none; border: none; font-size: 18px; cursor: pointer; color: var(--color-text-muted); }
+    .modal-body { padding: 16px; font-size: 13px; display: flex; flex-direction: column; gap: 10px; }
+    .prov-row { display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px dashed #F1F5F9; }
+    .prov-label { color: var(--color-text-muted); }
+    .prov-val { font-weight: 600; text-align: right; }
+
+    /* Footer Statutory Watermark */
+    footer {
+      background: #F1F5F9;
+      border-top: 1px solid var(--color-border);
+      padding: 10px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--color-text-muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mandatory Integrity & Unvalidated Prototype Notice -->
+  <div class="prototype-banner" data-testid="unvalidated-prototype-notice">
+    Unvalidated Clinical Prototype — Design Specification Pending Human Field Validation (Decisions D-003 & D-004)
+  </div>
+
+  <!-- Global Header -->
+  <header>
+    <div class="header-left">
+      <div class="logo">MIND-DM</div>
+      <div class="tenant-badge">Apollo Sugar Clinic (South Ext)</div>
+    </div>
+    <div class="header-right">
+      <div class="user-pill">
+        <span>Dr. Arvind Ramanathan, MD (Endocrinology)</span>
+      </div>
+      <button style="background:none; border:none; color:#64748B; cursor:pointer;" data-testid="logout-submit-btn">Logout</button>
+    </div>
+  </header>
+
+  <!-- Patient Identity Banner -->
+  <div class="patient-banner">
+    <div class="patient-identity">
+      <div class="patient-name" data-testid="patient-name-display">Ananya Sen</div>
+      <div class="patient-demographics">52 Years • Female • ID: P-402 • YOB: 1974 • ABHA: 91-4820-1928-4410</div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <span class="status-pill status-review">BMI: 28.4 kg/m² (Overweight)</span>
+      <span class="status-pill status-stable">Consent Active (Purposes A, B, C)</span>
+    </div>
+  </div>
+
+  <!-- Workspace Grid -->
+  <div class="workspace-grid">
+
+    <!-- Left Column: Glanceable Header + Canvas + CDS Warning -->
+    <div>
+
+      <!-- 30-Second Glanceable Summary Cards -->
+      <div class="glance-grid">
+        <div class="glance-card" data-testid="glance-hba1c-card">
+          <div class="glance-title">Latest HbA1c</div>
+          <div class="glance-value-row">
+            <span class="glance-value tabular-nums" style="color:#C5221F;">8.4</span>
+            <span class="glance-unit">% (68 mmol/mol)</span>
+          </div>
+          <div class="glance-subtext">Δ +0.8% vs 6m baseline (7.6%)</div>
+        </div>
+
+        <div class="glance-card" data-testid="glance-egfr-card">
+          <div class="glance-title">Renal eGFR (CKD-EPI)</div>
+          <div class="glance-value-row">
+            <span class="glance-value tabular-nums" style="color:#B06000;">64</span>
+            <span class="glance-unit">mL/min/1.73m²</span>
+          </div>
+          <div class="glance-subtext"><span class="status-pill status-review">CKD G2 (Mild)</span> Stable slope</div>
+        </div>
+
+        <div class="glance-card" data-testid="glance-bp-card">
+          <div class="glance-title">Blood Pressure</div>
+          <div class="glance-value-row">
+            <span class="glance-value tabular-nums">136/84</span>
+            <span class="glance-unit">mmHg</span>
+          </div>
+          <div class="glance-subtext">90-Day Mean: 134/82 mmHg</div>
+        </div>
+
+        <div class="glance-card" data-testid="glance-adherence-badge">
+          <div class="glance-title">Adherence (180d PDC)</div>
+          <div class="glance-value-row">
+            <span class="glance-value tabular-nums" style="color:#B06000;">68</span>
+            <span class="glance-unit">%</span>
+          </div>
+          <div class="glance-subtext"><span class="status-pill status-review">⚠️ Refill Gap (42d)</span></div>
+        </div>
+      </div>
+
+      <!-- Longitudinal Multi-Track Canvas -->
+      <div class="canvas-card">
+        <div class="canvas-header">
+          <div class="canvas-title">Longitudinal Trajectory Canvas (24-Month Follow-Up)</div>
+          <div class="zoom-btn-group">
+            <button class="zoom-btn" onclick="setZoom(6)">6m</button>
+            <button class="zoom-btn" onclick="setZoom(12)">1y</button>
+            <button class="zoom-btn active" onclick="setZoom(24)">2y</button>
+            <button class="zoom-btn" onclick="setZoom(0)">All</button>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Chart -->
+        <div class="svg-container">
+          <svg width="100%" height="260" viewBox="0 0 700 260" data-testid="longitudinal-canvas-container">
+            <!-- Grid Lines -->
+            <line x1="50" y1="30" x2="680" y2="30" stroke="#F1F5F9" stroke-width="1" />
+            <line x1="50" y1="80" x2="680" y2="80" stroke="#F1F5F9" stroke-width="1" />
+            <line x1="50" y1="130" x2="680" y2="130" stroke="#F1F5F9" stroke-width="1" />
+            <line x1="50" y1="180" x2="680" y2="180" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4" />
+
+            <!-- Y-Axis Labels -->
+            <text x="15" y="35" font-size="10" fill="#94A3B8">10.0%</text>
+            <text x="15" y="85" font-size="10" fill="#94A3B8">8.5%</text>
+            <text x="15" y="135" font-size="10" fill="#94A3B8">7.0%</text>
+            <text x="15" y="185" font-size="10" fill="#0F52BA" font-weight="600">Meds</text>
+
+            <!-- Target Control Shading Band (HbA1c < 7.0%) -->
+            <rect x="50" y="130" width="630" height="40" fill="#E6F4EA" opacity="0.3" />
+
+            <!-- eGFR Trendline (Secondary Y) -->
+            <path d="M 80 65 L 240 68 L 440 70 L 620 72" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="3" />
+
+            <!-- HbA1c Trajectory Curve -->
+            <path d="M 80 120 L 240 110 L 440 115 L 620 85" fill="none" stroke="#C5221F" stroke-width="3" />
+
+            <!-- Conformal Prediction 90% Confidence Interval Band (90 Days Forward) -->
+            <polygon points="620,85 680,75 680,95" fill="#FEF7E0" stroke="#FCD34D" stroke-width="1" opacity="0.7" />
+            <text x="640" y="70" font-size="9" fill="#B06000" font-weight="600">90% CI</text>
+
+            <!-- Observation Nodes (Clickable for Provenance) -->
+            <!-- Node 1: Nov 2024 -->
+            <circle cx="80" cy="120" r="5" fill="#C5221F" stroke="#FFFFFF" stroke-width="2" class="obs-node"
+                    onclick="openProvenance('obs-01', 'HbA1c', '7.4 %', 'Dr. Lal PathLabs', '14-Nov-2024', 'Dr. S. K. Mehta')" />
+            <text x="70" y="140" font-size="10" fill="#64748B">Nov '24</text>
+
+            <!-- Node 2: May 2025 -->
+            <circle cx="240" cy="110" r="5" fill="#C5221F" stroke="#FFFFFF" stroke-width="2" class="obs-node"
+                    onclick="openProvenance('obs-02', 'HbA1c', '7.6 %', 'Metropolis Healthcare', '18-May-2025', 'Dr. N. Roy')" />
+            <text x="230" y="140" font-size="10" fill="#64748B">May '25</text>
+
+            <!-- Node 3: Nov 2025 -->
+            <circle cx="440" cy="115" r="5" fill="#C5221F" stroke="#FFFFFF" stroke-width="2" class="obs-node"
+                    onclick="openProvenance('obs-03', 'HbA1c', '7.5 %', 'Apollo Diagnostics', '22-Nov-2025', 'Dr. P. Das')" />
+            <text x="430" y="140" font-size="10" fill="#64748B">Nov '25</text>
+
+            <!-- Node 4: Oct 2026 (Latest Spike) -->
+            <circle cx="620" cy="85" r="6" fill="#C5221F" stroke="#B91C1C" stroke-width="2" class="obs-node"
+                    data-testid="obs-node-latest"
+                    onclick="openProvenance('obs-04', 'HbA1c', '8.4 %', 'Dr. Lal PathLabs', '12-Oct-2026', 'Dr. R. Verma')" />
+            <text x="605" y="140" font-size="10" fill="#C5221F" font-weight="700">Oct '26 (8.4%)</text>
+
+            <!-- 5-Tier Medication Swimlanes (Lower Track) -->
+            <!-- Drug 1: Metformin 1000mg BD (Continuous) -->
+            <rect x="80" y="195" width="540" height="14" rx="3" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+            <text x="90" y="206" font-size="9" fill="#1E40AF" font-weight="600">Metformin 1000mg BD [Tier 2: Refill Covered 100%]</text>
+
+            <!-- Drug 2: Glimepiride 2mg OD (With Refill Gap) -->
+            <rect x="80" y="215" width="280" height="14" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" />
+            <text x="90" y="226" font-size="9" fill="#475569">Glimepiride 2mg OD</text>
+
+            <!-- Refill Gap (Dashed Hatching) -->
+            <rect x="360" y="215" width="90" height="14" fill="#FEF3C7" stroke="#F59E0B" stroke-dasharray="2" />
+            <text x="365" y="226" font-size="8" fill="#B45309" font-weight="700">GAP: 42 Days</text>
+
+            <!-- Drug 2 Resumed Refill -->
+            <rect x="450" y="215" width="170" height="14" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" />
+            <text x="460" y="226" font-size="9" fill="#475569">Glimepiride 2mg OD</text>
+          </svg>
+        </div>
+        <div style="font-size:11px; color:#64748B; text-align:right; margin-top:4px;">
+          💡 Tip: Click any circle node to inspect certified laboratory provenance.
+        </div>
+      </div>
+
+      <!-- Assistive Conformal CDS Warning Card -->
+      <div class="cds-card" data-testid="cds-warning-card">
+        <div class="cds-header">
+          <div class="cds-title">
+            <span>⚠️</span> Glycemic Deterioration Trajectory Notice (Assistive Non-Device CDS)
+          </div>
+          <span class="status-pill status-review">90% Conformal Coverage Guaranteed</span>
+        </div>
+        <div class="cds-body">
+          Projected 90-Day HbA1c is <strong>8.9% (90% CI: 8.6% - 9.3%)</strong> under current dispensing pattern. Trajectory elevation coincides with documented 42-day pharmacy refill gap (Glimepiride PDC: 68%).
+        </div>
+        <div class="cds-actions">
+          <button class="btn-cds-ack" data-testid="cds-acknowledge-btn" onclick="ackCDS()">Acknowledge Notice</button>
+          <button class="btn-cds-dismiss" data-testid="cds-dismiss-btn" onclick="dismissCDS()">Clinical Override / Dismiss</button>
+        </div>
+        <div style="font-size:10px; color:#92400E; margin-top:8px;" data-testid="cds-statutory-notice-badge">
+          *Informational Decision Support Only. Treat the Patient, Not the Prediction. Clinician retains 100% therapeutic authority.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Active Consultation Documentation Pane -->
+    <div class="consultation-card">
+      <div style="font-weight:700; font-size:15px; border-bottom:1px solid #E2E8F0; padding-bottom:8px;">
+        Consultation Documentation (Cabin Note)
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Clinical Impression</label>
+        <select data-testid="consultation-impression-select">
+          <option>Sub-optimal glycemic control secondary to medication refill gap</option>
+          <option>Secondary oral hypoglycemic agent failure</option>
+          <option>Satisfactory glycemic stability</option>
+          <option>Other clinical impression (specify below)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Therapy & Lifestyle Guidance</label>
+        <textarea rows="4" data-testid="consultation-notes-textarea" placeholder="Enter clinical counseling notes, dietary advice, and medication reconciliation..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Follow-Up Orders</label>
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:13px;">
+          <label><input type="checkbox" checked /> Repeat HbA1c in 90 Days</label>
+          <label><input type="checkbox" checked /> Serum Creatinine & Urine ACR in 180 Days</label>
+          <label><input type="checkbox" /> Ophthalmology Retinal Screening</label>
+        </div>
+      </div>
+
+      <button class="btn-sign" data-testid="consultation-sign-btn" onclick="signEncounter()">
+        ✓ Sign & Finalize Encounter Note
+      </button>
+
+      <div style="font-size:11px; color:#64748B; text-align:center;">
+        Encounters are cryptographically sealed upon signing per MCI/NMC regulations.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- One-Click Provenance Popover Modal -->
+  <div class="modal-backdrop" id="provenanceModal" onclick="closeProvenance(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title">Laboratory Observation Provenance</div>
+        <button class="modal-close" onclick="closeProvenance()">✕</button>
+      </div>
+      <div class="modal-body" data-testid="provenance-popover-modal">
+        <div class="prov-row">
+          <span class="prov-label">Test Parameter:</span>
+          <span class="prov-val" id="provTest">HbA1c</span>
+        </div>
+        <div class="prov-row">
+          <span class="prov-label">Raw Certified Value:</span>
+          <span class="prov-val" id="provVal" style="color:#C5221F;">8.4 % (68 mmol/mol)</span>
+        </div>
+        <div class="prov-row">
+          <span class="prov-label">Diagnostic Laboratory:</span>
+          <span class="prov-val" id="provLab">Dr. Lal PathLabs (Central Lab, Delhi)</span>
+        </div>
+        <div class="prov-row">
+          <span class="prov-label">Specimen Collection Date:</span>
+          <span class="prov-val" id="provDate">12-Oct-2026 (07:45 AM IST)</span>
+        </div>
+        <div class="prov-row">
+          <span class="prov-label">Certifying Pathologist:</span>
+          <span class="prov-val" id="provPath">Dr. R. Verma, MD (Path)</span>
+        </div>
+        <div class="prov-row">
+          <span class="prov-label">Cryptographic PDF SHA-256:</span>
+          <span class="prov-val tabular-nums" style="font-size:10px;">e9076dd83e57...8b2a0</span>
+        </div>
+        <div style="margin-top:8px;">
+          <button style="width:100%; padding:8px; background:#EFF6FF; color:#1E40AF; border:1px solid #BFDBFE; border-radius:4px; font-weight:600; cursor:pointer;">
+            📄 View Original Laboratory PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statutory Watermark Footer -->
+  <footer data-testid="statutory-disclaimer-watermark">
+    Informational Decision Support Only. Treat the Patient, Not the Prediction. Not an autonomous diagnostic device. Clinician retains 100% therapeutic authority.
+  </footer>
+
+  <!-- Prototype Client Script -->
+  <script>
+    function openProvenance(id, test, val, lab, date, path) {
+      document.getElementById('provTest').innerText = test;
+      document.getElementById('provVal').innerText = val;
+      document.getElementById('provLab').innerText = lab;
+      document.getElementById('provDate').innerText = date;
+      document.getElementById('provPath').innerText = path;
+      document.getElementById('provenanceModal').classList.add('active');
+    }
+
+    function closeProvenance(e) {
+      document.getElementById('provenanceModal').classList.remove('active');
+    }
+
+    function setZoom(months) {
+      document.querySelectorAll('.zoom-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function ackCDS() {
+      alert("Assistive CDS warning acknowledged. Review logged in clinical audit ledger.");
+      document.querySelector('.cds-card').style.opacity = '0.4';
+    }
+
+    function dismissCDS() {
+      const reason = prompt("Enter clinical reason for overriding trajectory alert:");
+      if (reason) {
+        alert("Warning dismissed with rationale: '" + reason + "'. Logged in audit trail.");
+        document.querySelector('.cds-card').style.display = 'none';
+      }
+    }
+
+    function signEncounter() {
+      alert("Encounter cryptographically signed by Dr. Arvind Ramanathan. Archived to immutable clinical ledger.");
+    }
+
+    // Keyboard Accessibility (Esc to close modal)
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeProvenance();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,631 @@
+# Medication-Aware Longitudinal Artificial Intelligence for Early Detection of Deteriorating Diabetes Control: A Research Case Study and Proposed Evaluation Framework
+
+**Research Domain:** Artificial Intelligence in Healthcare, Predictive Analytics, Digital Health, and Clinical Decision Support
+
+**Proposed Study Type:** Longitudinal predictive-model development and evaluation study
+
+**Initial Target Population:** Adults with Type 2 Diabetes Mellitus (T2DM)
+
+**Research Status:** Proposed study; empirical validation and results are pending
+
+## Abstract
+
+Diabetes mellitus is a chronic metabolic condition requiring sustained monitoring, periodic clinical assessment, and long-term management of glucose regulation and medication regimens. Artificial intelligence (AI) and machine learning (ML) have demonstrated potential for diabetes-related risk prediction, medication-adherence assessment, and pharmacotherapeutic outcome modeling. However, translating these capabilities into dependable longitudinal surveillance remains challenging, particularly when patient data are irregular, incomplete, heterogeneous, and collected across multiple healthcare encounters.
+
+This proposed research investigates a medication-aware longitudinal AI framework for identifying early signs of deteriorating diabetes control. Unlike approaches restricted to isolated clinical measurements or single-horizon prediction, the proposed framework will investigate the temporal relationship between glycemic trajectories, medication exposure, regimen changes, available adherence indicators, and other relevant patient characteristics. It will also evaluate approaches for handling missing observations, irregular measurement intervals, population heterogeneity, uncertainty, and the need for interpretable risk indicators.
+
+The study will compare medication-aware longitudinal models against clinically meaningful baseline models using retrospectively collected, appropriately de-identified healthcare data, subject to dataset availability and access approval. The primary objective will be to determine whether longitudinal medication-related information provides reproducible incremental predictive value for identifying clinically meaningful deterioration in glycemic control over a predefined future period. Secondary objectives will examine calibration, warning lead time, robustness to missing data, subgroup performance, and the interpretability of model outputs.
+
+The intended output is a research prototype for proactive risk surveillance that supports clinical review rather than autonomous diagnosis, prescription, or medication adjustment. The study will explicitly distinguish predictive association from causal conclusions about medication effectiveness and will assess the feasibility of independent validation before clinical use.
+
+**Keywords:** Type 2 diabetes mellitus, artificial intelligence, longitudinal monitoring, medication-aware prediction, glycemic deterioration, medication adherence, real-world data, explainable AI, clinical decision support.
+
+---
+
+## 1. Introduction
+
+Diabetes management is a longitudinal process in which disease status, glucose measurements, treatment regimens, adherence behavior, comorbidities, and lifestyle factors may change over time. Consequently, an isolated clinical measurement may not fully represent an individual's evolving management trajectory.
+
+AI-based prediction models offer opportunities to analyze complex clinical data and identify patterns that may be difficult to recognize through conventional threshold-based monitoring alone. Nevertheless, predictive performance on a retrospective dataset does not automatically establish that a model is reliable across time, populations, healthcare settings, or operational conditions.
+
+Existing studies demonstrate that machine learning has been applied to several distinct diabetes-related tasks, including medication non-adherence prediction, insulin refill-adherence modeling, and prediction of pharmacotherapeutic outcomes. For example, a study of insulin adherence among 4,134 adults with T2DM evaluated models using both internal and external testing, while another study compared approaches for predicting pharmacotherapeutic outcomes using electronic health record data from multiple sources. These studies establish that medication-related prediction is not an entirely unexplored area.
+
+The research opportunity therefore lies in examining whether these related capabilities can be combined into a carefully validated longitudinal risk-surveillance framework that accounts for glycemic trajectories, medication changes, data-quality limitations, model uncertainty, and clinically interpretable outputs.
+
+This proposal focuses on investigating that possibility rather than assuming the proposed framework will necessarily outperform existing approaches.
+
+## 2. Background and Existing Research Context
+
+### 2.1 AI-based diabetes risk prediction
+
+Machine learning approaches have been investigated for diabetes screening, risk prediction, and management-related tasks. However, predictive performance alone is insufficient to establish clinical usefulness.
+
+A systematic review of machine learning models for type 2 diabetes prediction in community settings identified concerns involving methodological quality, calibration, and the limited use of external validation.
+
+These concerns motivate evaluation frameworks that examine not only discrimination but also the reliability of predicted risks, the generalizability of results, and their potential usefulness within routine healthcare workflows.
+
+### 2.2 Medication adherence and treatment-related prediction
+
+Medication adherence is an established research area in diabetes management. Researchers have investigated machine learning models for predicting non-adherence, including models based on patient characteristics, clinical variables, medication history, and refill-related indicators.
+
+A further study of first-time insulin users with T2DM evaluated medication-refill adherence using electronic health records and reported internal and external test performance. This demonstrates that medication-related predictors and longitudinal treatment context have already been explored in the literature.
+
+Consequently, the proposed study must investigate a more specific contribution than simply adding medication information to a diabetes prediction model.
+
+### 2.3 Real-world data quality and generalizability
+
+Real-world healthcare data may contain missing laboratory measurements, inconsistent observation intervals, incomplete medication records, differences between healthcare providers, and variations in the populations represented.
+
+A systematic review of 51 studies on cardiovascular risk prediction in people with T2DM found that missing data were frequently encountered, while reporting of missing-data handling methods remained an important methodological concern.
+
+This evidence supports investigating transparent missing-data strategies and testing whether model performance remains reliable when observations are sparse or irregular.
+
+### 2.4 Transparency and clinical evaluation
+
+The TRIPOD+AI reporting guideline provides recommendations for transparent reporting of prediction-model studies involving regression and machine learning, including descriptions of methods, participants, performance estimates, and study limitations.
+
+The proposed research will use relevant reporting principles to document model development, evaluation procedures, uncertainty, and limitations.
+
+---
+
+## 3. Problem Statement
+
+Current AI-based diabetes research addresses multiple important tasks, including glucose prediction, diabetes risk stratification, medication-adherence classification, and treatment-outcome prediction. However, the availability of these separate approaches does not establish that an integrated and independently validated system for longitudinal medication-aware risk surveillance is already available or sufficiently reliable for every relevant clinical setting.
+
+The central problem addressed by this research is the need to determine whether longitudinal glycemic information and medication-related history can jointly provide earlier and more dependable indications of deteriorating diabetes control under realistic data-quality conditions.
+
+Four specific challenges motivate the investigation.
+
+### 3.1 Limitation of isolated predictions
+
+Predictions based on individual measurements or short forecast horizons may not adequately represent sustained changes in disease-management trajectories.
+
+The research will investigate whether temporal trends, persistence of abnormal measurements, and patterns of change improve the detection of clinically meaningful deterioration relative to appropriate baseline models.
+
+### 3.2 Incomplete representation of medication history
+
+Medication-related information may include prescribed regimens, treatment initiation and discontinuation, dosage changes, refill history, documented adherence, and observed changes in glycemic measurements following treatment modifications.
+
+These variables are not interchangeable. A prescription record does not prove that a medication was obtained or consumed, while an observed change in glucose control does not independently establish the causal effectiveness of a medication.
+
+The research will assess which medication-related variables are actually available and determine whether their temporal representation provides useful predictive information.
+
+### 3.3 Irregular and incomplete real-world observations
+
+Missing laboratory tests, irregular monitoring, changes in data-collection practices, and differences between patient populations can affect the reliability and transportability of prediction models.
+
+The study will evaluate the effect of these conditions on prediction performance, calibration, uncertainty, and subgroup reliability.
+
+### 3.4 Limited linkage between risk prediction and interpretable early-warning workflows
+
+A predictive score is not automatically an actionable clinical tool. A useful warning framework requires evidence that the predicted risk is sufficiently reliable, interpretable, timely, and relevant to the intended workflow.
+
+The proposed framework will investigate whether its outputs can support structured clinical review through transparent indicators, trend summaries, confidence or uncertainty information, and clearly defined escalation logic.
+
+---
+
+## 4. Research Gap Analysis
+
+The following gaps are proposed research questions requiring further systematic verification. They should not be treated as proof that no prior study has addressed them.
+
+| Research gap | Current evidence context | Proposed investigation |
+|---|---|---|
+| Longitudinal deterioration monitoring | Diabetes-related prediction is established, but applicability varies by outcome, time horizon, and dataset | Evaluate persistent deterioration over a predefined future horizon rather than relying exclusively on isolated prediction targets |
+| Joint temporal modeling of medication and glycemic history | Medication adherence and pharmacotherapeutic prediction have prior research | Test whether medication-regimen changes and temporal medication indicators add value beyond clinical-history baselines |
+| Robustness to missing and irregular data | Missing-data handling and validation remain documented methodological concerns | Compare transparent missing-data strategies and evaluate performance under realistic missingness patterns |
+| Recognition of uncertain or insufficient evidence | Risk prediction can become unreliable when data are sparse or outside the training distribution | Investigate uncertainty-aware outputs and mechanisms for withholding or qualifying warnings |
+| Interpretable early-warning indicators | Model-level explanation does not automatically establish clinical usefulness | Evaluate whether warning indicators are understandable, calibrated, timely, and suitable for clinical review |
+| Generalizability across patients and settings | External validation and population representativeness are recurring concerns | Evaluate temporal and, when possible, independent external performance and subgroup differences |
+
+The main research gap is therefore provisionally defined as follows:
+
+**There is a need to evaluate whether an integrated medication-aware longitudinal prediction framework can identify clinically meaningful deterioration in diabetes control more reliably than appropriate baseline approaches while remaining robust to irregular real-world data and providing interpretable, appropriately calibrated risk indicators.**
+
+The uniqueness and priority of this gap must be established through a broader, reproducible literature search and comparison with the closest existing research.
+
+## 5. Purpose of the Research
+
+The purpose of this research is to design and evaluate a medication-aware artificial intelligence framework for continuous or repeated longitudinal risk monitoring in diabetes management.
+
+The framework will investigate the joint use of historical glycemic measurements, medication-related information, clinical characteristics, and relevant changes over time to identify early indications of worsening diabetes control.
+
+The research will place particular emphasis on:
+
+1. Representing changes in glycemic control over time.
+2. Incorporating available medication history without confusing prescribing, adherence, exposure, and treatment response.
+3. Evaluating models under missing, irregular, and heterogeneous data conditions.
+4. Producing interpretable and appropriately calibrated risk indicators.
+5. Comparing the proposed framework with meaningful clinical and statistical baselines.
+6. Establishing whether the approach warrants further external or prospective evaluation.
+
+The intended application is early risk surveillance and support for proactive clinical consultation. The system is not intended to autonomously diagnose diabetes, prescribe medication, adjust dosages, or replace healthcare professionals.
+
+## 6. Research Aim
+
+To investigate whether medication-aware longitudinal AI models can improve the identification of clinically meaningful deterioration in diabetes control compared with appropriate baseline models, while maintaining robustness, interpretability, and reliability under realistic healthcare data conditions.
+
+## 7. Research Objectives
+
+The study will pursue the following objectives.
+
+**Objective 1 — Characterize available longitudinal data.**  
+Identify the available glycemic measurements, medication records, clinical variables, observation intervals, missingness patterns, and relevant data limitations.
+
+**Objective 2 — Establish a transparent baseline.**  
+Develop or reproduce suitable baseline models that use established clinical and longitudinal predictors without the full proposed medication-aware representation.
+
+**Objective 3 — Evaluate medication-aware temporal modeling.**  
+Investigate whether medication initiation, discontinuation, regimen changes, dose records where available, refill indicators, and documented adherence information improve prediction beyond the baseline.
+
+**Objective 4 — Examine real-world robustness.**  
+Compare the effects of missingness, irregular observation intervals, measurement noise, and population differences on model performance.
+
+**Objective 5 — Develop interpretable risk outputs.**  
+Investigate explanations that summarize the factors associated with predicted risk, relevant temporal changes, data sufficiency, and prediction uncertainty.
+
+**Objective 6 — Validate predictive reliability.**  
+Evaluate discrimination, calibration, warning lead time, false-alert burden, and performance across relevant patient subgroups.
+
+**Objective 7 — Assess research and practical value.**  
+Determine whether the resulting evidence supports further development, external validation, prospective evaluation, or reformulation of the original research question.
+
+## 8. Research Questions
+
+**RQ1:** Does incorporating longitudinal medication-related information improve the prediction of future deterioration in glycemic control compared with a model based on clinical history alone?
+
+**RQ2:** Which temporal representations of medication history contribute the greatest incremental predictive value when evaluated on appropriately separated data?
+
+**RQ3:** How do irregular observation intervals, missing measurements, and incomplete medication records affect prediction reliability?
+
+**RQ4:** Which missing-data strategies and modeling approaches maintain acceptable performance under realistic patterns of incomplete patient data?
+
+**RQ5:** Can the model generate interpretable, appropriately calibrated warning indicators with sufficient lead time and an acceptable false-alert burden?
+
+**RQ6:** How consistent is model performance across relevant demographic, clinical, temporal, and healthcare-setting subgroups?
+
+**RQ7:** Does the proposed framework provide measurable value over existing methods, or can comparable performance be achieved using a simpler model?
+
+## 9. Research Hypotheses
+
+The following hypotheses are provisional and must be evaluated empirically.
+
+**H1 — Incremental predictive value:**  
+A model incorporating longitudinal medication-related features will improve the prediction of future glycemic deterioration compared with an otherwise comparable clinical-history baseline.
+
+**H2 — Temporal information:**  
+Representing the timing and sequence of relevant medication and glycemic changes will provide useful information beyond selected static summary features.
+
+**H3 — Robustness:**  
+Missingness-aware and irregular-time-aware evaluation or modeling strategies will reduce performance degradation under realistic data-quality challenges compared with inadequately specified handling strategies.
+
+**H4 — Predictive reliability:**  
+A framework that evaluates calibration, uncertainty, and alert thresholds will provide a more defensible risk-surveillance output than one evaluated solely by classification accuracy or area under the receiver operating characteristic curve.
+
+**H5 — Generalizability:**  
+Performance estimates and error patterns will vary across patient subgroups or data settings, requiring explicit external validation and subgroup evaluation before operational adoption.
+
+Failure to support one or more hypotheses will be treated as a legitimate research finding rather than concealed as an unsuccessful experiment.
+
+---
+
+## 10. Proposed Research Methodology
+
+### 10.1 Study design
+
+The initial study is proposed as a retrospective longitudinal predictive-model development and evaluation study using appropriately de-identified patient records.
+
+A subsequent independent external-validation study should be considered if suitable data from another healthcare institution, time period, or population become available.
+
+Prospective observational evaluation may be considered later, subject to ethics approval, appropriate clinical collaboration, and evidence that retrospective evaluation justifies further development.
+
+The final design must depend on the available data, research resources, and approvals.
+
+### 10.2 Initial study population
+
+The initial protocol should focus on adults with Type 2 Diabetes Mellitus (T2DM) unless the research team explicitly chooses a different population.
+
+Type 1 diabetes and Type 2 diabetes should not be mixed indiscriminately because their treatment patterns, medication representations, monitoring practices, and clinically relevant outcomes can differ substantially.
+
+The final eligibility criteria should define:
+
+- Age range and diabetes classification
+- Minimum required clinical history
+- Availability of relevant glycemic measurements
+- Availability of medication-related information
+- Relevant exclusion criteria
+- Follow-up requirements
+- Treatment of incomplete or duplicate records
+
+The study population must be justified by the data and target research question.
+
+### 10.3 Data sources and feasibility gate
+
+Potential data sources include de-identified electronic health records, laboratory measurements, medication prescriptions, pharmacy-refill records, relevant patient-reported adherence data, and glucose-monitoring measurements where available and appropriate.
+
+Before model development, conduct a data-feasibility assessment.
+
+Verify:
+
+- Legal access and data-use permissions
+- Patient-level longitudinal coverage
+- Observation frequency and duration
+- Medication-data completeness
+- Available outcome measurements
+- Missingness patterns
+- Demographic and clinical representation
+- Data linkage quality
+- Presence of sufficient follow-up
+- Whether meaningful evaluation can be performed without data leakage
+
+A publicly accessible dataset should not be assumed to contain all these variables. If medication records, meaningful follow-up, or outcome labels are unavailable, revise the research scope before claiming that the proposed question has been tested.
+
+### 10.4 Data representation
+
+Subject to availability, the analysis may consider the following data categories.
+
+| Data category | Potential variables | Research purpose |
+|---|---|---|
+| Glycemic history | HbA1c, fasting glucose, random glucose, relevant glucose-monitoring summaries | Characterize trends and deterioration |
+| Medication history | Prescribed drug class, initiation, discontinuation, regimen changes, dosage records where available | Represent changing treatment context |
+| Adherence indicators | Refill history, documented adherence, validated patient-reported measures | Distinguish prescribed treatment from available adherence evidence |
+| Clinical history | Age, diabetes duration, comorbidities, prior complications, relevant laboratory results | Establish clinical context |
+| Observation characteristics | Time since last observation, measurement frequency, missingness indicators | Characterize data quality and monitoring intensity |
+| Healthcare context | Relevant clinical encounters or service-use indicators where available | Evaluate additional predictive context |
+
+The study must distinguish medication orders, dispensing records, self-reported adherence, and actual ingestion. These data types represent different levels of evidence.
+
+### 10.5 Outcome definition
+
+The primary outcome should be defined with appropriate clinical input before model evaluation begins.
+
+A candidate primary endpoint is **clinically meaningful deterioration in glycemic control during a predefined future period**.
+
+Depending on the data and clinical protocol, deterioration may be operationalized using a prespecified HbA1c change, sustained abnormal glucose measurements, or another clinically justified outcome.
+
+The protocol must define the outcome threshold, observation window, forecast horizon, and handling of insufficient follow-up before examining model performance on the test data.
+
+Potential secondary outcomes include:
+
+- Sustained out-of-range glucose patterns
+- Relevant acute glycemic events when reliable records exist
+- Subsequent treatment escalation
+- Repeated failure to achieve an individualized clinical target, if appropriately documented
+- Time between an early-warning signal and the defined deterioration event
+
+Treatment escalation should not automatically be treated as equivalent to disease deterioration, because it may reflect appropriate clinical care, access differences, or clinician preferences.
+
+Likewise, changing HbA1c alone should not automatically be interpreted as proof of medication effectiveness or failure.
+
+### 10.6 Temporal feature construction
+
+The study may investigate features that summarize:
+
+- Recent glycemic levels
+- Changes in glycemic measurements
+- Persistence and frequency of abnormal results
+- Variation over selected periods
+- Time since the most recent measurement
+- Medication initiation and discontinuation
+- Treatment-regimen transitions
+- Available refill or adherence indicators
+- Changes in the relationship between recorded treatment and observed glycemic trajectories
+- Missingness and observation frequency
+
+All predictors must be derived only from information that would have been available at the prediction time.
+
+Outcome-window information must not leak into the predictor set.
+
+The research should explicitly examine whether measurement frequency itself introduces bias, since patients who are monitored more frequently may differ systematically from less frequently monitored patients.
+
+### 10.7 Candidate modeling approaches
+
+Begin with transparent, appropriate baselines before adopting more complex architectures.
+
+Candidate approaches include:
+
+1. Logistic regression or another suitable statistical baseline for a binary outcome.
+2. Mixed-effects or other longitudinal statistical approaches when repeated measurements and patient-level variation require them.
+3. Gradient-boosting methods for nonlinear relationships and mixed clinical predictors.
+4. Time-aware or sequence-based models when the data volume, temporal resolution, and sample size justify their complexity.
+5. Appropriate time-to-event methods if the primary research question concerns the timing of deterioration.
+
+The study should not presume that deep learning is necessarily superior to simpler methods.
+
+Compare a clinical-history baseline with a medication-aware model under a consistent evaluation protocol. Use ablation studies to identify which feature groups or temporal representations materially contribute to any observed improvement.
+
+---
+
+## 11. Evaluation and Validation Framework
+
+### 11.1 Data separation
+
+Use patient-level separation to prevent observations from the same patient appearing improperly across development and evaluation partitions.
+
+Where appropriate, use temporal evaluation to test performance on later observations and external validation to assess transportability to an independent dataset.
+
+The precise splitting strategy must reflect the study design and data structure.
+
+### 11.2 Predictive performance
+
+Select metrics according to the target outcome and its prevalence.
+
+Potential metrics include:
+
+- AUROC
+- Area under the precision-recall curve
+- Sensitivity and specificity at prespecified thresholds
+- Positive predictive value
+- Negative predictive value
+- Brier score
+- Calibration plots and appropriate calibration statistics
+- Lead time before the defined event
+- False alerts per patient over a specified period
+
+Report uncertainty around estimates where possible.
+
+Do not use accuracy alone where outcome imbalance could make it misleading.
+
+### 11.3 Incremental value
+
+To test whether medication information contributes genuinely useful information, compare:
+
+- A clinical-history baseline
+- A longitudinal glycemic-history model
+- A medication-aware longitudinal model
+- Relevant ablated versions of the proposed model
+
+Use consistent splits, outcomes, forecast horizons, and evaluation metrics.
+
+Investigate whether any performance gain is practically meaningful and statistically supported rather than simply reporting that one numerical score is higher.
+
+### 11.4 Robustness and missing-data analysis
+
+Evaluate the model under observed data-quality conditions, including variation in measurement frequency and missingness.
+
+Compare justified missing-data strategies and conduct sensitivity analyses where feasible.
+
+Missingness must not automatically be treated as random. The research should consider whether missingness reflects patient behavior, disease severity, access to care, or clinical practice.
+
+### 11.5 Subgroup performance
+
+Where data size and privacy protections permit, examine performance across relevant demographic and clinical subgroups.
+
+Investigate differences in:
+
+- Discrimination
+- Calibration
+- False-alert burden
+- Missing-data patterns
+- Prediction uncertainty
+- Outcome prevalence
+
+Subgroup findings must be interpreted cautiously when sample sizes are small.
+
+### 11.6 Interpretability
+
+Investigate explanations appropriate to the selected model, which may include feature attribution, longitudinal trend summaries, and descriptions of influential recorded variables.
+
+Verify whether explanations remain reasonably stable across repeated evaluation and whether users can understand their intended meaning.
+
+Feature attribution demonstrates model dependence on input variables; it does not independently establish a causal effect of medication or another clinical factor.
+
+### 11.7 Clinical usefulness
+
+Assess whether the model adds useful information beyond standard clinical review and available monitoring approaches.
+
+Where a threshold-based warning system is proposed, specify the intended user, warning purpose, threshold-selection method, and potential consequences of false-positive and false-negative results.
+
+The initial work should remain a research prototype until appropriate independent validation, clinical review, safety assessment, and regulatory evaluation have been completed.
+
+The FDA's clinical decision-support guidance illustrates why intended use and the specificity of patient-related risk outputs can affect the applicable regulatory analysis. Requirements vary by jurisdiction and product function.
+
+---
+
+## 12. Proposed Conceptual Framework
+
+The proposed system can be evaluated through the following pipeline:
+
+**Longitudinal Patient Data**  
+Glycemic measurements, clinical history, relevant medication records, and available adherence indicators.
+
+↓
+
+**Data Quality and Temporal Assessment**  
+Missingness, measurement intervals, medication-record reliability, conflicting observations, and data sufficiency.
+
+↓
+
+**Longitudinal Patient Representation**  
+Construction of time-indexed clinical history, glycemic trajectories, and documented treatment changes.
+
+↓
+
+**Baseline and Medication-Aware Models**  
+Comparative development of clinically meaningful baseline models and models incorporating medication-related temporal features.
+
+↓
+
+**Risk Estimation and Uncertainty Assessment**  
+Prediction of the prespecified future deterioration outcome, together with calibration and uncertainty analysis.
+
+↓
+
+**Interpretable Early-Warning Indicators**  
+Summaries of relevant trends, model-supported risk indicators, data limitations, and appropriate uncertainty statements.
+
+↓
+
+**Clinical Review Support**  
+Research evaluation of whether the output can help a qualified healthcare professional decide whether further assessment may be warranted.
+
+The system must not automatically change medication, recommend a dosage, or independently diagnose a patient. Its utility must be established through evaluation rather than assumed from the conceptual architecture.
+
+## 13. Proposed Original Contribution
+
+The study's potential contribution is not simply the use of AI for diabetes or the inclusion of medication variables. Both medication-adherence prediction and treatment-related predictive modeling have prior research.
+
+Instead, the candidate contribution is a **systematically evaluated longitudinal risk-surveillance framework that tests the incremental value of time-dependent medication information alongside glycemic trajectories under realistic data-quality constraints, with explicit calibration, uncertainty, interpretability, and validation requirements**.
+
+The research may produce four contributions if supported by evidence.
+
+**Contribution 1 — Temporal integration.**  
+A method for representing changes in glycemic control and medication history within a common prediction timeline, evaluated against appropriate non-medication-aware baselines.
+
+**Contribution 2 — Real-world robustness evaluation.**  
+A structured evaluation of how missingness, irregular observation timing, and incomplete medication records affect risk prediction and the reliability of warnings.
+
+**Contribution 3 — Interpretable surveillance outputs.**  
+A risk-output design that communicates model-supported trends, contributing variables, uncertainty, and data limitations without presenting a prediction as a clinical diagnosis.
+
+**Contribution 4 — Reproducible comparative evaluation.**  
+A documented protocol comparing baseline and medication-aware models using prespecified outcomes, temporal separation, relevant performance metrics, and appropriate validation.
+
+These are candidate contributions, not established claims of originality. A systematic comparison with the closest prior studies is required to determine which elements, if any, constitute genuine novelty.
+
+---
+
+## 14. Distinguishing Prediction from Medication Effectiveness
+
+An important methodological distinction must be maintained throughout the research.
+
+A model may find that medication changes are associated with subsequent glycemic deterioration. That relationship does not prove the medication caused deterioration or failed to work.
+
+Medication changes often occur because a patient's condition is already worsening. Disease severity, clinician decision-making, patient adherence, access to care, comorbidities, and other factors can influence both treatment changes and subsequent outcomes.
+
+Accordingly, the initial study should focus on predictive risk surveillance and the association between longitudinal treatment records and subsequent glycemic outcomes.
+
+If the research later aims to estimate causal medication effectiveness, it will require a distinct causal-inference design, an appropriate treatment and comparator definition, careful handling of confounding and time-varying variables, and additional methodological review.
+
+The terms *medication-associated risk*, *observed therapeutic response*, and *reduced observed response* should therefore be used more cautiously than definitive claims of medication ineffectiveness.
+
+## 15. Feasibility Assessment
+
+The proposed study is scientifically plausible, but its feasibility depends on data access and the availability of sufficiently informative longitudinal medication and outcome records.
+
+| Feasibility dimension | Preliminary assessment | Condition or limitation |
+|---|---|---|
+| Scientific feasibility | Plausible | The research question can be tested through comparative model evaluation |
+| Technical feasibility | Plausible | Depends on data quality, available sample size, model complexity, and follow-up |
+| Medication-data feasibility | Unconfirmed | Actual prescriptions, refills, dosage changes, or adherence indicators must be available |
+| Longitudinal outcome feasibility | Unconfirmed | Sufficient repeated measurements and an appropriate future outcome window are required |
+| Robustness analysis | Feasible in principle | Requires enough observations to assess missingness and irregularity |
+| External validation | Unconfirmed | Requires a suitable independent dataset and appropriate access |
+| Clinical utility | Not established | Requires evaluation beyond retrospective predictive performance |
+| Novelty | Not established | Depends on a systematic comparison with the closest prior research |
+| Clinical deployment | Premature | Requires further validation, governance, safety, and regulatory assessment |
+
+The first major decision gate should be a data-feasibility audit. If the available dataset lacks medication history, meaningful follow-up, or an appropriate deterioration outcome, the study should be narrowed or the data strategy reconsidered before model development.
+
+## 16. Ethical and Governance Considerations
+
+The study should use legally authorized, appropriately protected data.
+
+Before data access or analysis, establish the applicable requirements for ethics review, consent or waiver where relevant, de-identification, data-use agreements, access control, retention, and secure handling.
+
+The research should assess the risk of unequal model performance across subgroups and avoid implying that missing observations or apparent non-adherence reflect patient fault.
+
+Model outputs should communicate uncertainty and should not replace clinician judgment.
+
+Any future patient-facing or clinical deployment would require a separate assessment of intended use, clinical risks, privacy requirements, appropriate regulatory obligations, and evidence of safety and effectiveness.
+
+## 17. Limitations and Anticipated Challenges
+
+The study may encounter:
+
+- Incomplete or inconsistently recorded medication histories
+- Lack of reliable evidence about actual medication consumption
+- Sparse HbA1c measurements or inconsistent glucose monitoring
+- Limited sample size for complex temporal models
+- Confounding between worsening disease and treatment changes
+- Differences among healthcare providers and patient populations
+- Missing or inconsistent outcome labels
+- Difficulty demonstrating generalizability
+- Insufficient data to assess rare but clinically important events
+- Limited evidence of practical clinical utility from retrospective evaluation alone
+
+These challenges should inform the study design and scope rather than be treated as problems automatically solved by advanced AI.
+
+If the results do not show incremental value, the research should report that outcome and investigate whether simpler methods, alternative outcomes, or different data representations are more appropriate.
+
+## 18. Proposed Research Roadmap
+
+### Phase 1 — Systematic literature and prior-art review
+
+Search relevant academic databases and citation networks. Identify the closest studies on diabetes progression, medication adherence, medication-related outcome prediction, longitudinal risk modeling, missing-data robustness, and interpretable warnings.
+
+**Deliverable:** Literature matrix, citation chain, verified research-gap register, and novelty assessment.
+
+### Phase 2 — Data-feasibility assessment
+
+Identify a legally accessible dataset, inspect its schema, characterize its longitudinal coverage, examine medication records, determine missingness patterns, and define candidate outcomes.
+
+**Deliverable:** Data feasibility report and finalized study protocol.
+
+### Phase 3 — Outcome and baseline specification
+
+Define the primary outcome, forecast horizon, inclusion criteria, feature-availability rules, baseline models, evaluation metrics, and data-separation strategy.
+
+**Deliverable:** Prespecified experimental plan.
+
+### Phase 4 — Comparative model evaluation
+
+Evaluate appropriate baseline and medication-aware models with leakage prevention, sensitivity analysis, and transparent documentation.
+
+**Deliverable:** Comparative performance and ablation results.
+
+### Phase 5 — Robustness and interpretability evaluation
+
+Assess model calibration, missingness sensitivity, subgroup performance, warning lead time, uncertainty, and interpretability.
+
+**Deliverable:** Robustness report and prototype risk-output specification.
+
+### Phase 6 — Independent validation and research decision
+
+Where feasible, evaluate the model on independent data and determine whether the findings justify further prospective research.
+
+**Deliverable:** Final research report, limitations, reproducibility materials where permitted, and a defensible recommendation on whether to continue, revise, or reject the proposed direction.
+
+---
+
+## 19. Expected Research Outcomes
+
+The proposed research is expected to produce an evidence-based assessment of whether medication-aware temporal modeling provides useful additional predictive information for diabetes risk surveillance.
+
+Potential outcomes include:
+
+1. A verified comparison of existing approaches and their limitations.
+2. A reproducible formulation of longitudinal risk prediction for the selected population and outcome.
+3. Evidence on the incremental predictive value, or lack thereof, of medication-related temporal information.
+4. An assessment of performance under realistic missing-data and observation-frequency conditions.
+5. An interpretable risk-output framework with explicit uncertainty.
+6. A prioritized set of research opportunities supported by the study findings.
+
+These are intended outputs, not guaranteed positive results. No numerical performance improvement, clinical benefit, or superiority over existing models is claimed before the experiments are completed.
+
+## 20. Conclusion
+
+This proposed research addresses the challenge of moving beyond isolated diabetes-related predictions toward evidence-based longitudinal risk surveillance that takes medication history and imperfect real-world data into account.
+
+The most important scientific question is whether the combination of temporal glycemic trends, medication-related information, and explicit data-quality handling delivers reproducible value beyond existing approaches. A successful study must demonstrate that value through appropriate baselines, clear outcome definitions, calibrated prediction, robust validation, and transparent reporting.
+
+The research should therefore begin with a rigorous literature review and data-feasibility assessment rather than immediate implementation. Its potential contribution will depend on the extent to which the study can establish a defensible research gap, define a measurable outcome, and produce evidence that the proposed framework adds useful information without overstating medication effectiveness or clinical readiness.
+
+The result should be judged not by the complexity of the AI architecture, but by the quality of its evidence, the originality of its verified contribution, and the reliability of the conclusions it supports.
+
+---
+
+## Preliminary References
+
+1. Ren et al. (2025). *Overcoming Missing Data: Accurately Predicting Cardiovascular Risk in Type 2 Diabetes, A Systematic Review.* Journal of Diabetes. [Full text / review](https://pmc.ncbi.nlm.nih.gov/articles/PMC11753920/)
+
+2. Chen et al. (2024). *Machine learning-based prediction of medication refill adherence among first-time insulin users with type 2 diabetes.* Diabetes Research and Clinical Practice, 207, 111033. [DOI: 10.1016/j.diabres.2023.111033](https://doi.org/10.1016/j.diabres.2023.111033)
+
+3. *Predictive models of medication non-adherence risks of patients with T2D based on multiple machine learning algorithms.* BMJ Open Diabetes Research & Care. [Full text](https://drc.bmj.com/content/8/1/e001055)
+
+4. Tarumi et al. (2022). *Predicting pharmacotherapeutic outcomes for type 2 diabetes: An evaluation of three approaches to leveraging electronic health record data from multiple sources.* Journal of Biomedical Informatics, 129, 104001. [Publisher record](https://www.sciencedirect.com/science/article/pii/S153204642200017X)
+
+5. Collins et al. (2024). *TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods.* BMJ, 385, e078378. [DOI: 10.1136/bmj-2023-078378](https://doi.org/10.1136/bmj-2023-078378)
+
+6. FDA (2026). *Clinical Decision Support Software: Guidance for Industry and Food and Drug Administration Staff.* [Official guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software)
+
+**Reference note:** These sources support the preliminary research framing. They do not constitute an exhaustive systematic literature review, and the novelty of the proposed framework remains to be verified against additional primary studies and competing approaches.

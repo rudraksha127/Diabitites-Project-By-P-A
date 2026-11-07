@@ -1,0 +1,19 @@
+flowchart LR
+  Patient[Patient / Contributor] -->|Approved records| App[Patient contribution interface]
+  Clinician[Clinician / RMP] --> ClinUI[Clinician web workspace]
+  Admin[Clinic administrator] --> AdminUI[Clinic administration]
+  App --> API[Application API and authorization]
+  ClinUI --> API
+  AdminUI --> API
+  API --> Registry[Patient and organization registry]
+  API --> Ledger[Clinical timeline and medication event ledger]
+  API --> Review[Clinical review workflow]
+  API --> Audit[Audit and consent services]
+  Ledger --> Research[Governed research pipeline]
+  Research --> Models[Validated research / inference services]
+  Models --> Policy[Data sufficiency, uncertainty and warning policy]
+  Policy --> Review
+  Review --> ClinUI
+  API --> Sources[Clinic systems / labs / files / optional devices]
+  Sources --> Ingest[Validated ingestion and provenance]
+  Ingest --> Ledger

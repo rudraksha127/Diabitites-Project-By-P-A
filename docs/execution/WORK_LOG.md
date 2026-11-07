@@ -1,0 +1,173 @@
+# MIND-DM — Engineering Work Log
+
+This log is an append-only, chronologically ordered record of all major system changes, verification tests, and decisions during the autonomous execution of MIND-DM.
+
+---
+
+### [2026-11-06] Discovery & Legacy Audit (V2-P00)
+- **Action:** Executed comprehensive repository audit of baseline commit `aa98b29`.
+- **Findings:** Total 1,281 files (89,063,794 bytes) inspected and classified into RETAIN, ADAPT, REFERENCE_ONLY, SUPERSEDED, UNKNOWN.
+- **Deliverables:** Created `REPOSITORY_AUDIT_MANIFEST.json` and `V2-P00_REPOSITORY_AUDIT_REPORT.md`.
+- **Identified Blockers:**
+  - B-001: Missing frozen cohort split file `data/splits/frozen_splits.json`.
+  - B-002: Clinical T2DM outpatient partner unconfirmed (D-016).
+  - B-003: UCI 130 inpatient dataset misaligned with outpatient follow-up.
+  - B-004: Research sequence models (LSTM/GRU) require clinical validation before consideration for production.
+- **Status:** V2-P00 completed and accepted with documented blockers.
+
+---
+
+### [2026-11-06] Prior Art & Research Gap Analysis (V2-P01)
+- **Action:** Executed systematic literature search across PubMed/MEDLINE, IEEE Xplore, ACM Digital Library, arXiv, and Google Scholar.
+- **Findings:** Screened 581 publications; extracted deduplicated matrix of 171 records.
+- **Novelty Register:** Formulated 12 distinct novelty and contribution claims (N-A1 through N-A3 for Track A; N-B1 through N-B5 for Track B; N-X1 through N-X4 cross-cutting).
+- **Research Questions:** Revised 12 RQs (RQ1-RQ11 active; RQ12 gated by D-016).
+- **Deliverables:** Produced complete suite in `docs/research/` (`V2-P01_*.md`) and `V2-P01_COMPLETION_REPORT.md`.
+- **Status:** V2-P01 completed.
+
+---
+
+### [2026-11-07] Autonomous Handoff Package Verification & Environment Setup
+- **Action:** Verified handoff package SHA256 checksum (`e9076dd83e578f189b5ec990c47bff613c66875019a8b2a0aa85c0491907a98c`) against `MIND-DM_Antigravity_Autonomous_Product_Development_Kit_v2.0.sha256`. Match verified bit-for-bit.
+- **Action:** Extracted handoff kit into workspace root (`MIND-DM-Antigravity-Autonomous-Handoff-v2.0/`).
+- **Action:** Non-destructively merged 7 role-specialized subagents and autonomous engineering skill into `.agents/`.
+- **Action:** Created git preservation tag `v1.0-legacy-p20-baseline` on commit `aa98b29`.
+- **Verification:** Verified test suite with Python 3.12 (`py -3.12 -m pytest tests/`). All 338 tests pass cleanly.
+
+---
+
+### [2026-11-07] Durable Execution State Initialization & V2-P02 Launch
+- **Action:** Initialized durable state directory `docs/execution/` containing `PROJECT_STATE.md`, `WORK_LOG.md`, `DECISIONS.md`, `LEGACY_MIGRATION_MANIFEST.csv`, `REQUIREMENT_TRACEABILITY.csv`, `TEST_EVIDENCE_INDEX.md`, `HUMAN_APPROVAL_REGISTER.md`, and `RELEASE_READINESS.md`.
+- **Action:** Commenced Prompt `V2-P02_CUSTOMER_DISCOVERY_AND_WORKFLOW` to map Indian outpatient endocrinology/diabetology workflows, define user personas, and establish clinical decision-support requirements without fabricating empirical interviews.
+- **Deliverables:** Completed `V2-P02_INTERVIEW_PROTOCOL.md`, `V2-P02_PARTICIPANT_SAMPLING_PLAN.md`, `V2-P02_CONSENT_AND_PRIVACY_SCRIPT.md`, `V2-P02_CLINICAL_WORKFLOW_MAP.md`, `V2-P02_PAIN_RANKING_AND_USER_PERSONAS.md`, `V2-P02_BUYER_USER_MAP_AND_DECISION_MATRIX.md`, `V2-P02_FALSIFIABLE_PRODUCT_HYPOTHESES.md`, and `V2-P02_DISCOVERY_DECISION_AND_FIELD_STATUS.md`.
+- **Status:** V2-P02 passed with empirical interviews marked pending field execution.
+- **Action:** Commenced Prompt `V2-P03_INTENDED_USE_REGULATORY_AND_SAFETY`.
+- **Deliverables:** Completed `V2-P03_INTENDED_USE_STATEMENT_V1.md`, `V2-P03_REGULATORY_QUESTION_LOG.md`, `V2-P03_CLINICAL_HAZARD_REGISTER.md`, `V2-P03_ETHICS_AND_PRIVACY_PREREQUISITES.md`, `V2-P03_CLAIMS_MATRIX.md`, and `ADR-002_CLINICAL_RELEASE_BOUNDARIES_AND_NON_DEVICE_CDS.md`.
+- **Status:** V2-P03 passed with non-device CDS boundaries and 4-tier operational gates confirmed.
+- **Action:** Commenced Prompt `V2-P04_DATA_PRIVACY_CONSENT_GOVERNANCE`.
+- **Deliverables:** Completed `V2-P04_MASTER_PRD_V2.md`, `V2-P04_PRODUCT_STRATEGY.md`, `V2-P04_RELEASE_SCOPE_MATRIX.md`, `V2-P04_SUCCESS_METRIC_TREE.md`, updated `REQUIREMENT_TRACEABILITY.csv` (34 requirements), and `V2-P04_OPEN_DECISION_REGISTER.md`.
+- **Status:** V2-P04 passed with authoritative Master PRD v2.0 frozen.
+- **Action:** Commenced Prompt `V2-P05_ROLES_PERMISSIONS_AND_ORGANIZATION_MODEL`.
+- **Deliverables:** Completed `V2-P05_ROLE_PERSONA_CATALOG.md`, `V2-P05_RBAC_ABAC_MATRIX.md`, `V2-P05_RESOURCE_ACTION_MATRIX.md`, `V2-P05_ACCESS_LIFECYCLE.md`, `V2-P05_BREAK_GLASS_SUPPORT_POLICY.md`, and `V2-P05_AUTHORIZATION_SPECIFICATION.md`.
+- **Status:** V2-P05 passed with 6 mutually exclusive roles, 21 ABAC policies, and audited dual-custody break-glass support.
+- **Verification:** Verified test suite with Python 3.12 (338/338 passing).
+- **Action:** Commenced Prompt `V2-P06_END_TO_END_WORKFLOWS_AND_BUSINESS_RULES`.
+- **Deliverables:**
+  - `V2-P06_USE_CASE_CATALOG.md`: Complete specifications for all 11 core workflows (WF-01 to WF-11) detailing actors, preconditions, main path, alternate/error paths, persistence, audit, authorization, and acceptance criteria.
+  - `V2-P06_BPMN_ACTIVITY_DIAGRAMS.md`: Executable Mermaid activity flows for all 11 workflows.
+  - `V2-P06_STATE_MACHINES.md`: State machine models for 7 primary lifecycles (Patient, IngestionBatch, Observation, MedicationEvent, Encounter, CdsWarning, DPDP Subject Rights).
+  - `V2-P06_BUSINESS_RULES_MATRIX.md`: 27 authoritative business rules covering security, registry, observations, 5-tier medications, CDS boundaries, and compliance.
+  - `V2-P06_EXCEPTION_CATALOGUE.md`: 23 RFC-7807 structured exceptions with severities, retry policies, rollbacks, and user-facing messages.
+  - `V2-P06_SEQUENCE_DIAGRAMS.md`: Detailed multi-actor sequence diagrams for 6 core flows (Batch Import with Quarantine/Rollback, Pre-Consultation Review with Provenance, Conformal CDS Evaluation, Duplicate Merge, DPDP Erasure vs NMC Retention, Dual-Custody Break-Glass).
+- **Verification:** Full test suite re-verified with Python 3.12 (`py -3.12 -m pytest tests/ -W ignore -q` -> 338/338 passed in 15.2s). Updated `REQUIREMENT_TRACEABILITY.csv` mapping all 34 requirements to workflows and business rules.
+- **Status:** V2-P06 complete. Gate: PASS.
+- **Action:** Commenced Prompt `V2-P07_PAGE_MODULE_CONTROL_INVENTORY`.
+- **Deliverables:**
+  - `V2-P07_SITEMAP_AND_INFORMATION_ARCHITECTURE.md`: Complete sitemap, routing structure, role-based navigation trees (Admin, RMP, Coordinator, Research, Ops), and responsive breakpoint rules.
+  - `V2-P07_PAGE_MODULE_CONTROL_REGISTER.md`: Exhaustive control register detailing Control ID, Element Type, Label, Action/Behavior, Validation Bounds, Required Permission, API Endpoint, Linked Req, `data-testid`, and Phase Status. Zero decorative deception enforced.
+  - `V2-P07_PAGE_LEVEL_ACCEPTANCE_CRITERIA.md`: Precise Gherkin acceptance criteria across Empty State, Loading/Skeleton State, Error State, and Populated/Interactive State for all core pages.
+  - `V2-P07_ACCESSIBILITY_SPECIFICATION.md`: WCAG 2.2 Level AA compliance rules, color independence (multi-modal clinical indicators), keyboard shortcuts, off-screen accessible data tables, and live regions.
+  - `V2-P07_TEST_ID_AND_AUTOMATION_STRATEGY.md`: Deterministic `data-testid` naming grammar, Playwright Page Object Model (POM) architecture, and automated Axe-core accessibility auditing.
+- **Verification:** Full test suite re-verified with Python 3.12 (`py -3.12 -m pytest tests/ -W ignore -q` -> 338/338 passed in 15.1s).
+- **Status:** V2-P07 complete. Gate: PASS.
+- **Action:** Commenced Prompt `V2-P08_UX_RESEARCH_PROTOTYPE_AND_DESIGN_SYSTEM`.
+- **Deliverables:**
+  - `V2-P08_CLINICAL_DESIGN_PRINCIPLES.md`: Core clinical design philosophy, 30-second pre-consultation cognitive target, anti-alarmist muted status palette, dual representation, and non-device CDS boundaries.
+  - `V2-P08_DESIGN_TOKENS_AND_COMPONENTS.md`: Semantic design tokens (Tailwind v4 / CSS variables), tabular-nums typography, elevation scales, and component specs for `<GlanceMetricCard />`, `<LongitudinalCanvas />`, `<ProvenanceModal />`, and `<CdsWarningCard />`.
+  - `V2-P08_INTERACTION_SPECIFICATION.md`: Timeline hover/pan/zoom mechanics, refill gap hatching, click-to-provenance modal popover, 200ms ease-out cubic transitions, and URL query parameter state persistence.
+  - `V2-P08_USABILITY_TASK_BENCHMARKS.md`: 5 standardized clinical usability evaluation tasks and rubrics, explicitly labeled as unvalidated in field per D-003 and D-004.
+  - `V2-P08_ACCESSIBILITY_AUDIT_REPORT.md`: Pre-implementation WCAG 2.2 Level AA audit, contrast verification calculations ($16.8:1$ body, $6.24:1$ critical, $4.85:1$ review), and multi-modal status indicator proof.
+  - `V2-P08_DESIGN_ENGINEERING_HANDOFF.md`: Component hierarchy, high-density responsive CSS grid implementation, and frontend developer verification checklist.
+  - `docs/ui/prototype/index.html`: Standalone, interactive high-fidelity HTML/CSS/JS prototype with interactive 24-month SVG trajectory canvas, glanceable cards, 5-tier medication track, provenance popover modal, assistive CDS card, and statutory watermark.
+- **Verification:** Full test suite re-verified with Python 3.12 (`py -3.12 -m pytest tests/ -W ignore -q` -> 338/338 passed in 15.0s).
+- **Status:** V2-P08 complete. Gate: PASS.
+- **Action:** Commenced Prompt `V2-P09_ARCHITECTURE_OPTIONS_AND_ADR`.
+- **Deliverables:**
+  - `V2-P09_SYSTEM_ARCHITECTURE.md`: Complete C4 Context, Container, and Component architecture models; network boundary and isolation zones.
+  - `V2-P09_DEPLOYMENT_TOPOLOGY_ALTERNATIVES.md`: Comprehensive trade-off evaluation comparing Monolith vs Microservices vs Serverless, Web SPA vs PWA vs Native, and Shared DB RLS vs DB-per-tenant, with explicit rejection rationales.
+  - `V2-P09_QUALITY_ATTRIBUTE_SCENARIOS.md`: Formal SEI quality attribute scenarios for Performance ($p95 < 250\text{ms}$), Security (RLS cross-tenant breach prevention), Fault Tolerance (batch atomic rollback), High Availability (Aurora Multi-AZ failover), Clinical Safety (conformal abstention), and DPDP Compliance (72h erasure).
+  - `V2-P09_COST_AND_OPERATIONAL_ASSUMPTIONS.md`: Precise BOM and monthly cloud burn projections for AWS Mumbai (`ap-south-1`) ($\approx \$207/\text{mo}$ MVP vs $\$668/\text{mo}$ for 50 clinics; $< ₹1\text{ INR}$ per consultation).
+  - 7 Architecture Decision Records (ADRs):
+    - `ADR-003_MODULAR_MONOLITH_VS_MICROSERVICES.md`
+    - `ADR-004_CLIENT_TOPOLOGY_WEB_SPA_VS_PWA_VS_NATIVE.md`
+    - `ADR-005_RELATIONAL_DATABASE_AND_TENANCY_ISOLATION.md`
+    - `ADR-006_ASYNC_INGESTION_AND_TASK_QUEUE_ARCHITECTURE.md`
+    - `ADR-007_OBJECT_STORAGE_AND_DOCUMENT_VAULT.md`
+    - `ADR-008_ML_SERVING_AND_CONFORMAL_INFERENCE_ENGINE.md`
+    - `ADR-009_DEPLOYMENT_TOPOLOGY_AND_SOVEREIGN_CLOUD_HOSTING.md`
+- **Verification:** Full test suite re-verified with Python 3.12 (`py -3.12 -m pytest tests/ -W ignore -q` -> 338/338 passed in 15.0s).
+- **Status:** V2-P09 complete. Gate: PASS.
+- **Action:** Commenced Prompt `V2-P10_CANONICAL_DATA_MODEL_AND_ERD`.
+- **Deliverables:**
+  - `V2-P10_ENTITY_RELATIONSHIP_DIAGRAMS.md`: Complete Mermaid ERD diagram linking 18 core entities across Multi-Tenant Identity, Patients, 5-Tier Medications, Observations, Ingestion, CDS Governance, and Append-Only Audit.
+  - `V2-P10_DATA_DICTIONARY.md`: Exhaustive data dictionary specifying physical types, nullability, default values, check constraints, and foreign key relationships for all 18 tables. Enforces 4-tier timestamp separation (`effective_time`, `recorded_time`, `received_time`, `available_time`).
+  - `V2-P10_CONSTRAINTS_INDEXES_AND_RLS.md`: Hard physiological boundary constraints (HbA1c $3 \le x \le 25$, Glucose $10 \le x \le 1500$, BP bounds), composite B-tree timeline indexes, GIN JSONB indexes, BRIN historical indexes, and PostgreSQL Row-Level Security (RLS) policies.
+  - `V2-P10_DATA_CLASSIFICATION_AND_PRIVACY.md`: 5-tier sensitivity matrix under DPDP Act 2023, column-level AES-256-GCM encryption specs, research de-identification protocol ($\pm 14\text{d}$ temporal jittering), and NMC 3-year retention safe harbor rules.
+  - `V2-P10_LINEAGE_AND_DELETION_SEMANTICS.md`: End-to-end provenance graph from raw PDF SHA-256 through canonical observations to CDS warnings; four-tier deletion taxonomy (WORM, atomic cascade rollback, statutory pseudonymization, soft delete).
+  - `V2-P10_DATABASE_MIGRATION_STRATEGY.md`: Alembic migration versioning, zero-downtime expand/contract patterns, downgrade idempotency, and automated CI migration verification pipeline.
+- **Verification:** Full test suite re-verified with Python 3.12 (`py -3.12 -m pytest tests/ -W ignore -q` -> 338/338 passed in 15.1s).
+- **Status:** V2-P10 complete. Gate: PASS.
+
+---
+
+### [2026-11-07 10:30] Prompt V2-P11 Execution Complete
+- **Action:** Executed Prompt `V2-P11_API_AND_INTEGRATION_CONTRACTS`.
+- **Deliverables:**
+  - `docs/api/V2-P11_OPENAPI_SPECIFICATION.yaml`: Authoritative OpenAPI 3.1.0 contract covering all core endpoints across Auth/MFA, Patients, Observations, 5-Tier Medications, Ingestion & Rollback, CDS Evaluation, and Privacy/DPDP.
+  - `docs/api/V2-P11_ENDPOINT_MATRIX.md`: 20-endpoint operational registry specifying HTTP verbs, controller mappings, role gates, rate limits, idempotency requirements, audit events, and data classification.
+  - `docs/api/V2-P11_SCHEMA_EXAMPLES.md`: Concrete, production-grade JSON examples for longitudinal timelines, multi-step provenance tracing, CDS risk cards with non-device statutory disclaimers, and duplicate conflict resolution.
+  - `docs/api/V2-P11_RFC7807_ERROR_CATALOGUE.md`: Standardized `application/problem+json` error taxonomy with machine-readable error codes covering Auth, Validation, Clinical Invariants, Business Rules, Concurrency, and System Errors.
+  - `docs/api/V2-P11_INTEGRATION_DECISION.md`: Architectural decision and evaluation matrix prioritizing structured CSV/XLSX file ingestion for MVP launch; direct EMR webhooks for Phase 2; HL7 FHIR R4 & ABDM Gateway (M1/M2/M3) scheduled for Phase 3 based on partner readiness (D-016).
+  - `docs/api/V2-P11_CONTRACT_TESTS_SPECIFICATION.md`: Contract and schema conformance test specification covering Schemathesis property fuzzing, OpenAPI schema validation, RBAC security gates, idempotency guarantees, and mandatory non-diagnostic disclaimers.
+- **Verification:** Full regression test suite run via `py -3.12 -m pytest tests/ -W ignore -q` (338/338 passed in 15.3s). Zero cleartext PHI exposed.
+- **Status:** V2-P11 complete. Gate: PASS.
+
+---
+
+### [2026-11-07 10:40] Prompt V2-P12 Execution Complete
+- **Action:** Executed Prompt `V2-P12_SECURITY_PRIVACY_THREAT_MODEL`.
+- **Deliverables:**
+  - `docs/security/V2-P12_STRIDE_THREAT_MODEL.md`: Comprehensive STRIDE and DREAD quantitative threat analysis across 10 core asset surfaces (Identity, Patient Matching, Multi-Tenancy RLS, File Ingestion, Data Exfiltration, REST APIs, Cryptography, Model Serving, Research De-Identification, Disaster Recovery).
+  - `docs/security/V2-P12_DATA_FLOW_DIAGRAMS.md`: Trust Boundary taxonomy (TB-0 to TB-5) and DFD Levels 0, 1, and 2 using Mermaid, specifying token flows, database connection parameters, and mandatory statutory disclaimer injection.
+  - `docs/security/V2-P12_PRIVACY_IMPACT_ASSESSMENT.md`: DPDP Act 2023 compliance assessment reconciling Section 12(3) Right to Erasure with NMC Regulations 2023 3-year medical record retention via two-phase cryptographic dissociation.
+  - `docs/security/V2-P12_SECURITY_CONTROL_MATRIX.md`: Authoritative control register mapped to OWASP ASVS v4.0 (Level 2) and CIS benchmarks, specifying technical mechanisms, verification tests, and responsible engineering owners.
+  - `docs/security/V2-P12_SECURITY_TEST_PLAN.md`: Automated CI/CD security toolchain (Bandit, pip-audit, Schemathesis, Gitleaks) and manual abuse case test specifications (Multi-Tenant IDOR, JWT tampering, formula injection, exfiltration rate limits).
+  - `docs/security/V2-P12_INCIDENT_RESPONSE_PLAN.md`: Operational incident response runbook compliant with CERT-In 6-hour cybersecurity reporting directive and DPDP Section 8(6) Data Protection Board of India notification requirements.
+- **Verification:** Full regression test suite run via `py -3.12 -m pytest tests/ -W ignore -q` (338/338 passed in 14.9s). Zero critical or high unmitigated risks.
+- **Status:** V2-P12 complete. Gate: PASS.
+
+---
+
+### [2026-11-07 10:48] Prompt V2-P13 Execution Complete
+- **Action:** Executed Prompt `V2-P13_QA_TEST_AND_CLINICAL_VALIDATION_SPEC`.
+- **Deliverables:**
+  - `docs/qa/V2-P13_QA_STRATEGY.md`: Dual-track quality strategy strictly decoupling automated deterministic software QA from probabilistic prospective clinical model validation; test pyramid coverage thresholds; defect severity SLAs.
+  - `docs/qa/V2-P13_EXPANDED_TEST_CATALOGUE.md`: 50+ traceable test cases spanning biological units, 4-tier timestamps, 5-tier medications, PDC adherence, API contracts, RLS IDOR defense, atomic batch rollback, Playwright journeys, WCAG 2.2 AA accessibility, and disaster recovery.
+  - `docs/qa/V2-P13_REQUIREMENT_TEST_TRACEABILITY.md`: Bidirectional Requirements Traceability Matrix (RTM) verifying 100% test coverage across all 20 functional product requirements without orphan items.
+  - `docs/qa/V2-P13_PLAYWRIGHT_E2E_PLAN.md`: Page Object Model (POM) browser automation architecture and complete executable test specifications covering doctor chart review, CDS statutory watermark inspection, and coordinator batch upload with quarantine.
+  - `docs/qa/V2-P13_DEVTOOLS_INSPECTION_PLAN.md`: Chrome DevTools Protocol (CDP) diagnostics plan for network payload caps, sub-80ms TTFB, zero console PHI leaks, 60fps canvas scrolling, and memory leak profiling.
+  - `docs/qa/V2-P13_CLINICAL_MODEL_VALIDATION_GATES.md`: Statistical calibration gates (Brier score <= 0.12, ECE <= 0.05, Conformal coverage >= 90%), alert fatigue limits (<= 3 alerts/100 consults), demographic parity gates, and prospective IRB clinical trial protocol.
+- **Verification:** Full regression test suite run via `py -3.12 -m pytest tests/ -W ignore -q` (338/338 passed in 15.1s). Synthetic tests strictly separated from clinical validation claims.
+- **Status:** V2-P13 complete. Gate: PASS.
+
+---
+
+### [2026-11-07 10:58] Prompt V2-P14 Execution Complete
+- **Action:** Executed Prompt `V2-P14_DOCUMENTATION_AND_SPECIFICATION_FREEZE`.
+- **Deliverables:**
+  - `docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md`: Comprehensive certification and freeze declaration for MIND-DM Architecture and Specification baseline v1.0, preserving all 6 core clinical, regulatory, and security invariants.
+  - `docs/freeze/V2-P14_CROSS_REFERENCE_AUDIT.md`: Cross-document consistency audit across 42 artifact interfaces; identified and successfully resolved 4 nomenclature and policy discrepancies (4-tier timestamps, CSV-first sequencing, DPDP/NMC retention, and 5-tier medication semantics). Zero P0 contradictions remaining.
+  - `docs/freeze/V2-P14_APPROVED_DECISION_LOG.md`: Authoritative Decision Register documenting all 16 foundational decisions (D-001 to D-016) and mapping all 8 active Architectural Decision Records (ADR-003 through ADR-010).
+  - `docs/freeze/V2-P14_CHANGE_CONTROL_RULES.md`: Three-tier change-control governance standard establishing strict ADR amendment and regression gate procedures for any future schema or invariant modifications.
+  - `docs/freeze/V2-P14_BACKLOG_AND_DEPENDENCY_MAP.md`: Master phased dependency graph and scorecard tracking progress across all 49 program prompts (15 / 49 complete = 30.6% program completion; Phases 1–3 100% complete; Phase 4 Data Platform queued).
+- **Verification:** Full regression test suite run via `py -3.12 -m pytest tests/ -W ignore -q` (338/338 passed in 15.0s). Zero unresolved contradictions.
+- **Status:** V2-P14 complete. Gate: PASS. Phase 3 CLOSED.
+
+
+
+
+
+
+
+
+

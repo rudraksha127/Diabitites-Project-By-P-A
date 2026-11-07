@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+actor Patient
+actor "Clinician / RMP" as Clinician
+actor "Clinic Administrator" as Admin
+actor "Care Coordinator" as Coordinator
+actor "Research Data Steward" as Steward
+actor "Platform Operator" as Operator
+
+rectangle "MIND-DM" {
+  usecase "Submit authorized health records" as UC1
+  usecase "View permitted personal record" as UC2
+  usecase "Review patient timeline" as UC3
+  usecase "Review source and data quality" as UC4
+  usecase "Record clinical disposition" as UC5
+  usecase "Manage users and access" as UC6
+  usecase "Import and reconcile records" as UC7
+  usecase "Prepare pre-visit summary" as UC8
+  usecase "Approve governed research extract" as UC9
+  usecase "Review dataset lineage" as UC10
+  usecase "Monitor service health" as UC11
+  usecase "Respond to operational incident" as UC12
+}
+Patient --> UC1
+Patient --> UC2
+Clinician --> UC3
+Clinician --> UC4
+Clinician --> UC5
+Clinician --> UC8
+Admin --> UC6
+Admin --> UC7
+Coordinator --> UC7
+Coordinator --> UC8
+Steward --> UC9
+Steward --> UC10
+Operator --> UC11
+Operator --> UC12
+@enduml

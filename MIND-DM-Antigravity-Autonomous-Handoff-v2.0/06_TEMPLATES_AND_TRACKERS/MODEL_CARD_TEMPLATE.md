@@ -1,0 +1,25 @@
+# MIND-DM Model Card — Template
+
+- Model name/version/hash:
+- Intended research use:
+- Prohibited uses:
+- Population/cohort and setting:
+- Dataset sources, licenses, time periods and lineage:
+- Outcome/endpoint and forecast horizon:
+- Index/availability-time semantics:
+- Features and missingness strategy:
+- Medication evidence types included:
+- Baselines and comparator protocol:
+- Validation splits and leakage controls:
+- Discrimination/performance metrics with confidence intervals:
+- Calibration:
+- Uncertainty/abstention:
+- Robustness, missingness/noise/shift:
+- Subgroup analysis:
+- Known limitations and failure modes:
+- Clinical workflow evaluation:
+- Human review requirements:
+- Regulatory/governance status:
+- Monitoring/drift/rollback triggers:
+- Training environment and reproducibility details:
+- Independent reviewers and approvals:

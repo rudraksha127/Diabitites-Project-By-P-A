@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor User
+  participant Browser
+  participant Identity as Identity Provider
+  participant API
+  participant Policy as Authorization Service
+  participant DB as Database
+  User->>Browser: Sign in
+  Browser->>Identity: Credentials / MFA challenge
+  Identity-->>Browser: Secure session
+  Browser->>API: Request patient resource
+  API->>Identity: Validate session / token
+  Identity-->>API: Authenticated subject
+  API->>Policy: Resolve server-side membership and permission
+  Policy->>DB: Load organization scope and resource relationship
+  DB-->>Policy: Scope facts
+  Policy-->>API: Allow or deny
+  alt Allowed
+    API->>DB: Execute organization-scoped query
+    DB-->>API: Scoped resource
+    API-->>Browser: Resource response
+  else Denied
+    API-->>Browser: Safe denial response
+  end

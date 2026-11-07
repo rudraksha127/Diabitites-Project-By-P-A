@@ -1,0 +1,13 @@
+stateDiagram-v2
+  [*] --> Generated
+  Generated --> Suppressed: insufficient / stale / out of scope
+  Generated --> EligibleForReview: policy passes
+  EligibleForReview --> Acknowledged: clinician reviews
+  EligibleForReview --> Deferred: clinician defers
+  EligibleForReview --> Dismissed: clinician dismisses
+  Acknowledged --> FollowUpRecorded: follow-up documented
+  Deferred --> EligibleForReview: re-review condition met
+  Dismissed --> Closed
+  FollowUpRecorded --> Closed
+  Suppressed --> Closed
+  Closed --> [*]

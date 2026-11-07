@@ -1,0 +1,705 @@
+openapi: 3.1.0
+info:
+  title: MIND-DM Clinical Intelligence API
+  version: 2.0.0
+  description: |
+    India-first, clinician-facing decision-support and longitudinal clinical intelligence platform 
+    for adult Type 2 Diabetes Mellitus (T2DM) outpatient follow-up.
+    
+    Enforces strict multi-tenancy, PostgreSQL Row-Level Security, 5-tier medication semantics, 
+    decoupled 4-tier timestamps, and non-device Clinical Decision Support boundaries under US FDA 520(o) 
+    and CDSCO Medical Device Rules 2017.
+  contact:
+    name: MIND-DM Systems Architecture Team
+    url: https://mind-dm.org
+    email: api-support@mind-dm.org
+  license:
+    name: Proprietary - Medical Software License
+    url: https://mind-dm.org/licenses/clinical-v2
+
+servers:
+  - url: https://api.mind-dm.in/v1
+    description: Production Sovereign Cloud (AWS Mumbai ap-south-1)
+  - url: https://staging-api.mind-dm.in/v1
+    description: Staging Environment (Synthetic Cohorts Only)
+
+security:
+  - BearerAuth: []
+
+paths:
+  # ============================================================================
+  # Authentication & Tenant Management
+  # ============================================================================
+  /auth/login:
+    post:
+      summary: Authenticate user credentials and issue scoped JWT
+      operationId: loginUser
+      tags: [Authentication]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+  /auth/mfa/challenge:
+    post:
+      summary: Verify TOTP MFA challenge token
+      operationId: verifyMfaChallenge
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mfa_token, totp_code]
+              properties:
+                mfa_token:
+                  type: string
+                totp_code:
+                  type: string
+                  pattern: '^[0-9]{6}$'
+      responses:
+        '200':
+          description: MFA verified; returns full session token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+
+  # ============================================================================
+  # Patient Master Registry
+  # ============================================================================
+  /patients:
+    get:
+      summary: Search and list patient master records within tenant
+      operationId: listPatients
+      tags: [Patient Registry]
+      parameters:
+        - name: query
+          in: query
+          description: Search term (name or phone hash prefix)
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 25
+            maximum: 100
+      responses:
+        '200':
+          description: Paginated list of patient records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPatientList'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+    post:
+      summary: Register new patient with salted phone hashing and duplicate detection
+      operationId: registerPatient
+      tags: [Patient Registry]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientIntakeRequest'
+      responses:
+        '201':
+          description: Patient created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PatientResponse'
+        '409':
+          description: Probable duplicate record detected
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/DuplicateDetectedProblem'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+  /patients/{patient_id}/timeline:
+    get:
+      summary: Retrieve unified longitudinal clinical timeline with glanceable summary
+      operationId: getPatientTimeline
+      tags: [Longitudinal Workspace]
+      parameters:
+        - name: patient_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: window_months
+          in: query
+          schema:
+            type: integer
+            enum: [6, 12, 24, 36]
+            default: 24
+      responses:
+        '200':
+          description: Complete 24-month longitudinal timeline payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimelineResponse'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  # ============================================================================
+  # Observations & Vitals
+  # ============================================================================
+  /patients/{patient_id}/vitals:
+    post:
+      summary: Record point-of-care vital signs (BP, Weight, BMI, Glucose)
+      operationId: recordVitals
+      tags: [Observations]
+      parameters:
+        - name: patient_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VitalsIntakeRequest'
+      responses:
+        '201':
+          description: Vitals committed as canonical observations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VitalsCommitResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+  /observations/{observation_id}/provenance:
+    get:
+      summary: Retrieve certified laboratory provenance and raw PDF metadata
+      operationId: getObservationProvenance
+      tags: [Observations]
+      parameters:
+        - name: observation_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Provenance record with raw values and document SHA-256
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProvenanceResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  # ============================================================================
+  # 5-Tier Medication Intelligence
+  # ============================================================================
+  /patients/{patient_id}/medications:
+    post:
+      summary: Log 5-tier medication event (Prescription, Dispensing, Self-Report)
+      operationId: logMedicationEvent
+      tags: [Medication Intelligence]
+      parameters:
+        - name: patient_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MedicationEventRequest'
+      responses:
+        '201':
+          description: Medication event logged; triggers PDC recalculation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MedicationEventResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+  # ============================================================================
+  # Batch Ingestion & Quarantine
+  # ============================================================================
+  /ingestion/batches:
+    post:
+      summary: Upload structured lab export file (CSV, JSON, PDF) for batch ingestion
+      operationId: uploadBatch
+      tags: [Data Ingestion]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, file_sha256]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                file_sha256:
+                  type: string
+                  pattern: '^[a-f0-9]{64}$'
+      responses:
+        '202':
+          description: Batch accepted for asynchronous background validation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestionBatchResponse'
+
+  /ingestion/batches/{batch_id}/rollback:
+    post:
+      summary: Atomically revert committed batch within 24-hour window
+      operationId: rollbackBatch
+      tags: [Data Ingestion]
+      parameters:
+        - name: batch_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Batch cleanly reverted; all child observations purged
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  batch_id: { type: string, format: uuid }
+                  status: { type: string, example: 'REVERTED' }
+                  purged_observations_count: { type: integer, example: 48 }
+        '400':
+          description: Rollback rejected (window expired or already reverted)
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+
+  # ============================================================================
+  # Clinical Decision Support (CDS) & Governance
+  # ============================================================================
+  /cds/evaluate:
+    post:
+      summary: Evaluate trajectory deterioration risk and compute conformal interval
+      operationId: evaluateCdsRisk
+      tags: [Clinical Decision Support]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [patient_id]
+              properties:
+                patient_id:
+                  type: string
+                  format: uuid
+      responses:
+        '200':
+          description: Conformal CDS risk card or abstention notice
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CdsEvaluationResponse'
+
+  /cds/warnings/{warning_id}/acknowledge:
+    post:
+      summary: Record clinician review and acknowledgment of CDS warning
+      operationId: acknowledgeCdsWarning
+      tags: [Clinical Decision Support]
+      parameters:
+        - name: warning_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action_taken]
+              properties:
+                action_taken:
+                  type: string
+                  enum: [ACKNOWLEDGED_REGIMEN_ADJUSTED, ACKNOWLEDGED_COUNSELING_REINFORCED]
+      responses:
+        '200':
+          description: Acknowledgment recorded in audit ledger
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  warning_id: { type: string, format: uuid }
+                  status: { type: string, example: 'ACKNOWLEDGED' }
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Stateless JWT token containing user_id, tenant_id, and role claims.
+
+  responses:
+    UnauthorizedError:
+      description: Authentication token missing, expired, or signature invalid.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    ForbiddenError:
+      description: User lacks authorization policy or attempted cross-tenant query.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    NotFoundError:
+      description: Requested clinical entity does not exist within active tenant.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+    ValidationError:
+      description: Payload fails schema boundaries or biological range checks.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+
+  schemas:
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+
+    AuthTokenResponse:
+      type: object
+      required: [access_token, token_type, expires_in, tenant_id, role]
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+          example: 'Bearer'
+        expires_in:
+          type: integer
+          example: 900
+        tenant_id:
+          type: string
+          format: uuid
+        role:
+          type: string
+          example: 'ROLE_CLINICIAN_RMP'
+
+    PatientIntakeRequest:
+      type: object
+      required: [full_name, year_of_birth, biological_sex, mobile_number, consent_purpose_a]
+      properties:
+        full_name:
+          type: string
+          minLength: 2
+          maxLength: 150
+        year_of_birth:
+          type: integer
+          minimum: 1900
+          maximum: 2026
+        biological_sex:
+          type: string
+          enum: [MALE, FEMALE, OTHER]
+        mobile_number:
+          type: string
+          pattern: '^[6-9][0-9]{9}$'
+        abha_id:
+          type: string
+        consent_purpose_a:
+          type: boolean
+          description: Mandatory clinical care consent
+
+    PatientResponse:
+      type: object
+      required: [patient_id, tenant_id, full_name, year_of_birth, biological_sex, status]
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+        year_of_birth:
+          type: integer
+        biological_sex:
+          type: string
+        status:
+          type: string
+          example: 'ACTIVE'
+
+    TimelineResponse:
+      type: object
+      required: [patient_id, glance_summary, trajectory_observations, active_medications, statutory_disclaimer]
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+        glance_summary:
+          type: object
+          properties:
+            latest_hba1c: { type: number, example: 8.4 }
+            latest_hba1c_unit: { type: string, example: '%' }
+            egfr: { type: number, example: 64.0 }
+            ckd_stage: { type: string, example: 'G2' }
+            bp_systolic: { type: integer, example: 136 }
+            bp_diastolic: { type: integer, example: 84 }
+            pdc_180d_ratio: { type: number, example: 0.68 }
+            has_refill_gap: { type: boolean, example: true }
+        trajectory_observations:
+          type: array
+          items:
+            type: object
+            properties:
+              observation_id: { type: string, format: uuid }
+              code: { type: string, example: 'HBA1C' }
+              effective_time: { type: string, format: date-time }
+              canonical_value: { type: number, example: 8.4 }
+              canonical_unit: { type: string, example: '%' }
+              source_lab_name: { type: string, example: 'Dr. Lal PathLabs' }
+        active_medications:
+          type: array
+          items:
+            type: object
+            properties:
+              event_id: { type: string, format: uuid }
+              tier: { type: string, example: '2_DISPENSING' }
+              brand_name: { type: string, example: 'Galvus Met 50/500' }
+              generic_concept: { type: string, example: 'Vildagliptin + Metformin' }
+              start_date: { type: string, format: date }
+              days_of_supply: { type: integer, example: 30 }
+        statutory_disclaimer:
+          type: string
+          example: 'Informational Decision Support Only. Treat the Patient, Not the Prediction.'
+
+    VitalsIntakeRequest:
+      type: object
+      required: [bp_systolic, bp_diastolic]
+      properties:
+        bp_systolic:
+          type: integer
+          minimum: 60
+          maximum: 260
+        bp_diastolic:
+          type: integer
+          minimum: 40
+          maximum: 160
+        body_weight_kg:
+          type: number
+          minimum: 20.0
+          maximum: 300.0
+        body_height_cm:
+          type: number
+          minimum: 80.0
+          maximum: 240.0
+        capillary_glucose_mg_dl:
+          type: number
+          minimum: 20.0
+          maximum: 800.0
+        measurement_time:
+          type: string
+          format: date-time
+
+    VitalsCommitResponse:
+      type: object
+      properties:
+        committed_observations_count: { type: integer, example: 3 }
+        computed_bmi: { type: number, example: 28.4 }
+        bmi_category: { type: string, example: 'Overweight' }
+
+    ProvenanceResponse:
+      type: object
+      required: [observation_id, raw_test_name, raw_value, raw_unit, source_lab_name, specimen_collection_time, document_sha256]
+      properties:
+        observation_id:
+          type: string
+          format: uuid
+        raw_test_name:
+          type: string
+          example: 'Hemoglobin A1c (HbA1c)'
+        raw_value:
+          type: string
+          example: '8.4'
+        raw_unit:
+          type: string
+          example: '%'
+        source_lab_name:
+          type: string
+          example: 'Dr. Lal PathLabs'
+        specimen_collection_time:
+          type: string
+          format: date-time
+        lab_reported_time:
+          type: string
+          format: date-time
+        certifying_pathologist:
+          type: string
+          example: 'Dr. R. Verma, MD'
+        document_sha256:
+          type: string
+          example: 'e9076dd83e578f189b5ec990c47bff613c66875019a8b2a0aa85c0491907a98c'
+        presigned_pdf_url:
+          type: string
+          format: uri
+          description: Ephemeral download URL (15-min TTL)
+
+    MedicationEventRequest:
+      type: object
+      required: [concept_id, event_tier, dosage_instruction, dose_amount, dose_unit, frequency, start_date]
+      properties:
+        concept_id:
+          type: string
+          format: uuid
+        event_tier:
+          type: string
+          enum: ['1_PRESCRIPTION', '2_DISPENSING', '3_ADMINISTRATION', '4_SELF_REPORT', '5_VERIFIED_INGESTION']
+        dosage_instruction:
+          type: string
+        dose_amount:
+          type: number
+        dose_unit:
+          type: string
+          default: 'mg'
+        frequency:
+          type: string
+          enum: [OD, BD, TDS, QDS, HS, PRN, WEEKLY]
+        days_of_supply:
+          type: integer
+          minimum: 1
+        start_date:
+          type: string
+          format: date
+
+    MedicationEventResponse:
+      type: object
+      properties:
+        event_id: { type: string, format: uuid }
+        status: { type: string, example: 'ACTIVE' }
+        updated_pdc_180d: { type: number, example: 0.68 }
+
+    IngestionBatchResponse:
+      type: object
+      properties:
+        batch_id: { type: string, format: uuid }
+        status: { type: string, example: 'STAGED' }
+        file_sha256: { type: string }
+        total_rows_estimated: { type: integer }
+
+    CdsEvaluationResponse:
+      type: object
+      required: [status, statutory_disclaimer]
+      properties:
+        status:
+          type: string
+          enum: [ACTIVE_WARNING, NORMAL_TRAJECTORY, ABSTAINED_SPARSE_DATA, SHADOW_MODE_SILENT]
+        conformal_lower_bound:
+          type: number
+          example: 8.60
+        conformal_upper_bound:
+          type: number
+          example: 9.30
+        marginal_coverage:
+          type: number
+          example: 0.900
+        contributing_factors:
+          type: array
+          items: { type: string }
+          example: ['Persistent 42-day pharmacy refill gap (Glimepiride PDC: 68%)', 'Positive baseline HbA1c velocity (+0.4%/quarter)']
+        statutory_disclaimer:
+          type: string
+          example: 'Informational Decision Support Only. Treat the Patient, Not the Prediction. Not an autonomous diagnostic device.'
+
+    ProblemDetails:
+      type: object
+      required: [type, title, status, detail, instance, code, correlation_id]
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+        code:
+          type: string
+        correlation_id:
+          type: string
+
+    DuplicateDetectedProblem:
+      allOf:
+        - $ref: '#/components/schemas/ProblemDetails'
+        - type: object
+          properties:
+            candidate_patient_id:
+              type: string
+              format: uuid
+            similarity_score:
+              type: number
+              example: 0.85
+            matched_phone_hash:
+              type: string

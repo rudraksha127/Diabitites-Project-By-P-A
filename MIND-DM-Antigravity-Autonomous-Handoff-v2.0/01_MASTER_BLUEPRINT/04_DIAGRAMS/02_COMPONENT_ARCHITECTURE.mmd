@@ -1,0 +1,49 @@
+flowchart TB
+  subgraph UX[Presentation]
+    C[Clinician web]
+    A[Clinic administration]
+    P[Optional patient PWA]
+  end
+  subgraph APP[Application services]
+    IAM[Identity and authorization]
+    PAT[Patient registry]
+    IMP[Import and validation]
+    TIM[Timeline service]
+    MED[Medication event ledger]
+    REV[Review and warning workflow]
+    AUD[Consent and audit]
+    GATE[Inference gateway]
+  end
+  subgraph DATA[Data platform]
+    DB[(Relational system of record)]
+    OBJ[(Governed source-object storage)]
+    SNAP[(Versioned research snapshots)]
+    REG[(Model registry and evaluation artifacts)]
+  end
+  subgraph AI[Research and AI]
+    ETL[Research data engineering]
+    BASE[Baseline models]
+    CAND[Candidate time-aware models]
+    CAL[Calibration / uncertainty / abstention]
+  end
+  C --> IAM
+  A --> IAM
+  P --> IAM
+  IAM --> PAT
+  PAT --> DB
+  IMP --> OBJ
+  IMP --> DB
+  TIM --> DB
+  MED --> DB
+  REV --> DB
+  AUD --> DB
+  DB --> ETL
+  OBJ --> ETL
+  ETL --> SNAP
+  SNAP --> BASE
+  SNAP --> CAND
+  BASE --> CAL
+  CAND --> CAL
+  REG --> GATE
+  CAL --> REG
+  GATE --> REV

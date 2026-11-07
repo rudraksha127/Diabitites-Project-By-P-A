@@ -1,0 +1,102 @@
+# MIND-DM — Project State & Execution Dashboard
+
+**Project Name:** MIND-DM — Medication-Aware Longitudinal Diabetes Management System  
+**Product Class:** Clinician-facing decision-support & longitudinal clinical intelligence platform  
+**Initial Clinical Focus:** Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-up (India-first B2B)  
+**Current Date:** 2026-11-07  
+**Current Phase:** Phase 4 — Data Platform Pipeline  
+**Active Prompt:** `V2-P15_DATASET_REGISTRY_LICENSING_AND_ACCESS` (Ready for execution)  
+**Git Baseline Commit:** `aa98b29`  
+**Git Tag Baseline:** `v1.0-legacy-p20-baseline`  
+**Working Directory:** `c:\Users\lucky\OneDrive\Desktop\Diabities by Ankita Ma'am`  
+
+---
+
+## 1. Prompt Execution Status Matrix (V2-P00 to V2-P48)
+
+| Prompt ID | Name | Phase | Gate Status | Completion Date | Evidence Artifacts |
+|:---|:---|:---|:---:|:---:|:---|
+| **V2-P00** | Repository and Legacy Audit | Discovery | **PASS (w/ Blockers)** | 2026-11-06 | `REPOSITORY_AUDIT_MANIFEST.json`, `V2-P00_REPOSITORY_AUDIT_REPORT.md` |
+| **V2-P01** | Prior Art and Research Gap Analysis | Discovery | **PASS** | 2026-11-06 | `docs/research/V2-P01_*.md`, `V2-P01_COMPLETION_REPORT.md` |
+| **V2-P02** | Customer Discovery and Workflow Mapping | Discovery | **PASS (Field Pending)** | 2026-11-07 | `docs/discovery/V2-P02_*.md`, `V2-P02_COMPLETION_REPORT.md` |
+| **V2-P03** | Intended Use, Regulatory & Safety Classification | Discovery | **PASS** | 2026-11-07 | `docs/regulatory/V2-P03_*.md`, `V2-P03_COMPLETION_REPORT.md` |
+| **V2-P04** | Product Strategy and Master PRD Freeze | Specification | **PASS** | 2026-11-07 | `docs/product/V2-P04_*.md`, `V2-P04_COMPLETION_REPORT.md` |
+| **V2-P05** | Roles, Permissions and Organization Model | Specification | **PASS** | 2026-11-07 | `docs/security/V2-P05_*.md`, `V2-P05_COMPLETION_REPORT.md` |
+| **V2-P06** | End-to-End Workflows and Business Rules | Specification | **PASS** | 2026-11-07 | `docs/workflows/V2-P06_*.md`, `V2-P06_COMPLETION_REPORT.md` |
+| **V2-P07** | Page, Module and Control Inventory | Specification | **PASS** | 2026-11-07 | `docs/ui/V2-P07_*.md`, `V2-P07_COMPLETION_REPORT.md` |
+| **V2-P08** | UX Research, Prototype and Design System | Specification | **PASS** | 2026-11-07 | `docs/ui/V2-P08_*.md`, `V2-P08_COMPLETION_REPORT.md` |
+| **V2-P09** | Architecture Options and ADR | Architecture | **PASS** | 2026-11-07 | `docs/architecture/V2-P09_*.md`, `docs/adr/ADR-003_*.md`, `V2-P09_COMPLETION_REPORT.md` |
+| **V2-P10** | Canonical Data Model and ERD | Architecture | **PASS** | 2026-11-07 | `docs/data_model/V2-P10_*.md`, `V2-P10_COMPLETION_REPORT.md` |
+| **V2-P11** | API and Integration Contracts | Architecture | **PASS** | 2026-11-07 | `docs/api/V2-P11_*.md`, `V2-P11_COMPLETION_REPORT.md` |
+| **V2-P12** | Security, Privacy and Threat Model | Architecture | **PASS** | 2026-11-07 | `docs/security/V2-P12_*.md`, `V2-P12_COMPLETION_REPORT.md` |
+| **V2-P13** | QA, Test and Clinical Validation Spec | Architecture | **PASS** | 2026-11-07 | `docs/qa/V2-P13_*.md`, `V2-P13_COMPLETION_REPORT.md` |
+| **V2-P14** | Documentation and Specification Freeze | Architecture | **PASS** | 2026-11-07 | `docs/freeze/V2-P14_*.md`, `V2-P14_COMPLETION_REPORT.md` |
+| **V2-P15** | Dataset Registry, Licensing and Access | Data Platform | PENDING | — | — |
+| **V2-P16** | Data Acquisition and Integrity | Data Platform | PENDING | — | — |
+| **V2-P17** | Schema Inspection and Variable Mapping | Data Platform | PENDING | — | — |
+| **V2-P18** | Ingestion and Canonical Event Pipeline | Data Platform | PENDING | — | — |
+| **V2-P19** | Temporal Normalization, Units & Terminology | Data Platform | PENDING | — | — |
+| **V2-P20** | Data Quality, Missingness, Noise & Irregularity | Data Platform | PENDING | — | — |
+| **V2-P21** | Cohort and Data Feasibility Gate | Modeling | PENDING | — | — |
+| **V2-P22** | Outcome Label, Censoring & Target Engineering | Modeling | PENDING | — | — |
+| **V2-P23** | Split and Experiment Protocol Freeze | Modeling | PENDING | — | — |
+| **V2-P24** | Statistical and Clinical Baselines | Modeling | PENDING | — | — |
+| **V2-P25** | Boosted Tree Baselines | Modeling | PENDING | — | — |
+| **V2-P26** | Missingness Imputation Baselines | Modeling | PENDING | — | — |
+| **V2-P27** | Recurrent Temporal Models (Research) | Modeling | PENDING | — | — |
+| **V2-P28** | Irregular Time Model Comparison | Modeling | PENDING | — | — |
+| **V2-P29** | Medication-Aware Temporal Fusion | Modeling | PENDING | — | — |
+| **V2-P30** | Hyperparameter Tuning and Ablation | Modeling | PENDING | — | — |
+| **V2-P31** | Calibration and Warning Threshold | Governance | PENDING | — | — |
+| **V2-P32** | Uncertainty, Data Sufficiency & Abstention | Governance | PENDING | — | — |
+| **V2-P33** | Robustness, Shift and Subgroups | Governance | PENDING | — | — |
+| **V2-P34** | Explainability and Temporal Attribution | Governance | PENDING | — | — |
+| **V2-P35** | External Validation and Research Decision | Governance | PENDING | — | — |
+| **V2-P36** | Application Foundation and Design System | Application | PENDING | — | — |
+| **V2-P37** | Identity, Authorization & Org Isolation | Application | PENDING | — | — |
+| **V2-P38** | Patient Registry and Longitudinal Record | Application | PENDING | — | — |
+| **V2-P39** | Medication Ledger and Imports | Application | PENDING | — | — |
+| **V2-P40** | Clinician Dashboard and Review Queue | Application | PENDING | — | — |
+| **V2-P41** | Clinical Review, Followup and Audit | Application | PENDING | — | — |
+| **V2-P42** | Optional Patient Contribution PWA | Application | PENDING | — | — |
+| **V2-P43** | Model API and Shadow-Mode Integration | Application | PENDING | — | — |
+| **V2-P44** | Optional FHIR and ABDM Interoperability | Application | PENDING | — | — |
+| **V2-P45** | Security, Privacy & Reliability Hardening | Production | PENDING | — | — |
+| **V2-P46** | Playwright & DevTools Full Browser QA | QA | PENDING | — | — |
+| **V2-P47** | CI/CD, Deployment, Monitoring, Backup & Rollback | Production | PENDING | — | — |
+| **V2-P48** | Pilot Readiness and Final Handoff | Production | PENDING | — | — |
+
+---
+
+## 2. Test Suite & Verification Baseline
+
+- **Active Test Runner:** Python 3.12 (via Windows `py -3.12 -m pytest tests/`)
+- **Total Passing Tests:** 338 / 338 passing (0 failures, 0 errors)
+- **Execution Speed:** ~15–20s
+- **Test Modules Monitored:**
+  - `tests/test_baselines/` (Linear, Logistic, Random Walk, Baseline benchmarks)
+  - `tests/test_boosting/` (XGBoost, CatBoost, LightGBM)
+  - `tests/test_contracts/` (Dataset registry, canonical schema contracts)
+  - `tests/test_data_engineering/` (Missingness, temporal encoding, signal quality, pipelines)
+  - `tests/test_labeling/` (Prediction horizon targets, labeling semantics)
+  - `tests/test_optimization/` (Optuna studies, parameter spaces)
+  - `tests/test_reproducibility/` (Environment, seed invariance, hashes)
+  - `tests/test_deep_learning/` (LSTM & GRU sequence adapters - research reference)
+
+---
+
+## 3. Operational Risk & Blockers Summary
+
+| Blocker ID | Associated Decision | Root Cause | Impact | Autonomous Mitigation Strategy |
+|:---|:---|:---|:---|:---|
+| **B-001** | D-016 | Outpatient clinical T2DM partner not signed | Primary model training on real outpatient Indian EHR cannot proceed | Develop synthetic outpatient cohort fixtures matching DISHA/FHIR schemas; restrict real modeling to public research datasets (Shanghai, UCI 130) under research-only classification. |
+| **B-002** | D-003, D-004 | Field clinician interviews cannot be fabricated | Cannot claim validated user interviews | Design rigorous interview protocols, screening guides, question matrices, and synthetic clinical workflow models; mark empirical clinic transcripts as pending human field deployment. |
+| **B-003** | D-014 | SaMD / DISHA regulatory classification requires qualified legal sign-off | Product cannot be marketed as autonomous SaMD | Architecture designed strictly as Non-Device Clinical Decision Support (CDS) per US FDA Section 520(o)(1)(E) and CDSCO Medical Device Rules 2017 Decision Support guidance. Clinician has final medical authority. |
+
+---
+
+## 4. Architectural Boundaries Enforced
+
+1. **No Autonomous Clinical Actions:** The system displays historical longitudinal trajectories, medication timelines, adherence indicators, and calibrated risk alerts. It never outputs autonomous dose adjustments or prescription generation.
+2. **Track Segregation:** Track A (CGM short-term dynamics) and Track B (Longitudinal EHR outpatient deterioration) remain strictly segregated research and engineering lines.
+3. **Research/Shadow Mode:** Machine learning predictions remain gated in shadow mode until prospective clinical validation gates are passed.

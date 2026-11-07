@@ -1,0 +1,21 @@
+# V2 Prompt Completion Report
+
+- Prompt ID/title:
+- Date/time and timezone:
+- Branch/commit:
+- Objective and exact scope:
+- Repository baseline inspected:
+- Files created/modified/deleted (with deletion approval evidence):
+- ADRs/assumptions:
+- Commands executed (exact):
+- Results: PASS / FAIL / NOT RUN:
+- Test counts and evidence paths:
+- Browser/Playwright/DevTools evidence:
+- Security/privacy implications:
+- Clinical/research implications:
+- Data lineage/licensing implications:
+- Defects/risks/blockers:
+- Traceability/docs updated:
+- Definition of Done checklist:
+- Gate: PASS / FAIL / BLOCKED-HUMAN / BLOCKED-TECH:
+- Next eligible prompt:

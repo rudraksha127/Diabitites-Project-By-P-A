@@ -1,0 +1,27 @@
+sequenceDiagram
+  actor Clinician
+  participant UI as Clinician UI
+  participant API as Application API
+  participant Auth as Authorization
+  participant Timeline as Timeline Service
+  participant Model as Shadow Inference
+  participant Review as Review Service
+  participant Audit as Audit Service
+  Clinician->>UI: Open patient
+  UI->>API: Request patient timeline
+  API->>Auth: Verify session, membership, patient scope
+  Auth-->>API: Authorized / denied
+  API->>Timeline: Fetch scoped records
+  Timeline-->>API: Events with provenance and freshness
+  API-->>UI: Timeline and data-quality state
+  UI->>API: Request eligible shadow assessment
+  API->>Auth: Re-check permission and purpose
+  API->>Model: Index-time snapshot + approved model version
+  Model-->>API: Score, uncertainty, sufficiency, explanation
+  API-->>UI: Qualified research output (not diagnosis)
+  Clinician->>UI: Acknowledge / dismiss / defer
+  UI->>API: Submit review disposition
+  API->>Auth: Verify review permission
+  API->>Review: Persist clinician action
+  API->>Audit: Record action and correlation ID
+  API-->>UI: Confirmation

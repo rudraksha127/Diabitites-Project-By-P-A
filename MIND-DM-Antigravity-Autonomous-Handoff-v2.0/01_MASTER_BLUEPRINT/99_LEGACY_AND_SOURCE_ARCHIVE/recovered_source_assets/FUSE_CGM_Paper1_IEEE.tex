@@ -1,0 +1,252 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={FUSE-CGM: A Failure-Mode-Unified Benchmark Protocol for Robust Continuous Glucose Forecasting},pdfauthor={Rudraksh Udiya},pdfsubject={IEEE-style benchmark protocol for CGM forecasting robustness}}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em\TeX}}
+
+\title{FUSE-CGM: A Failure-Mode-Unified Benchmark Protocol for Robust Continuous Glucose Forecasting Under Missingness, Irregular Sampling, Sensor Noise, and Distribution Shift}
+
+\author{\IEEEauthorblockN{Rudraksh Udiya}
+\IEEEauthorblockA{Department of Computer Science and Engineering\\
+Acropolis Institute of Technology and Research\\
+Indore, India}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Continuous glucose monitoring (CGM) enables short-horizon glucose forecasting and early warning, but models are evaluated under data conditions that may be substantially cleaner than real use. Missing observations can be isolated or occur in long blocks; sampling intervals vary; sensors can exhibit offset, gain changes, spikes or gradual drift; and datasets differ in population, device, protocol and collection behaviour. Recent work has separately benchmarked glucose predictors across datasets, compared imputation methods under missingness mechanisms, quantified the impact of incomplete monitoring on glycemic metrics, and studied drift in glucose-risk models. This paper proposes FUSE-CGM, a failure-mode-unified benchmark protocol that evaluates continuous glucose forecasts and derived low-glucose warnings across these interacting conditions. The protocol combines controlled corruption of high-coverage reference windows with evaluation on naturally incomplete data, distinguishes reconstruction accuracy from downstream forecast utility, and reports both error degradation and clinically relevant calibration and warning metrics. Candidate comparators include persistence and statistical baselines, gradient-boosted trees, recurrent models, GRU-D, BRITS/SAITS-based pipelines, neural controlled differential equations, and reproducible recent glucose-prediction baselines. Patient-level separation, temporal evaluation, dataset-held-out testing, subject-clustered uncertainty intervals, and preregistered analyses are specified. The proposed contribution is a testable evaluation protocol, not an empirically validated new predictor. No experimental outcomes or performance gains are claimed; the benchmark must be executed before claims of superiority or a completed empirical publication are justified.
+\end{abstract}
+
+\begin{IEEEkeywords}
+continuous glucose monitoring, glucose forecasting, missing data, irregular time series, sensor noise, data drift, robustness benchmark, calibration, clinical machine learning.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Continuous glucose monitors produce dense longitudinal readings that can support forecasts over clinically relevant horizons and warnings for impending glycemic events. Yet prediction performance measured on a conventional held-out split does not establish robustness to sensor gaps, irregular observation cadence, measurement errors, or changes between development and deployment populations. Such disturbances are expected in wearable sensing and may affect both numerical forecast error and the reliability of downstream decisions.
+
+The research landscape has moved beyond single-dataset model comparisons. Glucose-ML assembled longitudinal glucose data and benchmarked simple forecasting algorithms across multiple datasets, showing that performance can vary materially with dataset choice \cite{prioleau2025}. A 2026 benchmark compared ten prediction methods, including a LightGBM--stochastic-differential-equation hybrid, across two datasets and four forecast horizons \cite{kolev2026}. Missing-data work has separately shown that imputation rankings can change under realistic missingness mechanisms: in a benchmark using continuous glucose monitoring (CGM) and heart-rate data, linear interpolation achieved the lowest RMSE among 12 methods in the studied scenarios, while missing-at-random and non-random scenarios were harder than missing-completely-at-random scenarios \cite{toye2025}. Other studies quantify how incomplete CGM monitoring changes glycemic summaries and downstream inference \cite{cichosz2025,kok2026}.
+
+Sensor and user drift are also no longer unexplored. Leung \emph{et al.} simulated user-behaviour, sensor and device changes for a CGM-based short-term hypoglycemia-risk model and found that multiple drift signals were more informative than simplistic monitoring alone \cite{leung2026}. Meanwhile, a 2026 review categorizes methods for irregularly sampled medical time series into missing-data-based and raw-data-based approaches and compares their trade-offs \cite{sun2026}. These studies motivate a more specific question than whether one algorithm is best on clean data: how do multiple failure modes, individually and jointly, change forecasting error, event-warning calibration, and alert burden across datasets?
+
+This paper proposes \textbf{FUSE-CGM} (Failure-mode-Unified Stress Evaluation for Continuous Glucose Monitoring), a reproducible benchmark protocol. Its scope is deliberately limited to short-horizon CGM forecasting and, where the cohort supports it, low-glucose event prediction. It is not a Type 2 diabetes complication model, medication-effectiveness study, or treatment recommendation system.
+
+The manuscript makes four testable contributions:
+\begin{enumerate}
+  \item A pre-specified matrix of pointwise and block missingness, irregular sampling, sensor corruption, and cross-dataset/temporal shift, including compound stress conditions.
+  \item A dual evaluation design: controlled corruption of high-coverage observed windows for known-reference tests, plus separate assessment on naturally incomplete records.
+  \item A common comparison protocol spanning simple, tree-based, recurrent, missingness-aware, imputation-based, and continuous-time approaches.
+  \item A multi-axis evaluation specification covering forecasting error, error degradation, event discrimination, calibration, prediction-interval behaviour, and warning burden.
+\end{enumerate}
+The novelty claim is provisional: a targeted literature review did not identify a single CGM forecasting protocol combining all these axes in one standardized head-to-head evaluation, but this is not proof that no such work exists. The benchmark and code must be executed and compared with the closest published pipelines before originality can be asserted.
+
+\section{Related Work and Positioning}
+\subsection{Multi-dataset glucose prediction}
+The 2025 Glucose-ML paper introduced ten publicly available datasets spanning more than 2,500 people and 38 million CGM samples, and reported cross-dataset variation while benchmarking two naive predictors \cite{prioleau2025}. The publicly maintained Glucose-ML repository has since expanded its registry; dataset lists and access conditions can change, so any experiment must record a fixed repository revision and exact dataset versions \cite{glucosemlrepo}. Kolev \emph{et al.} benchmarked ten methods on two datasets with 34 participants and horizons of 15, 30, 60 and 120 minutes, including a hybrid LightGBM--SDE model; the authors reported 13.6--27.0\% RMSE reductions over standalone LightGBM in their evaluated settings \cite{kolev2026}. These figures are specific to that study and are not assumed transferable to other datasets or stress conditions. FUSE-CGM does not attempt to replace those benchmarks. It uses their model and dataset landscape as a starting point and asks how forecasting behaviour changes when observations are degraded or the evaluation domain changes.
+
+\subsection{Missingness and imputation}
+GRU-D incorporates observation masks and elapsed time into recurrent prediction \cite{che2018grud}. BRITS learns bidirectional imputation within a recurrent model \cite{cao2018brits}, and SAITS uses self-attention for multivariate time-series imputation \cite{du2023saits}. These are relevant methods, but a better reconstruction score does not guarantee a better future forecast. Toye \emph{et al.} evaluated twelve imputation methods on CGM and heart-rate sequences across MCAR, MAR and NMAR simulations at missingness rates from 5\% to 30\% and found substantial differences by mechanism; simple linear interpolation performed strongly in the examined settings \cite{toye2025}. Cichosz \emph{et al.} examined 933 fourteen-day CGM profiles from 468 people and found that missingness pattern and completeness influenced derived CGM metrics, with no imputation strategy fully compensating for high missingness \cite{cichosz2025}. Kuang \emph{et al.} similarly studied missing CGM data and showed that conclusions depend on the missingness assumptions and metric being estimated \cite{kuang2026}.
+
+\subsection{Incomplete monitoring, drift, and irregular-time models}
+Kok \emph{et al.} compared incomplete monitoring windows with complete 90-day CGM profiles and reported that shorter monitoring can affect downstream analyses; the study used a Type 1 diabetes cohort and targeted CGM summaries and statistical inference rather than a general forecasting benchmark \cite{kok2026}. Leung \emph{et al.} studied shifts in user behaviour and sensor accuracy for a model predicting short-term hypoglycemia risk, recommending combinations of input-shift detection, performance metrics and explanation changes \cite{leung2026}. Neural controlled differential equations provide a continuous-time modelling approach for partially observed irregular time series \cite{kidger2020}. The recent review by Sun \emph{et al.} offers a broader taxonomy of irregularly sampled medical time-series methods \cite{sun2026}.
+
+\begin{table*}[t]
+\caption{Closest Work and the Specific Question Left for FUSE-CGM}
+\label{tab:related}
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{2.4cm}p{3.0cm}X X}
+\toprule
+\textbf{Work} & \textbf{Main evaluated question} & \textbf{What it establishes} & \textbf{FUSE-CGM's non-duplicative focus} \\
+\midrule
+Glucose-ML (2025) \cite{prioleau2025} & Dataset comparison and simple prediction baselines & Dataset choice can change prediction results & Failure-mode-controlled forecasting evaluation beyond clean-data baseline comparison \\
+Kolev \emph{et al.} (2026) \cite{kolev2026} & Ten glucose-prediction models on two datasets and four horizons & Comparable forecasting benchmarks are feasible; model performance varies by horizon and cohort & Joint stress testing of missingness topology, timing, sensor corruption and shift with reliability metrics \\
+Toye \emph{et al.} (2025) \cite{toye2025} & Twelve imputation methods under MCAR/MAR/NMAR & Missingness mechanism affects reconstruction; simple baselines can be strong & Downstream forecasts and warning calibration rather than imputation error alone \\
+Cichosz \emph{et al.} (2025) \cite{cichosz2025}; Kok \emph{et al.} (2026) \cite{kok2026} & CGM metric accuracy and downstream inference under incomplete coverage & Coverage and gap pattern affect CGM summaries/inference & Horizon-specific forecasts with controlled input corruption and held-out labels \\
+Leung \emph{et al.} (2026) \cite{leung2026} & Drift impact on a CGM-based risk model & Sensor/user shifts can affect metrics, explanations, and safety monitoring & Multi-model benchmark crossing drift with missingness and sampling irregularity \\
+GRU-D / BRITS / SAITS / Neural CDE \cite{che2018grud,cao2018brits,du2023saits,kidger2020} & Model mechanisms for missing or irregular series & Established strong comparator families exist & Standardized head-to-head comparison under pre-specified failure regimes \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Research Questions and Hypotheses}
+The benchmark will be organized around the following questions.
+\begin{itemize}
+  \item \textbf{RQ1:} How does forecast error change as missingness rate, missingness topology, and observation cadence change?
+  \item \textbf{RQ2:} Do results differ between pointwise MCAR, observed-covariate-dependent MAR-like masks, signal-dependent MNAR-like masks, and contiguous sensor outages?
+  \item \textbf{RQ3:} How do sensor offset, gain changes, noise, spikes, flatlines and gradual drift affect forecasts and event-warning reliability?
+  \item \textbf{RQ4:} Does training with diverse corruption improve robustness to known and unseen failure modes without materially degrading clean-data performance?
+  \item \textbf{RQ5:} Which models preserve calibration, prediction-interval coverage and acceptable warning burden under compound stress and dataset shift?
+\end{itemize}
+
+The hypotheses are intentionally falsifiable: H1, corruption will increase error relative to each model's clean-input performance; H2, contiguous gaps and signal-dependent missingness will be more damaging than equal-rate independent masking for at least some models; H3, corruption augmentation will improve performance on some stressed conditions but may trade off clean performance; H4, the model ranked best by clean-data RMSE will not necessarily be best under joint stress; and H5, calibration and warning burden will degrade differently from regression error. No hypothesis is assumed to be true in advance.
+
+\section{Benchmark Design}
+\subsection{Data sources and eligibility}
+The primary source for dataset discovery is the Glucose-ML collection, which provides links and harmonization tools for public and controlled-access CGM datasets \cite{prioleau2025,glucosemlrepo}. The 2026 public registry reports an expanded collection of more than 20 datasets, but some records are controlled-access and the collection is evolving; the final study must lock a registry revision before analysis \cite{glucosemlrepo}. Candidate datasets should be included only when lawful access, participant identifiers or equivalent grouping keys, timestamps, glucose values, units, and adequate coverage for the selected horizons are documented.
+
+The protocol uses two complementary tracks:
+\begin{enumerate}
+  \item \textbf{Controlled-reference track:} identify high-coverage windows (target threshold: at least 95\% observed values over the full input and forecast-target span) to construct a reference sequence. Artificial perturbations are applied to the historical input only for the primary test; future targets remain from the untouched recorded stream. These targets are observed CGM reference values, not error-free plasma-glucose ground truth.
+  \item \textbf{Natural-data track:} evaluate on records with naturally occurring gaps and irregular timestamps. Forecast metrics are calculated only where a target measurement is actually observed. The selection mechanism and fraction of scorable windows must be reported because observed-target evaluation can be biased if target observation depends on clinical state or device behaviour.
+\end{enumerate}
+
+A dataset that lacks adequate high-coverage windows can contribute to natural-data evaluation but cannot support exact controlled reconstruction claims. Dataset-specific results must be retained; pooled results must not conceal population, device, or cadence differences. Type 1, Type 2, prediabetes, and non-diabetic cohorts should be stratified or otherwise explicitly accounted for rather than treated as exchangeable by default.
+
+\subsection{Forecasting task and time alignment}
+Let the observed sequence for participant $i$ be $\mathcal{X}_i=\{(t_{ik},x_{ik})\}_{k=1}^{n_i}$, where timestamps are retained and $x$ is the recorded CGM value in standardized units. At prediction time $\tau$, the input history is limited to observations $t\leq\tau$. For forecast horizon $h$, the model produces $\hat{x}_{i,\tau+h}=f_\theta(\mathcal{H}_i(\tau))$. Forecast horizons are 15, 30, 60 and 120 minutes only when the source cadence and target availability support reliable alignment. A 30-minute forecast is designated as the primary horizon, subject to a data-feasibility gate; unsupported horizons are marked not evaluable, not imputed into labels.
+
+The secondary event task is to estimate the probability of a prespecified low-glucose event in a future window, for example a reading below 70 mg/dL within 60 minutes, only in cohorts where this endpoint is clinically appropriate and sufficiently represented. Regression and classification endpoints are reported separately. The study does not claim that an observed CGM value is a direct measurement of blood glucose without sensor error.
+
+\subsection{Failure-mode matrix}
+Each corruption is applied only to the input history in the primary forecast test so that the target remains unchanged. Additional sensor-output stress tests may perturb both input and target, but must be scored against the untouched reference stream and labelled simulation-only.
+
+\begin{table*}[t]
+\caption{Pre-specified FUSE-CGM Failure Modes}
+\label{tab:stress}
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{2.0cm}p{3.5cm}X X}
+\toprule
+\textbf{Family} & \textbf{Conditions} & \textbf{Implementation rule} & \textbf{Interpretation safeguard} \\
+\midrule
+Point missingness & MCAR at 5\%, 10\%, 20\%, 30\%; 50\% severe stress & Mask independently with fixed random seeds; retain the original observation mask & 50\% is an extreme stress condition, not asserted as typical deployment \\
+Covariate-dependent missingness & MAR-like masks; probability depends on observed prior values, time-of-day, prior gap length, or usage features & Estimate masking probabilities from training/validation only; document all parameters & Simulated MAR-like masks are scenarios, not proof of the natural missingness mechanism \\
+Signal-dependent missingness & MNAR-like masks where masking probability depends on the underlying reference signal, slope, or extremes & Apply only to high-coverage controlled-reference windows & MNAR is not identifiable from observed data alone; conclusions are sensitivity analyses \\
+Block / burst outage & Gaps with empirical or prespecified durations, including sensor-off periods & Sample contiguous gap lengths from training-split observed gap distributions when available; add 15/30/60-minute and longer stress tiers where cadence permits & Report gap-length distribution and whether the scenario is empirical or synthetic \\
+Irregular sampling & Random thinning, interval coarsening, timestamp jitter within a predeclared bound & Preserve timestamps for irregular-time models; derive grid-based inputs only for comparator models & Do not use future observations to interpolate past inputs \\
+Sensor corruption & Additive noise, offset, gain change, spikes, saturation/flatline and gradual drift & Calibrate stress levels to published device-validation/error envelopes where possible; otherwise label levels as generic synthetic stress & Do not mistake synthetic noise for validated sensor physics \\
+Compound stress & Missingness + block gaps + cadence change + sensor offset/drift & Use a predeclared factorial subset; choose moderate levels from training/validation and lock before test evaluation & Report single-factor and interaction effects; do not only report one composite score \\
+Domain / temporal shift & Leave-one-dataset-out, device/cohort shift where metadata allow, later-time evaluation & Train on source dataset(s), test on a fully held-out dataset or later period & Confirm compatible units/targets; domain transfer is not valid if definitions differ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+For synthetic MNAR-like masks, the uncorrupted high-coverage sequence is used only to construct a sensitivity scenario, not to infer the true missingness process in the population. For MAR-like mechanisms, only variables available at the simulated observation time may affect masking. All corruption parameters and random seeds are stored in the experiment manifest.
+
+\section{Model Comparison}
+The comparison is designed to avoid a deep-learning-only benchmark. All models use the same patient-level splits, forecast horizons, allowable input history, target alignment, and scoring windows.
+\begin{enumerate}
+  \item \textbf{Simple baselines:} persistence/last observation, linear trend or autoregressive baseline, and ridge regression with lagged values where regularization is fitted only on training data.
+  \item \textbf{Tree ensembles:} Random Forest and a gradient-boosted implementation such as XGBoost or LightGBM using lags, elapsed time, missingness indicators and summary features. These models establish whether feature engineering is already sufficient.
+  \item \textbf{Sequence models:} LSTM or GRU with explicit masks and time-gap features.
+  \item \textbf{Missingness-aware or imputation-based models:} GRU-D; BRITS or SAITS as imputers followed by a common forecaster; simple forward-fill and linear interpolation as essential baselines.
+  \item \textbf{Irregular-time models:} Neural CDE or a comparable continuous-time approach where the data volume and implementation permit fair training and tuning.
+  \item \textbf{Recent glucose-prediction comparator:} the LightGBM--SDE hybrid reported by Kolev \emph{et al.}, if its implementation, dependencies and preprocessing can be reproduced without privileged data \cite{kolev2026}.
+\end{enumerate}
+
+A method is not considered a valid comparator when it receives extra future information, different patient splits, or unavailable covariates. Imputation models are evaluated twice: (i) reconstruction error on artificially masked observed values, and (ii) the downstream forecasting effect after imputation. This distinction prevents imputation RMSE from being used as a proxy for clinical forecast quality.
+
+\subsection{Training regimes}
+Three regimes are prespecified: (A) clean-only training and clean/stressed testing; (B) training-time corruption augmentation with the same clean validation procedure; and (C) leave-one-failure-family-out evaluation, where at least one stress family is excluded from training augmentation and used only at final stress test. This separates robustness to known corruptions from extrapolation to unseen failure modes. Hyperparameter tuning uses training/validation splits only and the final test set is evaluated once under the locked protocol.
+
+\section{Evaluation Metrics}
+\subsection{Forecast error}
+For $N$ scorable forecast targets, compute MAE and RMSE in mg/dL, plus MARD only when defined under an explicit handling rule for near-zero denominators. Report metrics per participant, per dataset, per horizon, per stress condition, and as macro-averages across participants. Report Clarke or Consensus Error Grid analysis as a secondary clinical-error characterization where the selected forecast task and applicable guidance support it; it must not replace numerical error metrics.
+
+For model $m$, stress condition $s$, and horizon $h$, define relative degradation:
+\begin{equation}
+D_{m,s,h}=100\,\frac{E_{m,s,h}-E_{m,0,h}}{E_{m,0,h}},
+\end{equation}
+where $E_{m,s,h}$ is a patient-level-aggregated error and $E_{m,0,h}$ is the corresponding error under clean input. Positive $D$ denotes deterioration; negative values are possible and must not be truncated. This measure is reported alongside absolute error. A scenario-averaged robustness surface may be reported as a secondary summary, but no single composite score will hide severe failures in individual conditions.
+
+\subsection{Event warning and probability quality}
+For cohorts where low-glucose events are an appropriate endpoint, report AUROC and area under the precision--recall curve (AUPRC), sensitivity, specificity, positive predictive value, event-level recall, false alerts per patient-day, and warning lead time. Use Brier score as a proper scoring rule for event probabilities and show calibration plots, calibration-in-the-large and calibration slope. Expected calibration error may be supplementary because it depends on binning. A high AUROC alone does not establish useful warning probabilities.
+
+For probabilistic regression models, report prediction-interval coverage and width at prespecified nominal levels. Also report selective risk: error and event performance as a function of retained-input coverage when a model abstains or flags insufficient evidence. This measures whether warnings can be withheld when the input is too sparse or outside validated conditions.
+
+\subsection{Data-quality and drift metrics}
+Report observed fraction, maximum and median gap length, distribution of sampling intervals, proportion of windows failing the input-coverage rule, and the number of scorable future targets. Under domain shift, measure distribution change using prespecified statistics such as Jensen--Shannon divergence for selected binned features alongside changes in error, calibration and feature-attribution summaries. A shift statistic is not by itself proof that a model is unsafe; its interpretation must be tied to observed performance and data context \cite{leung2026}.
+
+\section{Splitting, Statistics, and Reproducibility}
+\subsection{Data separation}
+All windows from a participant must remain in one partition for the primary unseen-participant evaluation. Use grouped training/validation/test splits, targeting 70\%/15\%/15\% of participants when cohort size permits; document deviations for small datasets and avoid claiming external validation if the test set is not independent. A separate temporal evaluation should train on earlier periods and test on later periods, ensuring that input windows and target windows do not overlap across partitions. A leave-one-dataset-out analysis is conducted only for datasets with compatible units, target definitions and sufficiently aligned sampling semantics.
+
+\subsection{Statistical analysis}
+The primary endpoint is the difference in participant-averaged RMSE at the 30-minute horizon between clean inputs and a predeclared moderate compound-stress condition. The precise compound condition is locked after inspection of training/validation distributions and published sensor-validation evidence, but before opening the test outcomes. This endpoint is not evaluable if the dataset fails the 30-minute data-feasibility gate; the paper should then identify an alternative primary horizon before testing, not after observing results.
+
+Use participant-clustered bootstrap resampling to obtain 95\% confidence intervals for differences and degradation measures; timestamps within a participant are not independent experimental units. Paired participant-level comparisons may use a paired permutation test or Wilcoxon signed-rank test when its assumptions and sample size are appropriate. Adjust confirmatory secondary comparisons for multiplicity, for example with Holm's procedure. Report effect sizes and uncertainty rather than only $p$-values. For sparse warning events, report event counts and uncertainty and avoid unstable subgroup claims.
+
+\subsection{Reproducibility controls}
+For each experiment, publish or archive (subject to data licences): dataset/version identifier, access date, inclusion/exclusion counts, unit conversions, windowing logic, forecast horizons, random seeds, split manifest, corruption parameters, code revision, environment lockfile, model hyperparameters, calibration procedure, and exact scoring code. Any data that cannot be redistributed must be identified with the steps needed for an authorized researcher to obtain access. Use TRIPOD+AI reporting guidance and the PROBAST+AI domains as reporting and risk-of-bias checks for the eventual empirical prediction study \cite{tripodai2024,probastai2025}.
+
+\section{Planned Analyses and Interpretation Rules}
+The protocol will report the following analyses without ranking methods by one clean-data score alone:
+\begin{itemize}
+  \item clean-input benchmark by dataset and horizon;
+  \item main effects of missingness rate and topology;
+  \item effect of interval thinning and long outages at matched total missingness;
+  \item sensor-noise, offset/gain and gradual-drift response curves;
+  \item factorial interaction analysis for compound stress;
+  \item clean-only versus corruption-augmented training, including unseen-stress evaluation;
+  \item forecasting-error versus warning-calibration trade-offs;
+  \item dataset-held-out and temporal-shift performance, plus data-coverage and abstention curves.
+\end{itemize}
+
+Interpretation is preconstrained. If linear interpolation, persistence, or a tree ensemble is competitive or superior, that is a valid outcome, not a failed study. If corruption augmentation helps only on the trained corruption family, claims must be limited to that family. If event calibration deteriorates while RMSE remains stable, the model must not be described as robust for alerting. If the benchmark comprises primarily Type 1 diabetes datasets, findings must not be generalized to Type 2 diabetes or long-term complication prediction without separate validation.
+
+\section{Limitations and Risks}
+First, a high-coverage observed CGM sequence is still a noisy sensor reference rather than a laboratory-grade truth. Second, synthetic MCAR/MAR-like/MNAR-like masks are sensitivity tools; real missingness mechanisms may be unknown and may change with clinical state, behaviour and access. Third, CGM data across public sources differ in demographics, devices, sample rates, protocols, and permitted uses. Fourth, available datasets may be too small or too homogeneous for reliable patient-level or domain-held-out conclusions. Fifth, imputation quality and forecast utility are distinct and must remain separate. Sixth, this protocol does not prove clinical safety, utility, or an algorithmic improvement. Lastly, the paper's claimed gap is based on a targeted literature scan, not a complete systematic review with duplicate screening and a registered search strategy.
+
+\section{Conclusion}
+FUSE-CGM specifies a failure-mode-unified protocol for evaluating CGM forecasting under missingness, irregular sampling, sensor corruption and distribution shift. The motivation is supported by work showing cross-dataset variability, mechanism-dependent imputation performance, effects of incomplete monitoring on downstream analyses, and risk from sensor/user drift. However, existing studies already cover important parts of this landscape; the defensible contribution is therefore the systematic integration of controlled and natural-data tests with downstream forecasting, event calibration, warning burden and external-domain evaluation.
+
+This manuscript is an IEEE-format benchmark protocol, not a report of completed experiments. Publication as an empirical benchmark paper requires executing the protocol, reporting actual results, releasing the reproducibility artefacts allowed by dataset licences, and revising the novelty claim against the closest published code and methods. No superiority, clinical benefit, or performance gain is claimed before those steps are complete.
+
+\begin{thebibliography}{99}
+\bibitem{prioleau2025}
+T. Prioleau, B. Lu, and Y. Cui, ``Glucose-ML: A collection of longitudinal diabetes datasets for development of robust AI solutions,'' arXiv:2507.14077, 2025. doi: 10.48550/arXiv.2507.14077.
+
+\bibitem{kolev2026}
+M. Kolev, I. Naskinova, M. Milev, S. Stoilova, and I. Nikolova, ``A comprehensive benchmark of machine learning methods for blood glucose prediction in type 1 diabetes: A multi-dataset evaluation,'' \emph{Applied Sciences}, vol. 16, no. 8, art. no. 3928, 2026, doi: 10.3390/app16083928.
+
+\bibitem{toye2025}
+A. A. Toye, A. Celik, and S. Kleinberg, ``Benchmarking missing data imputation methods for time series using real-world test cases,'' in \emph{Proc. 6th Conf. Health, Inference, and Learning}, Proc. Mach. Learn. Res., vol. 287, pp. 480--501, 2025. [Online]. Available: \url{https://proceedings.mlr.press/v287/toye25a.html}.
+
+\bibitem{cichosz2025}
+S. L. Cichosz, T. Kronborg, S. Hangaard, P. Vestergaard, and M. H. Jensen, ``Assessing the accuracy of continuous glucose monitoring metrics: The role of missing data and imputation strategies,'' \emph{Diabetes Technology \& Therapeutics}, vol. 27, no. 10, pp. 790--800, 2025, doi: 10.1089/dia.2025.0102.
+
+\bibitem{kok2026}
+N. Kok, W. T. Williamson, J. M. Lee, and I. Gaynanova, ``Impact of missing data and monitoring duration on downstream analyses in continuous glucose monitoring,'' \emph{Diabetes Care}, vol. 49, no. 6, pp. 1031--1039, 2026, doi: 10.2337/dc25-2935.
+
+\bibitem{leung2026}
+H.-H. Leung, C. Duckworth, D. Burns, M. Guy, and M. Boniface, ``How data drift impacts the safety and interpretability of machine learning models predicting risk from blood glucose control,'' \emph{BMJ Digital Health \& AI}, vol. 2, no. 1, e000269, 2026, doi: 10.1136/bmjdhai-2025-000269.
+
+\bibitem{sun2026}
+C. Sun, M. Song, D. Cai, B. Zhang, H. Li, and S. Hong, ``A review of deep learning methods for irregularly sampled medical time series data,'' \emph{Health Data Science}, vol. 6, art. no. 0456, 2026, doi: 10.34133/hds.0456.
+
+\bibitem{che2018grud}
+Z. Che, S. Purushotham, K. Cho, D. Sontag, and Y. Liu, ``Recurrent neural networks for multivariate time series with missing values,'' \emph{Scientific Reports}, vol. 8, art. no. 6085, 2018, doi: 10.1038/s41598-018-24271-9.
+
+\bibitem{cao2018brits}
+W. Cao, D. Wang, J. Li, H. Zhou, L. Li, and Y. Li, ``BRITS: Bidirectional recurrent imputation for time series,'' in \emph{Advances in Neural Information Processing Systems 31}, 2018.
+
+\bibitem{du2023saits}
+W. Du, D. C\^ot\'e, and Y. Liu, ``SAITS: Self-attention-based imputation for time series,'' \emph{Expert Systems with Applications}, vol. 219, art. no. 119619, 2023, doi: 10.1016/j.eswa.2023.119619.
+
+\bibitem{kidger2020}
+P. Kidger, J. Morrill, J. Foster, and T. Lyons, ``Neural controlled differential equations for irregular time series,'' in \emph{Advances in Neural Information Processing Systems 33}, 2020.
+
+\bibitem{kuang2026}
+A. Kuang, Y. Yu, J. Siddique, and D. Scholtens, ``Imputation of missing continuous glucose monitor data,'' \emph{Journal of Diabetes Science and Technology}, vol. 20, no. 3, pp. 815--824, 2026, doi: 10.1177/19322968241308217.
+
+\bibitem{tripodai2024}
+G. S. Collins \emph{et al.}, ``TRIPOD+AI statement: Updated guidance for reporting clinical prediction models that use regression or machine learning methods,'' \emph{BMJ}, vol. 385, e078378, 2024, doi: 10.1136/bmj-2023-078378.
+
+\bibitem{probastai2025}
+K. G. M. Moons \emph{et al.}, ``PROBAST+AI: An updated quality, risk of bias, and applicability assessment tool for prediction models using regression or artificial intelligence methods,'' \emph{BMJ}, vol. 388, e082505, 2025, doi: 10.1136/bmj-2024-082505.
+
+\bibitem{glucosemlrepo}
+Augmented Health Lab, ``Glucose-ML Project: An evolving collection of continuous glucose datasets to accelerate data-centric AI for diabetes,'' public software repository, accessed Oct. 27, 2026. [Online]. Available: \url{https://github.com/Augmented-Health-Lab/Glucose-ML-Project}.
+
+\end{thebibliography}
+\end{document}
