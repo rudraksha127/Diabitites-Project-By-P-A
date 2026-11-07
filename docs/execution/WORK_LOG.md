@@ -750,3 +750,57 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 554 / 554 passed (100%).
 - **Milestone:** Prompt V2-P37 complete. **Phase 6: Application Foundation, QA & Pilot is 2 of 13 prompts complete**. Total program progress: **38 / 49 stages complete (77.55%)**.
 - **Status:** V2-P37 complete. Gate: PASS. Ready for `V2-P38_PATIENT_REGISTRY_AND_LONGITUDINAL_RECORD`.
+
+---
+
+### [2026-11-07] Phase 6: Patient Registry, Duplicate Candidate Governance, and Longitudinal Record (V2-P38)
+- **Objective:** Implement patient search/create, source identifiers (UHID, ABHA), deterministic duplicate candidate review, consultation encounters, and longitudinal event timelines with 4-tier timestamps and certified lab provenance, meeting the statutory acceptance gate *"No silent patient merge; wrong-patient correction is auditable; every timeline row shows source/time context."*
+- **Action:**
+  - Implemented core domain models in `src/mind_dm/registry/models.py`:
+    - Patient models: `BiologicalSex`, `PatientStatus` (`ACTIVE`, `MERGED`, `INACTIVE`), `PatientCreate`, `PatientResponse` with automatic masked phone representation and demographic defaults.
+    - Duplicate models: `DuplicateMatchType` (`DETERMINISTIC_PHONE_YOB`, `PROBABILISTIC_NAME_AGE`), `DuplicateStatus` (`PENDING_REVIEW`, `MERGED`, `DISMISSED`), `DuplicateCandidateResponse`.
+    - Governance & correction models: `MergeRequest`, `MergeResponse`, `UnmergeRequest`, `UnmergeResponse`, `ReassignEncounterRequest`, `ReassignEncounterResponse`.
+    - Encounter & timeline models: `EncounterType`, `EncounterStatus`, `VitalsDto`, `EncounterCreate`, `EncounterResponse`, `TimelineEventResponse`, `PatientTimelineResponse` with 4-tier timestamps, certified lab provenance, dual values (raw vs canonical), and 3-tier freshness categorization (`CURRENT`, `MODERATE`, `STALE`).
+  - Implemented `PatientRegistryService` in `src/mind_dm/registry/service.py`:
+    - Multi-tenant thread-safe storage partitioned by `tenant_id`.
+    - `compute_phone_hash`: HMAC-SHA256 salted phone hashing (BR-REG-001).
+    - `register_patient`: Deterministic (phone_hash + YOB) and probabilistic (name similarity >= 0.70 & delta <= 2) duplicate detection. Enforces **Anti-Silent Merge Invariant** by creating candidate review records without automatically merging records.
+    - `merge_patients`: Authorized human merge restricted to `ROLE_CLINICIAN_RMP` or `ROLE_CLINIC_ADMIN` requiring clinical justification (BR-REG-005); updates source to `MERGED`, points `merged_into_id`, links encounters/observations, and logs `PATIENTS_MERGED` to audit ledger.
+    - `unmerge_patient`: Safe, auditable wrong-patient correction restoring record to `ACTIVE` and writing `PATIENT_UNMERGED` audit event.
+    - `reassign_encounter`: Wrong-patient encounter reassignment transferring encounter to correct patient with `ENCOUNTER_REASSIGNED` audit record.
+    - `get_patient_timeline`: Gathers chronological observations with 4-tier timestamps (`effective_time`, `recorded_time`, `received_time`, `available_time`), certified lab provenance (lab name, system, artifact SHA-256 hash), dual values, freshness, and biological out-of-bounds alerting.
+    - Pre-seeded multi-tenant clinical fixtures across Apollo Delhi (`pat-del-001`, `pat-del-002`, `dup-seed-001`), Max Gurgaon (`pat-ggn-001`), and legacy demo fixtures.
+  - Implemented secure API endpoints in `src/mind_dm/api/routes/patients.py`:
+    - `GET /api/v1/patients`: Search & directory listing with query filter, status filter, and pagination.
+    - `POST /api/v1/patients`: Register patient and evaluate duplicate criteria.
+    - `GET /api/v1/patients/duplicates/pending`: Query pending duplicate candidate queue.
+    - `POST /api/v1/patients/merge`: Explicit human-confirmed merge.
+    - `POST /api/v1/patients/unmerge`: Auditable unmerge / wrong-patient correction.
+    - `GET /api/v1/patients/{id}`: Demographic profile with anti-IDOR tenant boundary isolation.
+    - `GET /api/v1/patients/{id}/timeline`: Longitudinal timeline with 4-tier timestamps and provenance.
+    - `GET /api/v1/patients/{id}/encounters`: List consultation encounters.
+    - `POST /api/v1/patients/{id}/encounters`: Create consultation encounter with automatic vital sign timeline sync.
+    - `POST /api/v1/encounters/{id}/reassign`: Wrong-patient encounter transfer.
+    - `POST /api/v1/encounters/{id}/sign`: Existing RMP-only immutable signing.
+  - Enhanced Python client SDK (`src/mind_dm/client/api_client.py`):
+    - Added `list_patients`, `register_patient`, `get_patient`, `get_patient_timeline`, `list_duplicate_candidates`, `merge_patients`, `unmerge_patient`, `create_encounter`, `list_encounters`, `reassign_encounter`, `sign_encounter`.
+  - Built accessible React components in `frontend/src/`:
+    - `frontend/src/components/patient/PatientDirectory.tsx`: Searchable patient list with status filters, duplicate review trigger, and masked phone display.
+    - `frontend/src/components/patient/DuplicateReviewModal.tsx`: Side-by-side comparison of candidate A vs B, match type, confidence, justification input, and human confirmation merge button.
+    - `frontend/src/components/patient/LongitudinalTimelineView.tsx`: Chronological timeline rows displaying concept name/code, dual values, certified lab provenance, 4-tier timestamps, freshness badges, and statutory CDS watermark.
+    - Enhanced `frontend/src/App.tsx` with navigation tabs switching between Consultation, Patient Directory, and Longitudinal Timeline.
+  - Authored comprehensive test suites:
+    - `tests/registry/test_v2_p38_patient_registry_and_timeline.py`: 12 pytest tests passing (100%).
+    - `frontend/src/tests/PatientRegistry.test.tsx`: 3 Vitest tests passing (100%).
+  - Authored Architectural Decision Record `docs/adr/ADR-022_PATIENT_REGISTRY_DUPLICATE_GOVERNANCE_AND_LONGITUDINAL_TIMELINE.md` formalizing Decision **D-033**.
+  - Authored architecture specification `docs/architecture/V2-P38_PATIENT_REGISTRY_AND_TIMELINE_SPECIFICATION.md`.
+  - Added requirements `REQ-REG-001`, `REQ-REG-002`, `REQ-OBS-001`, and `REQ-OBS-002` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Updated `docs/execution/PROJECT_STATE.md` (39 of 49 stages complete, 79.59% overall progress).
+- **Verification:**
+  - `py -3.12 -m pytest tests/registry/test_v2_p38_patient_registry_and_timeline.py -v`: 12 / 12 passed in 0.75s.
+  - `cd frontend; npx vitest run`: 11 / 11 passed in 1.53s.
+  - `cd frontend; npm run build`: PASS (Vite production build in 2.05s).
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 566 / 566 passed (100%).
+  - Total automated verification: 577 / 577 tests passed across backend and frontend (100%).
+- **Milestone:** Prompt V2-P38 complete. **Phase 6: Application Foundation, QA & Pilot is 3 of 13 prompts complete**. Total program progress: **39 / 49 stages complete (79.59%)**.
+- **Status:** V2-P38 complete. Gate: PASS. Ready for `V2-P39_MEDICATION_LEDGER_AND_IMPORTS`.

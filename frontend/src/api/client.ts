@@ -3,7 +3,7 @@
  * Manages request correlation tracking, RFC 7807 error parsing, and typed responses.
  */
 
-import { HealthStatus, ProblemDetails, RouteEntry, SystemInfo } from './types';
+import { DuplicateCandidate, HealthStatus, Patient, PatientTimeline, ProblemDetails, RouteEntry, SystemInfo } from './types';
 
 export class ApiError extends Error {
   public problem: ProblemDetails;
@@ -104,6 +104,35 @@ export class MindDmApiClient {
 
   public async getRoutes(): Promise<RouteEntry[]> {
     return this.request<RouteEntry[]>('/api/v1/system/routes');
+  }
+
+  public async getPatients(query?: string): Promise<Patient[]> {
+    const params = query ? `?q=${encodeURIComponent(query)}` : '';
+    return this.request<Patient[]>(`/api/v1/patients${params}`);
+  }
+
+  public async getPatient(id: string): Promise<Patient> {
+    return this.request<Patient>(`/api/v1/patients/${id}`);
+  }
+
+  public async getPatientTimeline(id: string): Promise<PatientTimeline> {
+    return this.request<PatientTimeline>(`/api/v1/patients/${id}/timeline`);
+  }
+
+  public async getDuplicateCandidates(): Promise<DuplicateCandidate[]> {
+    return this.request<DuplicateCandidate[]>('/api/v1/patients/duplicates/pending');
+  }
+
+  public async mergePatients(sourcePatientId: string, targetPatientId: string, reason: string): Promise<{ status: string }> {
+    return this.request<{ status: string }>('/api/v1/patients/merge', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source_patient_id: sourcePatientId,
+        target_patient_id: targetPatientId,
+        reason,
+      }),
+    });
   }
 }
 

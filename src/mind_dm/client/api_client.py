@@ -154,6 +154,146 @@ class MindDmClient:
         )
         return self._handle_response(resp)
 
+    # ---------------------------------------------------------------------------
+    # Patient Registry & Longitudinal Records
+    # ---------------------------------------------------------------------------
+
+    def list_patients(
+        self,
+        q: Optional[str] = None,
+        status: Optional[str] = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> List[Dict[str, Any]]:
+        """Query patient directory within tenant."""
+        params: Dict[str, Any] = {"limit": limit, "offset": offset}
+        if q:
+            params["q"] = q
+        if status:
+            params["status"] = status
+        resp = self._client.get("/api/v1/patients", params=params, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def register_patient(
+        self,
+        full_name: str,
+        year_of_birth: int,
+        biological_sex: str,
+        phone_e164: str,
+        uhid: Optional[str] = None,
+        abha_id: Optional[str] = None,
+        primary_diabetologist: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Register a new patient and evaluate duplicate criteria."""
+        payload = {
+            "full_name": full_name,
+            "year_of_birth": year_of_birth,
+            "biological_sex": biological_sex,
+            "phone_e164": phone_e164,
+            "uhid": uhid,
+            "abha_id": abha_id,
+            "primary_diabetologist": primary_diabetologist,
+        }
+        resp = self._client.post("/api/v1/patients", json=payload, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def get_patient(self, patient_id: str) -> Dict[str, Any]:
+        """Retrieve patient profile with tenant isolation assertion."""
+        resp = self._client.get(f"/api/v1/patients/{patient_id}", headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def get_patient_timeline(self, patient_id: str) -> Dict[str, Any]:
+        """Query longitudinal patient timeline with 4-tier timestamps and provenance."""
+        resp = self._client.get(f"/api/v1/patients/{patient_id}/timeline", headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def list_duplicate_candidates(self) -> List[Dict[str, Any]]:
+        """List pending duplicate candidates for human review."""
+        resp = self._client.get("/api/v1/patients/duplicates/pending", headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def merge_patients(
+        self,
+        source_patient_id: str,
+        target_patient_id: str,
+        reason: str,
+    ) -> Dict[str, Any]:
+        """Execute a human-confirmed patient merge."""
+        payload = {
+            "source_patient_id": source_patient_id,
+            "target_patient_id": target_patient_id,
+            "reason": reason,
+        }
+        resp = self._client.post("/api/v1/patients/merge", json=payload, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def unmerge_patient(self, merged_patient_id: str, reason: str) -> Dict[str, Any]:
+        """Safely restore a merged patient (Wrong-Patient Record Correction)."""
+        payload = {
+            "merged_patient_id": merged_patient_id,
+            "reason": reason,
+        }
+        resp = self._client.post("/api/v1/patients/unmerge", json=payload, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def create_encounter(
+        self,
+        patient_id: str,
+        encounter_date: str,
+        encounter_type: str = "AMBULATORY",
+        clinical_impression: Optional[str] = None,
+        clinical_notes: Optional[str] = None,
+        vitals: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Document consultation encounter for a patient."""
+        payload = {
+            "encounter_date": encounter_date,
+            "encounter_type": encounter_type,
+            "clinical_impression": clinical_impression,
+            "clinical_notes": clinical_notes,
+            "vitals": vitals,
+        }
+        resp = self._client.post(
+            f"/api/v1/patients/{patient_id}/encounters",
+            json=payload,
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def list_encounters(self, patient_id: str) -> List[Dict[str, Any]]:
+        """List consultation encounters for a patient."""
+        resp = self._client.get(
+            f"/api/v1/patients/{patient_id}/encounters",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def reassign_encounter(
+        self,
+        encounter_id: str,
+        target_patient_id: str,
+        reason: str,
+    ) -> Dict[str, Any]:
+        """Transfer encounter assigned to the wrong patient."""
+        payload = {
+            "target_patient_id": target_patient_id,
+            "reason": reason,
+        }
+        resp = self._client.post(
+            f"/api/v1/encounters/{encounter_id}/reassign",
+            json=payload,
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def sign_encounter(self, encounter_id: str) -> Dict[str, Any]:
+        """Finalize and sign clinical encounter note (RMP only)."""
+        resp = self._client.post(
+            f"/api/v1/encounters/{encounter_id}/sign",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
     def close(self) -> None:
         """Close underlying HTTP transport if applicable."""
         if hasattr(self._client, "close"):

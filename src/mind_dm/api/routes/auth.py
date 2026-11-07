@@ -9,7 +9,7 @@ from __future__ import annotations
 import time
 from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, Depends, Header, status
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field
 
 from mind_dm.api.errors import ForbiddenException, UnauthorizedException, ValidationException
 from mind_dm.core.logging import logger, request_id_ctx
@@ -24,7 +24,7 @@ router = APIRouter(prefix="/api/v1/auth", tags=["Identity & Authentication"])
 
 class LoginRequest(BaseModel):
     """User credentials login payload."""
-    email: EmailStr = Field(..., description="User login email")
+    email: str = Field(..., min_length=3, description="User login email")
     password: str = Field(..., min_length=8, description="User password")
 
 
@@ -58,7 +58,7 @@ class BreakGlassRequest(BaseModel):
     """Dual-custody break-glass emergency invocation payload."""
     incident_ticket_id: str = Field(..., description="Jira/ServiceNow incident ticket (e.g. SEV1-4921)")
     reason: str = Field(..., min_length=15, description="Technical justification for emergency access")
-    approver_email: EmailStr = Field(..., description="Authorizing CISO or CMO email address")
+    approver_email: str = Field(..., min_length=3, description="Authorizing CISO or CMO email address")
 
 
 class BreakGlassResponse(BaseModel):
