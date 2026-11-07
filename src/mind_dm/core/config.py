@@ -58,9 +58,10 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
-    # Data Platform & Cloud Topology
+    # Data Platform & Cloud Topology (Cloudflare Edge & Zoho Cloud India Sovereign Infrastructure)
     DATABASE_URL: str = "postgresql://mind_dm_app:change_me@localhost:5432/mind_dm_prod"
-    AWS_REGION: str = "ap-south-1"  # Sovereign AWS Mumbai region per DPDP Act 2023
+    CLOUD_REGION: str = "Cloudflare Edge & Zoho Cloud (India Data Centers)"
+    AWS_REGION: str = "Cloudflare Edge & Zoho Cloud (India Data Centers)"  # Preserved as backward-compatible alias
 
     # Regulatory & Clinical Invariants
     NON_DEVICE_CDS_DISCLAIMER: str = (
@@ -91,7 +92,7 @@ class Settings(BaseSettings):
         return (
             f"Settings(APP_NAME='{self.APP_NAME}', APP_VERSION='{self.APP_VERSION}', "
             f"ENVIRONMENT='{self.ENVIRONMENT.value}', SECRET_KEY='[REDACTED]', "
-            f"AWS_REGION='{self.AWS_REGION}')"
+            f"CLOUD_REGION='{self.CLOUD_REGION}')"
         )
 
 

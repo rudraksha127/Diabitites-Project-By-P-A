@@ -65,7 +65,8 @@ def test_system_info_statutory_cds_invariants(client: TestClient) -> None:
     assert data["is_diagnostic"] is False
     assert "520(o)" in data["regulatory_classification"]
     assert "CDSCO MDR 2017" in data["regulatory_classification"]
-    assert "ap-south-1" in data["sovereign_region"]
+    assert "Zoho" in data["sovereign_region"]
+    assert "Cloudflare" in data["sovereign_region"]
     assert any("DPDP Act 2023" in comp or "Digital Personal Data" in comp for comp in data["privacy_compliance"])
     assert "Informational Decision Support Only" in data["disclaimer"]
 
@@ -101,7 +102,8 @@ def test_security_headers_and_statutory_cds_disclaimer(client: TestClient) -> No
     # Statutory CDS Headers
     assert "Informational Decision Support Only" in resp.headers["X-CDS-Statutory-Disclaimer"]
     assert resp.headers["X-CDS-Diagnostic-Device"] == "false"
-    assert resp.headers["X-Hosting-Region"] == "ap-south-1"
+    assert "Zoho" in resp.headers["X-Hosting-Region"]
+    assert "Cloudflare" in resp.headers["X-Hosting-Region"]
 
 
 def test_correlation_id_propagation(client: TestClient) -> None:

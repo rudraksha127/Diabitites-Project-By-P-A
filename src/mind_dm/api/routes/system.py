@@ -34,7 +34,10 @@ class SystemInfo(BaseModel):
         description="Statutory medical device exemption classification",
     )
     is_diagnostic: bool = Field(False, description="Permanent non-diagnostic assertion")
-    sovereign_region: str = Field("AWS Mumbai (ap-south-1)", description="DPDP Act 2023 sovereign hosting region")
+    sovereign_region: str = Field(
+        settings.CLOUD_REGION,
+        description="DPDP Act 2023 sovereign hosting region (Cloudflare Edge & Zoho Cloud India Data Centers)",
+    )
     privacy_compliance: List[str] = Field(
         default_factory=lambda: [
             "Digital Personal Data Protection Act, 2023 (India)",

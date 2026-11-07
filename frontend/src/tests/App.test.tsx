@@ -23,7 +23,8 @@ describe('V2-P36 Application Foundation & Design System', () => {
     expect(watermark).toHaveTextContent(/Non-Device Clinical Decision Support/i);
     expect(watermark).toHaveTextContent(/Treat the Patient, Not the Prediction/i);
     expect(watermark).toHaveTextContent(/Not an autonomous diagnostic device/i);
-    expect(watermark).toHaveTextContent(/ap-south-1/i);
+    expect(watermark).toHaveTextContent(/Cloudflare/i);
+    expect(watermark).toHaveTextContent(/Zoho Cloud/i);
   });
 
   it('renders 4-card glanceable summary grid with tabular-nums typography', () => {

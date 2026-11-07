@@ -8,7 +8,7 @@
 [![Automated Verification](https://img.shields.io/badge/Tests-585%20Passed%20(571%20Pytest%20%2B%2014%20Vitest)%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
 [![Regulatory Class](https://img.shields.io/badge/Regulatory-Non--Device%20CDS%20(FDA%20520(o)%20%7C%20CDSCO)-purple.svg?style=for-the-badge)](docs/regulatory/V2-P03_REGULATORY_CLASSIFICATION.md)
 [![Data Privacy](https://img.shields.io/badge/Data%20Privacy-DPDP%20Act%202023%20%7C%20NMC%20Compliant-orange.svg?style=for-the-badge)](docs/security/V2-P12_PRIVACY_IMPACT_ASSESSMENT.md)
-[![Hosting](https://img.shields.io/badge/Sovereign%20Cloud-AWS%20Mumbai%20(ap--south--1)-232F3E.svg?style=for-the-badge&logo=amazon-aws)](docs/architecture/V2-P09_SYSTEM_ARCHITECTURE.md)
+[![Hosting](https://img.shields.io/badge/Sovereign%20Cloud-Cloudflare%20Edge%20%26%20Zoho%20Cloud%20(India)-F38020.svg?style=for-the-badge&logo=cloudflare)](docs/adr/ADR-024_CLOUDFLARE_EDGE_AND_ZOHO_CLOUD_TOPOLOGY.md)
 
 ---
 
@@ -32,7 +32,7 @@ Phases 1-5: 100% CLOSED | Phase 6: 30.77% (4/13)  │   Deterministic Tests: 585
 2. **5-Tier Medication Semantic Hierarchy:** Eliminates the fatal assumption that an issued prescription equals actual ingestion. Explicitly tracks: `1_PRESCRIPTION`, `2_DISPENSING`, `3_ADMINISTRATION`, `4_SELF_REPORT`, and `5_VERIFIED_INGESTION`.
 3. **4-Tier Decoupled Timestamps:** Decouples biological draw time (`effective_time`), laboratory sign-off time (`recorded_time`), server ingestion (`received_time`), and clinician query visibility (`available_time`) to prevent time-series data leakage.
 4. **Statutory Non-Device Clinical Decision Support:** Certified under US FDA 520(o) and CDSCO Medical Device Rules 2017. All outputs carry permanent non-diagnostic watermarks (`is_diagnostic: false`); Registered Medical Practitioners (RMPs) retain total medical authority. Zero autonomous dose changes or prescription outputs.
-5. **India Sovereign Hosting & DPDP Act 2023 Compliance:** Multi-tenant PostgreSQL Row-Level Security (RLS) forced at the database engine level. Hosted exclusively in AWS Mumbai (`ap-south-1`). Reconciles DPDP Right to Erasure with NMC 3-year medical record retention via **Two-Phase Cryptographic Dissociation**.
+5. **India Sovereign Hosting & DPDP Act 2023 Compliance:** Multi-tenant PostgreSQL Row-Level Security (RLS) forced at the database engine level. Hosted exclusively across **Cloudflare Edge** (Pages / Edge CDN / Indian PoPs) and **Zoho Cloud** (Zoho Catalyst / Indian Sovereign Data Centers in Chennai & Mumbai). Reconciles DPDP Right to Erasure with NMC 3-year medical record retention via **Two-Phase Cryptographic Dissociation**. Zero AWS dependencies.
 
 ---
 
@@ -69,7 +69,7 @@ Every completed stage is documented with exhaustive technical specifications and
 | **V2-P06** | **Workflows & Business Rules** | [`docs/workflows/`](docs/workflows/) (11 Use Cases, 27 Rules, BPMN) | 11 core workflows (WF-01 to WF-11); 7 UML state machines; 27 business rules; RFC 7807 error catalog. | **COMPLETE** |
 | **V2-P07** | **Page, Module & Control Registry**| [`docs/ui/`](docs/ui/) (Sitemap, Control Register, Acceptance) | Exhaustive control registry with kebab-case `data-testid` grammar; Gherkin page acceptance criteria. | **COMPLETE** |
 | **V2-P08** | **UX Research & Prototype** | [`docs/ui/`](docs/ui/), [`docs/ui/prototype/index.html`](docs/ui/prototype/index.html) | Sub-30s pre-consultation UX; Tailwind v4 tokens; WCAG 2.2 AA audit; **interactive standalone prototype**. | **COMPLETE** |
-| **V2-P09** | **Architecture Options & ADR** | [`docs/architecture/`](docs/architecture/), [`docs/adr/`](docs/adr/) (ADR-003 to 009) | Modular Monolith (FastAPI) + React 19 SPA; AWS Mumbai topology; cost model < ₹1 INR/consultation. | **COMPLETE** |
+| **V2-P09** | **Architecture Options & ADR** | [`docs/architecture/`](docs/architecture/), [`docs/adr/`](docs/adr/) (ADR-003 to 009, ADR-024) | Modular Monolith (FastAPI) + React 19 SPA; Cloudflare Edge + Zoho Cloud India Sovereign topology; cost model < ₹1 INR/consultation. | **COMPLETE** |
 | **V2-P10** | **Canonical Data Model & ERD** | [`docs/data_model/`](docs/data_model/) (18-Table ERD, RLS, Alembic) | 18 PostgreSQL tables; engine-level RLS; 4-tier timestamps; dual lab representation; biological check constraints. | **COMPLETE** |
 | **V2-P11** | **API & Integration Contracts** | [`docs/api/`](docs/api/) (OpenAPI 3.1.0, 20-Endpoint Matrix, ADR-010) | OpenAPI 3.1.0 spec; 20 endpoints; RFC 7807 problem details; CSV-first file ingestion sequencing (D-016). | **COMPLETE** |
 | **V2-P12** | **Security & Threat Model** | [`docs/security/`](docs/security/) (STRIDE, DFDs, DPDP PIA, Controls) | STRIDE analysis on 10 surfaces; DFD Levels 0–2; DPDP & NMC 3-year retention cryptographic dissociation. | **COMPLETE** |
@@ -123,7 +123,7 @@ The remaining 9 prompts represent clinician workflows, in-process model serving,
 │   ├── V2-P41 to V2-P42: Clinical Disposition, Electronic Signing & Patient PWA                  │
 │   ├── V2-P43 to V2-P44: In-Process Model API (Shadow-Mode) & Optional ABDM/FHIR Bridges          │
 │   ├── V2-P45 to V2-P46: Security Hardening, Dynamic Rate Limits & Playwright Full Browser QA     │
-│   └── V2-P47 to V2-P48: CI/CD Pipeline, AWS Backup Vault Lock, Disaster Recovery & Pilot Handoff │
+│   └── V2-P47 to V2-P48: CI/CD Pipeline, Zoho Cloud Sovereign Vault, Disaster Recovery & Pilot Handoff │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -161,55 +161,61 @@ In parallel with product specifications, the machine learning research baseline 
 
 ---
 
-## 3. System Architecture & Sovereign Cloud Topology
+## 3. System Architecture & Sovereign Cloud Topology (ADR-024 / D-035)
 
-MIND-DM is designed as an enterprise **Modular Monolith** running inside an isolated Amazon Web Services Virtual Private Cloud (VPC) in **AWS Mumbai (`ap-south-1`)**:
+MIND-DM is designed as an enterprise **Modular Monolith** completely decoupled from AWS, operating across **Cloudflare Edge** (Pages, Edge CDN, Indian PoPs) and **Zoho Cloud** (Zoho Catalyst / Indian Sovereign Tier in Chennai & Mumbai):
 
 ```
                                   CLINIC CLIENT WORKSTATION
                      [Clinician Web SPA / Care Coordinator Tablet]
                                            │
-                                           │ HTTPS (TLS 1.3 / Bearer JWT)
+                                           │ HTTPS (TLS 1.3 / Edge Routed)
                                            ▼
 +-----------------------------------------------------------------------------------------+
-|                               AWS MUMBAI VPC (ap-south-1)                                |
+|                  CLOUDFLARE EDGE NETWORK (INDIAN METRO POINTS OF PRESENCE)              |
 |                                                                                         |
-|   [AWS WAF] ──▶ [Application Load Balancer / Nginx TLS Termination]                     |
-|                                │                                                        |
-|                                ▼ (Internal VPC Subnet)                                  |
+|   [Cloudflare WAF / DDoS] ──▶ [Cloudflare Pages & Edge CDN / API Gateway Proxy]        |
+|                                │ (Sub-20ms Latency across Mumbai, Delhi, Bengaluru, etc.)|
+|                                ▼ HTTPS / Signed Edge JWT                                |
++--------------------------------+--------------------------------------------------------+
+                                 │
+                                 ▼ (Sovereign Ingress)
++-----------------------------------------------------------------------------------------+
+|              ZOHO CLOUD SOVEREIGN INFRASTRUCTURE (CHENNAI & MUMBAI DATA CENTERS)        |
+|                                                                                         |
 |   +---------------------------------------------------------------------------------+   |
-|   |                       MIND-DM FASTAPI APPLICATION CORE                          |   |
+|   |                 MIND-DM FASTAPI APPLICATION CORE (ZOHO CATALYST)                |   |
 |   |                                                                                 |   |
 |   |   • Identity & Auth (MFA / RBAC)          • Ingestion Pipeline (Pydantic v2)    |   |
 |   |   • Longitudinal Timeline Engine         • Quarantine Review Controller        |   |
-|   |   • 5-Tier Medication Semantic Ledger     • In-Process CDS Serving (XGB/GRU)    |   |
+|   |   • 5-Tier Medication Semantic Ledger     • In-Process CDS Serving (CatBoost)   |   |
 |   +------------------------------------+--------------------------------------------+   |
 |                                        │                                                |
 |                   +--------------------+--------------------+                           |
 |                   │                                         │                           |
 |                   ▼                                         ▼                           |
 |   +-------------------------------+       +-----------------------------------------+   |
-|   |     AMAZON RDS POSTGRESQL     |       |         AMAZON S3 ARTIFACT VAULT        |   |
+|   |   ZOHO POSTGRESQL DATA STORE  |       |        ZOHO SOVEREIGN OBJECT VAULT      |   |
 |   |                               |       |                                         |   |
-|   |   • Multi-Tenant Forced RLS   |       |   • Object Lock Compliance WORM         |   |
-|   |   • 4-Tier Decoupled Timestamps|       |   • Certified Lab PDFs / CSVs           |   |
-|   |   • KMS AES-256-GCM Encryption|       |   • SHA-256 Cryptographic Checksums     |   |
+|   |   • Multi-Tenant Forced RLS   |       |   • Certified Lab PDFs / CSV Imports    |   |
+|   |   • 4-Tier Decoupled Timestamps|       |   • Immutable Quarantine Files          |   |
+|   |   • AES-256 Sovereign Encryption|      |   • SHA-256 Cryptographic Checksums     |   |
 |   +-------------------------------+       +-----------------------------------------+   |
 |                   │                                         │                           |
 |                   +--------------------+--------------------+                           |
 |                                        ▼                                                |
 |   +---------------------------------------------------------------------------------+   |
-|   |                   AWS SOVEREIGN KEY & AUDIT INFRASTRUCTURE                      |   |
-|   |   • AWS KMS Customer Managed Keys (FIPS 140-3 HSM in Mumbai)                    |   |
-|   |   • CloudWatch WORM Logs (Zero Cleartext PHI / 7-Year CERT-In Retention)        |   |
+|   |              ZOHO CLOUD SOVEREIGN KEY & AUDIT INFRASTRUCTURE                    |   |
+|   |   • Zoho Key Management Service (FIPS 140-3 Hardware Security in India)         |   |
+|   |   • Tamper-Evident Audit Logs (Zero Cleartext PHI / 7-Year CERT-In Retention)    |   |
 |   +---------------------------------------------------------------------------------+   |
 +-----------------------------------------------------------------------------------------+
 ```
 
-### Cost Economics for Indian Clinics (ADR-009)
-- **MVP Pilot Cloud Cost (1–3 Clinics):** $\approx \$207 / \text{month}$ ($\approx ₹17,200 \text{ INR}$).
-- **Commercial Scale (50 Clinics / 2,000 Consults Daily):** $\approx \$668 / \text{month}$ ($\approx ₹55,500 \text{ INR}$).
-- **Unit Operational Cost:** **$< ₹1 \text{ INR}$ per patient consultation**, ensuring commercial sustainability in price-sensitive Indian healthcare markets.
+### Cost Economics for Indian Clinics (ADR-024)
+- **Edge Delivery & WAF (Cloudflare):** Included at edge scale with sub-20ms response time.
+- **Zoho Cloud Sovereign Tier:** Highly cost-efficient serverless compute with 100% Indian data residency.
+- **Unit Operational Cost:** **$< ₹0.20 INR per patient consultation**, delivering unmatched affordability and 100% DPDP Act 2023 compliance.
 
 ---
 

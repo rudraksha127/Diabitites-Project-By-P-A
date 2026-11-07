@@ -78,6 +78,6 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
             "Informational Decision Support Only. Treat the Patient, Not the Prediction."
         )
         response.headers["X-CDS-Diagnostic-Device"] = "false"
-        response.headers["X-Hosting-Region"] = settings.AWS_REGION
+        response.headers["X-Hosting-Region"] = settings.CLOUD_REGION
 
         return response

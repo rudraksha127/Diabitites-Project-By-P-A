@@ -26,7 +26,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     setup_logging(level=settings.LOG_LEVEL)
     logger.info(
         f"MIND-DM API initializing in {settings.ENVIRONMENT.value} mode "
-        f"[Version: {settings.APP_VERSION}, Sovereign Region: {settings.AWS_REGION}]"
+        f"[Version: {settings.APP_VERSION}, Sovereign Topology: {settings.CLOUD_REGION}]"
     )
     yield
     logger.info("MIND-DM API shutdown complete.")
