@@ -163,6 +163,20 @@ This log is an append-only, chronologically ordered record of all major system c
 - **Verification:** Full regression test suite run via `py -3.12 -m pytest tests/ -W ignore -q` (338/338 passed in 15.0s). Zero unresolved contradictions.
 - **Status:** V2-P14 complete. Gate: PASS. Phase 3 CLOSED.
 
+---
+
+### [2026-11-07 11:08] Prompt V2-P15 Execution Complete
+- **Action:** Executed Prompt `V2-P15_DATASET_REGISTRY_LICENSING_AND_ACCESS` (Phase 4: Data Platform Pipeline Initiation).
+- **Deliverables:**
+  - `docs/datasets/V2-P15_DATASET_REGISTRY.md`: Authoritative dataset registry separating Track A (CGM Time-Series: Shanghai T2DM, Shanghai T1DM, HUPA-UCM) from Track B (Longitudinal Outpatient & EHR: Synthetic Indian T2D Cohort, UCI 130 Hospitals), detailing populations, sampling, variables, 5-tier medication semantics, and clinical outcomes.
+  - `docs/datasets/V2-P15_ACCESS_AND_LICENSING_EVIDENCE.md`: Legal compliance audit covering CC BY 4.0 terms, Apache 2.0 internal rights, and strict enforcement of the BLOCKED-HUMAN gate for credentialed repositories (MIMIC-IV, DiaTrend CITI requirements).
+  - `docs/datasets/V2-P15_COHORT_SUITABILITY_SCORECARD.md`: Six-dimension weighted scoring rubric (Relevance, Meds, Timestamps, Longitudinal Depth, Quality, Licensing) rating cohorts: `SYNTH_INDIA_T2D` (95.5/100, Tier 1 Primary), `SHANGHAI_T2DM` (87.25/100, Tier 1 Primary), `UCI_130_HOSPITALS` (81.5/100, Tier 1 Primary).
+  - `docs/datasets/V2-P15_DATA_USE_COMPLIANCE_CHECKLIST.md`: 10-point operational pre-ingestion checklist enforcing .gitignore rules, SHA-256 manifest registration, sovereign AWS Mumbai hosting, surrogate UUID generation, and temporal jittering.
+  - `docs/datasets/V2-P15_DATASET_EXCLUSIONS_RATIONALE.md`: Scientific rationale for excluding/gating ICU shock cohorts (MIMIC-IV), protracted EU GDPR transfer barriers (SIDIAP), and trial protocol biases (DIAMOND).
+- **Verification:** Full regression test suite run via `py -3.12 -m pytest tests/ -W ignore -q` (338/338 passed in 14.8s). Zero unlicensed data used; BLOCKED-HUMAN gates strictly preserved.
+- **Status:** V2-P15 complete. Gate: PASS.
+
+
 
 
 

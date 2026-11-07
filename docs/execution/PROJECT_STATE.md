@@ -5,7 +5,7 @@
 **Initial Clinical Focus:** Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-up (India-first B2B)  
 **Current Date:** 2026-11-07  
 **Current Phase:** Phase 4 — Data Platform Pipeline  
-**Active Prompt:** `V2-P15_DATASET_REGISTRY_LICENSING_AND_ACCESS` (Ready for execution)  
+**Active Prompt:** `V2-P16_DATA_ACQUISITION_AND_INTEGRITY` (Ready for execution)  
 **Git Baseline Commit:** `aa98b29`  
 **Git Tag Baseline:** `v1.0-legacy-p20-baseline`  
 **Working Directory:** `c:\Users\lucky\OneDrive\Desktop\Diabities by Ankita Ma'am`  
@@ -31,7 +31,7 @@
 | **V2-P12** | Security, Privacy and Threat Model | Architecture | **PASS** | 2026-11-07 | `docs/security/V2-P12_*.md`, `V2-P12_COMPLETION_REPORT.md` |
 | **V2-P13** | QA, Test and Clinical Validation Spec | Architecture | **PASS** | 2026-11-07 | `docs/qa/V2-P13_*.md`, `V2-P13_COMPLETION_REPORT.md` |
 | **V2-P14** | Documentation and Specification Freeze | Architecture | **PASS** | 2026-11-07 | `docs/freeze/V2-P14_*.md`, `V2-P14_COMPLETION_REPORT.md` |
-| **V2-P15** | Dataset Registry, Licensing and Access | Data Platform | PENDING | — | — |
+| **V2-P15** | Dataset Registry, Licensing and Access | Data Platform | **PASS** | 2026-11-07 | `docs/datasets/V2-P15_*.md`, `V2-P15_COMPLETION_REPORT.md` |
 | **V2-P16** | Data Acquisition and Integrity | Data Platform | PENDING | — | — |
 | **V2-P17** | Schema Inspection and Variable Mapping | Data Platform | PENDING | — | — |
 | **V2-P18** | Ingestion and Canonical Event Pipeline | Data Platform | PENDING | — | — |
