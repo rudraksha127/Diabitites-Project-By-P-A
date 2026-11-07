@@ -189,6 +189,20 @@ This log is an append-only, chronologically ordered record of all major system c
 - **Verification:** Execution of `scripts/acquire_v2_datasets.py` completed with exit code 0. Full regression test suite run via `py -3.12 -m pytest tests/ -W ignore -q` (338/338 passed in 14.9s).
 - **Status:** V2-P16 complete. Gate: PASS.
 
+---
+
+### [2026-11-07 11:20] Prompt V2-P17 Execution Complete
+- **Action:** Executed Prompt `V2-P17_SCHEMA_INSPECTION_AND_VARIABLE_MAPPING`.
+- **Deliverables:**
+  - `docs/datasets/V2-P17_DATASET_PROFILE.md`: Exhaustive statistical, type, and missingness profiles for Shanghai T2DM CGM ($112,287$ epochs, $N=105$), UCI 130 Hospitals ($101,766$ admissions, 23 medications), and Synthetic Indian Outpatient Cohort ($59,774$ records, $N=5,000$).
+  - `docs/datasets/V2-P17_VARIABLE_MAPPING_CROSSWALK.md`: Source-to-canonical crosswalk mapping raw columns to standard medical vocabularies: LOINC (2339-0 for CGM glucose, 4548-4 for HbA1c, 1558-6 for FPG), RxNorm CUIs (6809 for Metformin, 274783 for Insulin), ICD-9/10, and unit conversions.
+  - `docs/datasets/V2-P17_SOURCE_TO_CANONICAL_DATA_DICTIONARY.md`: Formal data dictionary specifying physical types, LOINC/RxNorm codes, canonical units, hard biological plausibility bounds, and clinical rationales.
+  - `tests/datasets/test_variable_mapping.py`: 9 new unit test cases validating glucose/creatinine/cholesterol unit conversions, biological boundary constraints, UCI 30-day readmission mapping, timestamp ordering, and 5-tier medication enum integrity.
+  - `docs/datasets/V2-P17_UNRESOLVED_FIELD_REPORT.md`: Quirk and exclusion analysis documenting the exclusion of 97% missing UCI weight, zero-variance compounds, Shanghai sparse discrete bolus/basal point processes, and qualitative lab string quarantine rules.
+- **Verification:** Full regression test suite run via `py -3.12 -m pytest tests/ -W ignore -q` (347/347 passed in 14.7s). Zero unmapped or speculative units.
+- **Status:** V2-P17 complete. Gate: PASS.
+
+
 
 
 
