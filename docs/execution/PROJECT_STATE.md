@@ -4,8 +4,8 @@
 **Product Class:** Clinician-facing decision-support & longitudinal clinical intelligence platform  
 **Initial Clinical Focus:** Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-up (India-first B2B)  
 **Current Date:** 2026-11-07  
-**Current Phase:** Phase 4 — Data Platform Pipeline  
-**Active Prompt:** `V2-P20_DATA_QUALITY_MISSINGNESS_NOISE_IRREGULARITY` (Ready for execution)  
+**Current Phase:** Phase 5 — Modeling & Clinical ML Governance  
+**Active Prompt:** `V2-P21_COHORT_AND_DATA_FEASIBILITY_GATE` (Ready for execution)  
 **Git Baseline Commit:** `aa98b29`  
 **Git Tag Baseline:** `v1.0-legacy-p20-baseline`  
 **Working Directory:** `c:\Users\lucky\OneDrive\Desktop\Diabities by Ankita Ma'am`  
@@ -36,7 +36,7 @@
 | **V2-P17** | Schema Inspection and Variable Mapping | Data Platform | **PASS** | 2026-11-07 | `docs/datasets/V2-P17_*.md`, `tests/datasets/test_variable_mapping.py`, `V2-P17_COMPLETION_REPORT.md` |
 | **V2-P18** | Ingestion and Canonical Event Pipeline | Data Platform | **PASS** | 2026-11-07 | `src/mind_dm/data/ingestion/`, `docs/datasets/V2-P18_*.md`, `tests/ingestion/test_canonical_ingestion.py`, `V2-P18_COMPLETION_REPORT.md` |
 | **V2-P19** | Temporal Normalization, Units & Terminology | Data Platform | **PASS** | 2026-11-07 | `src/mind_dm/data/normalization/`, `docs/datasets/V2-P19_*.md`, `tests/normalization/test_temporal_and_unit_normalization.py`, `V2-P19_COMPLETION_REPORT.md` |
-| **V2-P20** | Data Quality, Missingness, Noise & Irregularity | Data Platform | PENDING | — | — |
+| **V2-P20** | Data Quality, Missingness, Noise & Irregularity | Data Platform | **PASS (Phase 4 Closed)** | 2026-11-07 | `src/mind_dm/data/quality/`, `docs/datasets/V2-P20_*.md`, `tests/quality/test_data_quality_and_stress_testing.py`, `V2-P20_COMPLETION_REPORT.md` |
 | **V2-P21** | Cohort and Data Feasibility Gate | Modeling | PENDING | — | — |
 | **V2-P22** | Outcome Label, Censoring & Target Engineering | Modeling | PENDING | — | — |
 | **V2-P23** | Split and Experiment Protocol Freeze | Modeling | PENDING | — | — |
@@ -71,9 +71,10 @@
 ## 2. Test Suite & Verification Baseline
 
 - **Active Test Runner:** Python 3.12 (via Windows `py -3.12 -m pytest tests/`)
-- **Total Passing Tests:** 376 / 376 passing (0 failures, 0 errors)
+- **Total Passing Tests:** 387 / 387 passing (0 failures, 0 errors)
 - **Execution Speed:** ~15–20s
 - **Test Modules Monitored:**
+  - `tests/quality/` (Data quality, missingness indicators, delta-time, cadence metrics, PISA candidate heuristic, extreme value preservation, stress testing)
   - `tests/normalization/` (Timezone normalization, UCUM unit conversions, Hoelzel master formula, LOINC/RxNorm crosswalk, clinical deduplication)
   - `tests/ingestion/` (Canonical pipeline, idempotency, decoupled 4-tier timestamps, 5-tier medication semantics, rollback, quarantine, PII scrubbing)
   - `tests/datasets/` (Variable mapping crosswalk, unit conversions, biological boundary constraints, acquisition integrity)
