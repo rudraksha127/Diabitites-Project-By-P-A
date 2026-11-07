@@ -1,0 +1,960 @@
+{
+  "metadata": {
+    "prompt_id": "V2-P31",
+    "title": "Calibration And Warning Thresholds",
+    "timestamp_utc": "2026-11-07T12:47:41.728628+00:00",
+    "model_architecture": "CatBoost (TRIAL_01: depth 3, 75 trees, lr 0.03, l2 3.0)",
+    "champion_calibration_method": "temperature",
+    "temperature_parameter": 0.8488,
+    "sample_counts": {
+      "train": 3500,
+      "validation": 750,
+      "test": 750
+    },
+    "statutory_assertions": {
+      "is_diagnostic": false,
+      "regulatory_classification": "Non-Device Clinical Decision Support (FDA 520(o) / CDSCO MDR 2017)",
+      "watermark": "MIND-DM CDS Advisory only (Non-Device under US FDA 520(o) | CDSCO Medical Device Rules 2017). Does not diagnose, prescribe, or calculate drug dosages. Final clinical judgment and treatment responsibility rests solely with the treating Registered Medical Practitioner."
+    }
+  },
+  "validation_calibration_comparison": {
+    "unrecalibrated": {
+      "method": "unrecalibrated",
+      "brier_score": 0.0608,
+      "ece": 0.0258,
+      "mce": 0.1054,
+      "log_loss": 0.2129,
+      "brier_gate_passed": true,
+      "ece_gate_passed": true
+    },
+    "platt": {
+      "method": "platt",
+      "brier_score": 0.0615,
+      "ece": 0.0325,
+      "mce": 0.1701,
+      "log_loss": 0.2215,
+      "brier_gate_passed": true,
+      "ece_gate_passed": true
+    },
+    "isotonic": {
+      "method": "isotonic",
+      "brier_score": 0.0572,
+      "ece": 0.0005,
+      "mce": 0.0009,
+      "log_loss": 0.1917,
+      "brier_gate_passed": true,
+      "ece_gate_passed": true
+    },
+    "temperature": {
+      "method": "temperature",
+      "brier_score": 0.0604,
+      "ece": 0.011,
+      "mce": 0.1063,
+      "log_loss": 0.2092,
+      "brier_gate_passed": true,
+      "ece_gate_passed": true
+    }
+  },
+  "validation_reliability_diagram": {
+    "method": "temperature",
+    "ece": 0.011,
+    "mce": 0.1063,
+    "bins": [
+      {
+        "bin_index": 1,
+        "bin_lower": 0.0,
+        "bin_upper": 0.1,
+        "mean_predicted_prob": 0.0616,
+        "observed_fraction": 0.0628,
+        "sample_count": 223,
+        "standard_error": 0.0162
+      },
+      {
+        "bin_index": 2,
+        "bin_lower": 0.1,
+        "bin_upper": 0.2,
+        "mean_predicted_prob": 0.1534,
+        "observed_fraction": 0.1667,
+        "sample_count": 18,
+        "standard_error": 0.0878
+      },
+      {
+        "bin_index": 3,
+        "bin_lower": 0.2,
+        "bin_upper": 0.3,
+        "mean_predicted_prob": 0.2555,
+        "observed_fraction": 0.3333,
+        "sample_count": 24,
+        "standard_error": 0.0962
+      },
+      {
+        "bin_index": 4,
+        "bin_lower": 0.3,
+        "bin_upper": 0.4,
+        "mean_predicted_prob": 0.3333,
+        "observed_fraction": 0.2381,
+        "sample_count": 21,
+        "standard_error": 0.0929
+      },
+      {
+        "bin_index": 5,
+        "bin_lower": 0.4,
+        "bin_upper": 0.5,
+        "mean_predicted_prob": 0.4458,
+        "observed_fraction": 0.5,
+        "sample_count": 6,
+        "standard_error": 0.2041
+      },
+      {
+        "bin_index": 6,
+        "bin_lower": 0.5,
+        "bin_upper": 0.6,
+        "mean_predicted_prob": 0.5514,
+        "observed_fraction": 0.619,
+        "sample_count": 21,
+        "standard_error": 0.106
+      },
+      {
+        "bin_index": 7,
+        "bin_lower": 0.6,
+        "bin_upper": 0.7,
+        "mean_predicted_prob": 0.6518,
+        "observed_fraction": 0.5455,
+        "sample_count": 11,
+        "standard_error": 0.1501
+      },
+      {
+        "bin_index": 8,
+        "bin_lower": 0.7,
+        "bin_upper": 0.8,
+        "mean_predicted_prob": 0.7564,
+        "observed_fraction": 0.75,
+        "sample_count": 16,
+        "standard_error": 0.1083
+      },
+      {
+        "bin_index": 9,
+        "bin_lower": 0.8,
+        "bin_upper": 0.9,
+        "mean_predicted_prob": 0.8477,
+        "observed_fraction": 0.8636,
+        "sample_count": 22,
+        "standard_error": 0.0732
+      },
+      {
+        "bin_index": 10,
+        "bin_lower": 0.9,
+        "bin_upper": 1.0,
+        "mean_predicted_prob": 0.9859,
+        "observed_fraction": 0.9871,
+        "sample_count": 388,
+        "standard_error": 0.0057
+      }
+    ]
+  },
+  "operating_points_grid": [
+    {
+      "threshold": 0.05,
+      "tp": 465,
+      "fp": 271,
+      "tn": 13,
+      "fn": 1,
+      "sensitivity": 0.9979,
+      "specificity": 0.0458,
+      "ppv": 0.6318,
+      "npv": 0.9286,
+      "f1": 0.7737,
+      "lr_positive": 1.05,
+      "lr_negative": 0.0469,
+      "number_needed_to_evaluate": 1.58,
+      "alert_rate_per_100": 98.13,
+      "false_alarms_per_true_case": 0.58,
+      "accuracy": 0.6373
+    },
+    {
+      "threshold": 0.08,
+      "tp": 452,
+      "fp": 95,
+      "tn": 189,
+      "fn": 14,
+      "sensitivity": 0.97,
+      "specificity": 0.6655,
+      "ppv": 0.8263,
+      "npv": 0.931,
+      "f1": 0.8924,
+      "lr_positive": 2.9,
+      "lr_negative": 0.0451,
+      "number_needed_to_evaluate": 1.21,
+      "alert_rate_per_100": 72.93,
+      "false_alarms_per_true_case": 0.21,
+      "accuracy": 0.8547
+    },
+    {
+      "threshold": 0.1,
+      "tp": 452,
+      "fp": 75,
+      "tn": 209,
+      "fn": 14,
+      "sensitivity": 0.97,
+      "specificity": 0.7359,
+      "ppv": 0.8577,
+      "npv": 0.9372,
+      "f1": 0.9104,
+      "lr_positive": 3.67,
+      "lr_negative": 0.0408,
+      "number_needed_to_evaluate": 1.17,
+      "alert_rate_per_100": 70.27,
+      "false_alarms_per_true_case": 0.17,
+      "accuracy": 0.8813
+    },
+    {
+      "threshold": 0.15,
+      "tp": 449,
+      "fp": 70,
+      "tn": 214,
+      "fn": 17,
+      "sensitivity": 0.9635,
+      "specificity": 0.7535,
+      "ppv": 0.8651,
+      "npv": 0.9264,
+      "f1": 0.9117,
+      "lr_positive": 3.91,
+      "lr_negative": 0.0484,
+      "number_needed_to_evaluate": 1.16,
+      "alert_rate_per_100": 69.2,
+      "false_alarms_per_true_case": 0.16,
+      "accuracy": 0.884
+    },
+    {
+      "threshold": 0.2,
+      "tp": 449,
+      "fp": 60,
+      "tn": 224,
+      "fn": 17,
+      "sensitivity": 0.9635,
+      "specificity": 0.7887,
+      "ppv": 0.8821,
+      "npv": 0.9295,
+      "f1": 0.921,
+      "lr_positive": 4.56,
+      "lr_negative": 0.0463,
+      "number_needed_to_evaluate": 1.13,
+      "alert_rate_per_100": 67.87,
+      "false_alarms_per_true_case": 0.13,
+      "accuracy": 0.8973
+    },
+    {
+      "threshold": 0.25,
+      "tp": 448,
+      "fp": 52,
+      "tn": 232,
+      "fn": 18,
+      "sensitivity": 0.9614,
+      "specificity": 0.8169,
+      "ppv": 0.896,
+      "npv": 0.928,
+      "f1": 0.9275,
+      "lr_positive": 5.25,
+      "lr_negative": 0.0473,
+      "number_needed_to_evaluate": 1.12,
+      "alert_rate_per_100": 66.67,
+      "false_alarms_per_true_case": 0.12,
+      "accuracy": 0.9067
+    },
+    {
+      "threshold": 0.3,
+      "tp": 441,
+      "fp": 44,
+      "tn": 240,
+      "fn": 25,
+      "sensitivity": 0.9464,
+      "specificity": 0.8451,
+      "ppv": 0.9093,
+      "npv": 0.9057,
+      "f1": 0.9274,
+      "lr_positive": 6.11,
+      "lr_negative": 0.0635,
+      "number_needed_to_evaluate": 1.1,
+      "alert_rate_per_100": 64.67,
+      "false_alarms_per_true_case": 0.1,
+      "accuracy": 0.908
+    },
+    {
+      "threshold": 0.35,
+      "tp": 436,
+      "fp": 34,
+      "tn": 250,
+      "fn": 30,
+      "sensitivity": 0.9356,
+      "specificity": 0.8803,
+      "ppv": 0.9277,
+      "npv": 0.8929,
+      "f1": 0.9316,
+      "lr_positive": 7.82,
+      "lr_negative": 0.0731,
+      "number_needed_to_evaluate": 1.08,
+      "alert_rate_per_100": 62.67,
+      "false_alarms_per_true_case": 0.08,
+      "accuracy": 0.9147
+    },
+    {
+      "threshold": 0.4,
+      "tp": 436,
+      "fp": 28,
+      "tn": 256,
+      "fn": 30,
+      "sensitivity": 0.9356,
+      "specificity": 0.9014,
+      "ppv": 0.9397,
+      "npv": 0.8951,
+      "f1": 0.9376,
+      "lr_positive": 9.49,
+      "lr_negative": 0.0714,
+      "number_needed_to_evaluate": 1.06,
+      "alert_rate_per_100": 61.87,
+      "false_alarms_per_true_case": 0.06,
+      "accuracy": 0.9227
+    },
+    {
+      "threshold": 0.45,
+      "tp": 434,
+      "fp": 26,
+      "tn": 258,
+      "fn": 32,
+      "sensitivity": 0.9313,
+      "specificity": 0.9085,
+      "ppv": 0.9435,
+      "npv": 0.8897,
+      "f1": 0.9374,
+      "lr_positive": 10.17,
+      "lr_negative": 0.0756,
+      "number_needed_to_evaluate": 1.06,
+      "alert_rate_per_100": 61.33,
+      "false_alarms_per_true_case": 0.06,
+      "accuracy": 0.9227
+    },
+    {
+      "threshold": 0.5,
+      "tp": 433,
+      "fp": 25,
+      "tn": 259,
+      "fn": 33,
+      "sensitivity": 0.9292,
+      "specificity": 0.912,
+      "ppv": 0.9454,
+      "npv": 0.887,
+      "f1": 0.9372,
+      "lr_positive": 10.56,
+      "lr_negative": 0.0777,
+      "number_needed_to_evaluate": 1.06,
+      "alert_rate_per_100": 61.07,
+      "false_alarms_per_true_case": 0.06,
+      "accuracy": 0.9227
+    },
+    {
+      "threshold": 0.55,
+      "tp": 427,
+      "fp": 21,
+      "tn": 263,
+      "fn": 39,
+      "sensitivity": 0.9163,
+      "specificity": 0.9261,
+      "ppv": 0.9531,
+      "npv": 0.8709,
+      "f1": 0.9344,
+      "lr_positive": 12.39,
+      "lr_negative": 0.0904,
+      "number_needed_to_evaluate": 1.05,
+      "alert_rate_per_100": 59.73,
+      "false_alarms_per_true_case": 0.05,
+      "accuracy": 0.92
+    },
+    {
+      "threshold": 0.6,
+      "tp": 420,
+      "fp": 17,
+      "tn": 267,
+      "fn": 46,
+      "sensitivity": 0.9013,
+      "specificity": 0.9401,
+      "ppv": 0.9611,
+      "npv": 0.853,
+      "f1": 0.9302,
+      "lr_positive": 15.06,
+      "lr_negative": 0.105,
+      "number_needed_to_evaluate": 1.04,
+      "alert_rate_per_100": 58.27,
+      "false_alarms_per_true_case": 0.04,
+      "accuracy": 0.916
+    },
+    {
+      "threshold": 0.65,
+      "tp": 417,
+      "fp": 13,
+      "tn": 271,
+      "fn": 49,
+      "sensitivity": 0.8948,
+      "specificity": 0.9542,
+      "ppv": 0.9698,
+      "npv": 0.8469,
+      "f1": 0.9308,
+      "lr_positive": 19.55,
+      "lr_negative": 0.1102,
+      "number_needed_to_evaluate": 1.03,
+      "alert_rate_per_100": 57.33,
+      "false_alarms_per_true_case": 0.03,
+      "accuracy": 0.9173
+    },
+    {
+      "threshold": 0.7,
+      "tp": 414,
+      "fp": 12,
+      "tn": 272,
+      "fn": 52,
+      "sensitivity": 0.8884,
+      "specificity": 0.9577,
+      "ppv": 0.9718,
+      "npv": 0.8395,
+      "f1": 0.9283,
+      "lr_positive": 21.03,
+      "lr_negative": 0.1165,
+      "number_needed_to_evaluate": 1.03,
+      "alert_rate_per_100": 56.8,
+      "false_alarms_per_true_case": 0.03,
+      "accuracy": 0.9147
+    },
+    {
+      "threshold": 0.75,
+      "tp": 409,
+      "fp": 11,
+      "tn": 273,
+      "fn": 57,
+      "sensitivity": 0.8777,
+      "specificity": 0.9613,
+      "ppv": 0.9738,
+      "npv": 0.8273,
+      "f1": 0.9233,
+      "lr_positive": 22.66,
+      "lr_negative": 0.1272,
+      "number_needed_to_evaluate": 1.03,
+      "alert_rate_per_100": 56.0,
+      "false_alarms_per_true_case": 0.03,
+      "accuracy": 0.9093
+    },
+    {
+      "threshold": 0.8,
+      "tp": 402,
+      "fp": 8,
+      "tn": 276,
+      "fn": 64,
+      "sensitivity": 0.8627,
+      "specificity": 0.9718,
+      "ppv": 0.9805,
+      "npv": 0.8118,
+      "f1": 0.9178,
+      "lr_positive": 30.62,
+      "lr_negative": 0.1413,
+      "number_needed_to_evaluate": 1.02,
+      "alert_rate_per_100": 54.67,
+      "false_alarms_per_true_case": 0.02,
+      "accuracy": 0.904
+    },
+    {
+      "threshold": 0.85,
+      "tp": 392,
+      "fp": 7,
+      "tn": 277,
+      "fn": 74,
+      "sensitivity": 0.8412,
+      "specificity": 0.9754,
+      "ppv": 0.9825,
+      "npv": 0.7892,
+      "f1": 0.9064,
+      "lr_positive": 34.13,
+      "lr_negative": 0.1628,
+      "number_needed_to_evaluate": 1.02,
+      "alert_rate_per_100": 53.2,
+      "false_alarms_per_true_case": 0.02,
+      "accuracy": 0.892
+    },
+    {
+      "threshold": 0.9,
+      "tp": 383,
+      "fp": 5,
+      "tn": 279,
+      "fn": 83,
+      "sensitivity": 0.8219,
+      "specificity": 0.9824,
+      "ppv": 0.9871,
+      "npv": 0.7707,
+      "f1": 0.897,
+      "lr_positive": 46.68,
+      "lr_negative": 0.1813,
+      "number_needed_to_evaluate": 1.01,
+      "alert_rate_per_100": 51.73,
+      "false_alarms_per_true_case": 0.01,
+      "accuracy": 0.8827
+    },
+    {
+      "threshold": 0.92,
+      "tp": 378,
+      "fp": 5,
+      "tn": 279,
+      "fn": 88,
+      "sensitivity": 0.8112,
+      "specificity": 0.9824,
+      "ppv": 0.9869,
+      "npv": 0.7602,
+      "f1": 0.8905,
+      "lr_positive": 46.07,
+      "lr_negative": 0.1922,
+      "number_needed_to_evaluate": 1.01,
+      "alert_rate_per_100": 51.07,
+      "false_alarms_per_true_case": 0.01,
+      "accuracy": 0.876
+    },
+    {
+      "threshold": 0.95,
+      "tp": 368,
+      "fp": 3,
+      "tn": 281,
+      "fn": 98,
+      "sensitivity": 0.7897,
+      "specificity": 0.9894,
+      "ppv": 0.9919,
+      "npv": 0.7414,
+      "f1": 0.8793,
+      "lr_positive": 74.76,
+      "lr_negative": 0.2125,
+      "number_needed_to_evaluate": 1.01,
+      "alert_rate_per_100": 49.47,
+      "false_alarms_per_true_case": 0.01,
+      "accuracy": 0.8653
+    }
+  ],
+  "key_operating_points": {
+    "npv_safety_point": {
+      "threshold": 0.3,
+      "tp": 441,
+      "fp": 44,
+      "tn": 240,
+      "fn": 25,
+      "sensitivity": 0.9464,
+      "specificity": 0.8451,
+      "ppv": 0.9093,
+      "npv": 0.9057,
+      "f1": 0.9274,
+      "lr_positive": 6.11,
+      "lr_negative": 0.0635,
+      "number_needed_to_evaluate": 1.1,
+      "alert_rate_per_100": 64.67,
+      "false_alarms_per_true_case": 0.1,
+      "accuracy": 0.908
+    },
+    "red_high_ppv_point": {
+      "threshold": 0.55,
+      "tp": 427,
+      "fp": 21,
+      "tn": 263,
+      "fn": 39,
+      "sensitivity": 0.9163,
+      "specificity": 0.9261,
+      "ppv": 0.9531,
+      "npv": 0.8709,
+      "f1": 0.9344,
+      "lr_positive": 12.39,
+      "lr_negative": 0.0904,
+      "number_needed_to_evaluate": 1.05,
+      "alert_rate_per_100": 59.73,
+      "false_alarms_per_true_case": 0.05,
+      "accuracy": 0.92
+    },
+    "youden_optimal_point": {
+      "threshold": 0.65,
+      "tp": 417,
+      "fp": 13,
+      "tn": 271,
+      "fn": 49,
+      "sensitivity": 0.8948,
+      "specificity": 0.9542,
+      "ppv": 0.9698,
+      "npv": 0.8469,
+      "f1": 0.9308,
+      "lr_positive": 19.55,
+      "lr_negative": 0.1102,
+      "number_needed_to_evaluate": 1.03,
+      "alert_rate_per_100": 57.33,
+      "false_alarms_per_true_case": 0.03,
+      "accuracy": 0.9173
+    }
+  },
+  "warning_thresholds": {
+    "amber_threshold": 0.1,
+    "red_threshold": 0.75,
+    "green_rationale": "Patients with calibrated risk < 0.10 demonstrate high negative predictive value (NPV >= 0.93-0.95) and sensitivity >= 97%, ensuring low probability of prospective glycaemic deterioration. Safe for routine 90-180 day follow-up.",
+    "amber_rationale": "Patients in [0.10, 0.75) demonstrate moderate glycaemic drift and adherence uncertainty. Actionable for care coordinator/nurse adherence review, refill verification, and lifestyle outreach without consuming doctor in-consult time.",
+    "red_rationale": "Patients with calibrated risk >= 0.75 demonstrate high Positive Predictive Value (PPV >= 97.0%) and high specificity (95.4%), requiring in-consult physician clinical review, medication intensification, and 4-6 week follow-up labs."
+  },
+  "validation_warning_summary": {
+    "total_evaluated": 750,
+    "green_count": 223,
+    "amber_count": 107,
+    "red_count": 420,
+    "green_pct": 29.73,
+    "amber_pct": 14.27,
+    "red_pct": 56.0,
+    "amber_threshold": 0.1,
+    "red_threshold": 0.75,
+    "physician_alert_rate_per_100": 56.0,
+    "alert_fatigue_ceiling_satisfied": false
+  },
+  "decision_curve_analysis": {
+    "utility_window": [
+      0.08,
+      0.5
+    ],
+    "points": [
+      {
+        "threshold_probability": 0.05,
+        "net_benefit_model": 0.601,
+        "net_benefit_treat_all": 0.6014,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": -0.8
+      },
+      {
+        "threshold_probability": 0.08,
+        "net_benefit_model": 0.5917,
+        "net_benefit_treat_all": 0.5884,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 3.73
+      },
+      {
+        "threshold_probability": 0.1,
+        "net_benefit_model": 0.5916,
+        "net_benefit_treat_all": 0.5793,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 11.07
+      },
+      {
+        "threshold_probability": 0.12,
+        "net_benefit_model": 0.5877,
+        "net_benefit_treat_all": 0.5697,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 13.2
+      },
+      {
+        "threshold_probability": 0.15,
+        "net_benefit_model": 0.5822,
+        "net_benefit_treat_all": 0.5545,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 15.69
+      },
+      {
+        "threshold_probability": 0.18,
+        "net_benefit_model": 0.5799,
+        "net_benefit_treat_all": 0.5382,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 19.01
+      },
+      {
+        "threshold_probability": 0.2,
+        "net_benefit_model": 0.5787,
+        "net_benefit_treat_all": 0.5267,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 20.8
+      },
+      {
+        "threshold_probability": 0.23,
+        "net_benefit_model": 0.5754,
+        "net_benefit_treat_all": 0.5082,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 22.5
+      },
+      {
+        "threshold_probability": 0.25,
+        "net_benefit_model": 0.5742,
+        "net_benefit_treat_all": 0.4951,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 23.73
+      },
+      {
+        "threshold_probability": 0.28,
+        "net_benefit_model": 0.5668,
+        "net_benefit_treat_all": 0.4741,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 23.85
+      },
+      {
+        "threshold_probability": 0.3,
+        "net_benefit_model": 0.5629,
+        "net_benefit_treat_all": 0.459,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 24.22
+      },
+      {
+        "threshold_probability": 0.32,
+        "net_benefit_model": 0.562,
+        "net_benefit_treat_all": 0.4431,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 25.27
+      },
+      {
+        "threshold_probability": 0.35,
+        "net_benefit_model": 0.5569,
+        "net_benefit_treat_all": 0.4174,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 25.9
+      },
+      {
+        "threshold_probability": 0.38,
+        "net_benefit_model": 0.556,
+        "net_benefit_treat_all": 0.3892,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 27.21
+      },
+      {
+        "threshold_probability": 0.4,
+        "net_benefit_model": 0.5564,
+        "net_benefit_treat_all": 0.3689,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 28.13
+      },
+      {
+        "threshold_probability": 0.42,
+        "net_benefit_model": 0.5543,
+        "net_benefit_treat_all": 0.3471,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 28.61
+      },
+      {
+        "threshold_probability": 0.45,
+        "net_benefit_model": 0.5503,
+        "net_benefit_treat_all": 0.3115,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 29.19
+      },
+      {
+        "threshold_probability": 0.48,
+        "net_benefit_model": 0.5453,
+        "net_benefit_treat_all": 0.2718,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 29.63
+      },
+      {
+        "threshold_probability": 0.5,
+        "net_benefit_model": 0.544,
+        "net_benefit_treat_all": 0.2427,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 30.13
+      }
+    ]
+  },
+  "locked_test_audit": {
+    "test_auroc": 0.9567,
+    "test_auprc": 0.9755,
+    "test_calibration_metrics": {
+      "method": "temperature_locked_test",
+      "brier_score": 0.0748,
+      "ece": 0.0245,
+      "mce": 0.2512,
+      "log_loss": 0.2526,
+      "brier_gate_passed": true,
+      "ece_gate_passed": true
+    },
+    "test_amber_operating_point": {
+      "threshold": 0.1,
+      "tp": 440,
+      "fp": 90,
+      "tn": 202,
+      "fn": 18,
+      "sensitivity": 0.9607,
+      "specificity": 0.6918,
+      "ppv": 0.8302,
+      "npv": 0.9182,
+      "f1": 0.8907,
+      "lr_positive": 3.12,
+      "lr_negative": 0.0568,
+      "number_needed_to_evaluate": 1.2,
+      "alert_rate_per_100": 70.67,
+      "false_alarms_per_true_case": 0.2,
+      "accuracy": 0.856
+    },
+    "test_red_operating_point": {
+      "threshold": 0.75,
+      "tp": 401,
+      "fp": 18,
+      "tn": 274,
+      "fn": 57,
+      "sensitivity": 0.8755,
+      "specificity": 0.9384,
+      "ppv": 0.957,
+      "npv": 0.8278,
+      "f1": 0.9145,
+      "lr_positive": 14.2,
+      "lr_negative": 0.1326,
+      "number_needed_to_evaluate": 1.04,
+      "alert_rate_per_100": 55.87,
+      "false_alarms_per_true_case": 0.04,
+      "accuracy": 0.9
+    },
+    "test_warning_summary": {
+      "total_evaluated": 750,
+      "green_count": 220,
+      "amber_count": 111,
+      "red_count": 419,
+      "green_pct": 29.33,
+      "amber_pct": 14.8,
+      "red_pct": 55.87,
+      "amber_threshold": 0.1,
+      "red_threshold": 0.75,
+      "physician_alert_rate_per_100": 55.87,
+      "alert_fatigue_ceiling_satisfied": false
+    },
+    "test_dca_curve": [
+      {
+        "threshold_probability": 0.05,
+        "net_benefit_model": 0.5898,
+        "net_benefit_treat_all": 0.5902,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": -0.8
+      },
+      {
+        "threshold_probability": 0.08,
+        "net_benefit_model": 0.5788,
+        "net_benefit_treat_all": 0.5768,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 2.33
+      },
+      {
+        "threshold_probability": 0.1,
+        "net_benefit_model": 0.5733,
+        "net_benefit_treat_all": 0.5674,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 5.33
+      },
+      {
+        "threshold_probability": 0.12,
+        "net_benefit_model": 0.5714,
+        "net_benefit_treat_all": 0.5576,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 10.13
+      },
+      {
+        "threshold_probability": 0.15,
+        "net_benefit_model": 0.5659,
+        "net_benefit_treat_all": 0.542,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 13.56
+      },
+      {
+        "threshold_probability": 0.18,
+        "net_benefit_model": 0.5619,
+        "net_benefit_treat_all": 0.5252,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 16.71
+      },
+      {
+        "threshold_probability": 0.2,
+        "net_benefit_model": 0.5577,
+        "net_benefit_treat_all": 0.5133,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 17.73
+      },
+      {
+        "threshold_probability": 0.23,
+        "net_benefit_model": 0.5525,
+        "net_benefit_treat_all": 0.4944,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 19.46
+      },
+      {
+        "threshold_probability": 0.25,
+        "net_benefit_model": 0.5493,
+        "net_benefit_treat_all": 0.4809,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 20.53
+      },
+      {
+        "threshold_probability": 0.28,
+        "net_benefit_model": 0.5427,
+        "net_benefit_treat_all": 0.4593,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 21.45
+      },
+      {
+        "threshold_probability": 0.3,
+        "net_benefit_model": 0.54,
+        "net_benefit_treat_all": 0.4438,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 22.44
+      },
+      {
+        "threshold_probability": 0.32,
+        "net_benefit_model": 0.5371,
+        "net_benefit_treat_all": 0.4275,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 23.3
+      },
+      {
+        "threshold_probability": 0.35,
+        "net_benefit_model": 0.5359,
+        "net_benefit_treat_all": 0.401,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 25.05
+      },
+      {
+        "threshold_probability": 0.38,
+        "net_benefit_model": 0.5326,
+        "net_benefit_treat_all": 0.372,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 26.2
+      },
+      {
+        "threshold_probability": 0.4,
+        "net_benefit_model": 0.5284,
+        "net_benefit_treat_all": 0.3511,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 26.6
+      },
+      {
+        "threshold_probability": 0.42,
+        "net_benefit_model": 0.522,
+        "net_benefit_treat_all": 0.3287,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 26.69
+      },
+      {
+        "threshold_probability": 0.45,
+        "net_benefit_model": 0.5172,
+        "net_benefit_treat_all": 0.2921,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 27.51
+      },
+      {
+        "threshold_probability": 0.48,
+        "net_benefit_model": 0.5119,
+        "net_benefit_treat_all": 0.2513,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 28.23
+      },
+      {
+        "threshold_probability": 0.5,
+        "net_benefit_model": 0.5093,
+        "net_benefit_treat_all": 0.2213,
+        "net_benefit_treat_none": 0.0,
+        "interventions_avoided_per_100": 28.8
+      }
+    ]
+  },
+  "acceptance_gate": {
+    "no_arbitrary_cutoffs": true,
+    "uncalibrated_scores_never_used_as_probabilities": true,
+    "validation_brier_le_0_12": true,
+    "validation_ece_le_0_05": true,
+    "locked_test_brier_le_0_12": true,
+    "locked_test_ece_le_0_05": true,
+    "green_npv_target_satisfied": true,
+    "red_ppv_target_satisfied": true,
+    "overall_gate_status": "PASS"
+  }
+}

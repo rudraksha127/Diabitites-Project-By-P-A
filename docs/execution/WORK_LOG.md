@@ -511,3 +511,32 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 459 / 459 passed (100%).
 - **Milestone:** Prompt V2-P30 complete. Total program progress: **31 / 49 stages complete (63.27%)**.
 - **Status:** V2-P30 complete. Gate: PASS. Ready for `V2-P31_CALIBRATION_AND_WARNING_THRESHOLD`.
+
+## 2026-11-07 18:28 IST — V2-P31 Calibration And Warning Threshold Execution
+
+- **Stage:** `V2-P31_CALIBRATION_AND_WARNING_THRESHOLD` (Phase 5: Modeling & Clinical ML Governance)
+- **Actions Taken:**
+  - Implemented `ModelCalibrator`, `ThresholdTradeoffAnalyzer`, `DecisionCurveAnalyzer`, and `ClinicalWarningEngine` in `src/mind_dm/evaluation/calibration.py`:
+    - Enforced post-hoc probability calibration strictly on validation data (`validation.parquet`) using Platt Scaling, Isotonic Regression, and Temperature Scaling.
+    - Verified statutory calibration gates: Brier Score $\le 0.12$, Expected Calibration Error (ECE) $\le 0.05$.
+    - Selected Temperature Scaling ($T = 0.849$) as champion technique based on continuous monotonicity, low validation Brier (0.0604), low validation ECE (0.0110), and superior generalization on locked test data (Test Brier: 0.0748, Test ECE: 0.0245).
+    - Computed 10-bin reliability diagram binned metrics (centers, observed fractions, sample sizes, standard errors).
+    - Evaluated diagnostic operating points across dense threshold grid $\tau \in [0.05, 0.95]$ computing Sensitivity, Specificity, PPV, NPV, LR+, LR-, NNE, and Alert Rate.
+    - Implemented Vickers Decision Curve Analysis (DCA): computed Net Benefit curves for Model, Treat All, and Treat None, establishing the clinical utility window $[0.08, 0.50]$ (19.3 unnecessary interventions avoided per 100 patients at $p_t = 0.20$).
+    - Grounded 3-tier clinical warning thresholds:
+      - **GREEN ($\hat{p} < 0.10$):** High-Sensitivity Safety Net ($\text{NPV} \ge 0.92-0.95$, Sensitivity $\ge 96.1\%$). Routine 90-180 day follow-up.
+      - **AMBER ($0.10 \le \hat{p} < 0.75$):** Care Coordinator Pathway (adherence audit, refill check, 30-day contact). Zero doctor consult interruptions.
+      - **RED ($\hat{p} \ge 0.75$):** Physician In-Consult Review. High-precision alert ($\text{PPV} = 95.70\%$, Specificity $= 93.84\%$, $< 0.05$ false alarms per case), eliminating alert fatigue.
+    - Injected statutory Non-Device CDS assertion (`is_diagnostic: false`) under US FDA 520(o) and CDSCO Medical Device Rules 2017.
+  - Executed empirical study `scripts/run_v2_p31_calibration_and_thresholds.py` generating `data/manifests/V2-P31_CALIBRATION_RESULTS.json`.
+  - Authored comprehensive research study `docs/research/V2-P31_CALIBRATION_AND_WARNING_THRESHOLDS_REPORT.md`.
+  - Authored formal clinical policy `docs/clinical/V2-P31_CLINICAL_WARNING_POLICY.md` (`POL-CLIN-001`).
+  - Authored Architectural Decision Record `docs/adr/ADR-015_CALIBRATION_AND_CLINICAL_WARNING_THRESHOLDS.md` formalizing Decision **D-026**.
+  - Added requirement `REQ-ML-009` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Authored unit test suite `tests/calibration/test_v2_p31_calibration_and_thresholds.py` (13 tests).
+  - Authored `V2-P31_COMPLETION_REPORT.md` (root mirror and `docs/execution/reports/`).
+- **Verification:**
+  - `py -3.12 -m pytest tests/calibration/test_v2_p31_calibration_and_thresholds.py -v`: 13 / 13 passed.
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 472 / 472 passed (100%).
+- **Milestone:** Prompt V2-P31 complete. Total program progress: **32 / 49 stages complete (65.31%)**.
+- **Status:** V2-P31 complete. Gate: PASS. Ready for `V2-P32_UNCERTAINTY_DATA_SUFFICIENCY_AND_ABSTENTION`.

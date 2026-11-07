@@ -5,8 +5,8 @@
 **Initial Clinical Focus:** Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-up (India-first B2B)  
 **Current Date:** 2026-11-07  
 **Current Phase:** Phase 5 — Modeling & Clinical ML Governance  
-**Active Prompt:** `V2-P31_CALIBRATION_AND_WARNING_THRESHOLD` (Ready for execution)  
-**Git Baseline Commit:** `9f93b0f`  
+**Active Prompt:** `V2-P32_UNCERTAINTY_DATA_SUFFICIENCY_AND_ABSTENTION` (Ready for execution)  
+**Git Baseline Commit:** `78ecb64`  
 **Git Tag Baseline:** `v1.0-legacy-p20-baseline`  
 **Working Directory:** `c:\Users\lucky\OneDrive\Desktop\Diabities by Ankita Ma'am`  
 
@@ -47,8 +47,7 @@
 | **V2-P28** | Irregular Time Model Comparison | Modeling | **PASS** | 2026-11-07 | `src/mind_dm/models/irregular_time/`, `data/manifests/V2-P28_*.json`, `docs/research/V2-P28_*.md`, `docs/adr/ADR-012_*.md`, `tests/temporal/test_v2_p28_irregular_time_benchmarks.py`, `V2-P28_COMPLETION_REPORT.md` |
 | **V2-P29** | Medication-Aware Temporal Fusion | Modeling | **PASS** | 2026-11-07 | `src/mind_dm/models/fusion/`, `scripts/benchmark_medication_temporal_fusion.py`, `data/manifests/V2-P29_*.json`, `docs/research/V2-P29_*.md`, `docs/adr/ADR-013_*.md`, `tests/fusion/test_v2_p29_medication_fusion.py`, `V2-P29_COMPLETION_REPORT.md` |
 | **V2-P30** | Hyperparameter Tuning and Ablation | Modeling | **PASS** | 2026-11-07 | `src/mind_dm/optimization/tuning_study.py`, `data/manifests/V2-P30_*.json`, `docs/research/V2-P30_*.md`, `docs/adr/ADR-014_*.md`, `tests/optimization/test_v2_p30_tuning_and_ablation.py`, `V2-P30_COMPLETION_REPORT.md` |
-| **V2-P31** | Calibration and Warning Threshold | Governance | PENDING | — | — |
-| **V2-P31** | Calibration and Warning Threshold | Governance | PENDING | — | — |
+| **V2-P31** | Calibration and Warning Threshold | Governance | **PASS** | 2026-11-07 | `src/mind_dm/evaluation/calibration.py`, `data/manifests/V2-P31_*.json`, `docs/research/V2-P31_*.md`, `docs/clinical/V2-P31_*.md`, `docs/adr/ADR-015_*.md`, `tests/calibration/test_v2_p31_calibration_and_thresholds.py`, `V2-P31_COMPLETION_REPORT.md` |
 | **V2-P32** | Uncertainty, Data Sufficiency & Abstention | Governance | PENDING | — | — |
 | **V2-P33** | Robustness, Shift and Subgroups | Governance | PENDING | — | — |
 | **V2-P34** | Explainability and Temporal Attribution | Governance | PENDING | — | — |
