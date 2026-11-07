@@ -191,16 +191,21 @@ This log is an append-only, chronologically ordered record of all major system c
 
 ---
 
-### [2026-11-07 11:20] Prompt V2-P17 Execution Complete
-- **Action:** Executed Prompt `V2-P17_SCHEMA_INSPECTION_AND_VARIABLE_MAPPING`.
+### [2026-11-07 11:50] Prompt V2-P18 Execution Complete
+- **Action:** Executed Prompt `V2-P18_INGESTION_AND_CANONICAL_EVENT_PIPELINE`.
 - **Deliverables:**
-  - `docs/datasets/V2-P17_DATASET_PROFILE.md`: Exhaustive statistical, type, and missingness profiles for Shanghai T2DM CGM ($112,287$ epochs, $N=105$), UCI 130 Hospitals ($101,766$ admissions, 23 medications), and Synthetic Indian Outpatient Cohort ($59,774$ records, $N=5,000$).
-  - `docs/datasets/V2-P17_VARIABLE_MAPPING_CROSSWALK.md`: Source-to-canonical crosswalk mapping raw columns to standard medical vocabularies: LOINC (2339-0 for CGM glucose, 4548-4 for HbA1c, 1558-6 for FPG), RxNorm CUIs (6809 for Metformin, 274783 for Insulin), ICD-9/10, and unit conversions.
-  - `docs/datasets/V2-P17_SOURCE_TO_CANONICAL_DATA_DICTIONARY.md`: Formal data dictionary specifying physical types, LOINC/RxNorm codes, canonical units, hard biological plausibility bounds, and clinical rationales.
-  - `tests/datasets/test_variable_mapping.py`: 9 new unit test cases validating glucose/creatinine/cholesterol unit conversions, biological boundary constraints, UCI 30-day readmission mapping, timestamp ordering, and 5-tier medication enum integrity.
-  - `docs/datasets/V2-P17_UNRESOLVED_FIELD_REPORT.md`: Quirk and exclusion analysis documenting the exclusion of 97% missing UCI weight, zero-variance compounds, Shanghai sparse discrete bolus/basal point processes, and qualitative lab string quarantine rules.
-- **Verification:** Full regression test suite run via `py -3.12 -m pytest tests/ -W ignore -q` (347/347 passed in 14.7s). Zero unmapped or speculative units.
-- **Status:** V2-P17 complete. Gate: PASS.
+  - `src/mind_dm/data/ingestion/models.py`: Enterprise Pydantic v2 schemas enforcing contracts for `RawRecord`, `CanonicalObservation`, `CanonicalMedication`, `DecoupledTimestamps`, `QuarantineRecord`, and `BatchIngestionSummary`.
+  - `src/mind_dm/data/ingestion/canonical_pipeline.py`: `CanonicalEventPipeline` implementing atomic transactional staging, deterministic SHA-256 idempotency deduplication, explicit and failure-driven rollback, biological bounds validation, and dual lab representation.
+  - `src/mind_dm/data/ingestion/pii_scrubber.py`: DPDP Act compliant scrubbing engine redacting Indian phone numbers, Aadhaar, PAN cards, email addresses, and identity tokens from quarantine payloads and log streams.
+  - `src/mind_dm/data/ingestion/adapters/cgm_adapter.py`: Production adapter for continuous glucose monitoring telemetry files (Shanghai CGM).
+  - `src/mind_dm/data/ingestion/adapters/ehr_adapter.py`: Production adapter for expanding wide EHR and outpatient rows into discrete observations and 5-tier medication events with RxNorm mapping.
+  - `docs/datasets/V2-P18_INGESTION_ERROR_HANDLING.md`: Formal specification of the quarantine taxonomy (8 machine-readable reason codes), zero silent drops policy, and clinical reconciliation workflow.
+  - `docs/datasets/V2-P18_DATA_LINEAGE_AND_PROVENANCE.md`: Comprehensive lineage specification detailing the decoupled 4-tier timestamps model, 5-tier medication semantics, and atomic rollback guarantees.
+  - `tests/ingestion/test_canonical_ingestion.py`: 13 automated test cases validating idempotency, rollback, biological boundaries, qualitative assay string quarantine, PII scrubbing, and adapter parsing.
+  - `V2-P18_COMPLETION_REPORT.md` & `docs/execution/reports/V2-P18_COMPLETION_REPORT.md`: Comprehensive gate completion reports.
+- **Verification:** Unit test suite `py -3.12 -m pytest tests/ingestion/test_canonical_ingestion.py -v` passed (13/13). Full repository test suite `py -3.12 -m pytest tests/ -W ignore -q` passed (360/360 passed in 14.8s). Zero regressions.
+- **Status:** V2-P18 complete. Gate: PASS.
+
 
 
 

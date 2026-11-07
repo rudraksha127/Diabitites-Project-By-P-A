@@ -3,9 +3,9 @@
 **Clinician-Facing Longitudinal Clinical Intelligence & Decision Support Platform**  
 *Focus: Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-Up (India-First B2B)*
 
-[![Program Progress](https://img.shields.io/badge/Program%20Progress-36.7%25%20(18%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
+[![Program Progress](https://img.shields.io/badge/Program%20Progress-38.8%25%20(19%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
 [![Specification Baseline](https://img.shields.io/badge/Specification%20Baseline-v1.0%20FROZEN-blue.svg?style=for-the-badge&logo=git)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
-[![Automated Verification](https://img.shields.io/badge/Tests-347%20Passed%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
+[![Automated Verification](https://img.shields.io/badge/Tests-360%20Passed%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
 [![Regulatory Class](https://img.shields.io/badge/Regulatory-Non--Device%20CDS%20(FDA%20520(o)%20%7C%20CDSCO)-purple.svg?style=for-the-badge)](docs/regulatory/V2-P03_REGULATORY_CLASSIFICATION.md)
 [![Data Privacy](https://img.shields.io/badge/Data%20Privacy-DPDP%20Act%202023%20%7C%20NMC%20Compliant-orange.svg?style=for-the-badge)](docs/security/V2-P12_PRIVACY_IMPACT_ASSESSMENT.md)
 [![Hosting](https://img.shields.io/badge/Sovereign%20Cloud-AWS%20Mumbai%20(ap--south--1)-232F3E.svg?style=for-the-badge&logo=amazon-aws)](docs/architecture/V2-P09_SYSTEM_ARCHITECTURE.md)
@@ -21,9 +21,9 @@
 ========================================================================================================
                                      OVERALL PROGRAM PROGRESS SCORECARD
 ========================================================================================================
-[██████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 36.73% COMPLETED
-Completed: 18 Stages (Prompts V2-P00 to V2-P17)   │   Remaining: 31 Stages (Prompts V2-P18 to V2-P48)
-Phases 1, 2, and 3: 100% FROZEN & AUDITED         │   Deterministic Tests: 347/347 PASSING (100%)
+[███████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 38.78% COMPLETED
+Completed: 19 Stages (Prompts V2-P00 to V2-P18)   │   Remaining: 30 Stages (Prompts V2-P19 to V2-P48)
+Phases 1, 2, and 3: 100% FROZEN & AUDITED         │   Deterministic Tests: 360/360 PASSING (100%)
 ========================================================================================================
 ```
 
@@ -47,14 +47,14 @@ MIND-DM is developed across **6 strategic phases comprising 49 rigorous prompts*
 | **Phase 1** | **Discovery & Clinical Scope** | `V2-P00` – `V2-P03` | 4 | **4** | 0 | **100.0%** | **PASS (Closed)** |
 | **Phase 2** | **Product & UX Specification** | `V2-P04` – `V2-P08` | 5 | **5** | 0 | **100.0%** | **PASS (Closed)** |
 | **Phase 3** | **Architecture & System Design**| `V2-P09` – `V2-P14` | 6 | **6** | 0 | **100.0%** | **PASS (Closed / Frozen)** |
-| **Phase 4** | **Data Platform Pipeline** | `V2-P15` – `V2-P20` | 6 | **3** | **3** | **50.0%** | **IN PROGRESS (P15-P17 Passed)** |
+| **Phase 4** | **Data Platform Pipeline** | `V2-P15` – `V2-P20` | 6 | **4** | **2** | **66.67%** | **IN PROGRESS (P15-P18 Passed)** |
 | **Phase 5** | **Modeling & ML Governance** | `V2-P21` – `V2-P35` | 15 | 0 | **15** | 0.0% | *Queued* |
 | **Phase 6** | **Application, QA & Pilot** | `V2-P36` – `V2-P48` | 13 | 0 | **13** | 0.0% | *Queued* |
-| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **18** | **31** | **36.73%** | **Active Pipeline** |
+| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **19** | **30** | **38.78%** | **Active Pipeline** |
 
 ---
 
-### Detailed Stage Breakdown: Completed Stages (Prompts V2-P00 to V2-P14 — 100% Done)
+### Detailed Stage Breakdown: Completed Stages (Prompts V2-P00 to V2-P18 — 19 Stages Complete)
 
 Every completed stage is documented with exhaustive technical specifications and verified by automated test suites:
 
@@ -78,22 +78,19 @@ Every completed stage is documented with exhaustive technical specifications and
 | **V2-P15** | **Dataset Registry & Licensing**| [`docs/datasets/`](docs/datasets/) (Master Registry, Suitability Scorecard)| Separate Track A/B registries; 6-dimension scoring rubric; BLOCKED-HUMAN credential gates; exclusions rationale. | **COMPLETE** |
 | **V2-P16** | **Data Acquisition & Integrity** | [`data/manifests/`](data/manifests/), [`docs/datasets/`](docs/datasets/) | Verified SHA-256 checksums (`data.zip`, `dataset_diabetes.zip`); anti-zip-slip unpacking; generated `SYNTH_INDIA_T2D` Parquet. | **COMPLETE** |
 | **V2-P17** | **Schema Inspection & Mapping** | [`docs/datasets/`](docs/datasets/), [`tests/datasets/`](tests/datasets/) | Mapped source variables to LOINC (2339-0, 4548-4), RxNorm (6809, 274783), and ICD-10; 9 unit tests added (347/347 passing). | **COMPLETE** |
+| **V2-P18** | **Ingestion & Canonical Pipeline** | [`src/mind_dm/data/ingestion/`](src/mind_dm/data/ingestion/), [`docs/datasets/`](docs/datasets/) | Transactional pipeline, SHA-256 idempotency, decoupled 4-tier timestamps, 5-tier meds, zero silent drops; 13 tests added (360/360 passing). | **COMPLETE** |
 
 ---
 
-### Detailed Stage Breakdown: Remaining Stages (Prompts V2-P18 to V2-P48 — 63.3% Remaining)
+### Detailed Stage Breakdown: Remaining Stages (Prompts V2-P19 to V2-P48 — 61.22% Remaining)
 
-The remaining 31 prompts represent implementation coding, ML model pipelines, and production deployment:
+The remaining 30 prompts represent implementation coding, ML model pipelines, and production deployment:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                                 REMAINING EXECUTION ROADMAP                                      │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ Phase 4: Data Platform Pipeline (Prompts V2-P15 to V2-P20) — Up Next                             │
-│   ├── V2-P15: Dataset Registry, Licensing & Access Control Verification                         │
-│   ├── V2-P16: Data Acquisition, Checksum Hashing & Sovereign Landing                             │
-│   ├── V2-P17: Schema Inspection, Variable Mapping & Indian Lab Code Crosswalk (LOINC/RxNorm)     │
-│   ├── V2-P18: High-Throughput Ingestion Pipeline (Pydantic v2, Dual Rep, Atomic Rollback)       │
+│ Phase 4: Data Platform Pipeline (Prompts V2-P19 to V2-P20) — Up Next                             │
 │   ├── V2-P19: Temporal Normalization, 4-Tier Decoupling & Unit Harmonization (mg/dL <-> mmol/L)  │
 │   └── V2-P20: Data Quality Engine, Missingness Indicators, Noise & Sensor Attenuation Detection  │
 │                                                                                                  │
