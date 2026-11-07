@@ -1,0 +1,72 @@
+# V2 Prompt Completion Report: V2-P22 Outcome Label, Censoring & Target Engineering
+
+- **Prompt ID/title:** V2-P22 — Outcome Label, Censoring & Target Engineering
+- **Date/time and timezone:** 2026-11-07T13:41:30+05:30 (Asia/Kolkata / IST)
+- **Branch/commit:** `main` (staged for commit)
+- **Objective and exact scope:**
+  - Implement the signed primary endpoints and sensitivity endpoint registry across Track A (CGM) and Track B (EHR).
+  - Define index time ($T_{\text{index}}$), historical lookback ($W_{\text{lookback}}$), forecast horizon ($H$), event time ($T_{\text{event}}$), and outcome window.
+  - Enforce the 5-state label taxonomy (`VALID_POSITIVE`, `VALID_NEGATIVE`, `UNKNOWN`, `CENSORED`, `INSUFFICIENT_OBSERVATION`).
+  - Satisfy Acceptance Invariant 1: **"No absence-of-record equals negative"** — premature observation termination without documented event is strictly marked `CENSORED`, never assigned $Y=0$.
+  - Satisfy Acceptance Invariant 2: **"No treatment escalation proxy without clinical justification"** — medication adjustments (e.g. insulin initiation, dose increases) are prohibited as outcome proxies without laboratory biomarker confirmation.
+  - Satisfy Acceptance Invariant 3: **"Endpoint fixed before test access"** — immutable target registry and schemas.
+  - Add clinician-approved sensitivity endpoints for Track A (severe hypo $<54\text{ mg/dL}$) and Track B (glycemic drift $\ge +0.5\%$, any readmission).
+- **Repository baseline inspected:**
+  - Commit `52fa1ff` (V2-P21 completed). 394 tests passing.
+- **Files created/modified/deleted:**
+  - Created: `src/mind_dm/labeling/target_engine.py`
+  - Created: `docs/datasets/V2-P22_TARGET_REGISTRY.md`
+  - Created: `docs/datasets/V2-P22_LABEL_ADJUDICATION_PROTOCOL.md`
+  - Created: `docs/datasets/V2-P22_CENSORING_AND_LABEL_QUALITY_REPORT.md`
+  - Created: `tests/labeling/test_v2_p22_target_engineering.py`
+  - Created: `docs/execution/reports/V2-P22_COMPLETION_REPORT.md`
+  - Created: `V2-P22_COMPLETION_REPORT.md` (root mirror)
+  - Modified: `src/mind_dm/labeling/__init__.py`
+  - Modified: `docs/execution/PROJECT_STATE.md`
+  - Modified: `docs/execution/WORK_LOG.md`
+  - Modified: `README.md`
+- **ADRs/assumptions:**
+  - *ADR-P22-01 (Epistemic Censoring Invariant):* Coercing unobserved episodes into negative outcomes artificially deflates clinical risk and inflates model specificity. Records with truncated horizons without events are explicitly `CENSORED` and excluded from binary classification losses.
+  - *ADR-P22-02 (Prohibition of Medication Escalation Proxies):* Upward titration of therapy often indicates diligent clinical compliance with guidelines rather than biological failure; medication escalation without lab confirmation cannot be used as an adverse outcome.
+  - *ADR-P22-03 (Sensitivity Endpoints):* Parallel evaluation of sensitivity endpoints ($\text{HbA1c}$ drift $+0.5\%$, severe hypo $<54\text{ mg/dL}$) tests whether feature importances and risk calibration remain invariant to threshold choices.
+- **Commands executed (exact):**
+  - `py -3.12 -m pytest tests/labeling/test_v2_p22_target_engineering.py -W ignore -q`
+  - `py -3.12 -m pytest tests/labeling/ -W ignore -q`
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`
+  - `py -3.12 -m pytest tests/ -W ignore --collect-only -q`
+- **Results: PASS / FAIL / NOT RUN:**
+  - `tests/labeling/test_v2_p22_target_engineering.py`: PASS (7/7 passed)
+  - `tests/labeling/`: PASS (34/34 passed)
+  - Full project test suite: PASS (401/401 passed, 100%)
+- **Test counts and evidence paths:**
+  - 401 total passing tests across 44 test modules.
+- **Browser/Playwright/DevTools evidence:**
+  - N/A for backend target engineering and labeling pipeline.
+- **Security/privacy implications:**
+  - All targets operate on de-identified longitudinal representations; no patient PII is utilized in label keys.
+- **Clinical/research implications:**
+  - Preserves clinical integrity by separating acute utilization (readmission) from physiological biomarkers ($\text{HbA1c}$) and acute telemetry ($\text{TBR}/\text{TAR}$).
+- **Data lineage/licensing implications:**
+  - Preserves provenance across Shanghai CGM (CC BY 4.0), UCI 130, and Synthetic Indian datasets.
+- **Defects/risks/blockers:**
+  - None. Acceptance gates completely fulfilled.
+- **Traceability/docs updated:**
+  - `docs/datasets/V2-P22_TARGET_REGISTRY.md`
+  - `docs/datasets/V2-P22_LABEL_ADJUDICATION_PROTOCOL.md`
+  - `docs/datasets/V2-P22_CENSORING_AND_LABEL_QUALITY_REPORT.md`
+  - `PROJECT_STATE.md`
+  - `WORK_LOG.md`
+  - `README.md`
+- **Definition of Done checklist:**
+  - [x] Scope completed.
+  - [x] Deliverables exist at documented paths.
+  - [x] Relevant tests/checks executed and results recorded.
+  - [x] No unsupported clinical, market, research or engineering claim added.
+  - [x] Security/privacy and medication-event semantics preserved.
+  - [x] Documentation and requirement traceability updated.
+  - [x] Risks, open decisions and follow-up dependencies updated.
+  - [x] Completion report includes ACCEPT recommendation.
+- **Gate: PASS / FAIL / BLOCKED-HUMAN / BLOCKED-TECH:**
+  - **PASS** (Zero false-negative contamination; escalation proxies blocked; targets frozen).
+- **Next eligible prompt:**
+  - `V2-P23_SPLIT_AND_EXPERIMENT_PROTOCOL_FREEZE.md`

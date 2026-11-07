@@ -22,6 +22,11 @@ from mind_dm.labeling.event_grouping import ClinicalEpisodeGrouper
 from mind_dm.labeling.leakage_checks import LabelLeakageAuditor
 from mind_dm.labeling.manifests import LabelsManifestManager
 from mind_dm.labeling.validation import LabelValidator
+from mind_dm.labeling.target_engine import (
+    EndpointKind,
+    LabelOutcomeRecord,
+    TargetEngineeringEngine,
+)
 
 __all__ = [
     "LabelStatus",
@@ -44,4 +49,7 @@ __all__ = [
     "LabelLeakageAuditor",
     "LabelsManifestManager",
     "LabelValidator",
+    "EndpointKind",
+    "LabelOutcomeRecord",
+    "TargetEngineeringEngine",
 ]
