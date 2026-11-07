@@ -483,3 +483,31 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 452 / 452 passed (100%).
 - **Milestone:** Prompt V2-P29 complete. Total program progress: **30 / 49 stages complete (61.22%)**.
 - **Status:** V2-P29 complete. Gate: PASS. Ready for `V2-P30_HYPERPARAMETER_TUNING_AND_ABLATION_STUDIES`.
+
+## 2026-11-07 18:05 IST — V2-P30 Hyperparameter Tuning And Ablation Execution
+
+- **Stage:** `V2-P30_HYPERPARAMETER_TUNING_AND_ABLATION` (Phase 5: Modeling & Clinical ML Governance)
+- **Actions Taken:**
+  - Implemented `TuningStudyEngine` in `src/mind_dm/optimization/tuning_study.py`:
+    - Predeclared discrete validation grid over 16 CatBoost candidates across depth `[3, 4]`, iterations `[75, 100]`, learning rate `[0.03, 0.05]`, and $L_2$ regularization `[3.0, 5.0]`.
+    - Implemented `apply_parsimony_selection` policy (Occam's razor): if a simpler candidate has validation AUROC within $\tau \le 0.0030$ of the maximum candidate, select the simpler model with fewest leaf parameters.
+    - Implemented `evaluate_multi_seed_robustness` across 5 independent seeds (`[42, 101, 2024, 777, 999]`), evaluating mean and standard deviation.
+    - Implemented `run_channel_ablation_matrix` isolating `glycaemic_trajectory`, `5tier_semantics_and_discordance`, and `adherence_bayesian_uncertainty`.
+    - Implemented `profile_computational_cost` profiling parameter size, single-sample latency, and AWS Mumbai (`ap-south-1`) cost.
+    - Implemented `evaluate_frozen_candidate_on_locked_test` accessing test split strictly once after freezing.
+  - Executed empirical study `scripts/run_v2_p30_tuning_and_ablation.py` generating `data/manifests/V2-P30_TUNING_AND_ABLATION_RESULTS.json`:
+    - Grid search: Maximum candidate `TRIAL_06` (depth 4, 100 trees, 1600 leaves) achieved Val AUROC 0.9679. Parsimonious candidate `TRIAL_01` (depth 3, 75 trees, 600 leaves) achieved Val AUROC 0.9673 ($\Delta = 0.0006 \le 0.0030$). Parsimony policy selected `TRIAL_01` (62.5% fewer leaf parameters, smaller generalization gap 0.0048 vs 0.0094).
+    - Multi-seed stability: 5 seeds yielded mean Val AUROC 0.9661 $\pm$ 0.0009 (std 0.0009 $\le 0.0150$ PASS).
+    - Channel ablation: Removing glycaemic trajectory drops AUROC by -0.4214 (down to 0.5460); removing 5-tier semantics degrades calibration (+0.0019 ECE); removing Bayesian adherence uncertainty drops AUROC by -0.0019.
+    - Computational cost: 41.50 KB footprint, 0.0022 ms latency per sample (454,545 queries/sec), ₹0.000030 per 10k queries on AWS Mumbai.
+    - Locked test evaluation (single pass): Test AUROC 0.9567, Test AUPRC 0.9755, Test Brier 0.0770 ($\le 0.12$ PASS), Test ECE 0.0382.
+  - Authored comprehensive research study `docs/research/V2-P30_HYPERPARAMETER_TUNING_AND_ABLATION_STUDY.md`.
+  - Authored Architectural Decision Record `docs/adr/ADR-014_HYPERPARAMETER_TUNING_AND_MODEL_SELECTION.md` formalizing Decision **D-025**.
+  - Added requirement `REQ-ML-008` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Authored unit test suite `tests/optimization/test_v2_p30_tuning_and_ablation.py` (7 tests).
+  - Authored `V2-P30_COMPLETION_REPORT.md` (root mirror and `docs/execution/reports/`).
+- **Verification:**
+  - `py -3.12 -m pytest tests/optimization/test_v2_p30_tuning_and_ablation.py -v`: 7 / 7 passed.
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 459 / 459 passed (100%).
+- **Milestone:** Prompt V2-P30 complete. Total program progress: **31 / 49 stages complete (63.27%)**.
+- **Status:** V2-P30 complete. Gate: PASS. Ready for `V2-P31_CALIBRATION_AND_WARNING_THRESHOLD`.

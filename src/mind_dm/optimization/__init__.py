@@ -10,6 +10,14 @@ from mind_dm.optimization.objective_factory import BoostingObjectiveFactory
 from mind_dm.optimization.study_manager import OptimizationStudyManager
 from mind_dm.optimization.model_selection import BoostingModelSelector
 from mind_dm.optimization.optimization_report import OptimizationReportGenerator
+from mind_dm.optimization.tuning_study import (
+    AblationDropResult,
+    ComplexityCostProfile,
+    MultiSeedStabilityResult,
+    ParsimonySelectionMemo,
+    TuningTrialResult,
+    ValidationOnlyTuningEngine,
+)
 
 __all__ = [
     "BoostingSearchSpaces",
@@ -20,4 +28,10 @@ __all__ = [
     "OptimizationStudyManager",
     "BoostingModelSelector",
     "OptimizationReportGenerator",
+    "TuningTrialResult",
+    "MultiSeedStabilityResult",
+    "AblationDropResult",
+    "ComplexityCostProfile",
+    "ParsimonySelectionMemo",
+    "ValidationOnlyTuningEngine",
 ]
