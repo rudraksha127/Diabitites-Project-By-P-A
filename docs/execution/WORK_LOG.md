@@ -566,3 +566,38 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 489 / 489 passed (100%).
 - **Milestone:** Prompt V2-P32 complete. Total program progress: **33 / 49 stages complete (67.35%)**.
 - **Status:** V2-P32 complete. Gate: PASS. Ready for `V2-P33_ROBUSTNESS_SHIFT_AND_SUBGROUPS`.
+
+## 2026-11-07 19:04 IST — V2-P33 Robustness Shift And Subgroups Execution
+
+- **Stage:** `V2-P33_ROBUSTNESS_SHIFT_AND_SUBGROUPS` (Phase 5: Modeling & Clinical ML Governance)
+- **Actions Taken:**
+  - Implemented `SubgroupFairnessEvaluator`, `RobustnessStressSuite`, and `DriftAndShiftMonitor` in `src/mind_dm/evaluation/robustness.py`:
+    - Evaluated demographic subgroup parity across Age brackets ($<45, 45-65, \ge 65$), Gender (MALE, FEMALE), Adherence strata, Glycemic Control, and Polypharmacy levels on the locked test partition ($N = 750$).
+    - Computed 95% Confidence Intervals via patient-clustered non-parametric bootstrapping ($B = 500$) and Benjamini-Hochberg (BH) False Discovery Rate (FDR) multiplicity adjustments.
+    - Implemented subgroup privacy safeguards under Indian DPDP Act 2023: cells with $N < 10$ are automatically suppressed (e.g., High Adherence $N=8$, Low Polypharmacy $N=4$).
+    - Verified Gender Parity: Male AUROC $0.9681$ vs Female AUROC $0.9394$ ($\Delta\text{AUROC} = 0.0287 \le 0.04$ PASS `GATE-FAIR-01`; $\Delta\text{TPR} = 0.0433 \le 0.05$ PASS `GATE-FAIR-02`; FDR $p = 0.1452$).
+    - Verified Age Parity: $\Delta\text{AUROC} \le 0.0109 \le 0.04$ across all pairwise age comparisons (all FDR $p \ge 0.35$ PASS).
+    - Executed Predeclared Robustness Perturbation Suite under identical corruption masks across comparisons:
+      - Longitudinal lab missingness at 30%: Relative AUROC drop is **0.11%** (AUROC $0.9567 \to 0.9556$), strictly passing statutory gate `GATE-FAIR-03` ($\le 8.0\%$).
+      - Gaussian noise at $\sigma = 20\%$: Drop is $1.00\%$ ($0.9567 \to 0.9471$).
+      - Encounter block gaps (up to 50%) and time-thinning (up to 75%): Drop is $\le 0.05\%$.
+      - Modality removal: Ablation of glycemic trajectory causes immediate collapse (AUROC drops $-46.36\%$ to $0.5132$), confirming trajectory as the primary biological driver.
+      - Categorical drug coding errors (5% to 10%): Drop is $0.00\%$.
+    - Enforced statutory acceptance gate: *"DO NOT INFER REAL-WORLD MNAR FROM SIMULATIONS: Simulated synthetic missingness and noise evaluate mathematical algorithmic stability only; real-world Missing Not At Random (MNAR) mechanisms in Indian outpatient clinics require prospective observational validation."*
+    - Implemented continuous Covariate Drift Surveillance using Population Stability Index (PSI), Wasserstein distance, and two-sample KS tests:
+      - Cross-site audit (Metro vs Tier-2 Clinic): PSI $\le 0.0208 \ll 0.10$ (`NEGLIGIBLE`) across all features.
+      - Temporal drift (2024 vs 2025): Baseline labs stable ($\text{PSI} \le 0.0439$), visit count accumulation appropriately flagged ($\text{PSI} = 6.4440$).
+    - Grounded 3-tier shift action framework (`NEGLIGIBLE` $< 0.10$, `MODERATE` $0.10 - 0.25$, `SIGNIFICANT` $\ge 0.25$).
+  - Authored empirical execution script `scripts/run_v2_p33_robustness_and_subgroups.py` exporting `data/manifests/V2-P33_ROBUSTNESS_RESULTS.json`.
+  - Authored comprehensive research study `docs/research/V2-P33_ROBUSTNESS_AND_SUBGROUPS_REPORT.md`.
+  - Authored formal clinical policy `docs/clinical/V2-P33_SHIFT_MONITORING_AND_SUBGROUP_FAIRNESS_POLICY.md` (`POL-CLIN-003`).
+  - Authored Architectural Decision Record `docs/adr/ADR-017_ROBUSTNESS_TESTING_FAIRNESS_AND_DRIFT_MONITORING.md` formalizing Decision **D-028**.
+  - Added requirement `REQ-ML-011` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Authored unit test suite `tests/robustness/test_v2_p33_robustness_and_subgroups.py` (19 tests).
+  - Authored `V2-P33_COMPLETION_REPORT.md` (root mirror and `docs/execution/reports/`).
+- **Verification:**
+  - `py -3.12 scripts/run_v2_p33_robustness_and_subgroups.py`: PASS.
+  - `py -3.12 -m pytest tests/robustness/test_v2_p33_robustness_and_subgroups.py -v`: 19 / 19 passed.
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 508 / 508 passed (100%).
+- **Milestone:** Prompt V2-P33 complete. Total program progress: **34 / 49 stages complete (69.39%)**.
+- **Status:** V2-P33 complete. Gate: PASS. Ready for `V2-P34_EXPLAINABILITY_AND_TEMPORAL_ATTRIBUTION`.

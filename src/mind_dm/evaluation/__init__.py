@@ -26,6 +26,17 @@ from mind_dm.evaluation.calibration import (
     ThresholdTradeoffAnalyzer,
     WarningTier,
 )
+from mind_dm.evaluation.robustness import (
+    DriftAndShiftMonitor,
+    DriftMetricRecord,
+    DriftSeverity,
+    PerturbationResult,
+    PerturbationType,
+    RobustnessStressSuite,
+    SubgroupDisparity,
+    SubgroupFairnessEvaluator,
+    SubgroupMetrics,
+)
 
 __all__ = [
     # Abstention & Conformal Uncertainty
@@ -52,4 +63,14 @@ __all__ = [
     "ReliabilityDiagramData",
     "ThresholdTradeoffAnalyzer",
     "WarningTier",
+    # Subgroup Fairness, Robustness & Drift
+    "DriftAndShiftMonitor",
+    "DriftMetricRecord",
+    "DriftSeverity",
+    "PerturbationResult",
+    "PerturbationType",
+    "RobustnessStressSuite",
+    "SubgroupDisparity",
+    "SubgroupFairnessEvaluator",
+    "SubgroupMetrics",
 ]

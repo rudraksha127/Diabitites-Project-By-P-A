@@ -5,8 +5,8 @@
 **Initial Clinical Focus:** Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-up (India-first B2B)  
 **Current Date:** 2026-11-07  
 **Current Phase:** Phase 5 — Modeling & Clinical ML Governance  
-**Active Prompt:** `V2-P33_ROBUSTNESS_SHIFT_AND_SUBGROUPS` (Ready for execution)  
-**Git Baseline Commit:** `803e882`  
+**Active Prompt:** `V2-P34_EXPLAINABILITY_AND_TEMPORAL_ATTRIBUTION` (Ready for execution)  
+**Git Baseline Commit:** `7f641ef`  
 **Git Tag Baseline:** `v1.0-legacy-p20-baseline`  
 **Working Directory:** `c:\Users\lucky\OneDrive\Desktop\Diabities by Ankita Ma'am`  
 
@@ -49,7 +49,7 @@
 | **V2-P30** | Hyperparameter Tuning and Ablation | Modeling | **PASS** | 2026-11-07 | `src/mind_dm/optimization/tuning_study.py`, `data/manifests/V2-P30_*.json`, `docs/research/V2-P30_*.md`, `docs/adr/ADR-014_*.md`, `tests/optimization/test_v2_p30_tuning_and_ablation.py`, `V2-P30_COMPLETION_REPORT.md` |
 | **V2-P31** | Calibration and Warning Threshold | Governance | **PASS** | 2026-11-07 | `src/mind_dm/evaluation/calibration.py`, `data/manifests/V2-P31_*.json`, `docs/research/V2-P31_*.md`, `docs/clinical/V2-P31_*.md`, `docs/adr/ADR-015_*.md`, `tests/calibration/test_v2_p31_calibration_and_thresholds.py`, `V2-P31_COMPLETION_REPORT.md` |
 | **V2-P32** | Uncertainty, Data Sufficiency & Abstention | Governance | **PASS** | 2026-11-07 | `src/mind_dm/evaluation/abstention.py`, `data/manifests/V2-P32_ABSTENTION_RESULTS.json`, `docs/research/V2-P32_*.md`, `docs/clinical/V2-P32_*.md`, `docs/adr/ADR-016_*.md`, `tests/uncertainty/test_v2_p32_uncertainty_and_abstention.py`, `V2-P32_COMPLETION_REPORT.md` |
-| **V2-P33** | Robustness, Shift and Subgroups | Governance | PENDING | — | — |
+| **V2-P33** | Robustness, Shift and Subgroups | Governance | **PASS** | 2026-11-07 | `src/mind_dm/evaluation/robustness.py`, `data/manifests/V2-P33_ROBUSTNESS_RESULTS.json`, `docs/research/V2-P33_*.md`, `docs/clinical/V2-P33_*.md`, `docs/adr/ADR-017_*.md`, `tests/robustness/test_v2_p33_robustness_and_subgroups.py`, `V2-P33_COMPLETION_REPORT.md` |
 | **V2-P34** | Explainability and Temporal Attribution | Governance | PENDING | — | — |
 | **V2-P35** | External Validation and Research Decision | Governance | PENDING | — | — |
 | **V2-P36** | Application Foundation and Design System | Application | PENDING | — | — |
@@ -71,9 +71,10 @@
 ## 2. Test Suite & Verification Baseline
 
 - **Active Test Runner:** Python 3.12 (via Windows `py -3.12 -m pytest tests/`)
-- **Total Passing Tests:** 489 / 489 passing (0 failures, 0 errors)
+- **Total Passing Tests:** 508 / 508 passing (0 failures, 0 errors)
 - **Execution Speed:** ~15–20s
 - **Test Modules Monitored:**
+  - `tests/robustness/` (Subgroup fairness evaluation, 95% bootstrap CIs, N<10 DPDP cell suppression, Benjamini-Hochberg FDR correction, demographic parity gates, predeclared perturbation stress suite, 30% lab missingness gate, Population Stability Index drift surveillance)
   - `tests/uncertainty/` (Split conformal classification at alpha=0.10, empirical coverage >=90.0%, non-empty set regularization, data sufficiency bounds BR-CDS-003, out-of-distribution physiological audit, 5-state delivery status, qualified warning cards)
   - `tests/calibration/` (Temperature scaling, Platt scaling, Isotonic regression, Brier score <= 0.12, ECE <= 0.05, Vickers Decision Curve Analysis net benefit, clinical warning tiers Green/Amber/Red)
   - `tests/optimization/` (Validation-only Optuna/grid search, Occam's parsimony selection policy, 5-seed stability std <= 0.0150, channel ablation, test Brier <= 0.12)
