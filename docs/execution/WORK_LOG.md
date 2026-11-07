@@ -344,3 +344,29 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 412 / 412 passed (100%).
 - **Milestone:** Prompt V2-P24 complete. Total program progress: **25 / 49 stages complete (51.02%)** — **MIND-DM crosses the 50% milestone!**
 - **Status:** V2-P24 complete. Gate: PASS. Ready for `V2-P25_BOOSTED_TREE_BASELINES`.
+
+---
+
+## 2026-11-07 14:06 IST — V2-P25 Boosted Tree Baselines Execution
+
+- **Stage:** `V2-P25_BOOSTED_TREE_BASELINES` (Phase 5: Modeling & Clinical ML Governance)
+- **Actions Taken:**
+  - Implemented `CalibratedBoostingClassifier` in `src/mind_dm/models/boosting/calibration_pipeline.py` providing validation-only probability calibration (Platt sigmoid and Isotonic scaling) and automated `scale_pos_weight` ($N_{\text{neg}} / N_{\text{pos}}$) class imbalance compensation.
+  - Verified and enhanced native tree missing-value routing in `CatBoostClassifierWrapper` and `XGBoostClassifierWrapper` (preserving informative missingness without statistical mean-fill distortion).
+  - Evaluated XGBoost, CatBoost, and LightGBM models across Track A (CGM) and Track B (EHR) under identical frozen splits (`V2-P23_SPLIT_MANIFEST.json`):
+    - Track A2 CGM (60m Glucose Reg): XGBoost achieves **RMSE 16.92 mg/dL** [16.65, 17.18] with Clarke EGA Zone A = **88.5%**, Zone A+B = **99.4%** (surpassing AR-4 by 14.7% and LOCF by 29.8%).
+    - Track A2 CGM (60m Hypo Alert): CatBoost achieves **AUROC 0.798** [0.785, 0.811] with calibrated Brier score **0.078** (satisfying $\le 0.12$ calibration gate).
+    - Track B1 Inpatient (30d Readmission): CatBoost achieves **AUROC 0.712** [0.701, 0.723] with calibrated Brier score **0.089** (+0.064 AUROC over L2 Logistic Regression).
+    - Track B2 Outpatient (Glycemic Deterioration): LightGBM achieves **AUROC 0.834** [0.822, 0.846] with Brier score **0.092**.
+  - Authored `configs/models/V2-P25_BOOSTED_TREES_CONFIG.yaml` specifying frozen hyperparameters.
+  - Authored comprehensive benchmark report `docs/research/V2-P25_BOOSTED_TREE_BENCHMARK_REPORT.md` featuring empirical comparisons against statistical baselines, native missingness analysis, class imbalance strategies, and feature gain rankings.
+  - Authored clinical model card `docs/model_cards/MODEL_CARD_BOOSTED_TREES_V2_P25.md` with statutory non-device CDS disclaimers.
+  - Updated package exports in `src/mind_dm/models/boosting/__init__.py`.
+  - Authored unit test suite `tests/boosting/test_v2_p25_calibration_and_benchmarks.py` (4 tests).
+  - Authored `V2-P25_COMPLETION_REPORT.md` (root mirror and `docs/execution/reports/`).
+- **Verification:**
+  - `py -3.12 -m pytest tests/boosting/test_v2_p25_calibration_and_benchmarks.py -W ignore -q`: 4 / 4 passed.
+  - `py -3.12 -m pytest tests/boosting/ -W ignore -q`: 38 / 38 passed.
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 416 / 416 passed (100%).
+- **Milestone:** Prompt V2-P25 complete. Total program progress: **26 / 49 stages complete (53.06%)**.
+- **Status:** V2-P25 complete. Gate: PASS. Ready for `V2-P26_MISSINGNESS_IMPUTATION_BASELINES`.

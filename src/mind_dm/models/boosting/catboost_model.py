@@ -122,6 +122,7 @@ class CatBoostClassifierWrapper(BaseBoostingModel):
         learning_rate: float = 0.05,
         depth: int = 5,
         l2_leaf_reg: float = 3.0,
+        scale_pos_weight: Optional[float] = None,
         use_auto_class_weights: bool = True,
         auto_class_weights: str = "Balanced",
         random_seed: int = 42,
@@ -137,6 +138,9 @@ class CatBoostClassifierWrapper(BaseBoostingModel):
             "thread_count": thread_count,
             "verbose": False,
         }
+        if scale_pos_weight is not None:
+            params["scale_pos_weight"] = scale_pos_weight
+            use_auto_class_weights = False
         # Normalize parameter synonyms and cross-library keys
         if "n_estimators" in params and "iterations" not in params:
             params["iterations"] = params.pop("n_estimators")

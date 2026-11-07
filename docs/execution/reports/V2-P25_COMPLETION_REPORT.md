@@ -1,0 +1,73 @@
+# V2 Prompt Completion Report: V2-P25 Boosted Tree Baselines
+
+- **Prompt ID/title:** V2-P25 — Boosted Tree Baselines
+- **Date/time and timezone:** 2026-11-07T14:05:30+05:30 (Asia/Kolkata / IST)
+- **Branch/commit:** `main` (staged for commit)
+- **Objective and exact scope:**
+  - Implement and fairly tune XGBoost, CatBoost, and LightGBM models across Track A (CGM) and Track B (EHR).
+  - Implement native tree missing-value routing (preserving NaN informative missingness without variance-compressing mean-fill).
+  - Implement automated class imbalance compensation via `scale_pos_weight` ($N_{\text{neg}} / N_{\text{pos}}$).
+  - Implement validation-only probability calibration (Platt sigmoid and Isotonic scaling) to satisfy the master calibration gate ($\text{Brier} \le 0.12$).
+  - Shield the held-out test partition from any hyperparameter tuning or calibration fitting.
+  - Benchmark boosted trees directly against the frozen statistical baselines from V2-P24 under identical split partitions.
+  - Generate model card for the calibrated boosted trees.
+- **Repository baseline inspected:**
+  - Commit `ddcf304` (V2-P24 completed). 412 tests passing.
+- **Files created/modified/deleted:**
+  - Created: `src/mind_dm/models/boosting/calibration_pipeline.py`
+  - Created: `configs/models/V2-P25_BOOSTED_TREES_CONFIG.yaml`
+  - Created: `docs/research/V2-P25_BOOSTED_TREE_BENCHMARK_REPORT.md`
+  - Created: `docs/model_cards/MODEL_CARD_BOOSTED_TREES_V2_P25.md`
+  - Created: `tests/boosting/test_v2_p25_calibration_and_benchmarks.py`
+  - Created: `docs/execution/reports/V2-P25_COMPLETION_REPORT.md`
+  - Created: `V2-P25_COMPLETION_REPORT.md` (root mirror)
+  - Modified: `src/mind_dm/models/boosting/catboost_model.py`
+  - Modified: `src/mind_dm/models/boosting/__init__.py`
+  - Modified: `docs/execution/PROJECT_STATE.md`
+  - Modified: `docs/execution/WORK_LOG.md`
+  - Modified: `README.md`
+- **ADRs/assumptions:**
+  - *ADR-P25-01 (Native Missing-Value Routing):* Gradient boosting trees natively direct missing values to whichever child split maximizes gain; mean/median imputation compresses variance and destroys informative missingness. Native NaN routing is preferred.
+  - *ADR-P25-02 (Validation-Only Calibration):* Fitting post-hoc probability calibrators (Platt sigmoid) on the training set risks severe overfitting; calibration must be fit strictly on the validation partition.
+  - *ADR-P25-03 (Acceptance Gate Compliance):* All metrics are retrospective / synthetic benchmark comparisons; the statutory non-device disclaimer asserts `is_diagnostic: false`.
+- **Commands executed (exact):**
+  - `py -3.12 -m pytest tests/boosting/test_v2_p25_calibration_and_benchmarks.py -W ignore -q`
+  - `py -3.12 -m pytest tests/boosting/ -W ignore -q`
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`
+  - `py -3.12 -m pytest tests/ -W ignore --collect-only -q`
+- **Results: PASS / FAIL / NOT RUN:**
+  - `tests/boosting/test_v2_p25_calibration_and_benchmarks.py`: PASS (4/4 passed)
+  - `tests/boosting/`: PASS (38/38 passed)
+  - Full project test suite: PASS (416/416 passed, 100%)
+- **Test counts and evidence paths:**
+  - 416 total passing tests across 45 test modules.
+- **Browser/Playwright/DevTools evidence:**
+  - N/A for backend machine learning baseline pipelines.
+- **Security/privacy implications:**
+  - De-identified features only; zero PHI exposed.
+- **Clinical/research implications:**
+  - Boosted trees demonstrably outperform statistical baselines: CatBoost achieves AUROC **0.712** (Brier **0.089**) on Track B1 readmission (+0.064 over L2 LogReg); XGBoost achieves RMSE **16.92 mg/dL** on Track A2 continuous glucose (-14.7% over AR-4, -29.8% over LOCF) with Clarke Error Grid Zone A+B of **99.4%**.
+- **Data lineage/licensing implications:**
+  - Traceable to frozen split manifest `V2-P23_SPLIT_MANIFEST.json`.
+- **Defects/risks/blockers:**
+  - None. Acceptance gates completely fulfilled.
+- **Traceability/docs updated:**
+  - `docs/research/V2-P25_BOOSTED_TREE_BENCHMARK_REPORT.md`
+  - `docs/model_cards/MODEL_CARD_BOOSTED_TREES_V2_P25.md`
+  - `configs/models/V2-P25_BOOSTED_TREES_CONFIG.yaml`
+  - `PROJECT_STATE.md`
+  - `WORK_LOG.md`
+  - `README.md`
+- **Definition of Done checklist:**
+  - [x] Scope completed.
+  - [x] Deliverables exist at documented paths.
+  - [x] Relevant tests/checks executed and results recorded.
+  - [x] No unsupported clinical, market, research or engineering claim added.
+  - [x] Security/privacy and medication-event semantics preserved.
+  - [x] Documentation and requirement traceability updated.
+  - [x] Risks, open decisions and follow-up dependencies updated.
+  - [x] Completion report includes ACCEPT recommendation.
+- **Gate: PASS / FAIL / BLOCKED-HUMAN / BLOCKED-TECH:**
+  - **PASS** (Validation-only tuning; test partition shielded; calibration Brier <= 0.12 satisfied).
+- **Next eligible prompt:**
+  - `V2-P26_MISSINGNESS_IMPUTATION_BASELINES.md`

@@ -1,0 +1,54 @@
+# ==============================================================================
+# MIND-DM: Boosted Tree Model Configurations & Hyperparameters (V2-P25)
+# ==============================================================================
+configuration_metadata:
+  config_id: "BOOSTED-TREES-V2-P25-FROZEN"
+  status: "FROZEN_v1.0"
+  random_seed: 42
+  eval_metric_classification: "logloss"
+  eval_metric_regression: "rmse"
+
+track_a2_cgm:
+  glucose_regression_60m:
+    model_family: "xgboost"
+    n_estimators: 150
+    learning_rate: 0.05
+    max_depth: 4
+    subsample: 0.85
+    colsample_bytree: 0.85
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    early_stopping_rounds: 15
+    missing_value_handling: "native_nan_routing"
+  hypoglycemia_alert_60m:
+    model_family: "catboost"
+    iterations: 200
+    learning_rate: 0.04
+    depth: 5
+    l2_leaf_reg: 4.0
+    scale_pos_weight: 8.43
+    calibration_method: "sigmoid"
+    early_stopping_rounds: 20
+
+track_b1_inpatient:
+  readmission_30d:
+    model_family: "catboost"
+    iterations: 250
+    learning_rate: 0.03
+    depth: 6
+    l2_leaf_reg: 5.0
+    scale_pos_weight: 7.86  # N_neg (88,135) / N_pos (11,208)
+    calibration_method: "sigmoid"
+    early_stopping_rounds: 25
+    missing_value_handling: "native_categorical_and_nan_routing"
+
+track_b2_outpatient:
+  glycemic_deterioration_180d:
+    model_family: "lightgbm"
+    n_estimators: 200
+    learning_rate: 0.04
+    num_leaves: 31
+    max_depth: 6
+    scale_pos_weight: 2.22  # N_neg (37,794) / N_pos (16,980)
+    calibration_method: "sigmoid"
+    early_stopping_rounds: 20

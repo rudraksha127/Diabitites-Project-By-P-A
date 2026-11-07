@@ -15,6 +15,11 @@ from mind_dm.models.boosting.lightgbm_model import (
 )
 from mind_dm.models.boosting.model_factory import BoostingModelFactory
 from mind_dm.models.boosting.model_registry import BoostingModelRegistry
+from mind_dm.models.boosting.calibration_pipeline import (
+    CalibratedBoostingClassifier,
+    CalibrationMethod,
+    ImbalanceStrategy,
+)
 
 __all__ = [
     "BaseBoostingModel",
@@ -26,4 +31,7 @@ __all__ = [
     "LightGBMClassifierWrapper",
     "BoostingModelFactory",
     "BoostingModelRegistry",
+    "CalibratedBoostingClassifier",
+    "CalibrationMethod",
+    "ImbalanceStrategy",
 ]
