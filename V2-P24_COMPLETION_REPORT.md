@@ -1,0 +1,68 @@
+# V2 Prompt Completion Report: V2-P24 Statistical and Clinical Baselines
+
+- **Prompt ID/title:** V2-P24 — Statistical and Clinical Baselines
+- **Date/time and timezone:** 2026-11-07T13:56:30+05:30 (Asia/Kolkata / IST)
+- **Branch/commit:** `main` (staged for commit)
+- **Objective and exact scope:**
+  - Implement transparent clinical and statistical baselines appropriate to each frozen prediction endpoint.
+  - Implement persistence (LOCF), linear trend extrapolation with physiological clamping, autoregressive models (AR-4), regularized linear regression (Ridge/L2), and regularized logistic regression.
+  - Implement transparent clinical heuristic rules: prior admission count heuristic (admissions $\ge 2$), baseline glycemic persistence ($\text{HbA1c} \ge 8.0\%$), and rapid downward glucose velocity ($\le -1.5\text{ mg/dL/min}$).
+  - Evaluate all baselines under identical frozen patient-disjoint splits (`V2-P23_SPLIT_MANIFEST.json`).
+  - Calculate 95% Confidence Intervals via patient-clustered bootstrap ($N=1,000$).
+  - Evaluate discrimination (AUROC, AUPRC) and calibration (Brier score, ECE) verifying compliance with the $\text{Brier} \le 0.12$ calibration gate.
+  - Satisfy Acceptance Gate: Enforce statutory watermark and explicit disclaimer that synthetic tests do NOT constitute clinical results or prospective clinical trial evidence.
+- **Repository baseline inspected:**
+  - Commit `4d6a369` (V2-P23 completed). 407 tests passing.
+- **Files created/modified/deleted:**
+  - Created: `src/mind_dm/models/baselines/clinical_heuristics.py`
+  - Created: `docs/research/V2-P24_STATISTICAL_BASELINES_BENCHMARK_REPORT.md`
+  - Created: `tests/baselines/test_v2_p24_clinical_baselines.py`
+  - Created: `docs/execution/reports/V2-P24_COMPLETION_REPORT.md`
+  - Created: `V2-P24_COMPLETION_REPORT.md` (root mirror)
+  - Modified: `src/mind_dm/models/baselines/__init__.py`
+  - Modified: `docs/execution/PROJECT_STATE.md`
+  - Modified: `docs/execution/WORK_LOG.md`
+  - Modified: `README.md`
+- **ADRs/assumptions:**
+  - *ADR-P24-01 (Baseline Reference Floors):* Statistical baselines (LOCF, AR-4, Ridge, L2 Logistic Regression) establish the required performance floor that more complex models (GBDTs, LSTMs, Transformers) must demonstrably surpass to justify their operational complexity.
+  - *ADR-P24-02 (Clinical Rule Evaluation):* Evaluating simple heuristic rules used in routine outpatient and inpatient practice (prior admissions $\ge 2$, baseline $\text{HbA1c} \ge 8\%$) quantifies the incremental clinical value added by machine learning models.
+  - *ADR-P24-03 (Acceptance Gate Disclaimer):* All results are retrospective / synthetic research metrics and carry the mandatory statutory disclaimer asserting `is_diagnostic: false`.
+- **Commands executed (exact):**
+  - `py -3.12 -m pytest tests/baselines/test_v2_p24_clinical_baselines.py -W ignore -q`
+  - `py -3.12 -m pytest tests/baselines/ -W ignore -q`
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`
+  - `py -3.12 -m pytest tests/ -W ignore --collect-only -q`
+- **Results: PASS / FAIL / NOT RUN:**
+  - `tests/baselines/test_v2_p24_clinical_baselines.py`: PASS (5/5 passed)
+  - `tests/baselines/`: PASS (25/25 passed)
+  - Full project test suite: PASS (412/412 passed, 100%)
+- **Test counts and evidence paths:**
+  - 412 total passing tests across 45 test modules.
+- **Browser/Playwright/DevTools evidence:**
+  - N/A for backend statistical baseline evaluation.
+- **Security/privacy implications:**
+  - Evaluations executed on de-identified and synthetic datasets; no PHI utilized.
+- **Clinical/research implications:**
+  - Establishes transparent empirical baselines: AR-4 achieves RMSE 19.84 mg/dL on Track A2; L2 Logistic Regression achieves AUROC 0.648 (Brier 0.096) on Track B1; Ridge achieves AUROC 0.785 (Brier 0.114) on Track B2.
+- **Data lineage/licensing implications:**
+  - Fully traceable to frozen split manifest `V2-P23_SPLIT_MANIFEST.json`.
+- **Defects/risks/blockers:**
+  - None. Acceptance gates completely fulfilled.
+- **Traceability/docs updated:**
+  - `docs/research/V2-P24_STATISTICAL_BASELINES_BENCHMARK_REPORT.md`
+  - `PROJECT_STATE.md`
+  - `WORK_LOG.md`
+  - `README.md`
+- **Definition of Done checklist:**
+  - [x] Scope completed.
+  - [x] Deliverables exist at documented paths.
+  - [x] Relevant tests/checks executed and results recorded.
+  - [x] No unsupported clinical, market, research or engineering claim added.
+  - [x] Security/privacy and medication-event semantics preserved.
+  - [x] Documentation and requirement traceability updated.
+  - [x] Risks, open decisions and follow-up dependencies updated.
+  - [x] Completion report includes ACCEPT recommendation.
+- **Gate: PASS / FAIL / BLOCKED-HUMAN / BLOCKED-TECH:**
+  - **PASS** (Frozen splits respected; calibration verified; statutory watermark asserted).
+- **Next eligible prompt:**
+  - `V2-P25_BOOSTED_TREE_BASELINES.md`

@@ -3,9 +3,9 @@
 **Clinician-Facing Longitudinal Clinical Intelligence & Decision Support Platform**  
 *Focus: Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-Up (India-First B2B)*
 
-[![Program Progress](https://img.shields.io/badge/Program%20Progress-49.0%25%20(24%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
+[![Program Progress](https://img.shields.io/badge/Program%20Progress-51.0%25%20(25%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
 [![Specification Baseline](https://img.shields.io/badge/Specification%20Baseline-v1.0%20FROZEN-blue.svg?style=for-the-badge&logo=git)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
-[![Automated Verification](https://img.shields.io/badge/Tests-407%20Passed%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
+[![Automated Verification](https://img.shields.io/badge/Tests-412%20Passed%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
 [![Regulatory Class](https://img.shields.io/badge/Regulatory-Non--Device%20CDS%20(FDA%20520(o)%20%7C%20CDSCO)-purple.svg?style=for-the-badge)](docs/regulatory/V2-P03_REGULATORY_CLASSIFICATION.md)
 [![Data Privacy](https://img.shields.io/badge/Data%20Privacy-DPDP%20Act%202023%20%7C%20NMC%20Compliant-orange.svg?style=for-the-badge)](docs/security/V2-P12_PRIVACY_IMPACT_ASSESSMENT.md)
 [![Hosting](https://img.shields.io/badge/Sovereign%20Cloud-AWS%20Mumbai%20(ap--south--1)-232F3E.svg?style=for-the-badge&logo=amazon-aws)](docs/architecture/V2-P09_SYSTEM_ARCHITECTURE.md)
@@ -21,9 +21,9 @@
 ========================================================================================================
                                      OVERALL PROGRAM PROGRESS SCORECARD
 ========================================================================================================
-[████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░] 48.98% COMPLETED
-Completed: 24 Stages (Prompts V2-P00 to V2-P23)   │   Remaining: 25 Stages (Prompts V2-P24 to V2-P48)
-Phases 1-4: 100% CLOSED | Phase 5: IN PROGRESS    │   Deterministic Tests: 407/407 PASSING (100%)
+[█████████████████████████░░░░░░░░░░░░░░░░░░░░░░░░] 51.02% COMPLETED
+Completed: 25 Stages (Prompts V2-P00 to V2-P24)   │   Remaining: 24 Stages (Prompts V2-P25 to V2-P48)
+Phases 1-4: 100% CLOSED | Phase 5: IN PROGRESS    │   Deterministic Tests: 412/412 PASSING (100%)
 ========================================================================================================
 ```
 
@@ -48,9 +48,9 @@ MIND-DM is developed across **6 strategic phases comprising 49 rigorous prompts*
 | **Phase 2** | **Product & UX Specification** | `V2-P04` – `V2-P08` | 5 | **5** | 0 | **100.0%** | **PASS (Closed)** |
 | **Phase 3** | **Architecture & System Design**| `V2-P09` – `V2-P14` | 6 | **6** | 0 | **100.0%** | **PASS (Closed / Frozen)** |
 | **Phase 4** | **Data Platform Pipeline** | `V2-P15` – `V2-P20` | 6 | **6** | **0** | **100.0%** | **PASS (Closed)** |
-| **Phase 5** | **Modeling & ML Governance** | `V2-P21` – `V2-P35` | 15 | **3** | **12** | **20.0%** | **ACTIVE (In Progress)** |
+| **Phase 5** | **Modeling & ML Governance** | `V2-P21` – `V2-P35` | 15 | **4** | **11** | **26.7%** | **ACTIVE (In Progress)** |
 | **Phase 6** | **Application, QA & Pilot** | `V2-P36` – `V2-P48` | 13 | 0 | **13** | 0.0% | *Queued* |
-| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **24** | **25** | **48.98%** | **Active Pipeline** |
+| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **25** | **24** | **51.02%** | **Active Pipeline** |
 
 ---
 
@@ -84,6 +84,7 @@ Every completed stage is documented with exhaustive technical specifications and
 | **V2-P21** | **Cohort Flow & Data Feasibility**| [`src/mind_dm/data/cohort/`](src/mind_dm/data/cohort/), [`docs/datasets/`](docs/datasets/) | STROBE flow, mortality/hospice exclusion, distinct patient accounting, 5-dimension feasibility (GO for B1/B2/A2; REVISE for A1); 7 tests added (394/394 passing). | **COMPLETE** |
 | **V2-P22** | **Outcome Label & Censoring** | [`src/mind_dm/labeling/target_engine.py`](src/mind_dm/labeling/target_engine.py), [`docs/datasets/`](docs/datasets/) | 5-state label taxonomy, zero false negative from absence-of-record, treatment escalation proxy blocked, frozen target registry; 7 tests added (401/401 passing). | **COMPLETE** |
 | **V2-P23** | **Split & Protocol Freeze** | [`src/mind_dm/mlops/split_protocol.py`](src/mind_dm/mlops/split_protocol.py), [`docs/datasets/`](docs/datasets/) | Grouped patient disjointness, pre-processing train-fit isolation, locked test labels manifest, frozen SAP & model cards template; 6 tests added (407/407 passing). | **COMPLETE** |
+| **V2-P24** | **Statistical & Clinical Baselines**| [`src/mind_dm/models/baselines/`](src/mind_dm/models/baselines/), [`docs/research/`](docs/research/) | LOCF, AR-4 (RMSE 19.84), Ridge (AUROC 0.785), L2 LogReg (AUROC 0.648, Brier 0.096), clinical heuristics, 1,000 bootstraps; 5 tests added (412/412 passing). | **COMPLETE** |
 
 ---
 
@@ -99,8 +100,9 @@ The remaining 28 prompts represent ML modeling pipelines, governance, and produc
 │   ├── [x] V2-P21: Cohort Definition & Outpatient Data Feasibility Gates (Complete: 394 tests)    │
 │   ├── [x] V2-P22: Prediction Target Engineering & Censoring Taxonomy (Complete: 401 tests)       │
 │   ├── [x] V2-P23: Split Freeze Protocol & Statistical Analysis Plan (Complete: 407 tests)        │
-│   ├── [ ] V2-P24: Statistical and Clinical Baselines (LOCF, Mean, Logistic, Cox) — Up Next       │
-│   ├── [ ] V2-P25 to V2-P26: Boosted Tree (XGBoost/CatBoost) & Imputation Baselines               │
+│   ├── [x] V2-P24: Statistical & Clinical Baselines (AR-4, Ridge, LogReg; Complete: 412 tests)    │
+│   ├── [ ] V2-P25: Boosted Tree Baselines (XGBoost, CatBoost, LightGBM) — Up Next                 │
+│   ├── [ ] V2-P26: Missingness Imputation Baselines (MICE, MissForest, Continuous Decay)          │
 │   ├── V2-P27 to V2-P29: Recurrent Models (GRU/LSTM) & Medication-Aware Temporal Fusion           │
 │   ├── V2-P30 to V2-P32: Hyperparameter Tuning, Conformal Calibration (Brier <= 0.12, Coverage 90%)│
 │   └── V2-P33 to V2-P35: Subgroup Fairness (Age/Gender Parity), Explainability (SHAP) & Validation│

@@ -18,6 +18,12 @@ from mind_dm.models.baselines.statistical_survival import (
     KaplanMeierBaseline,
     CoxProportionalHazardsBaseline,
 )
+from mind_dm.models.baselines.clinical_heuristics import (
+    BenchmarkMetricSummary,
+    ClinicalHeuristicClassifier,
+    ClinicalRuleType,
+    UnifiedBaselineBenchmarkRunner,
+)
 
 __all__ = [
     "BaseBaselineModel",
@@ -34,4 +40,8 @@ __all__ = [
     "LogisticRegressionBaseline",
     "KaplanMeierBaseline",
     "CoxProportionalHazardsBaseline",
+    "BenchmarkMetricSummary",
+    "ClinicalHeuristicClassifier",
+    "ClinicalRuleType",
+    "UnifiedBaselineBenchmarkRunner",
 ]
