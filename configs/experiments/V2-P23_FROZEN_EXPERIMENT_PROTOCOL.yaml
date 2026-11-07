@@ -1,0 +1,74 @@
+# ==============================================================================
+# MIND-DM: Frozen Experiment & Evaluation Protocol Specification (V2-P23)
+# ==============================================================================
+protocol_metadata:
+  protocol_id: "EXP-PROTO-V2-P23-FROZEN"
+  project_name: "MIND-DM"
+  clinical_focus: "Adult Type 2 Diabetes Mellitus Outpatient Clinical Decision Support"
+  status: "FROZEN_v1.0"
+  creation_timestamp: "2026-11-07T13:45:00+05:30"
+  regulatory_classification: "Non-Device CDS (US FDA 520(o) / CDSCO MDR 2017 Class B)"
+
+reproducibility:
+  master_random_seed: 42
+  torch_seed: 42
+  numpy_seed: 42
+  deterministic_algorithms: true
+  hash_manifest_path: "data/manifests/V2-P23_SPLIT_MANIFEST.json"
+
+partitioning_protocol:
+  split_strategy: "PATIENT_LEVEL_CHRONOLOGICAL"
+  ratios:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+  leakage_invariants:
+    disjoint_patients_mandatory: true
+    preprocessing_fit_on_train_only: true
+    test_labels_locked_until_final_eval: true
+
+feature_and_preprocessing_freeze:
+  track_a_cgm:
+    lookback_window_minutes: 180
+    sampling_step_minutes: 15
+    scaling_method: "ROBUST_SCALER"
+    scaler_fit_partition: "train"
+    missingness_strategy: "CONTINUOUS_TIME_DECAY"
+    imputation_strategy: "ZERO_FILL_WITH_INDICATOR"
+  track_b_ehr:
+    lookback_encounters: "ALL_PRIOR_CHRONOLOGICAL"
+    scaling_method: "STANDARD_SCALER"
+    scaler_fit_partition: "train"
+    categorical_encoding: "TARGET_ENCODING_TRAIN_ONLY"
+    missingness_indicator: true
+
+model_families_and_comparisons:
+  statistical_baselines:
+    - "HISTORICAL_PATIENT_MEAN"
+    - "LAST_OBSERVATION_CARRIED_FORWARD"
+    - "LOGISTIC_REGRESSION_L2"
+    - "COX_PROPORTIONAL_HAZARDS"
+  boosted_trees:
+    - "XGBOOST_HIST"
+    - "CATBOOST_ROBUST"
+    - "LIGHTGBM_EARLY_STOPPING"
+  recurrent_neural_architectures:
+    - "GRU_WITH_DELTA_T"
+    - "LSTM_TEMPORAL_FUSION"
+  hyperparameter_search:
+    search_strategy: "OPTUNA_TPE"
+    tuning_partition: "validation"
+    cross_validation_folds: 5
+    test_partition_access_prohibited: true
+
+primary_metrics:
+  regression: ["RMSE", "MAE", "CLARKE_ERROR_GRID_ZONE_A"]
+  classification: ["AUROC", "AUPRC", "BRIER_SCORE", "EXPECTED_CALIBRATION_ERROR"]
+
+calibration_gates:
+  max_brier_score: 0.12
+  min_confidence_coverage: 0.90
+
+fairness_gates:
+  subgroup_parity: "EQUALIZED_ODDS"
+  min_demographic_auroc: 0.70

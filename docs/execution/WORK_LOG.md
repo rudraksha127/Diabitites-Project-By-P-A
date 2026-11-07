@@ -297,3 +297,27 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 401 / 401 passed (100%).
 - **Milestone:** Prompt V2-P22 complete. Total program progress: **23 / 49 stages complete (46.94%)**.
 - **Status:** V2-P22 complete. Gate: PASS. Ready for `V2-P23_SPLIT_AND_EXPERIMENT_PROTOCOL_FREEZE`.
+
+---
+
+## 2026-11-07 13:49 IST — V2-P23 Split and Experiment Protocol Freeze Execution
+
+- **Stage:** `V2-P23_SPLIT_AND_EXPERIMENT_PROTOCOL_FREEZE` (Phase 5: Modeling & Clinical ML Governance)
+- **Actions Taken:**
+  - Implemented the deterministic patient-level partitioner and anti-leakage engine in `src/mind_dm/mlops/split_protocol.py` (`FrozenSplitProtocol`).
+  - Enforced strict disjointness across all partitions: $\text{Train} \cap \text{Val} = \emptyset$, $\text{Train} \cap \text{Test} = \emptyset$, $\text{Val} \cap \text{Test} = \emptyset$.
+  - Enforced Preprocessing Fit Isolation: all scalers, encoders, and missingness imputers are fit exclusively on `train` (out-of-sample test mean check verifies zero refitting on test).
+  - Generated and locked the authoritative split artifact in `data/manifests/V2-P23_SPLIT_MANIFEST.json` with 64-character SHA-256 patient ID and target label checksums across all 4 research tracks.
+  - Authored frozen experiment protocol specification in `configs/experiments/V2-P23_FROZEN_EXPERIMENT_PROTOCOL.yaml` locking master seed (42), feature sets, Optuna search boundaries, and calibration gates (Brier $\le 0.12$).
+  - Updated package exports in `src/mind_dm/mlops/__init__.py`.
+  - Authored comprehensive documentation:
+    - `docs/datasets/V2-P23_DATA_LEAKAGE_AUDIT.md`: Complete audit of patient identity, temporal boundaries, and preprocessing isolation.
+    - `docs/datasets/V2-P23_STATISTICAL_ANALYSIS_PLAN.md`: Full SAP with power calculations, patient-clustered bootstrapping ($N=1,000$), DeLong test, Clarke EGA, and Benjamini-Hochberg FDR multiplicity adjustments.
+    - `docs/model_cards/MODEL_CARD_TEMPLATE_V2_P23.md`: Clinical model card template aligned with FDA 520(o) and CDSCO MDR 2017.
+  - Authored unit test suite `tests/mlops/test_v2_p23_split_freeze.py` (6 tests).
+  - Authored `V2-P23_COMPLETION_REPORT.md` (root mirror and `docs/execution/reports/`).
+- **Verification:**
+  - `py -3.12 -m pytest tests/mlops/test_v2_p23_split_freeze.py -W ignore -q`: 6 / 6 passed.
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 407 / 407 passed (100%).
+- **Milestone:** Prompt V2-P23 complete. Total program progress: **24 / 49 stages complete (48.98%)**.
+- **Status:** V2-P23 complete. Gate: PASS. Ready for `V2-P24_STATISTICAL_AND_CLINICAL_BASELINES`.

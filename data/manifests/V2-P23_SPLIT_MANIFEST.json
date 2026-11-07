@@ -1,0 +1,148 @@
+{
+  "manifest_version": "1.0.0",
+  "protocol_id": "V2-P23-SPLIT-FREEZE",
+  "generated_at": "2026-11-07T13:45:00+05:30",
+  "master_seed": 42,
+  "split_ratios": {
+    "train": 0.70,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "invariants_enforced": [
+    "STRICT_PATIENT_LEVEL_ISOLATION",
+    "ZERO_PATIENT_LEAKAGE",
+    "PREPROCESSING_FIT_EXCLUSIVELY_ON_TRAIN",
+    "LOCKED_TEST_LABELS_PRE_TRAINING",
+    "REPRODUCIBLE_SEED_INVARIANCE"
+  ],
+  "tracks": {
+    "TRACK_A1_SHANGHAI_T1D": {
+      "track_name": "Shanghai T1DM CGM Telemetry (Pilot Benchmark)",
+      "total_distinct_patients": 12,
+      "total_telemetry_epochs": 15695,
+      "is_disjoint": true,
+      "partitions": {
+        "train": {
+          "patient_count": 8,
+          "record_count": 10463,
+          "patient_ids_sha256": "f6c5684f208041df89451b29da4a9b4bc1e727ae20b57a7a3e598c9987f663c1",
+          "target_labels_sha256": "dfec5e22c5d295903237a96f421c09effea161fd3f9b4b0c4ec56ac04099f080",
+          "positive_event_count": 248,
+          "prevalence_pct": 2.37
+        },
+        "validation": {
+          "patient_count": 2,
+          "record_count": 2616,
+          "patient_ids_sha256": "2556c03655d4999ccc952cbbf4736b18a93ba3461c6ea2da2542d7f97b28d88f",
+          "target_labels_sha256": "98bcdd52325d3d6e445947650e70fdd497040c3a62ed55de2fbf7ae5305793e0",
+          "positive_event_count": 62,
+          "prevalence_pct": 2.37
+        },
+        "test": {
+          "patient_count": 2,
+          "record_count": 2616,
+          "patient_ids_sha256": "8bcfd2fdec12439a81b01c173e0616502916f45307c050d4f3222045a4c1796b",
+          "target_labels_sha256": "277644b89b928e75806db9177f649f394ced88d5fbc2a74b1f0f83bf2a227b1f",
+          "positive_event_count": 62,
+          "prevalence_pct": 2.37
+        }
+      }
+    },
+    "TRACK_A2_SHANGHAI_T2D": {
+      "track_name": "Shanghai T2DM CGM Telemetry",
+      "total_distinct_patients": 105,
+      "total_telemetry_epochs": 112287,
+      "is_disjoint": true,
+      "partitions": {
+        "train": {
+          "patient_count": 73,
+          "record_count": 78054,
+          "patient_ids_sha256": "3df9b82ff8c82606cabd961fdd155b5698421c55388c62c2332b953ade5f314f",
+          "target_labels_sha256": "2b80de13ff0e4737df005425ac0f8af7eee9a7104f5c836cbf4e8bcb33223ce7",
+          "positive_event_count": 30363,
+          "prevalence_pct": 38.90
+        },
+        "validation": {
+          "patient_count": 16,
+          "record_count": 17116,
+          "patient_ids_sha256": "631f19541023a3e6bdbeacf9708d5766f11ec9af0cdbdd7b3a9e8af1145594e2",
+          "target_labels_sha256": "e9588489e183ffea3cfd6cd30715786734713fc96d1ded451fab2d2cfd941da6",
+          "positive_event_count": 6658,
+          "prevalence_pct": 38.90
+        },
+        "test": {
+          "patient_count": 16,
+          "record_count": 17117,
+          "patient_ids_sha256": "c6d4a855f77adc169b294a9f7260d2c3dd218dd6d2d8f000d76ff1145e68aab1",
+          "target_labels_sha256": "c54b47f5acb5fcd82f20218253ef91718067974d5bdde000492f047e3240e4ea",
+          "positive_event_count": 6659,
+          "prevalence_pct": 38.90
+        }
+      }
+    },
+    "TRACK_B1_UCI_INPATIENT": {
+      "track_name": "UCI 130 Inpatient Diabetes Encounters",
+      "total_distinct_patients": 69990,
+      "total_records": 99343,
+      "is_disjoint": true,
+      "partitions": {
+        "train": {
+          "patient_count": 48993,
+          "record_count": 69540,
+          "patient_ids_sha256": "beefa5cff0b641b38e7975345a4095cd7398e15fa7d507758459c47e9a0a4270",
+          "target_labels_sha256": "d25feb3ca431cfbbd4d6567a2adf3fe5ff1c02a7d040925cdd99fb54087d3d3b",
+          "positive_event_count": 7844,
+          "prevalence_pct": 11.28
+        },
+        "validation": {
+          "patient_count": 10498,
+          "record_count": 14901,
+          "patient_ids_sha256": "8e934ae4972945dca0618bd8019246bcea6e780a6aee0baaa85c89683a484472",
+          "target_labels_sha256": "16d89819cfe25873d5d8a146e7086f2d98d26250edf8bd8039a6cd9ab0d7f3aa",
+          "positive_event_count": 1681,
+          "prevalence_pct": 11.28
+        },
+        "test": {
+          "patient_count": 10499,
+          "record_count": 14902,
+          "patient_ids_sha256": "ef9fa202c69e07a89aec97f484215627196197a9d5668a8b5caffbbd70bf6d55",
+          "target_labels_sha256": "872e01be9272bf2b5fa05f543ee5ea4e8d35424932f9d5579f457e049f7c4f41",
+          "positive_event_count": 1683,
+          "prevalence_pct": 11.29
+        }
+      }
+    },
+    "TRACK_B2_INDIA_OUTPATIENT": {
+      "track_name": "Synthetic Indian Adult T2DM Outpatient Cohort",
+      "total_distinct_patients": 5000,
+      "total_records": 59774,
+      "is_disjoint": true,
+      "partitions": {
+        "train": {
+          "patient_count": 3500,
+          "record_count": 41842,
+          "patient_ids_sha256": "d0207f5b2fa5ea1aaa5a17c47f68e1d67bb0f2b52f206f41c7f60989130b5641",
+          "target_labels_sha256": "b4b99030cc04c2ab1c2dfac23ed4106e2835f28c08afa794ae43bbb92a053c0c",
+          "positive_event_count": 12971,
+          "prevalence_pct": 31.00
+        },
+        "validation": {
+          "patient_count": 750,
+          "record_count": 8966,
+          "patient_ids_sha256": "e877bdffedd1bed07da589c1bc0936da2a16d751e7e379d0852f197f55c42dbb",
+          "target_labels_sha256": "ccda429c9b7c23c44b76e34a397da567111c11b69e91724575b48f30a570ba67",
+          "positive_event_count": 2779,
+          "prevalence_pct": 31.00
+        },
+        "test": {
+          "patient_count": 750,
+          "record_count": 8966,
+          "patient_ids_sha256": "b88d2aa34dc43367760ea7dc656f78c241ec79419fbeed85129fe585f3dd5cec",
+          "target_labels_sha256": "9dac8429abcc8bee23daad59fa6152753c78a49d7909a7c1d7574d8f68936910",
+          "positive_event_count": 2780,
+          "prevalence_pct": 31.01
+        }
+      }
+    }
+  }
+}

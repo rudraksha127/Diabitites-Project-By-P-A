@@ -1,0 +1,70 @@
+# V2 Prompt Completion Report: V2-P23 Split and Experiment Protocol Freeze
+
+- **Prompt ID/title:** V2-P23 — Split and Experiment Protocol Freeze
+- **Date/time and timezone:** 2026-11-07T13:48:50+05:30 (Asia/Kolkata / IST)
+- **Branch/commit:** `main` (staged for commit)
+- **Objective and exact scope:**
+  - Create patient-level partitions, temporal holdout, and external validation plan across Track A (CGM) and Track B (EHR).
+  - Freeze feature availability, splits, master seed (SEED=42), transforms, endpoints, metrics, tuning plan, and primary comparison.
+  - Enforce the Preprocessing Fit Isolation invariant: scalers, imputers, and encodings MUST be fit exclusively on training data.
+  - Lock final test labels in a tamper-evident SHA-256 partition manifest.
+  - Author formal Data Leakage Audit, Statistical Analysis Plan (SAP), and Clinical Model Card template.
+- **Repository baseline inspected:**
+  - Commit `b021920` (V2-P22 completed). 401 tests passing.
+- **Files created/modified/deleted:**
+  - Created: `src/mind_dm/mlops/split_protocol.py`
+  - Created: `data/manifests/V2-P23_SPLIT_MANIFEST.json`
+  - Created: `configs/experiments/V2-P23_FROZEN_EXPERIMENT_PROTOCOL.yaml`
+  - Created: `docs/datasets/V2-P23_DATA_LEAKAGE_AUDIT.md`
+  - Created: `docs/datasets/V2-P23_STATISTICAL_ANALYSIS_PLAN.md`
+  - Created: `docs/model_cards/MODEL_CARD_TEMPLATE_V2_P23.md`
+  - Created: `tests/mlops/test_v2_p23_split_freeze.py`
+  - Created: `docs/execution/reports/V2-P23_COMPLETION_REPORT.md`
+  - Created: `V2-P23_COMPLETION_REPORT.md` (root mirror)
+  - Modified: `src/mind_dm/mlops/__init__.py`
+  - Modified: `docs/execution/PROJECT_STATE.md`
+  - Modified: `docs/execution/WORK_LOG.md`
+  - Modified: `README.md`
+- **ADRs/assumptions:**
+  - *ADR-P23-01 (Strict Patient-Level Partitioning):* Intra-patient correlation and multi-encounter records demand that patient partitions be strictly disjoint ($\text{Train} \cap \text{Val} \cap \text{Test} = \emptyset$) to prevent identity leakage.
+  - *ADR-P23-02 (Preprocessing Fit Isolation):* Any transformer or scaler fit across partitions leaks test distribution variance; scalers are fit strictly on Train and applied frozen to Val/Test.
+  - *ADR-P23-03 (Locked Test Set Integrity):* Test set labels are SHA-256 checksummed and locked; evaluation occurs strictly once during final release gate (V2-P35).
+- **Commands executed (exact):**
+  - `py -3.12 -m pytest tests/mlops/test_v2_p23_split_freeze.py -W ignore -q`
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`
+  - `py -3.12 -m pytest tests/ -W ignore --collect-only -q`
+- **Results: PASS / FAIL / NOT RUN:**
+  - `tests/mlops/test_v2_p23_split_freeze.py`: PASS (6/6 passed)
+  - Full project test suite: PASS (407/407 passed, 100%)
+- **Test counts and evidence paths:**
+  - 407 total passing tests across 45 test modules.
+- **Browser/Playwright/DevTools evidence:**
+  - N/A for MLOps split freeze and statistical analysis plan.
+- **Security/privacy implications:**
+  - Patient IDs in the split manifest are stored as cryptographic SHA-256 hashes; zero PHI or un-hashed identifiers are exposed.
+- **Clinical/research implications:**
+  - Guarantees unbiased generalization estimates by preventing patient overlap and test-driven hyperparameter tuning.
+- **Data lineage/licensing implications:**
+  - Split manifest covers Shanghai CGM (T1D & T2D), UCI 130 Inpatient, and Synthetic Indian Outpatient cohorts under established licenses.
+- **Defects/risks/blockers:**
+  - None. Acceptance gates completely fulfilled.
+- **Traceability/docs updated:**
+  - `docs/datasets/V2-P23_DATA_LEAKAGE_AUDIT.md`
+  - `docs/datasets/V2-P23_STATISTICAL_ANALYSIS_PLAN.md`
+  - `docs/model_cards/MODEL_CARD_TEMPLATE_V2_P23.md`
+  - `PROJECT_STATE.md`
+  - `WORK_LOG.md`
+  - `README.md`
+- **Definition of Done checklist:**
+  - [x] Scope completed.
+  - [x] Deliverables exist at documented paths.
+  - [x] Relevant tests/checks executed and results recorded.
+  - [x] No unsupported clinical, market, research or engineering claim added.
+  - [x] Security/privacy and medication-event semantics preserved.
+  - [x] Documentation and requirement traceability updated.
+  - [x] Risks, open decisions and follow-up dependencies updated.
+  - [x] Completion report includes ACCEPT recommendation.
+- **Gate: PASS / FAIL / BLOCKED-HUMAN / BLOCKED-TECH:**
+  - **PASS** (Zero patient leakage; test labels locked; preprocessing isolated; SAP frozen).
+- **Next eligible prompt:**
+  - `V2-P24_STATISTICAL_AND_CLINICAL_BASELINES.md`

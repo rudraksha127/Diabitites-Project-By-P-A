@@ -5,8 +5,8 @@
 **Initial Clinical Focus:** Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-up (India-first B2B)  
 **Current Date:** 2026-11-07  
 **Current Phase:** Phase 5 — Modeling & Clinical ML Governance  
-**Active Prompt:** `V2-P23_SPLIT_AND_EXPERIMENT_PROTOCOL_FREEZE` (Ready for execution)  
-**Git Baseline Commit:** `52fa1ff`  
+**Active Prompt:** `V2-P24_STATISTICAL_AND_CLINICAL_BASELINES` (Ready for execution)  
+**Git Baseline Commit:** `b021920`  
 **Git Tag Baseline:** `v1.0-legacy-p20-baseline`  
 **Working Directory:** `c:\Users\lucky\OneDrive\Desktop\Diabities by Ankita Ma'am`  
 
@@ -39,7 +39,7 @@
 | **V2-P20** | Data Quality, Missingness, Noise & Irregularity | Data Platform | **PASS (Phase 4 Closed)** | 2026-11-07 | `src/mind_dm/data/quality/`, `docs/datasets/V2-P20_*.md`, `tests/quality/test_data_quality_and_stress_testing.py`, `V2-P20_COMPLETION_REPORT.md` |
 | **V2-P21** | Cohort and Data Feasibility Gate | Modeling | **PASS** | 2026-11-07 | `src/mind_dm/data/cohort/`, `docs/datasets/V2-P21_*.md`, `tests/cohort/test_cohort_feasibility.py`, `V2-P21_COMPLETION_REPORT.md` |
 | **V2-P22** | Outcome Label, Censoring & Target Engineering | Modeling | **PASS** | 2026-11-07 | `src/mind_dm/labeling/target_engine.py`, `docs/datasets/V2-P22_*.md`, `tests/labeling/test_v2_p22_target_engineering.py`, `V2-P22_COMPLETION_REPORT.md` |
-| **V2-P23** | Split and Experiment Protocol Freeze | Modeling | PENDING | — | — |
+| **V2-P23** | Split and Experiment Protocol Freeze | Modeling | **PASS** | 2026-11-07 | `src/mind_dm/mlops/split_protocol.py`, `data/manifests/V2-P23_SPLIT_MANIFEST.json`, `configs/experiments/V2-P23_*.yaml`, `docs/datasets/V2-P23_*.md`, `tests/mlops/test_v2_p23_split_freeze.py`, `V2-P23_COMPLETION_REPORT.md` |
 | **V2-P24** | Statistical and Clinical Baselines | Modeling | PENDING | — | — |
 | **V2-P25** | Boosted Tree Baselines | Modeling | PENDING | — | — |
 | **V2-P26** | Missingness Imputation Baselines | Modeling | PENDING | — | — |
@@ -71,9 +71,10 @@
 ## 2. Test Suite & Verification Baseline
 
 - **Active Test Runner:** Python 3.12 (via Windows `py -3.12 -m pytest tests/`)
-- **Total Passing Tests:** 401 / 401 passing (0 failures, 0 errors)
+- **Total Passing Tests:** 407 / 407 passing (0 failures, 0 errors)
 - **Execution Speed:** ~15–20s
 - **Test Modules Monitored:**
+  - `tests/mlops/` (Patient partition disjointness, master seed invariance, preprocessing isolation audit, split manifest verification, experiment protocol validation)
   - `tests/labeling/` (5-state label taxonomy, absence-of-record censoring invariant, treatment escalation proxy prohibition, primary & sensitivity endpoints, temporal anti-leakage)
   - `tests/cohort/` (STROBE/CONSORT cohort attrition flow, distinct patient counting, mortality/hospice exclusions, T1D/T2D strict segregation, feasibility evaluator)
   - `tests/quality/` (Data quality, missingness indicators, delta-time, cadence metrics, PISA candidate heuristic, extreme value preservation, stress testing)
