@@ -3,9 +3,9 @@
 **Clinician-Facing Longitudinal Clinical Intelligence & Decision Support Platform**  
 *Focus: Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-Up (India-First B2B)*
 
-[![Program Progress](https://img.shields.io/badge/Program%20Progress-79.59%25%20(39%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
+[![Program Progress](https://img.shields.io/badge/Program%20Progress-81.63%25%20(40%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
 [![Specification Baseline](https://img.shields.io/badge/Specification%20Baseline-v1.0%20FROZEN-blue.svg?style=for-the-badge&logo=git)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
-[![Automated Verification](https://img.shields.io/badge/Tests-577%20Passed%20(566%20Pytest%20%2B%2011%20Vitest)%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
+[![Automated Verification](https://img.shields.io/badge/Tests-585%20Passed%20(571%20Pytest%20%2B%2014%20Vitest)%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
 [![Regulatory Class](https://img.shields.io/badge/Regulatory-Non--Device%20CDS%20(FDA%20520(o)%20%7C%20CDSCO)-purple.svg?style=for-the-badge)](docs/regulatory/V2-P03_REGULATORY_CLASSIFICATION.md)
 [![Data Privacy](https://img.shields.io/badge/Data%20Privacy-DPDP%20Act%202023%20%7C%20NMC%20Compliant-orange.svg?style=for-the-badge)](docs/security/V2-P12_PRIVACY_IMPACT_ASSESSMENT.md)
 [![Hosting](https://img.shields.io/badge/Sovereign%20Cloud-AWS%20Mumbai%20(ap--south--1)-232F3E.svg?style=for-the-badge&logo=amazon-aws)](docs/architecture/V2-P09_SYSTEM_ARCHITECTURE.md)
@@ -21,9 +21,9 @@
 ========================================================================================================
                                      OVERALL PROGRAM PROGRESS SCORECARD
 ========================================================================================================
-[███████████████████████████████████████░░░░░░░] 79.59% COMPLETED
-Completed: 39 Stages (Prompts V2-P00 to V2-P38)   │   Remaining: 10 Stages (Prompts V2-P39 to V2-P48)
-Phases 1-5: 100% CLOSED | Phase 6: 23.08% (3/13)  │   Deterministic Tests: 577 PASSING (100%)
+[████████████████████████████████████████░░░░░░] 81.63% COMPLETED
+Completed: 40 Stages (Prompts V2-P00 to V2-P39)   │   Remaining: 9 Stages (Prompts V2-P40 to V2-P48)
+Phases 1-5: 100% CLOSED | Phase 6: 30.77% (4/13)  │   Deterministic Tests: 585 PASSING (100%)
 ========================================================================================================
 ```
 
@@ -49,12 +49,12 @@ MIND-DM is developed across **6 strategic phases comprising 49 rigorous prompts*
 | **Phase 3** | **Architecture & System Design**| `V2-P09` – `V2-P14` | 6 | **6** | 0 | **100.0%** | **PASS (Closed / Frozen)** |
 | **Phase 4** | **Data Platform Pipeline** | `V2-P15` – `V2-P20` | 6 | **6** | 0 | **100.0%** | **PASS (Closed)** |
 | **Phase 5** | **Modeling & ML Governance** | `V2-P21` – `V2-P35` | 15 | **15** | 0 | **100.0%** | **PASS (Closed)** |
-| **Phase 6** | **Application, QA & Pilot** | `V2-P36` – `V2-P48` | 13 | **3** | **10** | **23.08%** | **ACTIVE (In Progress)** |
-| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **39** | **10** | **79.59%** | **Active Pipeline** |
+| **Phase 6** | **Application, QA & Pilot** | `V2-P36` – `V2-P48` | 13 | **4** | **9** | **30.77%** | **ACTIVE (In Progress)** |
+| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **40** | **9** | **81.63%** | **Active Pipeline** |
 
 ---
 
-### Detailed Stage Breakdown: Completed Stages (Prompts V2-P00 to V2-P38 — 39 Stages Complete)
+### Detailed Stage Breakdown: Completed Stages (Prompts V2-P00 to V2-P39 — 40 Stages Complete)
 
 Every completed stage is documented with exhaustive technical specifications and verified by automated test suites:
 
@@ -99,12 +99,13 @@ Every completed stage is documented with exhaustive technical specifications and
 | **V2-P36** | **Application Foundation & Design System** | [`src/mind_dm/api/app.py`](src/mind_dm/api/app.py), [`src/mind_dm/client/api_client.py`](src/mind_dm/client/api_client.py), [`frontend/`](frontend/), [`docs/architecture/V2-P36_APPLICATION_SKELETON_SPECIFICATION.md`](docs/architecture/V2-P36_APPLICATION_SKELETON_SPECIFICATION.md), [`docs/adr/ADR-020_APPLICATION_FOUNDATION_AND_DESIGN_SYSTEM.md`](docs/adr/ADR-020_APPLICATION_FOUNDATION_AND_DESIGN_SYSTEM.md) | FastAPI modular monolith factory; correlation ID tracing (`X-Request-ID`); automated regex PHI scrubbing (Indian phone, Aadhaar, tokens); RFC 7807 problem details; frozen 20-endpoint matrix (`/api/v1/system/routes`); React 18/19 SPA with Tailwind CSS v4 tokens, `tabular-nums` typography, permanent non-device CDS watermark (`statutory-disclaimer-watermark`), 11-route sitemap, accessible Button/Card/Badge/ErrorDisplay; 9 pytest + 8 vitest tests added (542/542 total passing). | **COMPLETE** |
 | **V2-P37** | **Identity, Authorization & Org Isolation** | [`src/mind_dm/security/`](src/mind_dm/security/), [`src/mind_dm/api/routes/auth.py`](src/mind_dm/api/routes/auth.py), [`docs/architecture/V2-P37_SECURITY_AND_ISOLATION_SPECIFICATION.md`](docs/architecture/V2-P37_SECURITY_AND_ISOLATION_SPECIFICATION.md), [`docs/adr/ADR-021_IDENTITY_AUTHORIZATION_AND_ORGANIZATION_ISOLATION.md`](docs/adr/ADR-021_IDENTITY_AUTHORIZATION_AND_ORGANIZATION_ISOLATION.md) | Deny-by-default RBAC (6 roles, 16 permissions); server-derived identity (JWT); anti-IDOR cross-tenant boundary isolation (`assert_tenant_isolation`); RMP-only encounter signing with record immutability (409 Conflict); dual-custody emergency break-glass (60m expiry, self-approval blocked with 422); SHA-256 tamper-evident chained audit ledger with automated regex PHI scrubbing; 10 security tests added (562/562 total passing). | **COMPLETE** |
 | **V2-P38** | **Patient Registry & Longitudinal Record** | [`src/mind_dm/registry/`](src/mind_dm/registry/), [`frontend/src/components/patient/`](frontend/src/components/patient/), [`docs/architecture/V2-P38_PATIENT_REGISTRY_AND_TIMELINE_SPECIFICATION.md`](docs/architecture/V2-P38_PATIENT_REGISTRY_AND_TIMELINE_SPECIFICATION.md), [`docs/adr/ADR-022_PATIENT_REGISTRY_DUPLICATE_GOVERNANCE_AND_LONGITUDINAL_TIMELINE.md`](docs/adr/ADR-022_PATIENT_REGISTRY_DUPLICATE_GOVERNANCE_AND_LONGITUDINAL_TIMELINE.md) | Multi-tenant patient registry; HMAC-SHA256 phone hashing (`BR-REG-001`); deterministic (`phone_hash` + YOB) and probabilistic duplicate candidate gating; anti-silent merge guarantee; human-confirmed merge by RMP/Admin; safe auditable wrong-patient unmerge correction; longitudinal timeline with certified source lab provenance, original raw vs canonical SI values, 4-tier timestamps (effective, recorded, received, available), and 3-tier freshness categorization; 12 pytest + 3 vitest tests added (577/577 total passing). | **COMPLETE** |
+| **V2-P39** | **Medication Ledger & Controlled Imports** | [`src/mind_dm/medications/`](src/mind_dm/medications/), [`src/mind_dm/api/routes/medications.py`](src/mind_dm/api/routes/medications.py), [`frontend/src/components/medication/`](frontend/src/components/medication/), [`docs/architecture/V2-P39_MEDICATION_LEDGER_AND_IMPORTS_SPECIFICATION.md`](docs/architecture/V2-P39_MEDICATION_LEDGER_AND_IMPORTS_SPECIFICATION.md), [`docs/adr/ADR-023_MEDICATION_LEDGER_EVIDENCE_TAXONOMY_AND_CONTROLLED_IMPORTS.md`](docs/adr/ADR-023_MEDICATION_LEDGER_EVIDENCE_TAXONOMY_AND_CONTROLLED_IMPORTS.md) | 8-class evidence taxonomy; 5-tier semantic hierarchy; anti-prescription-as-ingestion invariant (`is_inferred_ingestion = False`); discontinuation regimen deactivation; deterministic SHA-256 batch idempotency; CSV column auto-detection and preview; zero-silent-drop quarantine queue; auditable RMP/Admin quarantine reconciliation; 8 pytest + 3 vitest tests added (585/585 total passing). | **COMPLETE** |
 
 ---
 
-### Detailed Stage Breakdown: Remaining Stages (Prompts V2-P39 to V2-P48 — 20.41% Remaining)
+### Detailed Stage Breakdown: Remaining Stages (Prompts V2-P40 to V2-P48 — 18.37% Remaining)
 
-The remaining 10 prompts represent application implementation, QA, security, and pilot deployment:
+The remaining 9 prompts represent clinician workflows, in-process model serving, QA, security, and pilot deployment:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -117,8 +118,9 @@ The remaining 10 prompts represent application implementation, QA, security, and
 │   ├── [x] V2-P36: Application Foundation & Design System (FastAPI + React 19; 542 tests)        │
 │   ├── [x] V2-P37: Identity, Authorization & Org Isolation (RBAC + Anti-IDOR; 562 tests)         │
 │   ├── [x] V2-P38: Patient Registry, Match/Merge & Longitudinal Record (577 tests)               │
-│   ├── [ ] V2-P39: Medication Ledger & Historical Imports — Up Next                              │
-│   ├── V2-P40 to V2-P42: Clinician 30s Dashboard, Review Queue, Electronic Signing & Patient PWA  │
+│   ├── [x] V2-P39: Medication Ledger & Historical Imports (585 tests)                            │
+│   ├── [ ] V2-P40: Clinician 30s Dashboard & Review Queue — Up Next                             │
+│   ├── V2-P41 to V2-P42: Clinical Disposition, Electronic Signing & Patient PWA                  │
 │   ├── V2-P43 to V2-P44: In-Process Model API (Shadow-Mode) & Optional ABDM/FHIR Bridges          │
 │   ├── V2-P45 to V2-P46: Security Hardening, Dynamic Rate Limits & Playwright Full Browser QA     │
 │   └── V2-P47 to V2-P48: CI/CD Pipeline, AWS Backup Vault Lock, Disaster Recovery & Pilot Handoff │

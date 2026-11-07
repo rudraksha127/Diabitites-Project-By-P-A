@@ -7,9 +7,11 @@ import { Button } from './components/ui/Button';
 import { PatientDirectory } from './components/patient/PatientDirectory';
 import { DuplicateReviewModal } from './components/patient/DuplicateReviewModal';
 import { LongitudinalTimelineView } from './components/patient/LongitudinalTimelineView';
+import { MedicationLedgerView } from './components/medication/MedicationLedgerView';
+import { MedicationImportWizard } from './components/medication/MedicationImportWizard';
 import { APP_ROUTES } from './routes/routes';
-import type { DuplicateCandidate, Patient, PatientTimeline } from './api/types';
-import { Activity, Clock, Database, Users, LineChart } from 'lucide-react';
+import type { DuplicateCandidate, Patient, PatientTimeline, PatientMedicationLedger } from './api/types';
+import { Activity, Clock, Database, Users, LineChart, Pill } from 'lucide-react';
 
 const DEMO_PATIENTS: Patient[] = [
   {
@@ -168,13 +170,149 @@ const DEMO_DUPLICATES: DuplicateCandidate[] = [
   },
 ];
 
+const DEMO_MED_LEDGER: PatientMedicationLedger = {
+  patient_id: 'pat-del-001',
+  tenant_id: 'org-apollo-delhi',
+  total_events: 4,
+  active_regimens_count: 3,
+  is_diagnostic: false,
+  statutory_disclaimer:
+    'Non-Device Clinical Decision Support. All historical values trace to certified laboratory artifacts. Registered Medical Practitioner retains final clinical judgment.',
+  events: [
+    {
+      event_id: 'med-001',
+      patient_id: 'pat-del-001',
+      tenant_id: 'org-apollo-delhi',
+      medication_name: 'Metformin',
+      brand_name: 'Glycomet',
+      rxnorm_cui: '6809',
+      atc_code: 'A10BA02',
+      drug_class: 'Biguanide',
+      event_type: 'PRESCRIPTION_ORDER',
+      evidence_tier: '1_PRESCRIPTION',
+      timestamps: {
+        effective_time: '2026-10-15T09:30:00Z',
+        recorded_time: '2026-10-15T09:30:00Z',
+        received_time: '2026-10-15T09:31:00Z',
+        available_time: '2026-10-15T09:31:00Z',
+      },
+      dose: 500,
+      dose_unit: 'mg',
+      frequency: 'BID',
+      route: 'ORAL',
+      source_system: 'Apollo-EHR',
+      prescriber_name: 'Dr. Rajesh Sharma, MD',
+      is_active: true,
+      is_inferred_ingestion: false,
+      confidence_score: 1.0,
+      provenance_hash: '9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b',
+      idempotency_key: 'idemp-metformin-001',
+      created_at: '2026-10-15T09:31:00Z',
+      is_diagnostic: false,
+    },
+    {
+      event_id: 'med-002',
+      patient_id: 'pat-del-001',
+      tenant_id: 'org-apollo-delhi',
+      medication_name: 'Empagliflozin',
+      brand_name: 'Jardiance',
+      rxnorm_cui: '1545653',
+      atc_code: 'A10BK03',
+      drug_class: 'SGLT2i',
+      event_type: 'REGIMEN_START',
+      evidence_tier: '1_PRESCRIPTION',
+      timestamps: {
+        effective_time: '2026-10-15T09:30:00Z',
+        recorded_time: '2026-10-15T09:30:00Z',
+        received_time: '2026-10-15T09:31:00Z',
+        available_time: '2026-10-15T09:31:00Z',
+      },
+      dose: 10,
+      dose_unit: 'mg',
+      frequency: 'QD',
+      route: 'ORAL',
+      source_system: 'Apollo-EHR',
+      prescriber_name: 'Dr. Rajesh Sharma, MD',
+      is_active: true,
+      is_inferred_ingestion: false,
+      confidence_score: 1.0,
+      provenance_hash: '8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9a',
+      idempotency_key: 'idemp-empagliflozin-001',
+      created_at: '2026-10-15T09:31:00Z',
+      is_diagnostic: false,
+    },
+    {
+      event_id: 'med-003',
+      patient_id: 'pat-del-001',
+      tenant_id: 'org-apollo-delhi',
+      medication_name: 'Glimepiride',
+      brand_name: 'Amaryl',
+      rxnorm_cui: '25789',
+      atc_code: 'A10BB12',
+      drug_class: 'Sulfonylurea',
+      event_type: 'DISCONTINUATION',
+      evidence_tier: '1_PRESCRIPTION',
+      timestamps: {
+        effective_time: '2026-10-15T09:30:00Z',
+        recorded_time: '2026-10-15T09:30:00Z',
+        received_time: '2026-10-15T09:31:00Z',
+        available_time: '2026-10-15T09:31:00Z',
+      },
+      dose: 2,
+      dose_unit: 'mg',
+      frequency: 'QD',
+      route: 'ORAL',
+      source_system: 'Apollo-EHR',
+      prescriber_name: 'Dr. Rajesh Sharma, MD',
+      reason_for_change: 'De-escalated to prevent hypoglycemia',
+      is_active: false,
+      is_inferred_ingestion: false,
+      confidence_score: 1.0,
+      provenance_hash: '7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9a8b',
+      idempotency_key: 'idemp-glimepiride-stop-001',
+      created_at: '2026-10-15T09:31:00Z',
+      is_diagnostic: false,
+    },
+    {
+      event_id: 'med-004',
+      patient_id: 'pat-del-001',
+      tenant_id: 'org-apollo-delhi',
+      medication_name: 'Metformin',
+      brand_name: 'Glycomet',
+      rxnorm_cui: '6809',
+      event_type: 'DISPENSING',
+      evidence_tier: '2_DISPENSING',
+      timestamps: {
+        effective_time: '2026-10-15T12:00:00Z',
+        recorded_time: '2026-10-15T12:00:00Z',
+        received_time: '2026-10-15T12:15:00Z',
+        available_time: '2026-10-15T12:15:00Z',
+      },
+      dose: 500,
+      dose_unit: 'mg',
+      frequency: 'BID',
+      route: 'ORAL',
+      source_system: 'Apollo-Pharmacy-Fulfillment',
+      is_active: true,
+      is_inferred_ingestion: false,
+      confidence_score: 1.0,
+      provenance_hash: '6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9a8b7c',
+      idempotency_key: 'idemp-metformin-disp-001',
+      created_at: '2026-10-15T12:15:00Z',
+      is_diagnostic: false,
+    },
+  ],
+};
+
 export const App: FC = () => {
   const [selectedRoute, setSelectedRoute] = useState<string>('PG-PAT-03');
   const [activeWindow, setActiveWindow] = useState<'6m' | '12m' | '24m' | 'all'>('24m');
-  const [activeTab, setActiveTab] = useState<'consultation' | 'registry' | 'timeline'>('consultation');
+  const [activeTab, setActiveTab] = useState<'consultation' | 'registry' | 'timeline' | 'medications'>('consultation');
   const [isDuplicateModalOpen, setIsDuplicateModalOpen] = useState(false);
+  const [isImportWizardOpen, setIsImportWizardOpen] = useState(false);
   const [patients, setPatients] = useState<Patient[]>(DEMO_PATIENTS);
   const [duplicates, setDuplicates] = useState<DuplicateCandidate[]>(DEMO_DUPLICATES);
+  const [medLedger] = useState<PatientMedicationLedger>(DEMO_MED_LEDGER);
 
   const handleMergeConfirm = async (sourceId: string, targetId: string, _reason: string) => {
     setPatients((prev) =>
@@ -231,6 +369,17 @@ export const App: FC = () => {
             <LineChart className="w-4 h-4" />
             Longitudinal Timeline
           </button>
+          <button
+            onClick={() => setActiveTab('medications')}
+            className={`py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
+              activeTab === 'medications'
+                ? 'border-brand-primary text-brand-primary'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            <Pill className="w-4 h-4" />
+            Medication Ledger
+          </button>
         </div>
       </div>
 
@@ -249,6 +398,14 @@ export const App: FC = () => {
           <LongitudinalTimelineView
             timeline={DEMO_TIMELINE}
             onBack={() => setActiveTab('registry')}
+          />
+        )}
+
+        {activeTab === 'medications' && (
+          <MedicationLedgerView
+            ledger={medLedger}
+            onOpenImportWizard={() => setIsImportWizardOpen(true)}
+            onRefresh={() => {}}
           />
         )}
 
@@ -476,6 +633,14 @@ export const App: FC = () => {
           candidates={duplicates}
           onClose={() => setIsDuplicateModalOpen(false)}
           onConfirmMerge={handleMergeConfirm}
+        />
+      )}
+
+      {/* Medication Import Wizard Modal */}
+      {isImportWizardOpen && (
+        <MedicationImportWizard
+          onClose={() => setIsImportWizardOpen(false)}
+          onImportComplete={(_job) => {}}
         />
       )}
 

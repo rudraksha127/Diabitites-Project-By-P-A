@@ -804,3 +804,54 @@ This log is an append-only, chronologically ordered record of all major system c
   - Total automated verification: 577 / 577 tests passed across backend and frontend (100%).
 - **Milestone:** Prompt V2-P38 complete. **Phase 6: Application Foundation, QA & Pilot is 3 of 13 prompts complete**. Total program progress: **39 / 49 stages complete (79.59%)**.
 - **Status:** V2-P38 complete. Gate: PASS. Ready for `V2-P39_MEDICATION_LEDGER_AND_IMPORTS`.
+
+---
+
+### [2026-11-07 21:35] Prompt V2-P39 Execution Complete
+- **Action:** Executed Prompt `V2-P39_MEDICATION_LEDGER_AND_IMPORTS` (Phase 6: Application Foundation, QA & Pilot Launch).
+- **Core Objective:** Implement medication event ledger with evidence taxonomy and controlled CSV/XLSX import. Include preview, field mapping, error rows, duplicate controls, and reconciliation.
+- **Deliverables:**
+  - Implemented domain schemas in `src/mind_dm/medications/models.py`:
+    - `MedicationEventType`: 8-class evidence taxonomy (`PRESCRIPTION_ORDER`, `REGIMEN_START`, `DOSE_CHANGE`, `DISCONTINUATION`, `DISPENSING`, `ADMINISTRATION`, `SELF_REPORT`, `ADHERENCE_INSTRUMENT`).
+    - `MedicationEvidenceTier`: 5-tier semantic hierarchy (`TIER_1_PRESCRIPTION`, `TIER_2_DISPENSING`, `TIER_3_ADMINISTRATION`, `TIER_4_SELF_REPORT`, `TIER_5_VERIFIED_INGESTION`).
+    - `DecoupledTimestamps`: 4-tier timestamps model (`effective_time`, `recorded_time`, `received_time`, `available_time`).
+    - `MedicationEventCreate` & `MedicationEventResponse`: Typed schemas enforcing `is_inferred_ingestion = False` and `is_diagnostic = False`.
+    - `FieldMappingConfig`, `ImportPreviewResponse`, `ImportExecuteRequest`, `ImportJobResponse`, `QuarantinedRecordResponse`, `ReconcileQuarantineRequest`.
+  - Implemented business logic in `src/mind_dm/medications/service.py`:
+    - `MedicationLedgerService`: Multi-tenant ledger, anti-prescription-as-ingestion enforcement (`BR-MED-001`), regimen deactivation upon discontinuation, deterministic SHA-256 batch idempotency (`BR-MED-002`), CSV column auto-detection and preview, zero-silent-drop quarantine (`BR-MED-003`), auditable quarantine reconciliation (`BR-MED-004`).
+    - `compute_event_idempotency_key`: Deterministic SHA-256 key preventing redundant records upon repeated imports.
+  - Implemented package export in `src/mind_dm/medications/__init__.py`.
+  - Implemented standard CSV import template in `src/mind_dm/medications/templates/medication_import_template.csv`.
+  - Implemented REST API routes in `src/mind_dm/api/routes/medications.py`:
+    - `GET /api/v1/patients/{id}/medications`: Longitudinal medication ledger with active-only filtering.
+    - `POST /api/v1/patients/{id}/medications`: Record individual medication event (RMP, Admin, Staff).
+    - `POST /api/v1/medications/import/preview`: Analyze CSV headers, validate rows, propose field mapping, and preview valid vs quarantined rows.
+    - `POST /api/v1/medications/import/execute`: Execute batch import with idempotency deduplication and zero-silent-drop quarantine.
+    - `GET /api/v1/medications/import/jobs`: List import jobs for tenant.
+    - `GET /api/v1/medications/import/jobs/{id}`: Detailed job status and quarantined rows.
+    - `GET /api/v1/medications/template`: Download standard CSV import schema template.
+    - `POST /api/v1/medications/quarantine/{id}/reconcile`: Reconcile or dismiss quarantined rows (RMP/Admin only) with SHA-256 audit ledger entry.
+  - Registered medications router in `src/mind_dm/api/app.py`.
+  - Enhanced Python client SDK (`src/mind_dm/client/api_client.py`):
+    - Added `get_patient_medications`, `record_medication_event`, `preview_medication_import`, `execute_medication_import`, `list_import_jobs`, `get_import_job`, `download_medication_template`, `reconcile_quarantine_record`.
+  - Built frontend components and views in `frontend/src/`:
+    - Added TypeScript interfaces in `frontend/src/api/types.ts` and API client methods in `frontend/src/api/client.ts`.
+    - `frontend/src/components/medication/MedicationLedgerView.tsx`: Longitudinal medication table with evidence taxonomy badges, active-only filter, decoupled timestamps, source provenance, and statutory non-device CDS watermark.
+    - `frontend/src/components/medication/MedicationImportWizard.tsx`: 4-step controlled batch import wizard (Upload/Paste, Column Mapping, Validation Preview, Execution & Quarantine Reconciliation).
+    - Integrated Medication Ledger tab into `frontend/src/App.tsx`.
+  - Authored comprehensive test suites:
+    - `tests/medications/test_v2_p39_medication_ledger_and_imports.py`: 8 pytest tests passing (100%).
+    - `frontend/src/tests/MedicationLedger.test.tsx`: 3 Vitest tests passing (100%).
+  - Authored Architectural Decision Record `docs/adr/ADR-023_MEDICATION_LEDGER_EVIDENCE_TAXONOMY_AND_CONTROLLED_IMPORTS.md` formalizing Decision **D-034**.
+  - Authored architecture specification `docs/architecture/V2-P39_MEDICATION_LEDGER_AND_IMPORTS_SPECIFICATION.md`.
+  - Added requirements `REQ-MED-001`, `REQ-MED-002`, `REQ-MED-003`, and `REQ-MED-004` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Updated `docs/execution/DECISIONS.md` with Decision **D-034**.
+  - Updated `docs/execution/PROJECT_STATE.md` (40 of 49 stages complete, 81.63% overall progress).
+- **Verification:**
+  - `pytest tests/medications/test_v2_p39_medication_ledger_and_imports.py`: 8 / 8 passed in 0.69s.
+  - `pytest tests/api tests/security tests/registry tests/medications`: 39 / 39 passed in 1.36s.
+  - `npm --prefix frontend test -- --run`: 14 / 14 passed in 2.10s.
+  - `npm --prefix frontend run build`: PASS (Vite production build in 2.39s with 0 errors).
+  - Total automated verification: 585 tests passing across repository.
+- **Milestone:** Prompt V2-P39 complete. **Phase 6: Application Foundation, QA & Pilot is 4 of 13 prompts complete**. Total program progress: **40 / 49 stages complete (81.63%)**.
+- **Status:** V2-P39 complete. Gate: PASS. Ready for `V2-P40_CLINICIAN_DASHBOARD_AND_REVIEW_QUEUE`.

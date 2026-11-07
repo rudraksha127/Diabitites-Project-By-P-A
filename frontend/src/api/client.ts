@@ -3,7 +3,21 @@
  * Manages request correlation tracking, RFC 7807 error parsing, and typed responses.
  */
 
-import { DuplicateCandidate, HealthStatus, Patient, PatientTimeline, ProblemDetails, RouteEntry, SystemInfo } from './types';
+import {
+  DuplicateCandidate,
+  FieldMappingConfig,
+  HealthStatus,
+  ImportJob,
+  ImportPreview,
+  MedicationEvent,
+  Patient,
+  PatientMedicationLedger,
+  PatientTimeline,
+  ProblemDetails,
+  QuarantinedRecord,
+  RouteEntry,
+  SystemInfo,
+} from './types';
 
 export class ApiError extends Error {
   public problem: ProblemDetails;
@@ -131,6 +145,82 @@ export class MindDmApiClient {
         source_patient_id: sourcePatientId,
         target_patient_id: targetPatientId,
         reason,
+      }),
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Medication Ledger & Imports (V2-P39)
+  // --------------------------------------------------------------------------
+
+  public async getPatientMedications(patientId: string, activeOnly: boolean = false): Promise<PatientMedicationLedger> {
+    const params = activeOnly ? '?active_only=true' : '';
+    return this.request<PatientMedicationLedger>(`/api/v1/patients/${patientId}/medications${params}`);
+  }
+
+  public async recordMedicationEvent(patientId: string, event: Record<string, any>): Promise<MedicationEvent> {
+    return this.request<MedicationEvent>(`/api/v1/patients/${patientId}/medications`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(event),
+    });
+  }
+
+  public async previewMedicationImport(
+    csvText: string,
+    filename: string = 'import.csv',
+    mapping?: FieldMappingConfig
+  ): Promise<ImportPreview> {
+    return this.request<ImportPreview>('/api/v1/medications/import/preview', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        csv_text: csvText,
+        filename,
+        field_mapping: mapping,
+      }),
+    });
+  }
+
+  public async executeMedicationImport(
+    csvText: string,
+    filename: string = 'import.csv',
+    idempotencyKey?: string,
+    mapping?: FieldMappingConfig
+  ): Promise<ImportJob> {
+    return this.request<ImportJob>('/api/v1/medications/import/execute', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        csv_text: csvText,
+        filename,
+        idempotency_key: idempotencyKey,
+        field_mapping: mapping,
+      }),
+    });
+  }
+
+  public async listImportJobs(): Promise<ImportJob[]> {
+    return this.request<ImportJob[]>('/api/v1/medications/import/jobs');
+  }
+
+  public async getImportJob(jobId: string): Promise<ImportJob> {
+    return this.request<ImportJob>(`/api/v1/medications/import/jobs/${jobId}`);
+  }
+
+  public async reconcileQuarantineRecord(
+    quarantineId: string,
+    action: 'RECONCILE' | 'DISMISS',
+    resolutionNote: string,
+    correctedData?: Record<string, any>
+  ): Promise<QuarantinedRecord> {
+    return this.request<QuarantinedRecord>(`/api/v1/medications/quarantine/${quarantineId}/reconcile`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action,
+        resolution_note: resolutionNote,
+        corrected_data: correctedData,
       }),
     });
   }

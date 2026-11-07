@@ -294,6 +294,117 @@ class MindDmClient:
         )
         return self._handle_response(resp)
 
+    # -------------------------------------------------------------------------
+    # Domain: Medication Ledger & Imports (V2-P39)
+    # -------------------------------------------------------------------------
+
+    def get_patient_medications(
+        self, patient_id: str, active_only: bool = False
+    ) -> Dict[str, Any]:
+        """Fetch chronological medication ledger for a patient."""
+        params = {"active_only": active_only}
+        resp = self._client.get(
+            f"/api/v1/patients/{patient_id}/medications",
+            params=params,
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def record_medication_event(
+        self, patient_id: str, event_payload: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        """Record an individual clinical medication event into patient ledger."""
+        resp = self._client.post(
+            f"/api/v1/patients/{patient_id}/medications",
+            json=event_payload,
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def preview_medication_import(
+        self,
+        csv_text: str,
+        filename: str = "import.csv",
+        field_mapping: Optional[Dict[str, str]] = None,
+    ) -> Dict[str, Any]:
+        """Analyze batch CSV import to preview row counts and proposed mappings."""
+        payload = {
+            "csv_text": csv_text,
+            "filename": filename,
+            "field_mapping": field_mapping,
+        }
+        resp = self._client.post(
+            "/api/v1/medications/import/preview",
+            json=payload,
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def execute_medication_import(
+        self,
+        csv_text: str,
+        filename: str = "import.csv",
+        idempotency_key: Optional[str] = None,
+        field_mapping: Optional[Dict[str, str]] = None,
+    ) -> Dict[str, Any]:
+        """Commit batch medication CSV import with idempotent deduplication and quarantine."""
+        payload = {
+            "csv_text": csv_text,
+            "filename": filename,
+            "idempotency_key": idempotency_key,
+            "field_mapping": field_mapping,
+        }
+        resp = self._client.post(
+            "/api/v1/medications/import/execute",
+            json=payload,
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def list_import_jobs(self) -> List[Dict[str, Any]]:
+        """List all import jobs for tenant."""
+        resp = self._client.get(
+            "/api/v1/medications/import/jobs",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def get_import_job(self, job_id: str) -> Dict[str, Any]:
+        """Fetch import job details including quarantined records."""
+        resp = self._client.get(
+            f"/api/v1/medications/import/jobs/{job_id}",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def download_medication_template(self) -> str:
+        """Download standard medication import CSV template."""
+        resp = self._client.get(
+            "/api/v1/medications/template",
+            headers=self._build_headers(),
+        )
+        return resp.text
+
+    def reconcile_quarantine_record(
+        self,
+        quarantine_id: str,
+        action: str,
+        resolution_note: str,
+        corrected_data: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Reconcile or dismiss a quarantined medication record."""
+        payload = {
+            "action": action,
+            "resolution_note": resolution_note,
+            "corrected_data": corrected_data,
+        }
+        resp = self._client.post(
+            f"/api/v1/medications/quarantine/{quarantine_id}/reconcile",
+            json=payload,
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
     def close(self) -> None:
         """Close underlying HTTP transport if applicable."""
         if hasattr(self._client, "close"):
