@@ -601,3 +601,39 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 508 / 508 passed (100%).
 - **Milestone:** Prompt V2-P33 complete. Total program progress: **34 / 49 stages complete (69.39%)**.
 - **Status:** V2-P33 complete. Gate: PASS. Ready for `V2-P34_EXPLAINABILITY_AND_TEMPORAL_ATTRIBUTION`.
+
+## 2026-11-07 19:20 IST — V2-P34 Explainability and Temporal Attribution Execution
+
+- **Stage:** `V2-P34_EXPLAINABILITY_AND_TEMPORAL_ATTRIBUTION` (Phase 5: Modeling & Clinical ML Governance)
+- **Actions Taken:**
+  - Implemented `TreeShapExplainer`, `ExplanationStabilityEvaluator`, `assert_non_causal_language`, and supporting dataclasses in `src/mind_dm/evaluation/explainability.py`:
+    - Evaluated exact TreeSHAP values where $\sum \phi_j + \phi_0 = f(x)$ with residual additivity error $\le 8.88 \times 10^{-16}$ across test partition ($N = 750$).
+    - Partitioned feature attributions into positive risk accelerators ($\phi_j > 0$) and negative risk decelerators / protective factors ($\phi_j < 0$).
+    - Computed relative percentage weights: $(|\phi_j| / \sum |\phi_k|) \times 100\%$.
+    - Implemented multi-channel attribution decomposition: Glycaemic Trajectory ($95.93\%$), Medication Semantics ($2.06\%$), Adherence Evidence ($1.08\%$), Clinical Demographics ($0.75\%$), Medication Regimen ($0.18\%$).
+    - Implemented verifiable clinical evidence provenance (`EvidenceProvenance`) linking each feature to 4-tier timestamps (`effective_time`, `recorded_time`), `encounter_id`, 5-tier medication semantics (`semantic_tier`), and `model_version`.
+    - Enforced statutory non-causal language contract (`assert_non_causal_language` / `POL-CLIN-004`): strictly prohibited causal terms ('cause', 'due to', 'led to', 'result of', 'because') and mandated observational attribution phrasing ('associated with', 'correlated with', 'empirical accelerator'). Zero violations observed (`GATE-EXP-04` PASS).
+    - Executed explanation stability evaluation under infinitesimal Gaussian noise:
+      - 1% noise: Spearman $\rho = 0.9952$, Top-5 Jaccard $= 0.9884$, Sign consistency $= 99.76\%$.
+      - 2% noise: Spearman $\rho = 0.9880$, Top-5 Jaccard $= 0.9709$, Sign consistency $= 99.31\%$.
+      - 5% noise: Spearman $\rho = \mathbf{0.9705} \ge 0.90$ (`GATE-EXP-01` PASS), Top-5 Jaccard $= 0.9279$, Sign consistency $= 98.72\%$.
+    - Executed subsample bootstrap ranking stability ($B = 50$): Spearman $\rho = \mathbf{0.9986} \ge 0.95$ (`GATE-EXP-02` PASS).
+    - Generated comprehensive local explanations for 3 representative clinical archetypes:
+      * High-Risk Glycemic Deterioration (`IND-T2D-01853`, Calibrated prob 99.2%, residual 8.88e-16).
+      * Low-Risk Controlled Stable Patient (`IND-T2D-00581`, Calibrated prob 4.5%, residual 4.44e-16).
+      * Borderline Discordant Profile (`IND-T2D-01541`, Calibrated prob 34.8%, residual 5.55e-16).
+    - Permanently asserted statutory Non-Device CDS watermark (`is_diagnostic: false`) on 100% of payloads under US FDA 520(o) and CDSCO Medical Device Rules 2017 (`GATE-EXP-05` PASS).
+  - Updated `src/mind_dm/evaluation/__init__.py` to export all explainability interfaces.
+  - Authored empirical execution script `scripts/run_v2_p34_explainability_and_attribution.py` exporting `data/manifests/V2-P34_EXPLAINABILITY_RESULTS.json`.
+  - Authored comprehensive research study `docs/research/V2-P34_EXPLAINABILITY_AND_ATTRIBUTION_STUDY.md`.
+  - Authored formal clinical explanation specification `docs/clinical/V2-P34_CLINICAL_EXPLANATION_SPECIFICATION.md` (`POL-CLIN-004`).
+  - Authored Architectural Decision Record `docs/adr/ADR-018_EXPLAINABILITY_AND_TEMPORAL_ATTRIBUTION.md` formalizing Decision **D-029**.
+  - Added requirement `REQ-ML-012` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Authored unit test suite `tests/explainability/test_v2_p34_explainability_and_attribution.py` (11 tests).
+  - Authored `V2-P34_COMPLETION_REPORT.md` (root mirror and `docs/execution/reports/`).
+- **Verification:**
+  - `py -3.12 scripts/run_v2_p34_explainability_and_attribution.py`: PASS.
+  - `py -3.12 -m pytest tests/explainability/test_v2_p34_explainability_and_attribution.py -v`: 11 / 11 passed in 1.95s.
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 519 / 519 passed (100%).
+- **Milestone:** Prompt V2-P34 complete. Total program progress: **35 / 49 stages complete (71.43%)**.
+- **Status:** V2-P34 complete. Gate: PASS. Ready for `V2-P35_EXTERNAL_VALIDATION_AND_RESEARCH_DECISION`.

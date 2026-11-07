@@ -1,0 +1,2990 @@
+{
+  "metadata": {
+    "prompt_id": "V2-P34",
+    "study_name": "Explainability and Temporal Attribution Study",
+    "executed_at": "2026-11-07T13:48:19.705090+00:00",
+    "model_version": "v2.0-parsimonious-catboost-trial01",
+    "acceptance_gate": "Never state a feature caused deterioration; explanations trace to available records and model version.",
+    "all_gates_passed": true
+  },
+  "gates": {
+    "GATE-EXP-01": {
+      "metric": "noise_eps_05pct_spearman_rho",
+      "value": 0.9705,
+      "threshold": 0.9,
+      "passed": true
+    },
+    "GATE-EXP-02": {
+      "metric": "bootstrap_rank_stability_rho",
+      "value": 0.9985584651283379,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "GATE-EXP-03": {
+      "metric": "max_shapley_additivity_error",
+      "value": 8.881784197001252e-16,
+      "threshold": 0.0001,
+      "passed": true
+    },
+    "GATE-EXP-04": {
+      "metric": "causal_language_violations",
+      "value": 0,
+      "threshold": 0,
+      "passed": true
+    },
+    "GATE-EXP-05": {
+      "metric": "is_diagnostic_payloads",
+      "value": 0,
+      "threshold": 0,
+      "passed": true
+    }
+  },
+  "global_explanation": {
+    "model_version": "v2.0-parsimonious-catboost-trial01",
+    "n_eval_samples": 750,
+    "base_value": 1.1431062083937529,
+    "mean_abs_shap": {
+      "baseline_hba1c": 2.34280567185856,
+      "mean_fasting_glucose": 0.19432375988045222,
+      "hba1c_drift_pre_index": 0.04653495583607549,
+      "std_fasting_glucose": 0.028661230511673925,
+      "adherence_ci_width_95": 0.012032567752720184,
+      "dispense_to_prescription_ratio": 0.009167069054208868,
+      "mean_inter_visit_days": 0.008922638031240524,
+      "age": 0.008528346857049153,
+      "diastolic_bp": 0.007697898469323523,
+      "adherence_posterior_mean": 0.007540162460947105,
+      "tier3_administration_count": 0.007219206378452699,
+      "total_medication_events": 0.007045368630943123,
+      "regimen_tenure_days": 0.006763953438674028,
+      "pdc_adherence_180d": 0.00577241957649912,
+      "self_report_to_dispense_ratio": 0.005144569720104864,
+      "tier1_prescription_count": 0.004973140686246633,
+      "systolic_bp": 0.004411988365031001,
+      "adherence_posterior_var": 0.00400261822115306,
+      "polypharmacy_count": 0.0032446433909184215,
+      "tier5_verified_ingestion_count": 0.003165067740915098,
+      "tier4_self_report_count": 0.003160860521325278,
+      "weighted_evidence_score": 0.0028794620255103917,
+      "medication_switch_count": 0.002434786715160944,
+      "semantic_tier_entropy": 0.0024275501588216196,
+      "tier2_dispensing_count": 0.001911930425318746,
+      "pre_index_visit_count": 0.0013584468941126092,
+      "has_sglt2i": 0.0010658718297251023,
+      "has_agi": 0.0006810143565330537,
+      "adherence_binary_80": 5.3511709754851425e-05,
+      "recency_days_med_event": 0.0,
+      "is_primary_non_adherent": 0.0,
+      "has_su": 0.0,
+      "has_metformin": 0.0,
+      "has_dpp4i": 0.0,
+      "has_insulin": 0.0,
+      "gender": 0.0
+    },
+    "channel_importance": {
+      "glycaemic_trajectory": 95.93,
+      "adherence_evidence": 1.08,
+      "medication_semantics": 2.06,
+      "clinical_demographics": 0.75,
+      "medication_regimen": 0.18
+    },
+    "top_predictive_features": [
+      "baseline_hba1c",
+      "mean_fasting_glucose",
+      "hba1c_drift_pre_index",
+      "std_fasting_glucose",
+      "adherence_ci_width_95",
+      "dispense_to_prescription_ratio",
+      "mean_inter_visit_days",
+      "age",
+      "diastolic_bp",
+      "adherence_posterior_mean"
+    ],
+    "evaluation_timestamp": "2026-11-07T13:48:18.523275+00:00"
+  },
+  "archetype_explanations": {
+    "archetype_a_high_risk_deterioration": {
+      "patient_id": "IND-T2D-01853",
+      "encounter_id": "ENC-IND-T2D-01853-07",
+      "model_version": "v2.0-parsimonious-catboost-trial01",
+      "predicted_probability": 0.9922513568229427,
+      "raw_model_score": 4.118606965433047,
+      "base_value": 1.1431062083937527,
+      "shapley_additivity_error": 8.881784197001252e-16,
+      "top_accelerators": [
+        {
+          "feature_name": "baseline_hba1c",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 11.3,
+          "reference_mean": 8.580737142857144,
+          "reference_std": 1.5393918303184058,
+          "shap_value": 2.4859292567744737,
+          "relative_importance_pct": 82.87,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Baseline Glycated Hemoglobin (HbA1c)",
+          "attribution_narrative": "Baseline Glycated Hemoglobin (HbA1c) (11.30) statistically associates with higher risk score (+2.486 log-odds contribution, 82.9% relative weight).",
+          "provenance": {
+            "effective_time": "2023-05-19T09:00:00+00:00",
+            "recorded_time": "2023-05-19T11:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-01",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (HbA1c)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "mean_fasting_glucose",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 235.23333333333338,
+          "reference_mean": 177.5028997379602,
+          "reference_std": 28.526447221601224,
+          "shap_value": 0.24799387471306544,
+          "relative_importance_pct": 8.27,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Mean Fasting Plasma Glucose (FPG)",
+          "attribution_narrative": "Mean Fasting Plasma Glucose (FPG) (235.23) statistically associates with higher risk score (+0.248 log-odds contribution, 8.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (Fasting Glucose)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "hba1c_drift_pre_index",
+          "channel": "glycaemic_trajectory",
+          "patient_value": -0.03999999999999915,
+          "reference_mean": -0.6031171428571428,
+          "reference_std": 0.8211850734319893,
+          "shap_value": 0.0677496600273676,
+          "relative_importance_pct": 2.26,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Pre-Index Historical HbA1c Velocity/Drift",
+          "attribution_narrative": "Pre-Index Historical HbA1c Velocity/Drift (-0.04) statistically associates with higher risk score (+0.068 log-odds contribution, 2.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (HbA1c)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "std_fasting_glucose",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 11.428691963650083,
+          "reference_mean": 15.201303319359315,
+          "reference_std": 6.22901732691478,
+          "shap_value": 0.04550395328595418,
+          "relative_importance_pct": 1.52,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Longitudinal Fasting Glucose Glycemic Variability",
+          "attribution_narrative": "Longitudinal Fasting Glucose Glycemic Variability (11.43) statistically associates with higher risk score (+0.046 log-odds contribution, 1.5% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (Fasting Glucose)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier3_administration_count",
+          "channel": "medication_semantics",
+          "patient_value": 2.0,
+          "reference_mean": 0.9708571428571429,
+          "reference_std": 0.9835787216185958,
+          "shap_value": 0.02447537133106368,
+          "relative_importance_pct": 0.82,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Tier-3 Clinic/Inpatient Nurse Administration Logs",
+          "attribution_narrative": "Tier-3 Clinic/Inpatient Nurse Administration Logs (2.00) statistically associates with higher risk score (+0.024 log-odds contribution, 0.8% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        }
+      ],
+      "top_decelerators": [
+        {
+          "feature_name": "dispense_to_prescription_ratio",
+          "channel": "medication_semantics",
+          "patient_value": 1.3333333333333333,
+          "reference_mean": 0.9707211193568337,
+          "reference_std": 0.9754706310502526,
+          "shap_value": -0.009694079659293383,
+          "relative_importance_pct": 0.32,
+          "direction": "DECELERATOR",
+          "clinical_label": "Dispense-to-Prescription Concordance Ratio",
+          "attribution_narrative": "Dispense-to-Prescription Concordance Ratio (1.33) identified as an empirical risk decelerator (-0.010 log-odds contribution, 0.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "weighted_evidence_score",
+          "channel": "medication_semantics",
+          "patient_value": 0.6777777777777777,
+          "reference_mean": 0.6208630170484952,
+          "reference_std": 0.06588205476109536,
+          "shap_value": -0.001675086641906812,
+          "relative_importance_pct": 0.06,
+          "direction": "DECELERATOR",
+          "clinical_label": "Hierarchically Weighted Medication Evidence Score",
+          "attribution_narrative": "Hierarchically Weighted Medication Evidence Score (0.68) identified as an empirical risk decelerator (-0.002 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "polypharmacy_count",
+          "channel": "medication_regimen",
+          "patient_value": 6.0,
+          "reference_mean": 5.064285714285714,
+          "reference_std": 0.9114143467940766,
+          "shap_value": -0.000424783378533102,
+          "relative_importance_pct": 0.01,
+          "direction": "DECELERATOR",
+          "clinical_label": "Concomitant Active Antidiabetic Classes Count",
+          "attribution_narrative": "Concomitant Active Antidiabetic Classes Count (6.00) identified as an empirical risk decelerator (-0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_agi",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.8402857142857143,
+          "reference_std": 0.3663932151094319,
+          "shap_value": -0.0002836776134071569,
+          "relative_importance_pct": 0.01,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Alpha-Glucosidase Inhibitor Therapy",
+          "attribution_narrative": "Active Alpha-Glucosidase Inhibitor Therapy (1.00) identified as an empirical risk decelerator (-0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_binary_80",
+          "channel": "adherence_evidence",
+          "patient_value": 0.0,
+          "reference_mean": 0.013428571428571429,
+          "reference_std": 0.11511746693089472,
+          "shap_value": -4.149786374105972e-05,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Binary PDC Adherence Threshold (PDC >= 0.80)",
+          "attribution_narrative": "Binary PDC Adherence Threshold (PDC >= 0.80) (0.00) identified as an empirical risk decelerator (-0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        }
+      ],
+      "all_attributions": [
+        {
+          "feature_name": "age",
+          "channel": "clinical_demographics",
+          "patient_value": 44.0,
+          "reference_mean": 53.58114285714286,
+          "reference_std": 10.082766309826882,
+          "shap_value": 0.01928620184888652,
+          "relative_importance_pct": 0.64,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Patient Age",
+          "attribution_narrative": "Patient Age (44.00) statistically associates with higher risk score (+0.019 log-odds contribution, 0.6% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "gender",
+          "channel": "clinical_demographics",
+          "patient_value": 1.0,
+          "reference_mean": 0.5931428571428572,
+          "reference_std": 0.49131800058592495,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Patient Biological Sex",
+          "attribution_narrative": "Patient Biological Sex (1.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "systolic_bp",
+          "channel": "clinical_demographics",
+          "patient_value": 132.0,
+          "reference_mean": 129.6622857142857,
+          "reference_std": 14.870910873288226,
+          "shap_value": 0.005969232701525298,
+          "relative_importance_pct": 0.2,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Baseline Systolic Blood Pressure",
+          "attribution_narrative": "Baseline Systolic Blood Pressure (132.00) statistically associates with higher risk score (+0.006 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Clinical Vitals Measurement",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "diastolic_bp",
+          "channel": "clinical_demographics",
+          "patient_value": 80.0,
+          "reference_mean": 81.27314285714286,
+          "reference_std": 8.099426366566936,
+          "shap_value": 0.009571945379474473,
+          "relative_importance_pct": 0.32,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Baseline Diastolic Blood Pressure",
+          "attribution_narrative": "Baseline Diastolic Blood Pressure (80.00) statistically associates with higher risk score (+0.010 log-odds contribution, 0.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Clinical Vitals Measurement",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "baseline_hba1c",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 11.3,
+          "reference_mean": 8.580737142857144,
+          "reference_std": 1.5393918303184058,
+          "shap_value": 2.4859292567744737,
+          "relative_importance_pct": 82.87,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Baseline Glycated Hemoglobin (HbA1c)",
+          "attribution_narrative": "Baseline Glycated Hemoglobin (HbA1c) (11.30) statistically associates with higher risk score (+2.486 log-odds contribution, 82.9% relative weight).",
+          "provenance": {
+            "effective_time": "2023-05-19T09:00:00+00:00",
+            "recorded_time": "2023-05-19T11:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-01",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (HbA1c)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "mean_fasting_glucose",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 235.23333333333338,
+          "reference_mean": 177.5028997379602,
+          "reference_std": 28.526447221601224,
+          "shap_value": 0.24799387471306544,
+          "relative_importance_pct": 8.27,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Mean Fasting Plasma Glucose (FPG)",
+          "attribution_narrative": "Mean Fasting Plasma Glucose (FPG) (235.23) statistically associates with higher risk score (+0.248 log-odds contribution, 8.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (Fasting Glucose)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "std_fasting_glucose",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 11.428691963650083,
+          "reference_mean": 15.201303319359315,
+          "reference_std": 6.22901732691478,
+          "shap_value": 0.04550395328595418,
+          "relative_importance_pct": 1.52,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Longitudinal Fasting Glucose Glycemic Variability",
+          "attribution_narrative": "Longitudinal Fasting Glucose Glycemic Variability (11.43) statistically associates with higher risk score (+0.046 log-odds contribution, 1.5% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (Fasting Glucose)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "hba1c_drift_pre_index",
+          "channel": "glycaemic_trajectory",
+          "patient_value": -0.03999999999999915,
+          "reference_mean": -0.6031171428571428,
+          "reference_std": 0.8211850734319893,
+          "shap_value": 0.0677496600273676,
+          "relative_importance_pct": 2.26,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Pre-Index Historical HbA1c Velocity/Drift",
+          "attribution_narrative": "Pre-Index Historical HbA1c Velocity/Drift (-0.04) statistically associates with higher risk score (+0.068 log-odds contribution, 2.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (HbA1c)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "pre_index_visit_count",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 6.0,
+          "reference_mean": 4.980857142857142,
+          "reference_std": 1.4101373708134146,
+          "shap_value": 0.0004506571212763139,
+          "relative_importance_pct": 0.02,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Total Longitudinal Outpatient Encounters",
+          "attribution_narrative": "Total Longitudinal Outpatient Encounters (6.00) statistically associates with higher risk score (+0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "mean_inter_visit_days",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 97.6,
+          "reference_mean": 104.46594761904761,
+          "reference_std": 6.105716067964497,
+          "shap_value": 0.0008321472096120082,
+          "relative_importance_pct": 0.03,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Average Inter-Visit Clinical Spacing",
+          "attribution_narrative": "Average Inter-Visit Clinical Spacing (97.60) statistically associates with higher risk score (+0.001 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_metformin",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.844,
+          "reference_std": 0.36290719066569577,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Metformin Biguanide Therapy",
+          "attribution_narrative": "Active Metformin Biguanide Therapy (1.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_sglt2i",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.8497142857142858,
+          "reference_std": 0.35740231460606325,
+          "shap_value": 0.001237755497490825,
+          "relative_importance_pct": 0.04,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Active SGLT2 Inhibitor Therapy",
+          "attribution_narrative": "Active SGLT2 Inhibitor Therapy (1.00) statistically associates with higher risk score (+0.001 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_agi",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.8402857142857143,
+          "reference_std": 0.3663932151094319,
+          "shap_value": -0.0002836776134071569,
+          "relative_importance_pct": 0.01,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Alpha-Glucosidase Inhibitor Therapy",
+          "attribution_narrative": "Active Alpha-Glucosidase Inhibitor Therapy (1.00) identified as an empirical risk decelerator (-0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_su",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.8385714285714285,
+          "reference_std": 0.367978363191034,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Sulfonylurea Therapy",
+          "attribution_narrative": "Active Sulfonylurea Therapy (1.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_insulin",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.848,
+          "reference_std": 0.35907219044880245,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Exogenous Basal/Bolus Insulin Therapy",
+          "attribution_narrative": "Active Exogenous Basal/Bolus Insulin Therapy (1.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_dpp4i",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.8437142857142857,
+          "reference_std": 0.36317788339706525,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active DPP-4 Inhibitor Therapy",
+          "attribution_narrative": "Active DPP-4 Inhibitor Therapy (1.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "polypharmacy_count",
+          "channel": "medication_regimen",
+          "patient_value": 6.0,
+          "reference_mean": 5.064285714285714,
+          "reference_std": 0.9114143467940766,
+          "shap_value": -0.000424783378533102,
+          "relative_importance_pct": 0.01,
+          "direction": "DECELERATOR",
+          "clinical_label": "Concomitant Active Antidiabetic Classes Count",
+          "attribution_narrative": "Concomitant Active Antidiabetic Classes Count (6.00) identified as an empirical risk decelerator (-0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "pdc_adherence_180d",
+          "channel": "adherence_evidence",
+          "patient_value": 0.6356666666666667,
+          "reference_mean": 0.6993359392898406,
+          "reference_std": 0.04609557483217826,
+          "shap_value": 0.014091717701343306,
+          "relative_importance_pct": 0.47,
+          "direction": "ACCELERATOR",
+          "clinical_label": "180-Day Continuous Proportion of Days Covered (PDC)",
+          "attribution_narrative": "180-Day Continuous Proportion of Days Covered (PDC) (0.64) statistically associates with higher risk score (+0.014 log-odds contribution, 0.5% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_binary_80",
+          "channel": "adherence_evidence",
+          "patient_value": 0.0,
+          "reference_mean": 0.013428571428571429,
+          "reference_std": 0.11511746693089472,
+          "shap_value": -4.149786374105972e-05,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Binary PDC Adherence Threshold (PDC >= 0.80)",
+          "attribution_narrative": "Binary PDC Adherence Threshold (PDC >= 0.80) (0.00) identified as an empirical risk decelerator (-0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_posterior_mean",
+          "channel": "adherence_evidence",
+          "patient_value": 0.6340024533856723,
+          "reference_mean": 0.6959555930446225,
+          "reference_std": 0.04521539555863082,
+          "shap_value": 0.016341524867910708,
+          "relative_importance_pct": 0.54,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Bayesian Beta-Binomial Adherence Posterior Mean",
+          "attribution_narrative": "Bayesian Beta-Binomial Adherence Posterior Mean (0.63) statistically associates with higher risk score (+0.016 log-odds contribution, 0.5% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_posterior_var",
+          "channel": "adherence_evidence",
+          "patient_value": 0.0014145534167679876,
+          "reference_mean": 0.001754274220116822,
+          "reference_std": 0.000687894588470068,
+          "shap_value": 0.0013981913524962137,
+          "relative_importance_pct": 0.05,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Bayesian Adherence Posterior Uncertainty Variance",
+          "attribution_narrative": "Bayesian Adherence Posterior Uncertainty Variance (0.00) statistically associates with higher risk score (+0.001 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_ci_width_95",
+          "channel": "adherence_evidence",
+          "patient_value": 0.14721351671748284,
+          "reference_mean": 0.160934301280496,
+          "reference_std": 0.030147533472896896,
+          "shap_value": 0.0081615126407675,
+          "relative_importance_pct": 0.27,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Adherence 95% Credible Interval Uncertainty Width",
+          "attribution_narrative": "Adherence 95% Credible Interval Uncertainty Width (0.15) statistically associates with higher risk score (+0.008 log-odds contribution, 0.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier1_prescription_count",
+          "channel": "medication_semantics",
+          "patient_value": 3.0,
+          "reference_mean": 3.4905714285714287,
+          "reference_std": 1.8898420463174683,
+          "shap_value": 0.005821500373664128,
+          "relative_importance_pct": 0.19,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Tier-1 Formal Physician Prescription Orders",
+          "attribution_narrative": "Tier-1 Formal Physician Prescription Orders (3.00) statistically associates with higher risk score (+0.006 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier2_dispensing_count",
+          "channel": "medication_semantics",
+          "patient_value": 4.0,
+          "reference_mean": 2.486,
+          "reference_std": 1.6072067262766334,
+          "shap_value": 0.00047728093574739874,
+          "relative_importance_pct": 0.02,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Tier-2 Pharmacy Dispense / Refill Records",
+          "attribution_narrative": "Tier-2 Pharmacy Dispense / Refill Records (4.00) statistically associates with higher risk score (+0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier3_administration_count",
+          "channel": "medication_semantics",
+          "patient_value": 2.0,
+          "reference_mean": 0.9708571428571429,
+          "reference_std": 0.9835787216185958,
+          "shap_value": 0.02447537133106368,
+          "relative_importance_pct": 0.82,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Tier-3 Clinic/Inpatient Nurse Administration Logs",
+          "attribution_narrative": "Tier-3 Clinic/Inpatient Nurse Administration Logs (2.00) statistically associates with higher risk score (+0.024 log-odds contribution, 0.8% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier4_self_report_count",
+          "channel": "medication_semantics",
+          "patient_value": 0.0,
+          "reference_mean": 2.523142857142857,
+          "reference_std": 1.5911951779954503,
+          "shap_value": 0.014847104993916671,
+          "relative_importance_pct": 0.49,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Tier-4 Patient Self-Report / App Logs",
+          "attribution_narrative": "Tier-4 Patient Self-Report / App Logs (0.00) statistically associates with higher risk score (+0.015 log-odds contribution, 0.5% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier5_verified_ingestion_count",
+          "channel": "medication_semantics",
+          "patient_value": 0.0,
+          "reference_mean": 0.484,
+          "reference_std": 0.7003253234969203,
+          "shap_value": 0.0009268298770852827,
+          "relative_importance_pct": 0.03,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Tier-5 Smart Device Verified Ingestion Events",
+          "attribution_narrative": "Tier-5 Smart Device Verified Ingestion Events (0.00) statistically associates with higher risk score (+0.001 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "total_medication_events",
+          "channel": "medication_semantics",
+          "patient_value": 9.0,
+          "reference_mean": 9.954571428571429,
+          "reference_std": 3.3696600704408994,
+          "shap_value": 0.004788112004470571,
+          "relative_importance_pct": 0.16,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Total Multi-Tier Longitudinal Medication Events",
+          "attribution_narrative": "Total Multi-Tier Longitudinal Medication Events (9.00) statistically associates with higher risk score (+0.005 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "weighted_evidence_score",
+          "channel": "medication_semantics",
+          "patient_value": 0.6777777777777777,
+          "reference_mean": 0.6208630170484952,
+          "reference_std": 0.06588205476109536,
+          "shap_value": -0.001675086641906812,
+          "relative_importance_pct": 0.06,
+          "direction": "DECELERATOR",
+          "clinical_label": "Hierarchically Weighted Medication Evidence Score",
+          "attribution_narrative": "Hierarchically Weighted Medication Evidence Score (0.68) identified as an empirical risk decelerator (-0.002 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "is_primary_non_adherent",
+          "channel": "adherence_evidence",
+          "patient_value": 0.0,
+          "reference_mean": 0.08571428571428572,
+          "reference_std": 0.2799816851304603,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Primary Non-Adherence Flag (Prescribed Without Dispense)",
+          "attribution_narrative": "Primary Non-Adherence Flag (Prescribed Without Dispense) (0.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "dispense_to_prescription_ratio",
+          "channel": "medication_semantics",
+          "patient_value": 1.3333333333333333,
+          "reference_mean": 0.9707211193568337,
+          "reference_std": 0.9754706310502526,
+          "shap_value": -0.009694079659293383,
+          "relative_importance_pct": 0.32,
+          "direction": "DECELERATOR",
+          "clinical_label": "Dispense-to-Prescription Concordance Ratio",
+          "attribution_narrative": "Dispense-to-Prescription Concordance Ratio (1.33) identified as an empirical risk decelerator (-0.010 log-odds contribution, 0.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "self_report_to_dispense_ratio",
+          "channel": "medication_semantics",
+          "patient_value": 0.0,
+          "reference_mean": 1.3525018140589569,
+          "reference_std": 1.2214439316318617,
+          "shap_value": 0.0007746105629029114,
+          "relative_importance_pct": 0.03,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Self-Report-to-Dispense Concordance Ratio",
+          "attribution_narrative": "Self-Report-to-Dispense Concordance Ratio (0.00) statistically associates with higher risk score (+0.001 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "semantic_tier_entropy",
+          "channel": "medication_semantics",
+          "patient_value": 1.5304930567574826,
+          "reference_mean": 1.7106194157393169,
+          "reference_std": 0.3342154429826747,
+          "shap_value": 0.0022343394009377675,
+          "relative_importance_pct": 0.07,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Multi-Tier Medication Source Shannon Entropy",
+          "attribution_narrative": "Multi-Tier Medication Source Shannon Entropy (1.53) statistically associates with higher risk score (+0.002 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "recency_days_med_event",
+          "channel": "medication_semantics",
+          "patient_value": 0.0,
+          "reference_mean": 0.0,
+          "reference_std": 1.0,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Days Since Most Recent Medication Event",
+          "attribution_narrative": "Days Since Most Recent Medication Event (0.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "regimen_tenure_days",
+          "channel": "medication_semantics",
+          "patient_value": 488.0,
+          "reference_mean": 416.02542857142856,
+          "reference_std": 149.51109113490975,
+          "shap_value": 0.007881330089264919,
+          "relative_importance_pct": 0.26,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Active Pharmacotherapy Regimen Duration",
+          "attribution_narrative": "Active Pharmacotherapy Regimen Duration (488.00) statistically associates with higher risk score (+0.008 log-odds contribution, 0.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "medication_switch_count",
+          "channel": "medication_semantics",
+          "patient_value": 5.0,
+          "reference_mean": 4.064285714285714,
+          "reference_std": 0.9114143467940766,
+          "shap_value": 0.000875771505478953,
+          "relative_importance_pct": 0.03,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Cumulative Longitudinal Regimen Switch Count",
+          "attribution_narrative": "Cumulative Longitudinal Regimen Switch Count (5.00) statistically associates with higher risk score (+0.001 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-12-25T09:00:00+00:00",
+            "recorded_time": "2024-12-26T07:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01853-07",
+            "semantic_tier": "4_SELF_REPORT",
+            "source_record_type": "Medication Record (4_SELF_REPORT)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        }
+      ],
+      "channel_contributions": {
+        "clinical_demographics": 0.03482737992988629,
+        "glycaemic_trajectory": 2.848459549131749,
+        "medication_regimen": 0.0019462164894310837,
+        "adherence_evidence": 0.040034444426258795,
+        "medication_semantics": 0.07447141737573248
+      },
+      "channel_percentages": {
+        "clinical_demographics": 1.16,
+        "glycaemic_trajectory": 94.96,
+        "medication_regimen": 0.06,
+        "adherence_evidence": 1.33,
+        "medication_semantics": 2.48
+      },
+      "clinical_glance_summary": "CDS RISK GLANCE (ELEVATED RISK: 99.2% estimated 180-day deterioration probability). Primary mathematical accelerators: Baseline Glycated Hemoglobin (HbA1c) (+2.49), Mean Fasting Plasma Glucose (FPG) (+0.25), Pre-Index Historical HbA1c Velocity/Drift (+0.07). Primary empirical decelerators: Dispense-to-Prescription Concordance Ratio (-0.01), Hierarchically Weighted Medication Evidence Score (-0.00). Feature attributions represent model statistical correlations; non-causal interpretation required.",
+      "is_diagnostic": false,
+      "statutory_disclaimer": "NON-DEVICE CLINICAL DECISION SUPPORT: Observational statistical attribution only. Feature weights reflect mathematical model association and do NOT establish biological or clinical causality. Not intended as a standalone diagnostic or treatment directive."
+    },
+    "archetype_b_low_risk_stable": {
+      "patient_id": "IND-T2D-00581",
+      "encounter_id": "ENC-IND-T2D-00581-08",
+      "model_version": "v2.0-parsimonious-catboost-trial01",
+      "predicted_probability": 0.04483328178409808,
+      "raw_model_score": -2.596323294047738,
+      "base_value": 1.1431062083937527,
+      "shapley_additivity_error": 4.440892098500626e-16,
+      "top_accelerators": [
+        {
+          "feature_name": "age",
+          "channel": "clinical_demographics",
+          "patient_value": 36.0,
+          "reference_mean": 53.58114285714286,
+          "reference_std": 10.082766309826882,
+          "shap_value": 0.008538487660985614,
+          "relative_importance_pct": 0.22,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Patient Age",
+          "attribution_narrative": "Patient Age (36.00) statistically associates with higher risk score (+0.009 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "mean_inter_visit_days",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 105.0,
+          "reference_mean": 104.46594761904761,
+          "reference_std": 6.105716067964497,
+          "shap_value": 0.007938925757321429,
+          "relative_importance_pct": 0.21,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Average Inter-Visit Clinical Spacing",
+          "attribution_narrative": "Average Inter-Visit Clinical Spacing (105.00) statistically associates with higher risk score (+0.008 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "diastolic_bp",
+          "channel": "clinical_demographics",
+          "patient_value": 79.0,
+          "reference_mean": 81.27314285714286,
+          "reference_std": 8.099426366566936,
+          "shap_value": 0.004454886173271332,
+          "relative_importance_pct": 0.12,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Baseline Diastolic Blood Pressure",
+          "attribution_narrative": "Baseline Diastolic Blood Pressure (79.00) statistically associates with higher risk score (+0.004 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Clinical Vitals Measurement",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_posterior_mean",
+          "channel": "adherence_evidence",
+          "patient_value": 0.7026059654631084,
+          "reference_mean": 0.6959555930446225,
+          "reference_std": 0.04521539555863082,
+          "shap_value": 0.004109378673400245,
+          "relative_importance_pct": 0.11,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Bayesian Beta-Binomial Adherence Posterior Mean",
+          "attribution_narrative": "Bayesian Beta-Binomial Adherence Posterior Mean (0.70) statistically associates with higher risk score (+0.004 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "medication_switch_count",
+          "channel": "medication_semantics",
+          "patient_value": 5.0,
+          "reference_mean": 4.064285714285714,
+          "reference_std": 0.9114143467940766,
+          "shap_value": 0.004012850963398764,
+          "relative_importance_pct": 0.11,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Cumulative Longitudinal Regimen Switch Count",
+          "attribution_narrative": "Cumulative Longitudinal Regimen Switch Count (5.00) statistically associates with higher risk score (+0.004 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        }
+      ],
+      "top_decelerators": [
+        {
+          "feature_name": "baseline_hba1c",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 5.24,
+          "reference_mean": 8.580737142857144,
+          "reference_std": 1.5393918303184058,
+          "shap_value": -3.1241719569844273,
+          "relative_importance_pct": 81.87,
+          "direction": "DECELERATOR",
+          "clinical_label": "Baseline Glycated Hemoglobin (HbA1c)",
+          "attribution_narrative": "Baseline Glycated Hemoglobin (HbA1c) (5.24) identified as an empirical risk decelerator (-3.124 log-odds contribution, 81.9% relative weight).",
+          "provenance": {
+            "effective_time": "2023-05-03T09:00:00+00:00",
+            "recorded_time": "2023-05-03T12:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-01",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (HbA1c)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "mean_fasting_glucose",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 127.60714285714289,
+          "reference_mean": 177.5028997379602,
+          "reference_std": 28.526447221601224,
+          "shap_value": -0.3640151789938141,
+          "relative_importance_pct": 9.54,
+          "direction": "DECELERATOR",
+          "clinical_label": "Mean Fasting Plasma Glucose (FPG)",
+          "attribution_narrative": "Mean Fasting Plasma Glucose (FPG) (127.61) identified as an empirical risk decelerator (-0.364 log-odds contribution, 9.5% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (Fasting Glucose)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "hba1c_drift_pre_index",
+          "channel": "glycaemic_trajectory",
+          "patient_value": -2.5699999999999994,
+          "reference_mean": -0.6031171428571428,
+          "reference_std": 0.8211850734319893,
+          "shap_value": -0.12488418205213864,
+          "relative_importance_pct": 3.27,
+          "direction": "DECELERATOR",
+          "clinical_label": "Pre-Index Historical HbA1c Velocity/Drift",
+          "attribution_narrative": "Pre-Index Historical HbA1c Velocity/Drift (-2.57) identified as an empirical risk decelerator (-0.125 log-odds contribution, 3.3% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (HbA1c)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "std_fasting_glucose",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 25.760926413278106,
+          "reference_mean": 15.201303319359315,
+          "reference_std": 6.22901732691478,
+          "shap_value": -0.04529736824523052,
+          "relative_importance_pct": 1.19,
+          "direction": "DECELERATOR",
+          "clinical_label": "Longitudinal Fasting Glucose Glycemic Variability",
+          "attribution_narrative": "Longitudinal Fasting Glucose Glycemic Variability (25.76) identified as an empirical risk decelerator (-0.045 log-odds contribution, 1.2% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (Fasting Glucose)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "dispense_to_prescription_ratio",
+          "channel": "medication_semantics",
+          "patient_value": 3.5,
+          "reference_mean": 0.9707211193568337,
+          "reference_std": 0.9754706310502526,
+          "shap_value": -0.0429812286816144,
+          "relative_importance_pct": 1.13,
+          "direction": "DECELERATOR",
+          "clinical_label": "Dispense-to-Prescription Concordance Ratio",
+          "attribution_narrative": "Dispense-to-Prescription Concordance Ratio (3.50) identified as an empirical risk decelerator (-0.043 log-odds contribution, 1.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        }
+      ],
+      "all_attributions": [
+        {
+          "feature_name": "age",
+          "channel": "clinical_demographics",
+          "patient_value": 36.0,
+          "reference_mean": 53.58114285714286,
+          "reference_std": 10.082766309826882,
+          "shap_value": 0.008538487660985614,
+          "relative_importance_pct": 0.22,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Patient Age",
+          "attribution_narrative": "Patient Age (36.00) statistically associates with higher risk score (+0.009 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "gender",
+          "channel": "clinical_demographics",
+          "patient_value": 0.0,
+          "reference_mean": 0.5931428571428572,
+          "reference_std": 0.49131800058592495,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Patient Biological Sex",
+          "attribution_narrative": "Patient Biological Sex (0.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "systolic_bp",
+          "channel": "clinical_demographics",
+          "patient_value": 115.0,
+          "reference_mean": 129.6622857142857,
+          "reference_std": 14.870910873288226,
+          "shap_value": -0.005892115601209599,
+          "relative_importance_pct": 0.15,
+          "direction": "DECELERATOR",
+          "clinical_label": "Baseline Systolic Blood Pressure",
+          "attribution_narrative": "Baseline Systolic Blood Pressure (115.00) identified as an empirical risk decelerator (-0.006 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Clinical Vitals Measurement",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "diastolic_bp",
+          "channel": "clinical_demographics",
+          "patient_value": 79.0,
+          "reference_mean": 81.27314285714286,
+          "reference_std": 8.099426366566936,
+          "shap_value": 0.004454886173271332,
+          "relative_importance_pct": 0.12,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Baseline Diastolic Blood Pressure",
+          "attribution_narrative": "Baseline Diastolic Blood Pressure (79.00) statistically associates with higher risk score (+0.004 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Clinical Vitals Measurement",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "baseline_hba1c",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 5.24,
+          "reference_mean": 8.580737142857144,
+          "reference_std": 1.5393918303184058,
+          "shap_value": -3.1241719569844273,
+          "relative_importance_pct": 81.87,
+          "direction": "DECELERATOR",
+          "clinical_label": "Baseline Glycated Hemoglobin (HbA1c)",
+          "attribution_narrative": "Baseline Glycated Hemoglobin (HbA1c) (5.24) identified as an empirical risk decelerator (-3.124 log-odds contribution, 81.9% relative weight).",
+          "provenance": {
+            "effective_time": "2023-05-03T09:00:00+00:00",
+            "recorded_time": "2023-05-03T12:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-01",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (HbA1c)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "mean_fasting_glucose",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 127.60714285714289,
+          "reference_mean": 177.5028997379602,
+          "reference_std": 28.526447221601224,
+          "shap_value": -0.3640151789938141,
+          "relative_importance_pct": 9.54,
+          "direction": "DECELERATOR",
+          "clinical_label": "Mean Fasting Plasma Glucose (FPG)",
+          "attribution_narrative": "Mean Fasting Plasma Glucose (FPG) (127.61) identified as an empirical risk decelerator (-0.364 log-odds contribution, 9.5% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (Fasting Glucose)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "std_fasting_glucose",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 25.760926413278106,
+          "reference_mean": 15.201303319359315,
+          "reference_std": 6.22901732691478,
+          "shap_value": -0.04529736824523052,
+          "relative_importance_pct": 1.19,
+          "direction": "DECELERATOR",
+          "clinical_label": "Longitudinal Fasting Glucose Glycemic Variability",
+          "attribution_narrative": "Longitudinal Fasting Glucose Glycemic Variability (25.76) identified as an empirical risk decelerator (-0.045 log-odds contribution, 1.2% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (Fasting Glucose)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "hba1c_drift_pre_index",
+          "channel": "glycaemic_trajectory",
+          "patient_value": -2.5699999999999994,
+          "reference_mean": -0.6031171428571428,
+          "reference_std": 0.8211850734319893,
+          "shap_value": -0.12488418205213864,
+          "relative_importance_pct": 3.27,
+          "direction": "DECELERATOR",
+          "clinical_label": "Pre-Index Historical HbA1c Velocity/Drift",
+          "attribution_narrative": "Pre-Index Historical HbA1c Velocity/Drift (-2.57) identified as an empirical risk decelerator (-0.125 log-odds contribution, 3.3% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (HbA1c)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "pre_index_visit_count",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 7.0,
+          "reference_mean": 4.980857142857142,
+          "reference_std": 1.4101373708134146,
+          "shap_value": -0.0010795002525517076,
+          "relative_importance_pct": 0.03,
+          "direction": "DECELERATOR",
+          "clinical_label": "Total Longitudinal Outpatient Encounters",
+          "attribution_narrative": "Total Longitudinal Outpatient Encounters (7.00) identified as an empirical risk decelerator (-0.001 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "mean_inter_visit_days",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 105.0,
+          "reference_mean": 104.46594761904761,
+          "reference_std": 6.105716067964497,
+          "shap_value": 0.007938925757321429,
+          "relative_importance_pct": 0.21,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Average Inter-Visit Clinical Spacing",
+          "attribution_narrative": "Average Inter-Visit Clinical Spacing (105.00) statistically associates with higher risk score (+0.008 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_metformin",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.844,
+          "reference_std": 0.36290719066569577,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Metformin Biguanide Therapy",
+          "attribution_narrative": "Active Metformin Biguanide Therapy (1.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_sglt2i",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.8497142857142858,
+          "reference_std": 0.35740231460606325,
+          "shap_value": 0.0005994995918709033,
+          "relative_importance_pct": 0.02,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Active SGLT2 Inhibitor Therapy",
+          "attribution_narrative": "Active SGLT2 Inhibitor Therapy (1.00) statistically associates with higher risk score (+0.001 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_agi",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.8402857142857143,
+          "reference_std": 0.3663932151094319,
+          "shap_value": -8.032272201823412e-06,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Alpha-Glucosidase Inhibitor Therapy",
+          "attribution_narrative": "Active Alpha-Glucosidase Inhibitor Therapy (1.00) identified as an empirical risk decelerator (-0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_su",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.8385714285714285,
+          "reference_std": 0.367978363191034,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Sulfonylurea Therapy",
+          "attribution_narrative": "Active Sulfonylurea Therapy (1.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_insulin",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.848,
+          "reference_std": 0.35907219044880245,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Exogenous Basal/Bolus Insulin Therapy",
+          "attribution_narrative": "Active Exogenous Basal/Bolus Insulin Therapy (1.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_dpp4i",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.8437142857142857,
+          "reference_std": 0.36317788339706525,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active DPP-4 Inhibitor Therapy",
+          "attribution_narrative": "Active DPP-4 Inhibitor Therapy (1.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "polypharmacy_count",
+          "channel": "medication_regimen",
+          "patient_value": 6.0,
+          "reference_mean": 5.064285714285714,
+          "reference_std": 0.9114143467940766,
+          "shap_value": 0.003835538588177089,
+          "relative_importance_pct": 0.1,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Concomitant Active Antidiabetic Classes Count",
+          "attribution_narrative": "Concomitant Active Antidiabetic Classes Count (6.00) statistically associates with higher risk score (+0.004 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "pdc_adherence_180d",
+          "channel": "adherence_evidence",
+          "patient_value": 0.7048571428571428,
+          "reference_mean": 0.6993359392898406,
+          "reference_std": 0.04609557483217826,
+          "shap_value": -0.003657693294699958,
+          "relative_importance_pct": 0.1,
+          "direction": "DECELERATOR",
+          "clinical_label": "180-Day Continuous Proportion of Days Covered (PDC)",
+          "attribution_narrative": "180-Day Continuous Proportion of Days Covered (PDC) (0.70) identified as an empirical risk decelerator (-0.004 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_binary_80",
+          "channel": "adherence_evidence",
+          "patient_value": 0.0,
+          "reference_mean": 0.013428571428571429,
+          "reference_std": 0.11511746693089472,
+          "shap_value": -4.819576142946857e-07,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Binary PDC Adherence Threshold (PDC >= 0.80)",
+          "attribution_narrative": "Binary PDC Adherence Threshold (PDC >= 0.80) (0.00) identified as an empirical risk decelerator (-0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_posterior_mean",
+          "channel": "adherence_evidence",
+          "patient_value": 0.7026059654631084,
+          "reference_mean": 0.6959555930446225,
+          "reference_std": 0.04521539555863082,
+          "shap_value": 0.004109378673400245,
+          "relative_importance_pct": 0.11,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Bayesian Beta-Binomial Adherence Posterior Mean",
+          "attribution_narrative": "Bayesian Beta-Binomial Adherence Posterior Mean (0.70) statistically associates with higher risk score (+0.004 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_posterior_var",
+          "channel": "adherence_evidence",
+          "patient_value": 0.0011418077746380424,
+          "reference_mean": 0.001754274220116822,
+          "reference_std": 0.000687894588470068,
+          "shap_value": -0.003466550076881284,
+          "relative_importance_pct": 0.09,
+          "direction": "DECELERATOR",
+          "clinical_label": "Bayesian Adherence Posterior Uncertainty Variance",
+          "attribution_narrative": "Bayesian Adherence Posterior Uncertainty Variance (0.00) identified as an empirical risk decelerator (-0.003 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_ci_width_95",
+          "channel": "adherence_evidence",
+          "patient_value": 0.13225229365681623,
+          "reference_mean": 0.160934301280496,
+          "reference_std": 0.030147533472896896,
+          "shap_value": -0.021069395163917638,
+          "relative_importance_pct": 0.55,
+          "direction": "DECELERATOR",
+          "clinical_label": "Adherence 95% Credible Interval Uncertainty Width",
+          "attribution_narrative": "Adherence 95% Credible Interval Uncertainty Width (0.13) identified as an empirical risk decelerator (-0.021 log-odds contribution, 0.6% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier1_prescription_count",
+          "channel": "medication_semantics",
+          "patient_value": 2.0,
+          "reference_mean": 3.4905714285714287,
+          "reference_std": 1.8898420463174683,
+          "shap_value": -0.008023292756292974,
+          "relative_importance_pct": 0.21,
+          "direction": "DECELERATOR",
+          "clinical_label": "Tier-1 Formal Physician Prescription Orders",
+          "attribution_narrative": "Tier-1 Formal Physician Prescription Orders (2.00) identified as an empirical risk decelerator (-0.008 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier2_dispensing_count",
+          "channel": "medication_semantics",
+          "patient_value": 7.0,
+          "reference_mean": 2.486,
+          "reference_std": 1.6072067262766334,
+          "shap_value": -0.00511497759231819,
+          "relative_importance_pct": 0.13,
+          "direction": "DECELERATOR",
+          "clinical_label": "Tier-2 Pharmacy Dispense / Refill Records",
+          "attribution_narrative": "Tier-2 Pharmacy Dispense / Refill Records (7.00) identified as an empirical risk decelerator (-0.005 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier3_administration_count",
+          "channel": "medication_semantics",
+          "patient_value": 1.0,
+          "reference_mean": 0.9708571428571429,
+          "reference_std": 0.9835787216185958,
+          "shap_value": -0.0038321402362923723,
+          "relative_importance_pct": 0.1,
+          "direction": "DECELERATOR",
+          "clinical_label": "Tier-3 Clinic/Inpatient Nurse Administration Logs",
+          "attribution_narrative": "Tier-3 Clinic/Inpatient Nurse Administration Logs (1.00) identified as an empirical risk decelerator (-0.004 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier4_self_report_count",
+          "channel": "medication_semantics",
+          "patient_value": 4.0,
+          "reference_mean": 2.523142857142857,
+          "reference_std": 1.5911951779954503,
+          "shap_value": -0.0025034626984165673,
+          "relative_importance_pct": 0.07,
+          "direction": "DECELERATOR",
+          "clinical_label": "Tier-4 Patient Self-Report / App Logs",
+          "attribution_narrative": "Tier-4 Patient Self-Report / App Logs (4.00) identified as an empirical risk decelerator (-0.003 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier5_verified_ingestion_count",
+          "channel": "medication_semantics",
+          "patient_value": 0.0,
+          "reference_mean": 0.484,
+          "reference_std": 0.7003253234969203,
+          "shap_value": 0.002890748443185404,
+          "relative_importance_pct": 0.08,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Tier-5 Smart Device Verified Ingestion Events",
+          "attribution_narrative": "Tier-5 Smart Device Verified Ingestion Events (0.00) statistically associates with higher risk score (+0.003 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "total_medication_events",
+          "channel": "medication_semantics",
+          "patient_value": 14.0,
+          "reference_mean": 9.954571428571429,
+          "reference_std": 3.3696600704408994,
+          "shap_value": -0.007332791800153405,
+          "relative_importance_pct": 0.19,
+          "direction": "DECELERATOR",
+          "clinical_label": "Total Multi-Tier Longitudinal Medication Events",
+          "attribution_narrative": "Total Multi-Tier Longitudinal Medication Events (14.00) identified as an empirical risk decelerator (-0.007 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "weighted_evidence_score",
+          "channel": "medication_semantics",
+          "patient_value": 0.6714285714285715,
+          "reference_mean": 0.6208630170484952,
+          "reference_std": 0.06588205476109536,
+          "shap_value": 0.001986291653003617,
+          "relative_importance_pct": 0.05,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Hierarchically Weighted Medication Evidence Score",
+          "attribution_narrative": "Hierarchically Weighted Medication Evidence Score (0.67) statistically associates with higher risk score (+0.002 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "is_primary_non_adherent",
+          "channel": "adherence_evidence",
+          "patient_value": 0.0,
+          "reference_mean": 0.08571428571428572,
+          "reference_std": 0.2799816851304603,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Primary Non-Adherence Flag (Prescribed Without Dispense)",
+          "attribution_narrative": "Primary Non-Adherence Flag (Prescribed Without Dispense) (0.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "dispense_to_prescription_ratio",
+          "channel": "medication_semantics",
+          "patient_value": 3.5,
+          "reference_mean": 0.9707211193568337,
+          "reference_std": 0.9754706310502526,
+          "shap_value": -0.0429812286816144,
+          "relative_importance_pct": 1.13,
+          "direction": "DECELERATOR",
+          "clinical_label": "Dispense-to-Prescription Concordance Ratio",
+          "attribution_narrative": "Dispense-to-Prescription Concordance Ratio (3.50) identified as an empirical risk decelerator (-0.043 log-odds contribution, 1.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "self_report_to_dispense_ratio",
+          "channel": "medication_semantics",
+          "patient_value": 0.5714285714285714,
+          "reference_mean": 1.3525018140589569,
+          "reference_std": 1.2214439316318617,
+          "shap_value": -0.002634453433213767,
+          "relative_importance_pct": 0.07,
+          "direction": "DECELERATOR",
+          "clinical_label": "Self-Report-to-Dispense Concordance Ratio",
+          "attribution_narrative": "Self-Report-to-Dispense Concordance Ratio (0.57) identified as an empirical risk decelerator (-0.003 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "semantic_tier_entropy",
+          "channel": "medication_semantics",
+          "patient_value": 1.6893917467430877,
+          "reference_mean": 1.7106194157393169,
+          "reference_std": 0.3342154429826747,
+          "shap_value": -0.0005258556279753948,
+          "relative_importance_pct": 0.01,
+          "direction": "DECELERATOR",
+          "clinical_label": "Multi-Tier Medication Source Shannon Entropy",
+          "attribution_narrative": "Multi-Tier Medication Source Shannon Entropy (1.69) identified as an empirical risk decelerator (-0.001 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "recency_days_med_event",
+          "channel": "medication_semantics",
+          "patient_value": 0.0,
+          "reference_mean": 0.0,
+          "reference_std": 1.0,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Days Since Most Recent Medication Event",
+          "attribution_narrative": "Days Since Most Recent Medication Event (0.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "regimen_tenure_days",
+          "channel": "medication_semantics",
+          "patient_value": 630.0,
+          "reference_mean": 416.02542857142856,
+          "reference_std": 149.51109113490975,
+          "shap_value": -0.011305452225141194,
+          "relative_importance_pct": 0.3,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Pharmacotherapy Regimen Duration",
+          "attribution_narrative": "Active Pharmacotherapy Regimen Duration (630.00) identified as an empirical risk decelerator (-0.011 log-odds contribution, 0.3% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "medication_switch_count",
+          "channel": "medication_semantics",
+          "patient_value": 5.0,
+          "reference_mean": 4.064285714285714,
+          "reference_std": 0.9114143467940766,
+          "shap_value": 0.004012850963398764,
+          "relative_importance_pct": 0.11,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Cumulative Longitudinal Regimen Switch Count",
+          "attribution_narrative": "Cumulative Longitudinal Regimen Switch Count (5.00) statistically associates with higher risk score (+0.004 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2025-05-04T09:00:00+00:00",
+            "recorded_time": "2025-05-04T20:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-00581-08",
+            "semantic_tier": "1_PRESCRIPTION",
+            "source_record_type": "Medication Record (1_PRESCRIPTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        }
+      ],
+      "channel_contributions": {
+        "clinical_demographics": 0.018885489435466547,
+        "glycaemic_trajectory": 3.6673871122854833,
+        "medication_regimen": 0.004443070452249816,
+        "adherence_evidence": 0.03230349916651342,
+        "medication_semantics": 0.09314354611100605
+      },
+      "channel_percentages": {
+        "clinical_demographics": 0.49,
+        "glycaemic_trajectory": 96.1,
+        "medication_regimen": 0.12,
+        "adherence_evidence": 0.85,
+        "medication_semantics": 2.44
+      },
+      "clinical_glance_summary": "CDS RISK GLANCE (LOW RISK: 4.5% estimated 180-day deterioration probability). Primary mathematical accelerators: Patient Age (+0.01), Average Inter-Visit Clinical Spacing (+0.01), Baseline Diastolic Blood Pressure (+0.00). Primary empirical decelerators: Baseline Glycated Hemoglobin (HbA1c) (-3.12), Mean Fasting Plasma Glucose (FPG) (-0.36). Feature attributions represent model statistical correlations; non-causal interpretation required.",
+      "is_diagnostic": false,
+      "statutory_disclaimer": "NON-DEVICE CLINICAL DECISION SUPPORT: Observational statistical attribution only. Feature weights reflect mathematical model association and do NOT establish biological or clinical causality. Not intended as a standalone diagnostic or treatment directive."
+    },
+    "archetype_c_borderline_discordant": {
+      "patient_id": "IND-T2D-01541",
+      "encounter_id": "ENC-IND-T2D-01541-04",
+      "model_version": "v2.0-parsimonious-catboost-trial01",
+      "predicted_probability": 0.3479392111019125,
+      "raw_model_score": -0.5331190665554479,
+      "base_value": 1.1431062083937527,
+      "shapley_additivity_error": 5.551115123125783e-16,
+      "top_accelerators": [
+        {
+          "feature_name": "hba1c_drift_pre_index",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 0.5799999999999992,
+          "reference_mean": -0.6031171428571428,
+          "reference_std": 0.8211850734319893,
+          "shap_value": 0.06254604788961163,
+          "relative_importance_pct": 3.2,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Pre-Index Historical HbA1c Velocity/Drift",
+          "attribution_narrative": "Pre-Index Historical HbA1c Velocity/Drift (0.58) statistically associates with higher risk score (+0.063 log-odds contribution, 3.2% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (HbA1c)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "age",
+          "channel": "clinical_demographics",
+          "patient_value": 43.0,
+          "reference_mean": 53.58114285714286,
+          "reference_std": 10.082766309826882,
+          "shap_value": 0.011650991485270969,
+          "relative_importance_pct": 0.6,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Patient Age",
+          "attribution_narrative": "Patient Age (43.00) statistically associates with higher risk score (+0.012 log-odds contribution, 0.6% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "std_fasting_glucose",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 12.85423776703343,
+          "reference_mean": 15.201303319359315,
+          "reference_std": 6.22901732691478,
+          "shap_value": 0.011276858470439991,
+          "relative_importance_pct": 0.58,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Longitudinal Fasting Glucose Glycemic Variability",
+          "attribution_narrative": "Longitudinal Fasting Glucose Glycemic Variability (12.85) statistically associates with higher risk score (+0.011 log-odds contribution, 0.6% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (Fasting Glucose)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_ci_width_95",
+          "channel": "adherence_evidence",
+          "patient_value": 0.19823201081043207,
+          "reference_mean": 0.160934301280496,
+          "reference_std": 0.030147533472896896,
+          "shap_value": 0.0076673629988823835,
+          "relative_importance_pct": 0.39,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Adherence 95% Credible Interval Uncertainty Width",
+          "attribution_narrative": "Adherence 95% Credible Interval Uncertainty Width (0.20) statistically associates with higher risk score (+0.008 log-odds contribution, 0.4% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "mean_inter_visit_days",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 114.0,
+          "reference_mean": 104.46594761904761,
+          "reference_std": 6.105716067964497,
+          "shap_value": 0.005694651223238764,
+          "relative_importance_pct": 0.29,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Average Inter-Visit Clinical Spacing",
+          "attribution_narrative": "Average Inter-Visit Clinical Spacing (114.00) statistically associates with higher risk score (+0.006 log-odds contribution, 0.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        }
+      ],
+      "top_decelerators": [
+        {
+          "feature_name": "baseline_hba1c",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 8.04,
+          "reference_mean": 8.580737142857144,
+          "reference_std": 1.5393918303184058,
+          "shap_value": -1.6688974282366238,
+          "relative_importance_pct": 85.35,
+          "direction": "DECELERATOR",
+          "clinical_label": "Baseline Glycated Hemoglobin (HbA1c)",
+          "attribution_narrative": "Baseline Glycated Hemoglobin (HbA1c) (8.04) identified as an empirical risk decelerator (-1.669 log-odds contribution, 85.3% relative weight).",
+          "provenance": {
+            "effective_time": "2023-05-08T09:00:00+00:00",
+            "recorded_time": "2023-05-08T23:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-01",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (HbA1c)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "mean_fasting_glucose",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 156.2,
+          "reference_mean": 177.5028997379602,
+          "reference_std": 28.526447221601224,
+          "shap_value": -0.1309829824648275,
+          "relative_importance_pct": 6.7,
+          "direction": "DECELERATOR",
+          "clinical_label": "Mean Fasting Plasma Glucose (FPG)",
+          "attribution_narrative": "Mean Fasting Plasma Glucose (FPG) (156.20) identified as an empirical risk decelerator (-0.131 log-odds contribution, 6.7% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (Fasting Glucose)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "dispense_to_prescription_ratio",
+          "channel": "medication_semantics",
+          "patient_value": 2.0,
+          "reference_mean": 0.9707211193568337,
+          "reference_std": 0.9754706310502526,
+          "shap_value": -0.005633430626876764,
+          "relative_importance_pct": 0.29,
+          "direction": "DECELERATOR",
+          "clinical_label": "Dispense-to-Prescription Concordance Ratio",
+          "attribution_narrative": "Dispense-to-Prescription Concordance Ratio (2.00) identified as an empirical risk decelerator (-0.006 log-odds contribution, 0.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier3_administration_count",
+          "channel": "medication_semantics",
+          "patient_value": 1.0,
+          "reference_mean": 0.9708571428571429,
+          "reference_std": 0.9835787216185958,
+          "shap_value": -0.004055010864836114,
+          "relative_importance_pct": 0.21,
+          "direction": "DECELERATOR",
+          "clinical_label": "Tier-3 Clinic/Inpatient Nurse Administration Logs",
+          "attribution_narrative": "Tier-3 Clinic/Inpatient Nurse Administration Logs (1.00) identified as an empirical risk decelerator (-0.004 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "pdc_adherence_180d",
+          "channel": "adherence_evidence",
+          "patient_value": 0.72575,
+          "reference_mean": 0.6993359392898406,
+          "reference_std": 0.04609557483217826,
+          "shap_value": -0.0025736219185790907,
+          "relative_importance_pct": 0.13,
+          "direction": "DECELERATOR",
+          "clinical_label": "180-Day Continuous Proportion of Days Covered (PDC)",
+          "attribution_narrative": "180-Day Continuous Proportion of Days Covered (PDC) (0.73) identified as an empirical risk decelerator (-0.003 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        }
+      ],
+      "all_attributions": [
+        {
+          "feature_name": "age",
+          "channel": "clinical_demographics",
+          "patient_value": 43.0,
+          "reference_mean": 53.58114285714286,
+          "reference_std": 10.082766309826882,
+          "shap_value": 0.011650991485270969,
+          "relative_importance_pct": 0.6,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Patient Age",
+          "attribution_narrative": "Patient Age (43.00) statistically associates with higher risk score (+0.012 log-odds contribution, 0.6% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "gender",
+          "channel": "clinical_demographics",
+          "patient_value": 0.0,
+          "reference_mean": 0.5931428571428572,
+          "reference_std": 0.49131800058592495,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Patient Biological Sex",
+          "attribution_narrative": "Patient Biological Sex (0.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "systolic_bp",
+          "channel": "clinical_demographics",
+          "patient_value": 113.0,
+          "reference_mean": 129.6622857142857,
+          "reference_std": 14.870910873288226,
+          "shap_value": 0.002100377959491585,
+          "relative_importance_pct": 0.11,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Baseline Systolic Blood Pressure",
+          "attribution_narrative": "Baseline Systolic Blood Pressure (113.00) statistically associates with higher risk score (+0.002 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Clinical Vitals Measurement",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "diastolic_bp",
+          "channel": "clinical_demographics",
+          "patient_value": 78.0,
+          "reference_mean": 81.27314285714286,
+          "reference_std": 8.099426366566936,
+          "shap_value": 0.005677480577799855,
+          "relative_importance_pct": 0.29,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Baseline Diastolic Blood Pressure",
+          "attribution_narrative": "Baseline Diastolic Blood Pressure (78.00) statistically associates with higher risk score (+0.006 log-odds contribution, 0.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Clinical Vitals Measurement",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "baseline_hba1c",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 8.04,
+          "reference_mean": 8.580737142857144,
+          "reference_std": 1.5393918303184058,
+          "shap_value": -1.6688974282366238,
+          "relative_importance_pct": 85.35,
+          "direction": "DECELERATOR",
+          "clinical_label": "Baseline Glycated Hemoglobin (HbA1c)",
+          "attribution_narrative": "Baseline Glycated Hemoglobin (HbA1c) (8.04) identified as an empirical risk decelerator (-1.669 log-odds contribution, 85.3% relative weight).",
+          "provenance": {
+            "effective_time": "2023-05-08T09:00:00+00:00",
+            "recorded_time": "2023-05-08T23:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-01",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (HbA1c)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "mean_fasting_glucose",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 156.2,
+          "reference_mean": 177.5028997379602,
+          "reference_std": 28.526447221601224,
+          "shap_value": -0.1309829824648275,
+          "relative_importance_pct": 6.7,
+          "direction": "DECELERATOR",
+          "clinical_label": "Mean Fasting Plasma Glucose (FPG)",
+          "attribution_narrative": "Mean Fasting Plasma Glucose (FPG) (156.20) identified as an empirical risk decelerator (-0.131 log-odds contribution, 6.7% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (Fasting Glucose)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "std_fasting_glucose",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 12.85423776703343,
+          "reference_mean": 15.201303319359315,
+          "reference_std": 6.22901732691478,
+          "shap_value": 0.011276858470439991,
+          "relative_importance_pct": 0.58,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Longitudinal Fasting Glucose Glycemic Variability",
+          "attribution_narrative": "Longitudinal Fasting Glucose Glycemic Variability (12.85) statistically associates with higher risk score (+0.011 log-odds contribution, 0.6% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (Fasting Glucose)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "hba1c_drift_pre_index",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 0.5799999999999992,
+          "reference_mean": -0.6031171428571428,
+          "reference_std": 0.8211850734319893,
+          "shap_value": 0.06254604788961163,
+          "relative_importance_pct": 3.2,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Pre-Index Historical HbA1c Velocity/Drift",
+          "attribution_narrative": "Pre-Index Historical HbA1c Velocity/Drift (0.58) statistically associates with higher risk score (+0.063 log-odds contribution, 3.2% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Laboratory Measurement (HbA1c)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "pre_index_visit_count",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 3.0,
+          "reference_mean": 4.980857142857142,
+          "reference_std": 1.4101373708134146,
+          "shap_value": 0.002728798755326901,
+          "relative_importance_pct": 0.14,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Total Longitudinal Outpatient Encounters",
+          "attribution_narrative": "Total Longitudinal Outpatient Encounters (3.00) statistically associates with higher risk score (+0.003 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "mean_inter_visit_days",
+          "channel": "glycaemic_trajectory",
+          "patient_value": 114.0,
+          "reference_mean": 104.46594761904761,
+          "reference_std": 6.105716067964497,
+          "shap_value": 0.005694651223238764,
+          "relative_importance_pct": 0.29,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Average Inter-Visit Clinical Spacing",
+          "attribution_narrative": "Average Inter-Visit Clinical Spacing (114.00) statistically associates with higher risk score (+0.006 log-odds contribution, 0.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_metformin",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.844,
+          "reference_std": 0.36290719066569577,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Metformin Biguanide Therapy",
+          "attribution_narrative": "Active Metformin Biguanide Therapy (1.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_sglt2i",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.8497142857142858,
+          "reference_std": 0.35740231460606325,
+          "shap_value": 0.0005093259145955697,
+          "relative_importance_pct": 0.03,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Active SGLT2 Inhibitor Therapy",
+          "attribution_narrative": "Active SGLT2 Inhibitor Therapy (1.00) statistically associates with higher risk score (+0.001 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_agi",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.8402857142857143,
+          "reference_std": 0.3663932151094319,
+          "shap_value": -8.032272201823412e-06,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Alpha-Glucosidase Inhibitor Therapy",
+          "attribution_narrative": "Active Alpha-Glucosidase Inhibitor Therapy (1.00) identified as an empirical risk decelerator (-0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_su",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.8385714285714285,
+          "reference_std": 0.367978363191034,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Sulfonylurea Therapy",
+          "attribution_narrative": "Active Sulfonylurea Therapy (1.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_insulin",
+          "channel": "medication_regimen",
+          "patient_value": 0.0,
+          "reference_mean": 0.848,
+          "reference_std": 0.35907219044880245,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active Exogenous Basal/Bolus Insulin Therapy",
+          "attribution_narrative": "Active Exogenous Basal/Bolus Insulin Therapy (0.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "has_dpp4i",
+          "channel": "medication_regimen",
+          "patient_value": 1.0,
+          "reference_mean": 0.8437142857142857,
+          "reference_std": 0.36317788339706525,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Active DPP-4 Inhibitor Therapy",
+          "attribution_narrative": "Active DPP-4 Inhibitor Therapy (1.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "polypharmacy_count",
+          "channel": "medication_regimen",
+          "patient_value": 5.0,
+          "reference_mean": 5.064285714285714,
+          "reference_std": 0.9114143467940766,
+          "shap_value": 0.0027343651295755915,
+          "relative_importance_pct": 0.14,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Concomitant Active Antidiabetic Classes Count",
+          "attribution_narrative": "Concomitant Active Antidiabetic Classes Count (5.00) statistically associates with higher risk score (+0.003 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "pdc_adherence_180d",
+          "channel": "adherence_evidence",
+          "patient_value": 0.72575,
+          "reference_mean": 0.6993359392898406,
+          "reference_std": 0.04609557483217826,
+          "shap_value": -0.0025736219185790907,
+          "relative_importance_pct": 0.13,
+          "direction": "DECELERATOR",
+          "clinical_label": "180-Day Continuous Proportion of Days Covered (PDC)",
+          "attribution_narrative": "180-Day Continuous Proportion of Days Covered (PDC) (0.73) identified as an empirical risk decelerator (-0.003 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_binary_80",
+          "channel": "adherence_evidence",
+          "patient_value": 0.0,
+          "reference_mean": 0.013428571428571429,
+          "reference_std": 0.11511746693089472,
+          "shap_value": -3.38873159284672e-05,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Binary PDC Adherence Threshold (PDC >= 0.80)",
+          "attribution_narrative": "Binary PDC Adherence Threshold (PDC >= 0.80) (0.00) identified as an empirical risk decelerator (-0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_posterior_mean",
+          "channel": "adherence_evidence",
+          "patient_value": 0.7199045831175557,
+          "reference_mean": 0.6959555930446225,
+          "reference_std": 0.04521539555863082,
+          "shap_value": -0.00040500215555742166,
+          "relative_importance_pct": 0.02,
+          "direction": "DECELERATOR",
+          "clinical_label": "Bayesian Beta-Binomial Adherence Posterior Mean",
+          "attribution_narrative": "Bayesian Beta-Binomial Adherence Posterior Mean (0.72) identified as an empirical risk decelerator (-0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_posterior_var",
+          "channel": "adherence_evidence",
+          "patient_value": 0.00257722359820928,
+          "reference_mean": 0.001754274220116822,
+          "reference_std": 0.000687894588470068,
+          "shap_value": 0.005596835991510752,
+          "relative_importance_pct": 0.29,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Bayesian Adherence Posterior Uncertainty Variance",
+          "attribution_narrative": "Bayesian Adherence Posterior Uncertainty Variance (0.00) statistically associates with higher risk score (+0.006 log-odds contribution, 0.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "adherence_ci_width_95",
+          "channel": "adherence_evidence",
+          "patient_value": 0.19823201081043207,
+          "reference_mean": 0.160934301280496,
+          "reference_std": 0.030147533472896896,
+          "shap_value": 0.0076673629988823835,
+          "relative_importance_pct": 0.39,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Adherence 95% Credible Interval Uncertainty Width",
+          "attribution_narrative": "Adherence 95% Credible Interval Uncertainty Width (0.20) statistically associates with higher risk score (+0.008 log-odds contribution, 0.4% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier1_prescription_count",
+          "channel": "medication_semantics",
+          "patient_value": 2.0,
+          "reference_mean": 3.4905714285714287,
+          "reference_std": 1.8898420463174683,
+          "shap_value": 0.004785715371385849,
+          "relative_importance_pct": 0.24,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Tier-1 Formal Physician Prescription Orders",
+          "attribution_narrative": "Tier-1 Formal Physician Prescription Orders (2.00) statistically associates with higher risk score (+0.005 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier2_dispensing_count",
+          "channel": "medication_semantics",
+          "patient_value": 4.0,
+          "reference_mean": 2.486,
+          "reference_std": 1.6072067262766334,
+          "shap_value": -0.0008634803215221245,
+          "relative_importance_pct": 0.04,
+          "direction": "DECELERATOR",
+          "clinical_label": "Tier-2 Pharmacy Dispense / Refill Records",
+          "attribution_narrative": "Tier-2 Pharmacy Dispense / Refill Records (4.00) identified as an empirical risk decelerator (-0.001 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier3_administration_count",
+          "channel": "medication_semantics",
+          "patient_value": 1.0,
+          "reference_mean": 0.9708571428571429,
+          "reference_std": 0.9835787216185958,
+          "shap_value": -0.004055010864836114,
+          "relative_importance_pct": 0.21,
+          "direction": "DECELERATOR",
+          "clinical_label": "Tier-3 Clinic/Inpatient Nurse Administration Logs",
+          "attribution_narrative": "Tier-3 Clinic/Inpatient Nurse Administration Logs (1.00) identified as an empirical risk decelerator (-0.004 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier4_self_report_count",
+          "channel": "medication_semantics",
+          "patient_value": 1.0,
+          "reference_mean": 2.523142857142857,
+          "reference_std": 1.5911951779954503,
+          "shap_value": 0.004956625673186998,
+          "relative_importance_pct": 0.25,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Tier-4 Patient Self-Report / App Logs",
+          "attribution_narrative": "Tier-4 Patient Self-Report / App Logs (1.00) statistically associates with higher risk score (+0.005 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "tier5_verified_ingestion_count",
+          "channel": "medication_semantics",
+          "patient_value": 0.0,
+          "reference_mean": 0.484,
+          "reference_std": 0.7003253234969203,
+          "shap_value": 0.0034701554704611023,
+          "relative_importance_pct": 0.18,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Tier-5 Smart Device Verified Ingestion Events",
+          "attribution_narrative": "Tier-5 Smart Device Verified Ingestion Events (0.00) statistically associates with higher risk score (+0.003 log-odds contribution, 0.2% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "total_medication_events",
+          "channel": "medication_semantics",
+          "patient_value": 8.0,
+          "reference_mean": 9.954571428571429,
+          "reference_std": 3.3696600704408994,
+          "shap_value": 0.002875578541954784,
+          "relative_importance_pct": 0.15,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Total Multi-Tier Longitudinal Medication Events",
+          "attribution_narrative": "Total Multi-Tier Longitudinal Medication Events (8.00) statistically associates with higher risk score (+0.003 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "weighted_evidence_score",
+          "channel": "medication_semantics",
+          "patient_value": 0.66875,
+          "reference_mean": 0.6208630170484952,
+          "reference_std": 0.06588205476109536,
+          "shap_value": 0.0008329616417627445,
+          "relative_importance_pct": 0.04,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Hierarchically Weighted Medication Evidence Score",
+          "attribution_narrative": "Hierarchically Weighted Medication Evidence Score (0.67) statistically associates with higher risk score (+0.001 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "is_primary_non_adherent",
+          "channel": "adherence_evidence",
+          "patient_value": 0.0,
+          "reference_mean": 0.08571428571428572,
+          "reference_std": 0.2799816851304603,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Primary Non-Adherence Flag (Prescribed Without Dispense)",
+          "attribution_narrative": "Primary Non-Adherence Flag (Prescribed Without Dispense) (0.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "dispense_to_prescription_ratio",
+          "channel": "medication_semantics",
+          "patient_value": 2.0,
+          "reference_mean": 0.9707211193568337,
+          "reference_std": 0.9754706310502526,
+          "shap_value": -0.005633430626876764,
+          "relative_importance_pct": 0.29,
+          "direction": "DECELERATOR",
+          "clinical_label": "Dispense-to-Prescription Concordance Ratio",
+          "attribution_narrative": "Dispense-to-Prescription Concordance Ratio (2.00) identified as an empirical risk decelerator (-0.006 log-odds contribution, 0.3% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "self_report_to_dispense_ratio",
+          "channel": "medication_semantics",
+          "patient_value": 0.25,
+          "reference_mean": 1.3525018140589569,
+          "reference_std": 1.2214439316318617,
+          "shap_value": -0.0023295990901349107,
+          "relative_importance_pct": 0.12,
+          "direction": "DECELERATOR",
+          "clinical_label": "Self-Report-to-Dispense Concordance Ratio",
+          "attribution_narrative": "Self-Report-to-Dispense Concordance Ratio (0.25) identified as an empirical risk decelerator (-0.002 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "semantic_tier_entropy",
+          "channel": "medication_semantics",
+          "patient_value": 1.75,
+          "reference_mean": 1.7106194157393169,
+          "reference_std": 0.3342154429826747,
+          "shap_value": 0.001259773465263269,
+          "relative_importance_pct": 0.06,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Multi-Tier Medication Source Shannon Entropy",
+          "attribution_narrative": "Multi-Tier Medication Source Shannon Entropy (1.75) statistically associates with higher risk score (+0.001 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "recency_days_med_event",
+          "channel": "medication_semantics",
+          "patient_value": 0.0,
+          "reference_mean": 0.0,
+          "reference_std": 1.0,
+          "shap_value": 0.0,
+          "relative_importance_pct": 0.0,
+          "direction": "DECELERATOR",
+          "clinical_label": "Days Since Most Recent Medication Event",
+          "attribution_narrative": "Days Since Most Recent Medication Event (0.00) identified as an empirical risk decelerator (0.000 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "regimen_tenure_days",
+          "channel": "medication_semantics",
+          "patient_value": 228.0,
+          "reference_mean": 416.02542857142856,
+          "reference_std": 149.51109113490975,
+          "shap_value": 0.002531563372250861,
+          "relative_importance_pct": 0.13,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Active Pharmacotherapy Regimen Duration",
+          "attribution_narrative": "Active Pharmacotherapy Regimen Duration (228.00) statistically associates with higher risk score (+0.003 log-odds contribution, 0.1% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": null,
+            "source_record_type": "Longitudinal Outpatient Encounter",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        },
+        {
+          "feature_name": "medication_switch_count",
+          "channel": "medication_semantics",
+          "patient_value": 4.0,
+          "reference_mean": 4.064285714285714,
+          "reference_std": 0.9114143467940766,
+          "shap_value": 0.0006617303858775891,
+          "relative_importance_pct": 0.03,
+          "direction": "ACCELERATOR",
+          "clinical_label": "Cumulative Longitudinal Regimen Switch Count",
+          "attribution_narrative": "Cumulative Longitudinal Regimen Switch Count (4.00) statistically associates with higher risk score (+0.001 log-odds contribution, 0.0% relative weight).",
+          "provenance": {
+            "effective_time": "2024-03-29T09:00:00+00:00",
+            "recorded_time": "2024-03-30T04:00:00+00:00",
+            "encounter_id": "ENC-IND-T2D-01541-04",
+            "semantic_tier": "5_VERIFIED_INGESTION",
+            "source_record_type": "Medication Record (5_VERIFIED_INGESTION)",
+            "model_version": "v2.0-parsimonious-catboost-trial01"
+          }
+        }
+      ],
+      "channel_contributions": {
+        "clinical_demographics": 0.019428850022562408,
+        "glycaemic_trajectory": 1.8821267670400683,
+        "medication_regimen": 0.0032517233163729844,
+        "adherence_evidence": 0.016276710380458116,
+        "medication_semantics": 0.03425562482551311
+      },
+      "channel_percentages": {
+        "clinical_demographics": 0.99,
+        "glycaemic_trajectory": 96.26,
+        "medication_regimen": 0.17,
+        "adherence_evidence": 0.83,
+        "medication_semantics": 1.75
+      },
+      "clinical_glance_summary": "CDS RISK GLANCE (MODERATE RISK: 34.8% estimated 180-day deterioration probability). Primary mathematical accelerators: Pre-Index Historical HbA1c Velocity/Drift (+0.06), Patient Age (+0.01), Longitudinal Fasting Glucose Glycemic Variability (+0.01). Primary empirical decelerators: Baseline Glycated Hemoglobin (HbA1c) (-1.67), Mean Fasting Plasma Glucose (FPG) (-0.13). Feature attributions represent model statistical correlations; non-causal interpretation required.",
+      "is_diagnostic": false,
+      "statutory_disclaimer": "NON-DEVICE CLINICAL DECISION SUPPORT: Observational statistical attribution only. Feature weights reflect mathematical model association and do NOT establish biological or clinical causality. Not intended as a standalone diagnostic or treatment directive."
+    }
+  },
+  "stability_metrics": {
+    "noise_eps_01pct": {
+      "perturbation_noise_eps": 0.01,
+      "mean_spearman_rho": 0.9952,
+      "top_k_jaccard_overlap": 0.9884,
+      "sign_consistency_rate": 0.9976,
+      "bootstrap_rank_stability_rho": 0.9986,
+      "stability_gate_passed": true
+    },
+    "noise_eps_02pct": {
+      "perturbation_noise_eps": 0.02,
+      "mean_spearman_rho": 0.988,
+      "top_k_jaccard_overlap": 0.9709,
+      "sign_consistency_rate": 0.9931,
+      "bootstrap_rank_stability_rho": 0.9986,
+      "stability_gate_passed": true
+    },
+    "noise_eps_05pct": {
+      "perturbation_noise_eps": 0.05,
+      "mean_spearman_rho": 0.9705,
+      "top_k_jaccard_overlap": 0.9279,
+      "sign_consistency_rate": 0.9872,
+      "bootstrap_rank_stability_rho": 0.9986,
+      "stability_gate_passed": true
+    }
+  },
+  "bootstrap_rank_stability_rho": 0.9986
+}

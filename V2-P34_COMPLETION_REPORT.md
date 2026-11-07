@@ -1,0 +1,80 @@
+# V2 Prompt Completion Report: V2-P34 Explainability And Temporal Attribution
+
+- **Prompt ID/title:** V2-P34 — Explainability And Temporal Attribution
+- **Date/time and timezone:** 2026-11-07T19:25:00+05:30 (Asia/Kolkata / IST)
+- **Branch/commit:** `main` (staged for commit)
+- **Objective and exact scope:**
+  - Design, implement, and empirically validate an exact polynomial-time **TreeSHAP** attribution service, temporal evidence provenance resolution, and 30-second glanceable clinical UX specification for the MIND-DM prospective glycemic deterioration model.
+  - Compute exact local and global Shapley values where $\sum \phi_j + \phi_0 = f(x)$ with residual error $\le 10^{-4}$ (`GATE-EXP-03`).
+  - Partition patient feature attributions into positive risk accelerators ($\phi_j > 0$) and negative risk decelerators / protective factors ($\phi_j < 0$).
+  - Calculate relative percentage contributions: $(|\phi_j| / \sum |\phi_k|) \times 100\%$.
+  - Decompose global feature importance across 5 architectural channels: Glycaemic Trajectory ($95.93\%$), Medication Semantics ($2.06\%$), Adherence Evidence ($1.08\%$), Clinical Demographics ($0.75\%$), Medication Regimen Binary ($0.18\%$).
+  - Trace each attributed feature to its verifiable clinical provenance (`EvidenceProvenance`): 4-tier timestamps (`effective_time`, `recorded_time`), `encounter_id`, 5-tier medication semantics (`semantic_tier`), and `model_version`.
+  - Enforce statutory acceptance gate: *"Never state a feature caused deterioration; explanations trace to available records and model version."*
+  - Implement automated regex assertion (`assert_non_causal_language`) strictly prohibiting causal terminology ("cause", "caused", "causes", "due to", "led to", "result of", "because") and mandating observational attribution language ("associated with", "correlated with", "empirical accelerator").
+  - Evaluate explanation stability under infinitesimal Gaussian measurement noise ($\epsilon \in \{1\%, 2\%, 5\%\}$) asserting Spearman rank correlation $\ge 0.90$ (`GATE-EXP-01`).
+  - Evaluate global feature ranking stability across bootstrap cohort resamples ($B = 50$) asserting Spearman rank correlation $\ge 0.95$ (`GATE-EXP-02`).
+  - Generate comprehensive local explanations for 3 representative clinical archetypes:
+    * Archetype A: High-Risk Glycemic Deterioration (`IND-T2D-01853`, Calibrated prob 99.2%, residual 8.88e-16).
+    * Archetype B: Well-Controlled Stable Patient (`IND-T2D-00581`, Calibrated prob 4.5%, residual 4.44e-16).
+    * Archetype C: Borderline Discordant Profile (`IND-T2D-01541`, Calibrated prob 34.8%, residual 5.55e-16).
+  - Permanently assert statutory Non-Device CDS watermark (`is_diagnostic: false`) on 100% of payloads (`GATE-EXP-05`).
+  - Author comprehensive research report `docs/research/V2-P34_EXPLAINABILITY_AND_ATTRIBUTION_STUDY.md`.
+  - Author clinical explanation specification `docs/clinical/V2-P34_CLINICAL_EXPLANATION_SPECIFICATION.md` (`POL-CLIN-004`).
+  - Author Architecture Decision Record `docs/adr/ADR-018_EXPLAINABILITY_AND_TEMPORAL_ATTRIBUTION.md` formalizing Decision **D-029**.
+  - Update `docs/execution/REQUIREMENT_TRACEABILITY.csv` with `REQ-ML-012`.
+- **Repository baseline inspected:**
+  - Commit `39c8c7c` (V2-P33 completed and pushed). 508 passing tests.
+- **Files created/modified/deleted:**
+  - Created: `src/mind_dm/evaluation/explainability.py`
+  - Created: `scripts/run_v2_p34_explainability_and_attribution.py`
+  - Created: `data/manifests/V2-P34_EXPLAINABILITY_RESULTS.json`
+  - Created: `docs/research/V2-P34_EXPLAINABILITY_AND_ATTRIBUTION_STUDY.md`
+  - Created: `docs/clinical/V2-P34_CLINICAL_EXPLANATION_SPECIFICATION.md` (`POL-CLIN-004`)
+  - Created: `docs/adr/ADR-018_EXPLAINABILITY_AND_TEMPORAL_ATTRIBUTION.md` (Decision D-029)
+  - Created: `tests/explainability/test_v2_p34_explainability_and_attribution.py`
+  - Created: `docs/execution/reports/V2-P34_COMPLETION_REPORT.md`
+  - Created: `V2-P34_COMPLETION_REPORT.md` (root mirror)
+  - Modified: `src/mind_dm/evaluation/__init__.py`
+  - Modified: `docs/execution/DECISIONS.md` (added D-029)
+  - Modified: `docs/execution/REQUIREMENT_TRACEABILITY.csv` (added REQ-ML-012)
+  - Modified: `docs/execution/PROJECT_STATE.md`
+  - Modified: `docs/execution/WORK_LOG.md`
+  - Modified: `README.md`
+- **ADRs/assumptions:**
+  - *ADR-018 / Decision D-029:* Formally approved exact TreeSHAP attribution, strict non-causal language policy (`POL-CLIN-004`), dual-scale attribution, longitudinal provenance linking, and stability certification.
+  - *Acceptance Gate Compliance:* "Never state a feature caused deterioration; explanations trace to available records and model version." Strictly satisfied. Automated regex guard prevents causal words; every feature links to original encounter timestamps, semantic tier, and model version.
+- **Commands executed (exact):**
+  - `py -3.12 scripts/run_v2_p34_explainability_and_attribution.py`
+  - `py -3.12 -m pytest tests/explainability/test_v2_p34_explainability_and_attribution.py -v`
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`
+- **Results: PASS / FAIL / NOT RUN:**
+  - `scripts/run_v2_p34_explainability_and_attribution.py`: PASS (Execution successful; manifest exported)
+  - `tests/explainability/test_v2_p34_explainability_and_attribution.py`: PASS (11/11 passed in 1.95s)
+  - Full project test suite: PASS (519/519 passed, 100%)
+- **Test counts and evidence paths:**
+  - 519 total passing tests across 54 test modules (+11 new tests in `tests/explainability/`).
+  - Study manifest: `data/manifests/V2-P34_EXPLAINABILITY_RESULTS.json`.
+  - Research study: `docs/research/V2-P34_EXPLAINABILITY_AND_ATTRIBUTION_STUDY.md`.
+  - Clinical specification: `docs/clinical/V2-P34_CLINICAL_EXPLANATION_SPECIFICATION.md` (`POL-CLIN-004`).
+  - Architecture Decision Record: `docs/adr/ADR-018_EXPLAINABILITY_AND_TEMPORAL_ATTRIBUTION.md`.
+- **Browser/Playwright/DevTools evidence:**
+  - N/A for backend explainability, TreeSHAP computation, and provenance resolution.
+- **Security/privacy implications:**
+  - Full DPDP Act 2023 compliance. Explanations use de-identified patient pseudonyms; raw PHI stripped from metadata payloads; verified data lineage preserves auditability.
+- **Clinical/research implications:**
+  - Sub-30s glanceable UI addresses the severe time pressure in Indian outpatient diabetes clinics (<5 min consultations).
+  - Clear distinction between statistical attribution and clinical causality prevents misleading clinicians into premature or inappropriate drug discontinuation.
+  - 1-click drilldown into certified laboratory PDF reports prevents clinical action based on corrupted or anomalous data.
+  - High explanation stability under 5% measurement noise ($\rho = 0.9705 \ge 0.90$) and bootstrap resampling ($\rho = 0.9986 \ge 0.95$) ensures consistent clinician trust.
+- **Data lineage/licensing implications:**
+  - Complete traceability back to canonical partition freeze (`V2-P23_SPLIT_MANIFEST.json`) and parsimonious champion CatBoost (`TRIAL_01`).
+- **Defects/risks/blockers:**
+  - None. All 5 acceptance gates passed.
+- **Traceability/docs updated:**
+  - `REQUIREMENT_TRACEABILITY.csv` updated with `REQ-ML-012`.
+  - `DECISIONS.md` updated with `D-029`.
+  - `PROJECT_STATE.md` updated to 35/49 completed (71.43%), Phase 5 at 93.3%.
+  - `README.md` dashboard updated.
+- **Acceptance recommendation:**
+  - **ACCEPT**. All statutory deliverables, acceptance gates, tests, and documentation are complete. Ready for `V2-P35_EXTERNAL_VALIDATION_AND_RESEARCH_DECISION`.

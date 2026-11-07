@@ -3,9 +3,9 @@
 **Clinician-Facing Longitudinal Clinical Intelligence & Decision Support Platform**  
 *Focus: Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-Up (India-First B2B)*
 
-[![Program Progress](https://img.shields.io/badge/Program%20Progress-69.39%25%20(34%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
+[![Program Progress](https://img.shields.io/badge/Program%20Progress-71.43%25%20(35%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
 [![Specification Baseline](https://img.shields.io/badge/Specification%20Baseline-v1.0%20FROZEN-blue.svg?style=for-the-badge&logo=git)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
-[![Automated Verification](https://img.shields.io/badge/Tests-508%20Passed%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
+[![Automated Verification](https://img.shields.io/badge/Tests-519%20Passed%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
 [![Regulatory Class](https://img.shields.io/badge/Regulatory-Non--Device%20CDS%20(FDA%20520(o)%20%7C%20CDSCO)-purple.svg?style=for-the-badge)](docs/regulatory/V2-P03_REGULATORY_CLASSIFICATION.md)
 [![Data Privacy](https://img.shields.io/badge/Data%20Privacy-DPDP%20Act%202023%20%7C%20NMC%20Compliant-orange.svg?style=for-the-badge)](docs/security/V2-P12_PRIVACY_IMPACT_ASSESSMENT.md)
 [![Hosting](https://img.shields.io/badge/Sovereign%20Cloud-AWS%20Mumbai%20(ap--south--1)-232F3E.svg?style=for-the-badge&logo=amazon-aws)](docs/architecture/V2-P09_SYSTEM_ARCHITECTURE.md)
@@ -21,9 +21,9 @@
 ========================================================================================================
                                      OVERALL PROGRAM PROGRESS SCORECARD
 ========================================================================================================
-[██████████████████████████████████░░░░░░░░░░░░░░] 69.39% COMPLETED
-Completed: 34 Stages (Prompts V2-P00 to V2-P33)   │   Remaining: 15 Stages (Prompts V2-P34 to V2-P48)
-Phases 1-4: 100% CLOSED | Phase 5: 86.7% (13/15)  │   Deterministic Tests: 508/508 PASSING (100%)
+[███████████████████████████████████░░░░░░░░░░░] 71.43% COMPLETED
+Completed: 35 Stages (Prompts V2-P00 to V2-P34)   │   Remaining: 14 Stages (Prompts V2-P35 to V2-P48)
+Phases 1-4: 100% CLOSED | Phase 5: 93.3% (14/15)  │   Deterministic Tests: 519/519 PASSING (100%)
 ========================================================================================================
 ```
 
@@ -48,13 +48,13 @@ MIND-DM is developed across **6 strategic phases comprising 49 rigorous prompts*
 | **Phase 2** | **Product & UX Specification** | `V2-P04` – `V2-P08` | 5 | **5** | 0 | **100.0%** | **PASS (Closed)** |
 | **Phase 3** | **Architecture & System Design**| `V2-P09` – `V2-P14` | 6 | **6** | 0 | **100.0%** | **PASS (Closed / Frozen)** |
 | **Phase 4** | **Data Platform Pipeline** | `V2-P15` – `V2-P20` | 6 | **6** | **0** | **100.0%** | **PASS (Closed)** |
-| **Phase 5** | **Modeling & ML Governance** | `V2-P21` – `V2-P35` | 15 | **13** | **2** | **86.7%** | **ACTIVE (In Progress)** |
+| **Phase 5** | **Modeling & ML Governance** | `V2-P21` – `V2-P35` | 15 | **14** | **1** | **93.3%** | **ACTIVE (In Progress)** |
 | **Phase 6** | **Application, QA & Pilot** | `V2-P36` – `V2-P48` | 13 | 0 | **13** | 0.0% | *Queued* |
-| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **34** | **15** | **69.39%** | **Active Pipeline** |
+| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **35** | **14** | **71.43%** | **Active Pipeline** |
 
 ---
 
-### Detailed Stage Breakdown: Completed Stages (Prompts V2-P00 to V2-P33 — 34 Stages Complete)
+### Detailed Stage Breakdown: Completed Stages (Prompts V2-P00 to V2-P34 — 35 Stages Complete)
 
 Every completed stage is documented with exhaustive technical specifications and verified by automated test suites:
 
@@ -94,18 +94,19 @@ Every completed stage is documented with exhaustive technical specifications and
 | **V2-P31** | **Calibration & Warning Thresholds** | [`src/mind_dm/evaluation/`](src/mind_dm/evaluation/), [`docs/research/`](docs/research/), [`docs/clinical/POL-CLIN-001`](docs/clinical/V2-P31_CLINICAL_WARNING_POLICY.md), [`docs/adr/ADR-015_CALIBRATION_AND_CLINICAL_WARNING_THRESHOLDS.md`](docs/adr/ADR-015_CALIBRATION_AND_CLINICAL_WARNING_THRESHOLDS.md) | Temperature scaling ($T=0.849$); test Brier 0.0748 ($\le 0.12$), ECE 0.0245 ($\le 0.05$); DCA utility window $[0.08, 0.50]$; Green NPV $\ge 0.92$, Red PPV $95.70\%$; 13 tests added (472/472 passing). | **COMPLETE** |
 | **V2-P32** | **Uncertainty, Data Sufficiency & Abstention** | [`src/mind_dm/evaluation/`](src/mind_dm/evaluation/), [`docs/research/`](docs/research/), [`docs/clinical/POL-CLIN-002`](docs/clinical/V2-P32_MINIMUM_DATA_SUFFICIENCY_POLICY.md), [`docs/adr/ADR-016_DATA_SUFFICIENCY_AND_ABSTENTION_ARCHITECTURE.md`](docs/adr/ADR-016_DATA_SUFFICIENCY_AND_ABSTENTION_ARCHITECTURE.md) | Split conformal classification ($\alpha=0.10$); empirical test coverage 91.60% ($\ge 90.0\%$); 97.60% singletons, 2.40% $\{0, 1\}$ doubletons; minimum data sufficiency `BR-CDS-003` ($\ge 2$ visits, $\le 540$d); 17 tests added (489/489 passing). | **COMPLETE** |
 | **V2-P33** | **Robustness, Shift & Subgroup Fairness** | [`src/mind_dm/evaluation/`](src/mind_dm/evaluation/), [`docs/research/`](docs/research/), [`docs/clinical/POL-CLIN-003`](docs/clinical/V2-P33_SHIFT_MONITORING_AND_SUBGROUP_FAIRNESS_POLICY.md), [`docs/adr/ADR-017_ROBUSTNESS_TESTING_FAIRNESS_AND_DRIFT_MONITORING.md`](docs/adr/ADR-017_ROBUSTNESS_TESTING_FAIRNESS_AND_DRIFT_MONITORING.md) | Gender parity ($\Delta\text{AUC}=0.0287 \le 0.04$, $\Delta\text{TPR}=0.0433 \le 0.05$); age parity ($\Delta\text{AUC} \le 0.0109$); 30% lab missingness drop 0.11% ($\le 8.0\%$ `GATE-FAIR-03`); $N < 10$ DPDP cell suppression; 3-tier PSI drift surveillance; 19 tests added (508/508 passing). | **COMPLETE** |
+| **V2-P34** | **Explainability & Temporal Attribution** | [`src/mind_dm/evaluation/`](src/mind_dm/evaluation/), [`scripts/run_v2_p34_explainability_and_attribution.py`](scripts/run_v2_p34_explainability_and_attribution.py), [`docs/research/V2-P34_EXPLAINABILITY_AND_ATTRIBUTION_STUDY.md`](docs/research/V2-P34_EXPLAINABILITY_AND_ATTRIBUTION_STUDY.md), [`docs/clinical/POL-CLIN-004`](docs/clinical/V2-P34_CLINICAL_EXPLANATION_SPECIFICATION.md), [`docs/adr/ADR-018_EXPLAINABILITY_AND_TEMPORAL_ATTRIBUTION.md`](docs/adr/ADR-018_EXPLAINABILITY_AND_TEMPORAL_ATTRIBUTION.md) | Exact TreeSHAP additivity residual $8.88 \times 10^{-16}$; 4-tier timestamps and 5-tier medication semantics provenance; non-causal language audit (`POL-CLIN-004`); 5% noise stability $\rho = 0.9705$ ($\ge 0.90$ `GATE-EXP-01`); bootstrap stability $\rho = 0.9986$ ($\ge 0.95$ `GATE-EXP-02`); 30s glanceable UI spec; 11 tests added (519/519 passing). | **COMPLETE** |
 
 ---
 
-### Detailed Stage Breakdown: Remaining Stages (Prompts V2-P34 to V2-P48 — 30.61% Remaining)
+### Detailed Stage Breakdown: Remaining Stages (Prompts V2-P35 to V2-P48 — 28.57% Remaining)
 
-The remaining 15 prompts represent clinical explainability, external validation, and production application:
+The remaining 14 prompts represent external validation and production application:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                                 REMAINING EXECUTION ROADMAP                                      │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ Phase 5: Modeling & Clinical Machine Learning Governance (Prompts V2-P21 to V2-P35) — In Progress│
+│ Phase 5: Modeling & Clinical Machine Learning Governance (Prompts V2-P21 to V2-P35) — 93.3% Done  │
 │   ├── [x] V2-P21: Cohort Definition & Outpatient Data Feasibility Gates (Complete: 394 tests)    │
 │   ├── [x] V2-P22: Prediction Target Engineering & Censoring Taxonomy (Complete: 401 tests)       │
 │   ├── [x] V2-P23: Split Freeze Protocol & Statistical Analysis Plan (Complete: 407 tests)        │
@@ -119,8 +120,8 @@ The remaining 15 prompts represent clinical explainability, external validation,
 │   ├── [x] V2-P31: Calibration & Warning Thresholds (Brier 0.0748, DCA Utility; Complete: 472 tests)│
 │   ├── [x] V2-P32: Conformal Prediction & Epistemic Uncertainty Gating (91.6% Coverage; 489 tests)│
 │   ├── [x] V2-P33: Robustness, Shift & Subgroups (Demographic Parity; Complete: 508 tests)        │
-│   ├── [ ] V2-P34: Explainability & Temporal Attribution (SHAP Attributions) — Up Next            │
-│   └── [ ] V2-P35: External Validation & Research Decision Gate                                   │
+│   ├── [x] V2-P34: Explainability & Temporal Attribution (Exact TreeSHAP; Complete: 519 tests)     │
+│   └── [ ] V2-P35: External Validation & Research Decision Gate — Up Next                          │
 │                                                                                                  │
 │ Phase 6: Application Foundation, QA & Pilot Launch (Prompts V2-P36 to V2-P48)                     │
 │   ├── V2-P36 to V2-P39: Full-Stack App Foundation, Identity Auth, Patient Registry & Med Ledger │
