@@ -1,0 +1,161 @@
+{
+  "metadata": {
+    "prompt_id": "V2-P32",
+    "title": "Uncertainty, Data Sufficiency and Abstention",
+    "timestamp_utc": "2026-11-07T13:10:10.551965+00:00",
+    "target_conformal_coverage": 90.0,
+    "alpha": 0.1,
+    "sample_counts": {
+      "validation_calibration_n": 750,
+      "test_evaluation_n": 750
+    },
+    "statutory_assertions": {
+      "is_diagnostic": false,
+      "regulatory_classification": "Non-Device Clinical Decision Support (FDA 520(o) / CDSCO MDR 2017)",
+      "watermark": "MIND-DM CDS Advisory only (Non-Device under US FDA 520(o) | CDSCO Medical Device Rules 2017). Does not diagnose, prescribe, or calculate drug dosages. Final clinical judgment and treatment responsibility rests solely with the treating Registered Medical Practitioner."
+    }
+  },
+  "conformal_calibration_results": {
+    "alpha": 0.1,
+    "target_coverage_pct": 90.0,
+    "conformal_quantile_q_hat": 0.407,
+    "locked_test_evaluation": {
+      "alpha": 0.1,
+      "target_coverage": 90.0,
+      "conformal_quantile": 0.407,
+      "total_evaluated": 750,
+      "empirical_coverage_pct": 91.6,
+      "coverage_gate_passed": true,
+      "average_set_size": 1.024,
+      "singleton_count": 732,
+      "singleton_pct": 97.6,
+      "doubleton_uncertain_count": 18,
+      "doubleton_uncertain_pct": 2.4,
+      "empty_ood_count": 0,
+      "empty_ood_pct": 0.0
+    }
+  },
+  "data_sufficiency_audit": {
+    "rules": {
+      "min_visits": 2,
+      "max_recency_days": 540.0,
+      "min_observation_span_days": 60.0
+    },
+    "scenario_verification": [
+      {
+        "scenario": "Standard Longitudinal Patient (>= 2 visits, recent lab)",
+        "is_sufficient": true,
+        "reasons": [],
+        "action": "Sufficient longitudinal depth for algorithmic evaluation."
+      },
+      {
+        "scenario": "Sparse Patient (< 2 visits)",
+        "is_sufficient": false,
+        "reasons": [
+          "insufficient_encounters"
+        ],
+        "action": "Prediction Abstained: Patient has only 1 recorded visit. Minimum 2 distinct longitudinal visits required for trajectory analysis."
+      },
+      {
+        "scenario": "Stale Data Patient (> 18 months / 540 days)",
+        "is_sufficient": false,
+        "reasons": [
+          "stale_data"
+        ],
+        "action": "Prediction Abstained: Most recent lab is 600 days old (> 18 mo). Order fresh HbA1c panel before clinical risk estimation."
+      },
+      {
+        "scenario": "Insufficient Span Patient (< 60 days)",
+        "is_sufficient": false,
+        "reasons": [
+          "insufficient_span"
+        ],
+        "action": "Prediction Abstained: Observation span (20 days) < 60 days. Insufficient temporal baseline to compute clinical drift."
+      },
+      {
+        "scenario": "Missing Critical Lab Patient",
+        "is_sufficient": false,
+        "reasons": [
+          "missing_critical_labs"
+        ],
+        "action": "Prediction Abstained: Baseline laboratory values absent."
+      }
+    ]
+  },
+  "out_of_distribution_audit": {
+    "bounds": {
+      "age": [
+        18.0,
+        95.0
+      ],
+      "baseline_hba1c": [
+        4.0,
+        16.5
+      ],
+      "mean_fasting_glucose": [
+        40.0,
+        450.0
+      ],
+      "systolic_bp": [
+        70.0,
+        240.0
+      ],
+      "diastolic_bp": [
+        40.0,
+        140.0
+      ]
+    },
+    "test_cases": [
+      {
+        "case_id": 1,
+        "is_ood": false,
+        "reasons": []
+      },
+      {
+        "case_id": 2,
+        "is_ood": true,
+        "reasons": [
+          "Extreme feature baseline_hba1c=19.5 violates valid clinical boundary [4.0, 16.5]."
+        ]
+      },
+      {
+        "case_id": 3,
+        "is_ood": true,
+        "reasons": [
+          "Extreme feature age=105.0 violates valid clinical boundary [18.0, 95.0]."
+        ]
+      },
+      {
+        "case_id": 4,
+        "is_ood": true,
+        "reasons": [
+          "Extreme feature mean_fasting_glucose=550.0 violates valid clinical boundary [40.0, 450.0]."
+        ]
+      }
+    ]
+  },
+  "locked_test_delivery_summary": {
+    "total_evaluated": 750,
+    "counts": {
+      "evaluated": 732,
+      "qualified_uncertain": 18,
+      "qualified_ood": 0,
+      "abstained_sparse_data": 0,
+      "abstained_stale_data": 0
+    },
+    "percentages": {
+      "evaluated": 97.6,
+      "qualified_uncertain": 2.4,
+      "qualified_ood": 0.0,
+      "abstained_sparse_data": 0.0,
+      "abstained_stale_data": 0.0
+    }
+  },
+  "acceptance_gate": {
+    "no_false_precision": true,
+    "system_suppresses_when_insufficient": true,
+    "system_qualifies_when_stale": true,
+    "conformal_empirical_coverage_ge_90": true,
+    "overall_gate_status": "PASS"
+  }
+}
