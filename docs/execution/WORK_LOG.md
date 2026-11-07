@@ -176,6 +176,20 @@ This log is an append-only, chronologically ordered record of all major system c
 - **Verification:** Full regression test suite run via `py -3.12 -m pytest tests/ -W ignore -q` (338/338 passed in 14.8s). Zero unlicensed data used; BLOCKED-HUMAN gates strictly preserved.
 - **Status:** V2-P15 complete. Gate: PASS.
 
+---
+
+### [2026-11-07 11:15] Prompt V2-P16 Execution Complete
+- **Action:** Executed Prompt `V2-P16_DATA_ACQUISITION_AND_INTEGRITY`.
+- **Deliverables:**
+  - `data/manifests/V2-P16_ACQUISITION_MANIFEST.json`: Machine-readable master acquisition manifest documenting source URLs, DOIs, archive file sizes, SHA-256 hashes, license contracts, extracted file counts, and BLOCKED-HUMAN credential gating.
+  - `data/manifests/V2-P16_SHA256_CHECKSUMS.txt` & `docs/datasets/V2-P16_DATASET_CHECKSUMS.md`: Standard cryptographic checksum manifests and verification runbooks verifying 100% tamper-evidence on `data.zip` (`5ea3d97d...`) and `dataset_diabetes.zip` (`f82ac129...`).
+  - `docs/datasets/V2-P16_RAW_DATA_INVENTORY.md`: Physical inventory of all raw stored files across `data/raw/track_a/shanghai/` (130 files), `data/raw/track_b/uci_diabetes_130/` (2 files), and `data/canonical/track_b/synth_india_t2d.parquet`.
+  - `docs/datasets/V2-P16_LICENSE_ACCESS_RECORD.md`: Formal legal audit trail verifying CC BY 4.0 terms, attribution covenants, and honest documentation of un-downloaded credentialed repositories.
+  - `scripts/acquire_v2_datasets.py`: Reproducible Python 3.12 pipeline executing archive checksum verification, safe anti-zip-slip decompression, and generation of the high-fidelity `SYNTH_INDIA_T2D` cohort (59,774 records across 5,000 patients with 5-tier medications and 4-tier timestamps).
+- **Verification:** Execution of `scripts/acquire_v2_datasets.py` completed with exit code 0. Full regression test suite run via `py -3.12 -m pytest tests/ -W ignore -q` (338/338 passed in 14.9s).
+- **Status:** V2-P16 complete. Gate: PASS.
+
+
 
 
 

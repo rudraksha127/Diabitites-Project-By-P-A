@@ -1,0 +1,4 @@
+# MIND-DM SHA-256 Dataset Archive Checksums (v2.0)
+# Format: <SHA-256 Hash>  <File Relative Path>
+5ea3d97d189edc38de69a73ab5a7b653085c5cda4691b2eabe2a474295e0d05e  data/raw/track_a/shanghai/data.zip
+f82ac129da2ddd2299391ff6fbae3a6a58b3edcf59ac9d7bd480c00fe453112a  data/raw/track_b/uci_diabetes_130/dataset_diabetes.zip

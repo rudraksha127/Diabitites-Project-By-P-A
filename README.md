@@ -3,7 +3,7 @@
 **Clinician-Facing Longitudinal Clinical Intelligence & Decision Support Platform**  
 *Focus: Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-Up (India-First B2B)*
 
-[![Program Progress](https://img.shields.io/badge/Program%20Progress-32.7%25%20(16%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
+[![Program Progress](https://img.shields.io/badge/Program%20Progress-34.7%25%20(17%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
 [![Specification Baseline](https://img.shields.io/badge/Specification%20Baseline-v1.0%20FROZEN-blue.svg?style=for-the-badge&logo=git)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
 [![Automated Verification](https://img.shields.io/badge/Tests-338%20Passed%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
 [![Regulatory Class](https://img.shields.io/badge/Regulatory-Non--Device%20CDS%20(FDA%20520(o)%20%7C%20CDSCO)-purple.svg?style=for-the-badge)](docs/regulatory/V2-P03_REGULATORY_CLASSIFICATION.md)
@@ -21,8 +21,8 @@
 ========================================================================================================
                                      OVERALL PROGRAM PROGRESS SCORECARD
 ========================================================================================================
-[████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 32.65% COMPLETED
-Completed: 16 Stages (Prompts V2-P00 to V2-P15)   │   Remaining: 33 Stages (Prompts V2-P16 to V2-P48)
+[█████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 34.69% COMPLETED
+Completed: 17 Stages (Prompts V2-P00 to V2-P16)   │   Remaining: 32 Stages (Prompts V2-P17 to V2-P48)
 Phases 1, 2, and 3: 100% FROZEN & AUDITED         │   Deterministic Tests: 338/338 PASSING (100%)
 ========================================================================================================
 ```
@@ -47,10 +47,10 @@ MIND-DM is developed across **6 strategic phases comprising 49 rigorous prompts*
 | **Phase 1** | **Discovery & Clinical Scope** | `V2-P00` – `V2-P03` | 4 | **4** | 0 | **100.0%** | **PASS (Closed)** |
 | **Phase 2** | **Product & UX Specification** | `V2-P04` – `V2-P08` | 5 | **5** | 0 | **100.0%** | **PASS (Closed)** |
 | **Phase 3** | **Architecture & System Design**| `V2-P09` – `V2-P14` | 6 | **6** | 0 | **100.0%** | **PASS (Closed / Frozen)** |
-| **Phase 4** | **Data Platform Pipeline** | `V2-P15` – `V2-P20` | 6 | **1** | **5** | **16.7%** | **IN PROGRESS (P15 Passed)** |
+| **Phase 4** | **Data Platform Pipeline** | `V2-P15` – `V2-P20` | 6 | **2** | **4** | **33.3%** | **IN PROGRESS (P15/P16 Passed)** |
 | **Phase 5** | **Modeling & ML Governance** | `V2-P21` – `V2-P35` | 15 | 0 | **15** | 0.0% | *Queued* |
 | **Phase 6** | **Application, QA & Pilot** | `V2-P36` – `V2-P48` | 13 | 0 | **13** | 0.0% | *Queued* |
-| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **16** | **33** | **32.65%** | **Active Pipeline** |
+| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **17** | **32** | **34.69%** | **Active Pipeline** |
 
 ---
 
@@ -76,12 +76,13 @@ Every completed stage is documented with exhaustive technical specifications and
 | **V2-P13** | **QA & Clinical Validation Spec**| [`docs/qa/`](docs/qa/) (QA Strategy, 50+ Test Catalog, Playwright) | Dual-Track QA decoupling software tests from clinical trial gates; RTM matrix; Playwright POM plans. | **COMPLETE** |
 | **V2-P14** | **Documentation Freeze (v1.0)** | [`docs/freeze/`](docs/freeze/) (Freeze Report, Audit, Decision Log) | Cross-document audit of 42 interfaces; zero P0 contradictions; 16 approved decisions; **v1.0 baseline frozen**. | **COMPLETE** |
 | **V2-P15** | **Dataset Registry & Licensing**| [`docs/datasets/`](docs/datasets/) (Master Registry, Suitability Scorecard)| Separate Track A/B registries; 6-dimension scoring rubric; BLOCKED-HUMAN credential gates; exclusions rationale. | **COMPLETE** |
+| **V2-P16** | **Data Acquisition & Integrity** | [`data/manifests/`](data/manifests/), [`docs/datasets/`](docs/datasets/) | Verified SHA-256 checksums (`data.zip`, `dataset_diabetes.zip`); anti-zip-slip unpacking; generated `SYNTH_INDIA_T2D` Parquet. | **COMPLETE** |
 
 ---
 
-### Detailed Stage Breakdown: Remaining Stages (Prompts V2-P16 to V2-P48 — 67.3% Remaining)
+### Detailed Stage Breakdown: Remaining Stages (Prompts V2-P17 to V2-P48 — 65.3% Remaining)
 
-The remaining 33 prompts represent implementation coding, ML model pipelines, and production deployment:
+The remaining 32 prompts represent implementation coding, ML model pipelines, and production deployment:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
