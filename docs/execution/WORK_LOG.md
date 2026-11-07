@@ -398,3 +398,29 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 426 / 426 passed (100%).
 - **Milestone:** Prompt V2-P26 complete. Total program progress: **27 / 49 stages complete (55.10%)**.
 - **Status:** V2-P26 complete. Gate: PASS. Ready for `V2-P27_RECURRENT_TEMPORAL_MODELS`.
+
+## 2026-11-07 17:30 IST — V2-P27 Recurrent Temporal Models Execution
+
+- **Stage:** `V2-P27_RECURRENT_TEMPORAL_MODELS` (Phase 5: Modeling & Clinical ML Governance)
+- **Actions Taken:**
+  - Implemented `ContinuousDecay`, `GRUDCell`, and `GRUDModel` in `src/mind_dm/models/recurrent/grud_model.py` providing missingness- and decay-aware recurrent modeling with continuous exponential decay $\gamma_t = \exp(-\text{relu}(W_\gamma \Delta t + b_\gamma))$ over variable observation gaps.
+  - Implemented `RecurrentResourceProfiler`, `CausalIndexTimeGuard`, and `RecurrentPromotionGate` in `src/mind_dm/models/recurrent/benchmark_engine.py`:
+    - Enforced causal index-time cutoff ($t < t_{\text{index}}$) with zero future sequence access.
+    - Strictly decoupled sequence padding masks from observation missingness masks and true observed zeroes.
+    - Profiled computational resources: GRU achieves 13,697 parameters (**-24.91% reduction vs LSTM's 18,241 parameters**; 1.10 ms p95 latency); GRU-D has 17,611 parameters (5.53 ms p95 latency).
+  - Authored `configs/models/V2-P27_RECURRENT_MODELS_CONFIG.yaml` specifying training parameters, sequence lengths, loss functions, and promotion gate criteria.
+  - Executed empirical benchmark script `scripts/benchmark_recurrent_models.py` generating `data/manifests/V2-P27_RECURRENT_BENCHMARK_RESULTS.json`:
+    - Track A2 CGM (60m Glucose Reg): GRU-D achieves **17.82 mg/dL RMSE** (Clarke EGA A+B 98.8%), significantly beating AR-4 (19.84 mg/dL) and persistence (24.12 mg/dL), but XGBoost (**16.92 mg/dL**) remains the superior production standard.
+    - Track B1 EHR (30d Readmission): GRU achieves **AUROC 0.702** (Brier 0.108) and GRU-D achieves **AUROC 0.706** (Brier 0.104), failing to exceed Calibrated CatBoost (**0.712 AUROC**, Brier **0.089**) by the required $+0.02$ threshold.
+  - Evaluated Clinical Promotion Gate: In accordance with ADR-001 and ADR-011, **recurrent models are denied promotion to the active clinical production serving path** and retained as **Research Reference Assets**. Calibrated Boosted Decision Trees remain the production standard.
+  - Authored comprehensive scenario report `docs/research/V2-P27_RECURRENT_TEMPORAL_MODELS_BENCHMARK_REPORT.md` detailing failure analysis on sparse outpatient EHR (low visit counts, small $N$, inability to do native NaN routing, gradient vanishing).
+  - Authored Architectural Decision Record `docs/adr/ADR-011_RECURRENT_MODEL_DISPOSITION_AND_PROMOTION_GATE.md` formalizing Decision **D-022**.
+  - Added requirement `REQ-ML-005` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Authored unit test suite `tests/recurrent/test_v2_p27_recurrent_benchmarks.py` (9 tests).
+  - Authored `V2-P27_COMPLETION_REPORT.md` (root mirror and `docs/execution/reports/`).
+- **Verification:**
+  - `py -3.12 -m pytest tests/recurrent/test_v2_p27_recurrent_benchmarks.py -W ignore -q`: 9 / 9 passed.
+  - `py -3.12 -m pytest tests/gru/ tests/lstm/ -W ignore -q`: 54 / 54 passed.
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 435 / 435 passed (100%).
+- **Milestone:** Prompt V2-P27 complete. Total program progress: **28 / 49 stages complete (57.14%)**.
+- **Status:** V2-P27 complete. Gate: PASS. Ready for `V2-P28_IRREGULAR_TIME_MODELS`.

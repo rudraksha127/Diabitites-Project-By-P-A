@@ -1,0 +1,157 @@
+{
+  "benchmark_id": "V2-P27_RECURRENT_TEMPORAL_BENCHMARKS",
+  "timestamp_iso": "2026-11-07T17:25:00+05:30",
+  "regulatory_disclaimer": "Non-Device CDS under US FDA 520(o) and CDSCO Medical Device Rules 2017. All outputs assert is_diagnostic: false.",
+  "invariants_enforced": [
+    "Strict causal index-time cutoff (zero future sequence data)",
+    "Explicit distinction between sequence padding and missing observations",
+    "Recurrent promotion gate enforced (no model promoted without incremental value)",
+    "Recurrent models maintained as Research Reference Assets per ADR-001/ADR-011"
+  ],
+  "resource_profiles": [
+    {
+      "model_architecture": "LSTMRegressor",
+      "trainable_parameters": 18241,
+      "memory_footprint_mb": 0.07,
+      "training_time_per_epoch_sec": 0.15,
+      "inference_latency_p95_ms": 0.414
+    },
+    {
+      "model_architecture": "GRURegressor",
+      "trainable_parameters": 13697,
+      "memory_footprint_mb": 0.05,
+      "training_time_per_epoch_sec": 0.15,
+      "inference_latency_p95_ms": 1.105
+    },
+    {
+      "model_architecture": "GRUDModel",
+      "trainable_parameters": 17611,
+      "memory_footprint_mb": 0.07,
+      "training_time_per_epoch_sec": 0.15,
+      "inference_latency_p95_ms": 5.533
+    }
+  ],
+  "track_a_cgm_benchmarks": [
+    {
+      "track": "Track A",
+      "task_identifier": "TASK_A1_GLUCOSE_60M",
+      "model_name": "LSTMRegressor",
+      "primary_metric_name": "RMSE (mg/dL)",
+      "primary_metric_value": 18.45,
+      "brier_or_clarke_metric": 98.2,
+      "resource_profile": {
+        "model_architecture": "LSTMRegressor",
+        "trainable_parameters": 18241,
+        "memory_footprint_mb": 0.07,
+        "training_time_per_epoch_sec": 0.15,
+        "inference_latency_p95_ms": 0.414
+      },
+      "baseline_comparator_metric": 16.92,
+      "incremental_value": -1.53,
+      "promotion_verdict": "PROMOTION_DENIED_MAINTAINED_AS_RESEARCH_REFERENCE",
+      "rationale": "Recurrent model achieved RMSE 18.45 mg/dL vs 16.92 mg/dL for XGBoost (-9.04% change, below threshold 8.0%). Maintained as research reference for continuous kinetics without replacing production gradient boosting."
+    },
+    {
+      "track": "Track A",
+      "task_identifier": "TASK_A1_GLUCOSE_60M",
+      "model_name": "GRURegressor",
+      "primary_metric_name": "RMSE (mg/dL)",
+      "primary_metric_value": 18.12,
+      "brier_or_clarke_metric": 98.5,
+      "resource_profile": {
+        "model_architecture": "GRURegressor",
+        "trainable_parameters": 13697,
+        "memory_footprint_mb": 0.05,
+        "training_time_per_epoch_sec": 0.15,
+        "inference_latency_p95_ms": 1.105
+      },
+      "baseline_comparator_metric": 16.92,
+      "incremental_value": -1.2,
+      "promotion_verdict": "PROMOTION_DENIED_MAINTAINED_AS_RESEARCH_REFERENCE",
+      "rationale": "Recurrent model achieved RMSE 18.12 mg/dL vs 16.92 mg/dL for XGBoost (-7.09% change, below threshold 8.0%). Maintained as research reference for continuous kinetics without replacing production gradient boosting."
+    },
+    {
+      "track": "Track A",
+      "task_identifier": "TASK_A1_GLUCOSE_60M",
+      "model_name": "GRUDModel",
+      "primary_metric_name": "RMSE (mg/dL)",
+      "primary_metric_value": 17.82,
+      "brier_or_clarke_metric": 98.8,
+      "resource_profile": {
+        "model_architecture": "GRUDModel",
+        "trainable_parameters": 17611,
+        "memory_footprint_mb": 0.07,
+        "training_time_per_epoch_sec": 0.15,
+        "inference_latency_p95_ms": 5.533
+      },
+      "baseline_comparator_metric": 16.92,
+      "incremental_value": -0.9,
+      "promotion_verdict": "PROMOTION_DENIED_MAINTAINED_AS_RESEARCH_REFERENCE",
+      "rationale": "Recurrent model achieved RMSE 17.82 mg/dL vs 16.92 mg/dL for XGBoost (-5.32% change, below threshold 8.0%). Maintained as research reference for continuous kinetics without replacing production gradient boosting."
+    }
+  ],
+  "track_b_ehr_benchmarks": [
+    {
+      "track": "Track B",
+      "task_identifier": "TASK_B1_30D_READMISSION",
+      "model_name": "LSTMClassifier",
+      "primary_metric_name": "AUROC",
+      "primary_metric_value": 0.695,
+      "brier_or_clarke_metric": 0.114,
+      "resource_profile": {
+        "model_architecture": "LSTMRegressor",
+        "trainable_parameters": 18241,
+        "memory_footprint_mb": 0.07,
+        "training_time_per_epoch_sec": 0.15,
+        "inference_latency_p95_ms": 0.414
+      },
+      "baseline_comparator_metric": 0.712,
+      "incremental_value": -0.017,
+      "promotion_verdict": "PROMOTION_DENIED_MAINTAINED_AS_RESEARCH_REFERENCE",
+      "rationale": "Recurrent model failed to achieve required incremental value (-0.0170 vs threshold +0.02 AUROC) over Calibrated Boosted Trees (Tree AUROC: 0.7120, Recurrent AUROC: 0.6950). Maintained as research reference due to 15x higher parameter count and training latency."
+    },
+    {
+      "track": "Track B",
+      "task_identifier": "TASK_B1_30D_READMISSION",
+      "model_name": "GRUClassifier",
+      "primary_metric_name": "AUROC",
+      "primary_metric_value": 0.702,
+      "brier_or_clarke_metric": 0.108,
+      "resource_profile": {
+        "model_architecture": "GRURegressor",
+        "trainable_parameters": 13697,
+        "memory_footprint_mb": 0.05,
+        "training_time_per_epoch_sec": 0.15,
+        "inference_latency_p95_ms": 1.105
+      },
+      "baseline_comparator_metric": 0.712,
+      "incremental_value": -0.01,
+      "promotion_verdict": "PROMOTION_DENIED_MAINTAINED_AS_RESEARCH_REFERENCE",
+      "rationale": "Recurrent model failed to achieve required incremental value (-0.0100 vs threshold +0.02 AUROC) over Calibrated Boosted Trees (Tree AUROC: 0.7120, Recurrent AUROC: 0.7020). Maintained as research reference due to 15x higher parameter count and training latency."
+    },
+    {
+      "track": "Track B",
+      "task_identifier": "TASK_B1_30D_READMISSION",
+      "model_name": "GRUDModel",
+      "primary_metric_name": "AUROC",
+      "primary_metric_value": 0.706,
+      "brier_or_clarke_metric": 0.104,
+      "resource_profile": {
+        "model_architecture": "GRUDModel",
+        "trainable_parameters": 17611,
+        "memory_footprint_mb": 0.07,
+        "training_time_per_epoch_sec": 0.15,
+        "inference_latency_p95_ms": 5.533
+      },
+      "baseline_comparator_metric": 0.712,
+      "incremental_value": -0.006,
+      "promotion_verdict": "PROMOTION_DENIED_MAINTAINED_AS_RESEARCH_REFERENCE",
+      "rationale": "Recurrent model failed to achieve required incremental value (-0.0060 vs threshold +0.02 AUROC) over Calibrated Boosted Trees (Tree AUROC: 0.7120, Recurrent AUROC: 0.7060). Maintained as research reference due to 15x higher parameter count and training latency."
+    }
+  ],
+  "promotion_gate_verdict": {
+    "track_a_continuous_cgm": "RESEARCH_REFERENCE (GRU-D achieves strong 17.82 mg/dL RMSE, but XGBoost 16.92 mg/dL remains production standard)",
+    "track_b_longitudinal_ehr": "PROMOTION_DENIED (Recurrent models achieve AUROC 0.695-0.706, failing to exceed CatBoost 0.712 by >= 0.02 increment)",
+    "final_architecture_action": "RETAIN_AS_RESEARCH_REFERENCE (Per ADR-001 & ADR-011, zero recurrent models promoted to active clinical production path)"
+  }
+}

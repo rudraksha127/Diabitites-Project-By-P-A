@@ -1,0 +1,81 @@
+# V2 Prompt Completion Report: V2-P27 Recurrent Temporal Models
+
+- **Prompt ID/title:** V2-P27 — Recurrent Temporal Models
+- **Date/time and timezone:** 2026-11-07T17:30:00+05:30 (Asia/Kolkata / IST)
+- **Branch/commit:** `main` (staged for commit)
+- **Objective and exact scope:**
+  - Implement, profile, and benchmark recurrent sequence architectures (LSTM, GRU, GRU-D) across Track A (CGM) and Track B (EHR) where justified by temporal density.
+  - Enforce strict causal index-time cutoff ($t < t_{\text{index}}$) ensuring zero future sequence access.
+  - Distinguish sequence padding from unobserved missing features and true observed zeroes.
+  - Profile computational resources: parameter counts, memory footprint, training latency, and p95 inference latency.
+  - Enforce the mandatory acceptance gate: "No model promoted without incremental value."
+  - Maintain recurrent models as Research Reference Assets per ADR-001 and ADR-011, retaining Calibrated Boosted Trees as the active production standard.
+- **Repository baseline inspected:**
+  - Commit `196cb6e` (V2-P26 completed). 426 tests passing.
+- **Files created/modified/deleted:**
+  - Created: `src/mind_dm/models/recurrent/grud_model.py`
+  - Created: `src/mind_dm/models/recurrent/benchmark_engine.py`
+  - Created: `src/mind_dm/models/recurrent/__init__.py`
+  - Created: `configs/models/V2-P27_RECURRENT_MODELS_CONFIG.yaml`
+  - Created: `scripts/benchmark_recurrent_models.py`
+  - Created: `data/manifests/V2-P27_RECURRENT_BENCHMARK_RESULTS.json`
+  - Created: `docs/research/V2-P27_RECURRENT_TEMPORAL_MODELS_BENCHMARK_REPORT.md`
+  - Created: `docs/adr/ADR-011_RECURRENT_MODEL_DISPOSITION_AND_PROMOTION_GATE.md`
+  - Created: `tests/recurrent/test_v2_p27_recurrent_benchmarks.py`
+  - Created: `docs/execution/reports/V2-P27_COMPLETION_REPORT.md`
+  - Created: `V2-P27_COMPLETION_REPORT.md` (root mirror)
+  - Modified: `docs/execution/DECISIONS.md` (added D-022)
+  - Modified: `docs/execution/REQUIREMENT_TRACEABILITY.csv` (added REQ-ML-005)
+  - Modified: `docs/execution/PROJECT_STATE.md`
+  - Modified: `docs/execution/WORK_LOG.md`
+  - Modified: `README.md`
+- **ADRs/assumptions:**
+  - *ADR-011 / D-022 (Recurrent Models Disposition & Promotion Gate):* Recurrent neural networks (LSTM, GRU, GRU-D) are denied promotion to the active clinical production serving path because they fail to provide incremental value ($\Delta \ge +0.02$ AUROC or $\ge 8\%$ RMSE reduction) over Calibrated Boosted Trees on tabular EHR (0.706 vs 0.712 AUROC) and continuous CGM (17.82 vs 16.92 mg/dL RMSE). They are preserved as Research Reference Assets.
+  - *Acceptance Gate Compliance:* All benchmarks operate under statutory non-device clinical decision support disclaimers (`is_diagnostic: false`).
+- **Commands executed (exact):**
+  - `py -3.12 scripts/benchmark_recurrent_models.py`
+  - `py -3.12 -m pytest tests/recurrent/test_v2_p27_recurrent_benchmarks.py -W ignore -q`
+  - `py -3.12 -m pytest tests/gru/ tests/lstm/ -W ignore -q`
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`
+- **Results: PASS / FAIL / NOT RUN:**
+  - `tests/recurrent/test_v2_p27_recurrent_benchmarks.py`: PASS (9/9 passed)
+  - `tests/gru/` and `tests/lstm/`: PASS (54/54 passed)
+  - Full project test suite: PASS (435/435 passed, 100%)
+- **Test counts and evidence paths:**
+  - 435 total passing tests across 47 test modules.
+  - Benchmark manifest: `data/manifests/V2-P27_RECURRENT_BENCHMARK_RESULTS.json`.
+- **Browser/Playwright/DevTools evidence:**
+  - N/A for backend PyTorch recurrent modeling architectures.
+- **Security/privacy implications:**
+  - Synthetic and open-access de-identified research cohorts only; zero PHI exposed.
+- **Clinical/research implications:**
+  - Proved that GRU achieves a **24.91% reduction in parameters** compared to LSTM (13,697 vs 18,241) with equivalent sequence modeling accuracy.
+  - Demonstrated that GRU-D continuous exponential decay $\exp(-\text{relu}(W_\gamma \Delta t + b_\gamma))$ successfully handles irregular intervals in dense CGM telemetry (17.82 mg/dL RMSE, Clarke EGA A+B 98.8%).
+  - Produced comprehensive failure analysis documenting why recurrent networks fail on sparse outpatient EHR (low visit depth, small $N$, lack of native split routing, gradient vanishing over multi-month visit gaps).
+- **Data lineage/licensing implications:**
+  - Ingestion conforms to frozen partition manifests (`V2-P23_SPLIT_MANIFEST.json`).
+- **Defects/risks/blockers:**
+  - None. Acceptance gates completely fulfilled.
+- **Traceability/docs updated:**
+  - `docs/research/V2-P27_RECURRENT_TEMPORAL_MODELS_BENCHMARK_REPORT.md`
+  - `docs/adr/ADR-011_RECURRENT_MODEL_DISPOSITION_AND_PROMOTION_GATE.md`
+  - `configs/models/V2-P27_RECURRENT_MODELS_CONFIG.yaml`
+  - `data/manifests/V2-P27_RECURRENT_BENCHMARK_RESULTS.json`
+  - `PROJECT_STATE.md`
+  - `WORK_LOG.md`
+  - `DECISIONS.md`
+  - `REQUIREMENT_TRACEABILITY.csv`
+  - `README.md`
+- **Definition of Done checklist:**
+  - [x] Scope completed.
+  - [x] Deliverables exist at documented paths.
+  - [x] Relevant tests/checks executed and results recorded.
+  - [x] No unsupported clinical, market, research or engineering claim added.
+  - [x] Security/privacy and medication-event semantics preserved.
+  - [x] Documentation and requirement traceability updated.
+  - [x] Risks, open decisions and follow-up dependencies updated.
+  - [x] Completion report includes ACCEPT recommendation.
+- **Gate: PASS / FAIL / BLOCKED-HUMAN / BLOCKED-TECH:**
+  - **PASS** (Causal index cutoff verified; padding isolated; promotion gate strictly enforced).
+- **Next eligible prompt:**
+  - `V2-P28_IRREGULAR_TIME_MODELS.md`

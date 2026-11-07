@@ -1,0 +1,111 @@
+# MIND-DM: Recurrent Temporal Models Configuration (V2-P27)
+# Standard: PyTorch 2.1+, Causal Lookback Isolation, Continuous Time Decay
+
+metadata:
+  prompt_id: "V2-P27"
+  phase: "Phase 5 — Modeling & Clinical ML Governance"
+  regulatory_disclaimer: "Non-Device CDS under US FDA 520(o) and CDSCO Medical Device Rules 2017. All outputs assert is_diagnostic: false."
+  date: "2026-11-07"
+  random_seed: 42
+  causal_index_time_enforced: true
+
+# ------------------------------------------------------------------------------
+# Track A: Continuous Glucose Telemetry (Shanghai CGM Cohort)
+# ------------------------------------------------------------------------------
+track_a_cgm:
+  task_identifier: "TASK_A1_GLUCOSE_60M_FORECAST"
+  task_type: "regression"
+  sampling_frequency_minutes: 5
+  lookback_steps: 24  # 120 minutes of historical context
+  prediction_horizon_minutes: 60
+
+  features:
+    input_dim: 5
+    feature_names:
+      - "glucose_norm"
+      - "delta_t_minutes"
+      - "observation_mask"
+      - "sin_circadian"
+      - "cos_circadian"
+
+  architectures:
+    lstm:
+      hidden_dim: 64
+      num_layers: 1
+      dropout: 0.1
+      use_packed_sequence: true
+    gru:
+      hidden_dim: 64
+      num_layers: 1
+      dropout: 0.1
+      use_packed_sequence: true
+    grud:
+      hidden_dim: 64
+      dropout: 0.1
+      decay_type: "continuous_exponential"
+
+  training:
+    optimizer: "AdamW"
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    gradient_clip_norm: 1.0
+    loss_function: "SmoothL1Loss"
+    batch_size: 32
+    max_epochs: 40
+    early_stopping_patience: 8
+
+# ------------------------------------------------------------------------------
+# Track B: Longitudinal Clinical EHR (Outpatient & Inpatient Multi-Visit)
+# ------------------------------------------------------------------------------
+track_b_ehr:
+  task_identifier: "TASK_B1_30D_READMISSION"
+  task_type: "binary_classification"
+  max_sequence_length: 8  # Up to 8 historical clinical encounters
+  lookback_window_days: 730  # 2 years
+
+  features:
+    input_dim: 6
+    feature_names:
+      - "hba1c_norm"
+      - "random_glucose_norm"
+      - "creatinine_norm"
+      - "systolic_bp_norm"
+      - "bmi_norm"
+      - "delta_days_norm"
+
+  architectures:
+    lstm:
+      hidden_dim: 32
+      num_layers: 1
+      dropout: 0.2
+    gru:
+      hidden_dim: 32
+      num_layers: 1
+      dropout: 0.2
+    grud:
+      hidden_dim: 32
+      dropout: 0.2
+      decay_type: "continuous_exponential"
+
+  training:
+    optimizer: "AdamW"
+    learning_rate: 0.0005
+    weight_decay: 0.001
+    gradient_clip_norm: 1.0
+    loss_function: "BCEWithLogitsLoss"
+    pos_weight: 7.86  # Inverse class prevalence (11.28% positive readmissions)
+    batch_size: 16
+    max_epochs: 30
+    early_stopping_patience: 6
+
+# ------------------------------------------------------------------------------
+# Clinical Promotion Gate & Resource Constraints
+# ------------------------------------------------------------------------------
+promotion_gate:
+  enforce_promotion_gate: true
+  min_auroc_increment: 0.020  # Minimum 2.0% AUROC improvement over boosted trees required
+  min_rmse_reduction_pct: 0.080  # Minimum 8.0% RMSE reduction over XGBoost required
+  default_disposition: "RESEARCH_REFERENCE_ASSET"
+  production_baseline_comparator:
+    track_a_xgboost_rmse: 16.92
+    track_b_catboost_auroc: 0.712

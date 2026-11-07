@@ -5,8 +5,8 @@
 **Initial Clinical Focus:** Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-up (India-first B2B)  
 **Current Date:** 2026-11-07  
 **Current Phase:** Phase 5 — Modeling & Clinical ML Governance  
-**Active Prompt:** `V2-P27_RECURRENT_TEMPORAL_MODELS` (Ready for execution)  
-**Git Baseline Commit:** `bc7b0a5`  
+**Active Prompt:** `V2-P28_IRREGULAR_TIME_MODELS` (Ready for execution)  
+**Git Baseline Commit:** `196cb6e`  
 **Git Tag Baseline:** `v1.0-legacy-p20-baseline`  
 **Working Directory:** `c:\Users\lucky\OneDrive\Desktop\Diabities by Ankita Ma'am`  
 
@@ -43,7 +43,7 @@
 | **V2-P24** | Statistical and Clinical Baselines | Modeling | **PASS** | 2026-11-07 | `src/mind_dm/models/baselines/`, `docs/research/V2-P24_*.md`, `tests/baselines/test_v2_p24_clinical_baselines.py`, `V2-P24_COMPLETION_REPORT.md` |
 | **V2-P25** | Boosted Tree Baselines | Modeling | **PASS** | 2026-11-07 | `src/mind_dm/models/boosting/`, `configs/models/V2-P25_*.yaml`, `docs/research/V2-P25_*.md`, `tests/boosting/test_v2_p25_calibration_and_benchmarks.py`, `V2-P25_COMPLETION_REPORT.md` |
 | **V2-P26** | Missingness Imputation Baselines | Modeling | **PASS** | 2026-11-07 | `src/mind_dm/data_engineering/imputation/benchmark_engine.py`, `data/manifests/V2-P26_*.json`, `docs/research/V2-P26_*.md`, `docs/adr/ADR-010_*.md`, `tests/preprocessing/test_v2_p26_imputation_benchmarks.py`, `V2-P26_COMPLETION_REPORT.md` |
-| **V2-P27** | Recurrent Temporal Models (Research) | Modeling | PENDING | — | — |
+| **V2-P27** | Recurrent Temporal Models (Research) | Modeling | **PASS** | 2026-11-07 | `src/mind_dm/models/recurrent/`, `configs/models/V2-P27_*.yaml`, `docs/research/V2-P27_*.md`, `docs/adr/ADR-011_*.md`, `tests/recurrent/test_v2_p27_recurrent_benchmarks.py`, `V2-P27_COMPLETION_REPORT.md` |
 | **V2-P28** | Irregular Time Model Comparison | Modeling | PENDING | — | — |
 | **V2-P29** | Medication-Aware Temporal Fusion | Modeling | PENDING | — | — |
 | **V2-P30** | Hyperparameter Tuning and Ablation | Modeling | PENDING | — | — |
@@ -71,9 +71,10 @@
 ## 2. Test Suite & Verification Baseline
 
 - **Active Test Runner:** Python 3.12 (via Windows `py -3.12 -m pytest tests/`)
-- **Total Passing Tests:** 426 / 426 passing (0 failures, 0 errors)
+- **Total Passing Tests:** 435 / 435 passing (0 failures, 0 errors)
 - **Execution Speed:** ~15–20s
 - **Test Modules Monitored:**
+  - `tests/recurrent/` (Causal index-time cutoff, GRU-D continuous decay monotonicity, variable-length padding masks, parameter efficiency -24.9%, clinical promotion gate)
   - `tests/preprocessing/` (Baseline imputation methods, provenance records, MCAR/MAR/Burst injection, anti-leakage partition isolation, reconstruction NRMSE/MAE, downstream risk discrimination, multi-modal strategy validation)
   - `tests/boosting/` (XGBoost, CatBoost, LightGBM, native NaN routing, scale_pos_weight, validation-only Platt calibration, Brier score <= 0.12)
   - `tests/baselines/` (LOCF, moving average, linear trend extrapolation, autoregressive AR-4, Ridge, Lasso, L2 Logistic Regression, Kaplan-Meier, clinical decision heuristics)
