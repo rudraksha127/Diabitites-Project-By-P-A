@@ -4,8 +4,8 @@
 **Product Class:** Clinician-facing decision-support & longitudinal clinical intelligence platform  
 **Initial Clinical Focus:** Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-up (India-first B2B)  
 **Current Date:** 2026-11-07  
-**Current Phase:** Phase 6 — Application Foundation, QA & Pilot Launch (1 of 13 Prompts Complete; 37/49 Stages Total - 75.51%)  
-**Active Prompt:** `V2-P37_IDENTITY_AUTHORIZATION_AND_ORG_ISOLATION` (Up Next)  
+**Current Phase:** Phase 6 — Application Foundation, QA & Pilot Launch (2 of 13 Prompts Complete; 38/49 Stages Total - 77.55%)  
+**Active Prompt:** `V2-P38_PATIENT_REGISTRY_AND_LONGITUDINAL_RECORD` (Up Next)  
 **Git Baseline Commit:** `9c1c34a`  
 **Git Tag Baseline:** `v1.0-legacy-p20-baseline`  
 **Working Directory:** `c:\Users\lucky\OneDrive\Desktop\Diabities by Ankita Ma'am`  
@@ -53,7 +53,7 @@
 | **V2-P34** | Explainability and Temporal Attribution | Governance | **PASS** | 2026-11-07 | `src/mind_dm/evaluation/explainability.py`, `scripts/run_v2_p34_explainability_and_attribution.py`, `data/manifests/V2-P34_EXPLAINABILITY_RESULTS.json`, `docs/research/V2-P34_*.md`, `docs/clinical/V2-P34_*.md`, `docs/adr/ADR-018_*.md`, `tests/explainability/test_v2_p34_explainability_and_attribution.py`, `V2-P34_COMPLETION_REPORT.md` |
 | **V2-P35** | External Validation and Research Decision | Governance | **PASS (Phase 5 Closed)** | 2026-11-07 | `src/mind_dm/evaluation/external_validation.py`, `scripts/run_v2_p35_external_validation_and_decision.py`, `data/manifests/V2-P35_EXTERNAL_VALIDATION_RESULTS.json`, `configs/models/MODEL_REPRODUCIBILITY_BUNDLE_V2.json`, `docs/research/V2-P35_*.md`, `docs/model_cards/MODEL_CARD_V2_PARSIMONIOUS_CHAMPION.md`, `docs/adr/ADR-019_*.md`, `tests/validation/test_v2_p35_external_validation_and_decision.py`, `V2-P35_COMPLETION_REPORT.md` |
 | **V2-P36** | Application Foundation and Design System | Application | **PASS** | 2026-11-07 | `src/mind_dm/api/app.py`, `src/mind_dm/client/`, `frontend/`, `docs/architecture/V2-P36_*.md`, `docs/adr/ADR-020_*.md`, `tests/api/test_v2_p36_application_foundation.py`, `frontend/src/tests/App.test.tsx`, `V2-P36_COMPLETION_REPORT.md` |
-| **V2-P37** | Identity, Authorization & Org Isolation | Application | PENDING | — | — |
+| **V2-P37** | Identity, Authorization & Org Isolation | Application | **PASS** | 2026-11-07 | `src/mind_dm/security/`, `src/mind_dm/api/routes/auth.py`, `docs/architecture/V2-P37_*.md`, `docs/adr/ADR-021_*.md`, `tests/security/test_v2_p37_authorization_and_isolation.py`, `V2-P37_COMPLETION_REPORT.md` |
 | **V2-P38** | Patient Registry and Longitudinal Record | Application | PENDING | — | — |
 | **V2-P39** | Medication Ledger and Imports | Application | PENDING | — | — |
 | **V2-P40** | Clinician Dashboard and Review Queue | Application | PENDING | — | — |
@@ -71,9 +71,10 @@
 ## 2. Test Suite & Verification Baseline
 
 - **Active Test Runner:** Python 3.12 (`py -3.12 -m pytest tests/`) + Vitest (`npm test` in `frontend/`)
-- **Total Passing Tests:** 534 / 534 Python pytest passing (100%) + 8 / 8 Vitest frontend passing (100%) [542 Total Tests Passing]
-- **Execution Speed:** ~15–20s Python + ~2.9s Vitest
+- **Total Passing Tests:** 554 / 554 Python pytest passing (100%) + 8 / 8 Vitest frontend passing (100%) [562 Total Tests Passing]
+- **Execution Speed:** ~15–20s Python + ~2.4s Vitest
 - **Test Modules Monitored:**
+  - `tests/security/` (Deny-by-default authentication, server-derived identity derivation, anti-IDOR cross-tenant boundary isolation, RMP-only statutory encounter signing, encounter record immutability 409 Conflict, dual-custody break-glass emergency elevation, self-approval prevention 422, JTI token revocation deny-list, SHA-256 tamper-evident chained audit ledger with automated regex PHI scrubbing)
   - `tests/api/` (FastAPI app factory, liveness/readiness health probes, system metadata & non-device CDS classification, authoritative 20-endpoint route inventory matrix, defensive security headers CSP/HSTS, correlation ID X-Request-ID propagation, RFC 7807 Problem Details error translation, automated PHI scrubbing for Indian identifiers, production configuration secret guard, resilient typed Python API client MindDmClient)
   - `tests/validation/` (Gate G6 independent cohort validation, internal random split external claim prohibition is_external_validation_claim=False, temporal split stability delta AUC <= 0.05, multi-site clinic evaluation, preserved negative findings on acute inpatient UCI-130 transfer, false alert burden per 100 consults <= 5.0 for Red tier, formal research decision synthesis, permanent non-device CDS assertion)
   - `tests/explainability/` (Exact TreeSHAP additivity residual <= 1e-4, risk accelerators and decelerators partitioning, relative importance percentage sum 100%, 4-tier timestamps and 5-tier medication semantics evidence provenance, assert_non_causal_language regex enforcement, 5% noise stability Spearman rho >= 0.90, bootstrap ranking stability rho >= 0.95, 30s glanceable clinical summary, permanent non-device CDS watermark)

@@ -103,6 +103,57 @@ class MindDmClient:
         data = self._handle_response(resp)
         return [RouteEntry(**entry) for entry in data]
 
+    def login(self, email: str, password: str) -> Dict[str, Any]:
+        """Authenticate user with credentials."""
+        resp = self._client.post(
+            "/api/v1/auth/login",
+            json={"email": email, "password": password},
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def verify_mfa(self, session_token: str, mfa_code: str) -> Dict[str, Any]:
+        """Complete second-factor TOTP challenge."""
+        resp = self._client.post(
+            "/api/v1/auth/mfa/challenge",
+            json={"session_token": session_token, "mfa_code": mfa_code},
+            headers=self._build_headers(),
+        )
+        data = self._handle_response(resp)
+        if "access_token" in data:
+            self.auth_token = data["access_token"]
+        return data
+
+    def logout(self) -> Dict[str, Any]:
+        """Revoke active session token."""
+        resp = self._client.post("/api/v1/auth/logout", headers=self._build_headers())
+        data = self._handle_response(resp)
+        self.auth_token = None
+        return data
+
+    def get_me(self) -> Dict[str, Any]:
+        """Retrieve active user security context."""
+        resp = self._client.get("/api/v1/auth/me", headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def invoke_break_glass(
+        self,
+        incident_ticket_id: str,
+        reason: str,
+        approver_email: str,
+    ) -> Dict[str, Any]:
+        """Invoke dual-custody emergency break-glass protocol."""
+        resp = self._client.post(
+            "/api/v1/auth/break-glass",
+            json={
+                "incident_ticket_id": incident_ticket_id,
+                "reason": reason,
+                "approver_email": approver_email,
+            },
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
     def close(self) -> None:
         """Close underlying HTTP transport if applicable."""
         if hasattr(self._client, "close"):

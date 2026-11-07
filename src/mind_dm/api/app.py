@@ -15,7 +15,7 @@ from fastapi.responses import JSONResponse
 
 from mind_dm.api.errors import register_exception_handlers
 from mind_dm.api.middleware import RequestContextMiddleware, SecurityHeadersMiddleware
-from mind_dm.api.routes import system
+from mind_dm.api.routes import admin, auth, patients, system
 from mind_dm.core.config import settings
 from mind_dm.core.logging import logger, setup_logging
 
@@ -72,8 +72,11 @@ def create_app() -> FastAPI:
     # 4. Register Uniform RFC 7807 Error Handlers
     register_exception_handlers(app)
 
-    # 5. Register System & Health Router
+    # 5. Register Domain & System Routers
     app.include_router(system.router)
+    app.include_router(auth.router)
+    app.include_router(patients.router)
+    app.include_router(admin.router)
 
     # Root landing endpoint
     @app.get("/", tags=["Root"])

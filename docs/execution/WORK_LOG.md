@@ -719,3 +719,34 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 534 / 534 passed (100%).
 - **Milestone:** Prompt V2-P36 complete. **Phase 6: Application Foundation, QA & Pilot is now active (1 of 13 prompts complete)**. Total program progress: **37 / 49 stages complete (75.51%)**.
 - **Status:** V2-P36 complete. Gate: PASS. Ready for `V2-P37_IDENTITY_AUTHORIZATION_AND_ORG_ISOLATION`.
+
+---
+
+### [2026-11-07] Phase 6: Identity, Session, Organization Isolation, and Granular Authorization (V2-P37)
+- **Objective:** Establish the zero-trust security perimeter, multi-tenant organization isolation, RBAC/permission model, and audit ledger meeting the statutory acceptance gate *"Deny by default; tenant context server-derived; security critical tests pass."*
+- **Action:**
+  - Implemented core security domain and authorization models in `src/mind_dm/security/`:
+    - `src/mind_dm/security/models.py`: Defined 6 discrete roles (`UserRole`: `ROLE_SUPER_ADMIN`, `ROLE_CLINIC_ADMIN`, `ROLE_CLINICIAN_RMP`, `ROLE_CARE_COORDINATOR`, `ROLE_PATIENT`, `ROLE_AUDITOR`), 16 atomic permissions (`Permission`), authoritative RBAC mapping (`ROLE_PERMISSIONS_MAP`), `UserSecurityContext`, and JWT claims schema (`TokenPayload`).
+    - `src/mind_dm/security/tokens.py`: Implemented `PasswordService` with PBKDF2-HMAC-SHA256 (100,000 iterations, 16-byte salt), thread-safe in-memory JTI `TokenRevocationRegistry` with automatic expired-entry pruning, and `TokenService` handling signed JWT issuance, validation, and claims unpacking.
+    - `src/mind_dm/security/audit.py`: Implemented tamper-evident `AuditLedger` featuring cryptographic SHA-256 hash chaining (`entry_hash = SHA256(prev_hash + ...)`) with mathematical chain integrity verification (`verify_integrity()`) and automated regex PHI scrubbing.
+    - `src/mind_dm/security/authorization.py`: Implemented FastAPI dependency guards: default-deny `get_current_user` (deriving identity and tenant strictly from cryptographically verified Bearer JWT tokens, unconditionally discarding client-supplied headers), `require_roles`, `require_permissions`, step-up MFA guard `require_mfa`, and the anti-IDOR/BOLA multi-tenant boundary guard `assert_tenant_isolation(resource_tenant_id, user)`.
+    - `src/mind_dm/security/user_store.py`: Seeded organizations and multi-role user fixtures across two distinct multi-site clinical tenants (`org-apollo-delhi`, `org-max-gurgaon`).
+  - Implemented secure API endpoints in `src/mind_dm/api/routes/`:
+    - `src/mind_dm/api/routes/auth.py`: `/login`, `/mfa/challenge`, `/logout` (with instantaneous JTI deny-list revocation), `/me` (returning server-derived identity context), and dual-custody emergency `/break-glass` elevation (strictly prohibiting self-approval via `422 Unprocessable Content` and granting 60-minute ephemeral tokens).
+    - `src/mind_dm/api/routes/patients.py`: `GET /api/v1/patients/{id}` enforcing anti-IDOR cross-tenant boundary isolation, and `POST /api/v1/encounters/{id}/sign` strictly restricting clinical encounter sign-off to `ROLE_CLINICIAN_RMP` and enforcing record immutability (`409 Conflict` on attempt to alter finalized encounters).
+    - `src/mind_dm/api/routes/admin.py`: `GET /api/v1/admin/audit-log` strictly requiring `ROLE_CLINIC_ADMIN` and verified step-up MFA.
+  - Enhanced API factory and client:
+    - `src/mind_dm/api/app.py`: Mounted `auth.router`, `patients.router`, and `admin.router`.
+    - `src/mind_dm/client/api_client.py`: Added client SDK methods `login()`, `verify_mfa()`, `logout()`, `get_me()`, and `invoke_break_glass()`.
+  - Authored comprehensive security test suite:
+    - `tests/security/test_v2_p37_authorization_and_isolation.py`: Authored 10 test cases covering login/me, credential validation, deny-by-default unauthenticated access, JTI revocation on logout, anti-IDOR cross-tenant denial (403 Forbidden with audit logging), authorized intra-tenant access, RMP-only encounter signing, care coordinator signing rejection (403 Forbidden), encounter immutability (409 Conflict), and dual-custody break-glass emergency elevation.
+  - Authored Architectural Decision Record `docs/adr/ADR-021_IDENTITY_AUTHORIZATION_AND_ORGANIZATION_ISOLATION.md` formalizing Decision **D-032**.
+  - Authored architecture specification `docs/architecture/V2-P37_SECURITY_AND_ISOLATION_SPECIFICATION.md`.
+  - Added requirements `REQ-SEC-001` and `REQ-SEC-002` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Updated `docs/execution/PROJECT_STATE.md` (38 of 49 stages complete, 77.55% overall progress).
+- **Verification:**
+  - `py -3.12 -m pytest tests/security/test_v2_p37_authorization_and_isolation.py -v`: 10 / 10 passed in 0.55s.
+  - `cd frontend; npx vitest run`: 8 / 8 passed in 2.45s.
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 554 / 554 passed (100%).
+- **Milestone:** Prompt V2-P37 complete. **Phase 6: Application Foundation, QA & Pilot is 2 of 13 prompts complete**. Total program progress: **38 / 49 stages complete (77.55%)**.
+- **Status:** V2-P37 complete. Gate: PASS. Ready for `V2-P38_PATIENT_REGISTRY_AND_LONGITUDINAL_RECORD`.
