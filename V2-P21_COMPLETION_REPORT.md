@@ -1,0 +1,65 @@
+# V2 Prompt Completion Report: V2-P21 Cohort Definition, Flow, and Data Feasibility Gate
+
+- **Prompt ID/title:** V2-P21 — Cohort Definition, Flow, and Data Feasibility Gate
+- **Date/time and timezone:** 2026-11-07T13:33:30+05:30 (Asia/Kolkata / IST)
+- **Branch/commit:** `main` (staged for commit)
+- **Objective and exact scope:**
+  - Construct the adult T2DM and T1DM research cohorts with STROBE/CONSORT compliant flow diagrams and attrition tracking.
+  - Implement strict distinct patient accounting and eliminate immortal time bias (e.g. in-hospital expiration and hospice exclusion in UCI 130).
+  - Enforce strict biological and statistical segregation between Type 1 and Type 2 diabetes (no cross-contamination).
+  - Evaluate cohorts across 5 mandatory dimensions: repeated outcome coverage, medication event coverage (5-tier semantics), follow-up duration distribution, event prevalence & class balance, and subgroup adequacy.
+  - Issue formal GO / REVISE / STOP feasibility gate decisions for Track A1, Track A2, Track B1, and Track B2.
+- **Repository baseline inspected:**
+  - Phase 4 closed at commit `7815b76`. 387 automated tests passing.
+- **Files created/modified/deleted:**
+  - Created: `src/mind_dm/data/cohort/__init__.py`
+  - Created: `src/mind_dm/data/cohort/cohort_builder.py`
+  - Created: `src/mind_dm/data/cohort/feasibility_evaluator.py`
+  - Created: `docs/datasets/V2-P21_COHORT_FLOW_AND_ATTRITION.md`
+  - Created: `docs/datasets/V2-P21_DATA_FEASIBILITY_REPORT.md`
+  - Created: `tests/cohort/test_cohort_feasibility.py`
+  - Created: `docs/execution/reports/V2-P21_COMPLETION_REPORT.md`
+  - Created: `V2-P21_COMPLETION_REPORT.md` (root mirror)
+  - Modified: `PROJECT_STATE.md`, `WORK_LOG.md`, `README.md`
+- **ADRs/assumptions:**
+  - *ADR-P21-01 (In-Hospital Mortality & Hospice Exclusion):* Retaining expired or terminal hospice patients in outpatient 30-day readmission targets creates immortal time bias and clinical absurdity; disposition IDs {11, 13, 14, 19, 20, 21} are systematically excluded.
+  - *ADR-P21-02 (T1D Telemetry Scope Revision):* Shanghai T1DM has N=12 patients. While dense (15,695 readings), training complex sequence architectures from scratch risks extreme subject-level overfitting. Formally designated **REVISE** (restricted to baseline/pilot benchmarking; no standalone clinical deployment claims).
+  - *ADR-P21-03 (Strict T1D/T2D Isolation):* Shanghai T1DM and T2DM datasets must never be pooled into an undifferentiated cohort due to fundamentally distinct pathophysiologies.
+- **Commands executed (exact):**
+  - `py -3.12 -m pytest tests/cohort/test_cohort_feasibility.py -W ignore -q`
+  - `py -3.12 -m pytest tests/ -W ignore -q`
+  - `py -3.12 -m pytest tests/ -W ignore --collect-only -q`
+- **Results: PASS / FAIL / NOT RUN:**
+  - `tests/cohort/test_cohort_feasibility.py`: PASS (7/7 passed)
+  - Full project test suite: PASS (394/394 passed, 100%)
+- **Test counts and evidence paths:**
+  - 394 total passing tests across 43 test modules.
+- **Browser/Playwright/DevTools evidence:**
+  - N/A for backend data feasibility gate.
+- **Security/privacy implications:**
+  - No PHI introduced; strictly uses de-identified secondary research and synthetic data.
+- **Clinical/research implications:**
+  - Prevents target contamination; provides mathematically grounded sample size and prevalence metrics before model training.
+- **Data lineage/licensing implications:**
+  - Preserves CC BY 4.0 lineage for Shanghai CGM and UCI 130 datasets; tracks synthetic generation provenance for Indian outpatient cohort.
+- **Defects/risks/blockers:**
+  - Track A1 (T1D) is underpowered for standalone clinical ML; successfully mitigated via formal `REVISE` status.
+- **Traceability/docs updated:**
+  - `docs/datasets/V2-P21_COHORT_FLOW_AND_ATTRITION.md`
+  - `docs/datasets/V2-P21_DATA_FEASIBILITY_REPORT.md`
+  - `PROJECT_STATE.md`
+  - `WORK_LOG.md`
+  - `README.md`
+- **Definition of Done checklist:**
+  - [x] Scope completed.
+  - [x] Deliverables exist at documented paths.
+  - [x] Relevant tests/checks executed and results recorded.
+  - [x] No unsupported clinical, market, research or engineering claim added.
+  - [x] Security/privacy and medication-event semantics preserved.
+  - [x] Documentation and requirement traceability updated.
+  - [x] Risks, open decisions and follow-up dependencies updated.
+  - [x] Completion report includes ACCEPT recommendation.
+- **Gate: PASS / FAIL / BLOCKED-HUMAN / BLOCKED-TECH:**
+  - **PASS** (Formal GO for Track B1, B2, A2; REVISE for Track A1).
+- **Next eligible prompt:**
+  - `V2-P22_OUTCOME_LABEL_CENSORING_AND_TARGET_ENGINEERING.md`

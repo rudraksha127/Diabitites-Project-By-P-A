@@ -253,3 +253,24 @@ This log is an append-only, chronologically ordered record of all major system c
 
 
 
+
+---
+
+## 2026-11-07 13:34 IST — V2-P21 Cohort Definition, Flow, and Data Feasibility Gate Execution
+
+- **Stage:** `V2-P21_COHORT_AND_DATA_FEASIBILITY_GATE` (Phase 5: Modeling & Clinical ML Governance)
+- **Actions Taken:**
+  - Designed and authored `src/mind_dm/data/cohort/cohort_builder.py` providing reproducible cohort attrition pipelines, STROBE-compliant filtering steps, and distinct patient accounting.
+  - Implemented systematic mortality and hospice exclusion for Track B1 (disposition IDs {11, 13, 14, 19, 20, 21}) to eliminate immortal time bias in acute 30-day readmission prediction.
+  - Enforced strict biological and mathematical segregation between Type 1 and Type 2 diabetes cohorts (Shanghai T1DM vs T2DM).
+  - Authored `src/mind_dm/data/cohort/feasibility_evaluator.py` evaluating repeated outcome coverage, medication event coverage (5-tier semantics), follow-up length distribution (median LOS and follow-up days with IQR), event prevalence, and subgroup adequacy.
+  - Authored package init `src/mind_dm/data/cohort/__init__.py`.
+  - Authored comprehensive documentation `docs/datasets/V2-P21_COHORT_FLOW_AND_ATTRITION.md` with CONSORT / STROBE flow diagrams.
+  - Authored comprehensive report `docs/datasets/V2-P21_DATA_FEASIBILITY_REPORT.md` providing formal feasibility decisions: GO for Track B1, Track B2, Track A2; REVISE for Track A1 (restricting N=12 T1D CGM data to pilot benchmark status and prohibiting standalone clinical claims).
+  - Authored unit test suite `tests/cohort/test_cohort_feasibility.py` covering attrition monotonicity, distinct patient counting, mortality/hospice exclusion, T1D/T2D isolation, and feasibility gate decisions.
+  - Authored `V2-P21_COMPLETION_REPORT.md` (root mirror and `docs/execution/reports/`).
+- **Verification:**
+  - `py -3.12 -m pytest tests/cohort/test_cohort_feasibility.py -W ignore -q`: 7 / 7 passed.
+  - `py -3.12 -m pytest tests/ -W ignore -q`: 394 / 394 passed (100%).
+- **Milestone:** Prompt V2-P21 complete. Total program progress: **22 / 49 stages complete (44.90%)**.
+- **Status:** V2-P21 complete. Gate: PASS. Ready for `V2-P22_OUTCOME_LABEL_CENSORING_AND_TARGET_ENGINEERING`.
