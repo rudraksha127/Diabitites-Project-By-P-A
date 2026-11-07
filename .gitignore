@@ -108,6 +108,7 @@ data/quarantine/*
 !data/manifests/
 !data/manifests/**
 !artifacts/baselines/
+!docs/execution/*.csv
 !artifacts/baselines/baseline_benchmark_results.json
 
 # Experiment Checkpoints, Model Weights & Heavy Artefacts

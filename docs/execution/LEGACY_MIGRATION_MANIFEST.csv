@@ -1,0 +1,28 @@
+path,classification,v2_mapping,rationale,disposition_status
+src/mind_dm/__init__.py,RETAIN,V2-P09;V2-P10,Package entry point,Preserved
+src/mind_dm/data/,ADAPT,V2-P17;V2-P18;V2-P19,Data engineering modules need provenance and immutability hardening,Preserved
+src/mind_dm/data/sequence/,RETAIN,V2-P20,Sequence loaders for model adapters,Preserved
+src/mind_dm/data_engineering/,ADAPT,V2-P17;V2-P18;V2-P19;V2-P20,Canonical schemas; pipelines; missingness; signal quality - need audit for leakage,Preserved
+src/mind_dm/data_engineering/canonical_schemas.py,RETAIN,V2-P10,Core schema definitions,Preserved
+src/mind_dm/data_engineering/pipeline/,ADAPT,V2-P18;V2-P19,Pipeline orchestrator needs artifact lineage,Preserved
+src/mind_dm/data_engineering/signal_quality/,ADAPT,V2-P20,Signal quality - separate CGM vs EHR artifacts,Preserved
+src/mind_dm/data_engineering/temporal/,ADAPT,V2-P20;V2-P28,Temporal encoding - retain if cohort supports,Preserved
+src/mind_dm/data_engineering/missingness/,ADAPT,V2-P20;V2-P26,Missingness representations - add mechanism caveats,Preserved
+src/mind_dm/data_engineering/imputation/,ADAPT,V2-P26,Imputation - provenance tracking needed,Preserved
+src/mind_dm/data_engineering/normalization/,ADAPT,V2-P19,Normalization - fitted transformers on train only,Preserved
+src/mind_dm/data_platform/provenance.py,RETAIN,V2-P09;V2-P18,Provenance tracking foundation,Preserved
+src/mind_dm/labeling/,ADAPT,V2-P22;V2-P23,Label generation - clinician and statistician sign-off needed,Preserved
+src/mind_dm/models/baselines/,RETAIN,V2-P24,Statistical baselines - reproduce and validate,Preserved
+src/mind_dm/models/boosting/,RETAIN,V2-P25,Boosted trees - reproduce and compare fairly,Preserved
+src/mind_dm/models/lstm/,REFERENCE_ONLY,V2-P27,Research asset; conditional on adequate data,Preserved
+src/mind_dm/models/gru/,REFERENCE_ONLY,V2-P27,Research asset; conditional on adequate data,Preserved
+src/mind_dm/training/,REFERENCE_ONLY,V2-P27,Training infrastructure for research models,Preserved
+src/mind_dm/optimization/,ADAPT,V2-P30,Optuna framework - reuse with split and leakage evidence,Preserved
+src/mind_dm/mlops/,ADAPT,V2-P14;V2-P23,Experiment config and tracking - strengthen reproducibility,Preserved
+src/mind_dm/experiments/,REFERENCE_ONLY,V2-P24;V2-P30,Benchmark runners - reference for V2 experiment design,Preserved
+configs/base_config.yaml,RETAIN,V2-P14,Base configuration,Preserved
+configs/data_engineering/,ADAPT,V2-P17;V2-P20,Data engineering configs - need provenance review,Preserved
+configs/models/,ADAPT,V2-P24;V2-P25;V2-P30,Baseline and boosting model configs,Preserved
+configs/optimization/,ADAPT,V2-P30,Optuna parameter search spaces,Preserved
+schemas/,RETAIN,V2-P10,JSON schemas for canonical data model,Preserved
+tests/,RETAIN,V2-P14;V2-P45,338 passing unit and integration tests,Active

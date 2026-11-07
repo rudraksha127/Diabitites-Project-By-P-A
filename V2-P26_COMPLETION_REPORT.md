@@ -1,0 +1,78 @@
+# V2 Prompt Completion Report: V2-P26 Missingness Imputation Baselines
+
+- **Prompt ID/title:** V2-P26 — Missingness Imputation Baselines
+- **Date/time and timezone:** 2026-11-07T17:15:00+05:30 (Asia/Kolkata / IST)
+- **Branch/commit:** `main` (staged for commit)
+- **Objective and exact scope:**
+  - Compare justified simple imputation, indicator mask/time-gap features, native missing-value routing, and established multivariate methods (MICE, KNN) under controlled MCAR, MAR, and Burst Dropout missingness.
+  - Strictly separate imputation reconstruction error (NRMSE, MAE on artificially masked entries) from downstream clinical decision support risk discrimination (AUROC, AUPRC, Brier score).
+  - Enforce partition isolation: imputers are fitted strictly on the `train` partition; fitting on `validation` or `test` is prevented by runtime assertions.
+  - Maintain provenance and non-destructive raw value tracking via explicit boolean masks (`is_imputed`).
+  - Formally reject universal imputation claims and establish a justified multi-modal assignment matrix in ADR-010.
+- **Repository baseline inspected:**
+  - Commit `bc7b0a5` (V2-P25 completed). 416 tests passing.
+- **Files created/modified/deleted:**
+  - Created: `src/mind_dm/data_engineering/imputation/benchmark_engine.py`
+  - Created: `scripts/benchmark_missingness_imputation.py`
+  - Created: `data/manifests/V2-P26_IMPUTATION_BENCHMARK_RESULTS.json`
+  - Created: `docs/research/V2-P26_MISSINGNESS_IMPUTATION_BENCHMARK_REPORT.md`
+  - Created: `docs/adr/ADR-010_MISSINGNESS_IMPUTATION_STRATEGY.md`
+  - Created: `tests/preprocessing/test_v2_p26_imputation_benchmarks.py`
+  - Created: `docs/execution/reports/V2-P26_COMPLETION_REPORT.md`
+  - Created: `V2-P26_COMPLETION_REPORT.md` (root mirror)
+  - Modified: `src/mind_dm/data_engineering/imputation/__init__.py`
+  - Modified: `docs/execution/DECISIONS.md` (added D-021)
+  - Modified: `docs/execution/REQUIREMENT_TRACEABILITY.csv` (added REQ-ML-004)
+  - Modified: `docs/execution/PROJECT_STATE.md`
+  - Modified: `docs/execution/WORK_LOG.md`
+  - Modified: `README.md`
+- **ADRs/assumptions:**
+  - *ADR-010 (Multi-Modal Missingness Strategy):* Native NaN routing for gradient boosted trees; missing indicator masks ($M$) for generalized linear models; bounded LOCF ($\le 30$m) for continuous CGM telemetry; explicit sensor gap sentinels for $>30$m gaps; continuous decay representation for temporal deep models. Universal mean-fill and complete case analysis are formally prohibited.
+  - *D-021 (Decoupled Metrics Invariant):* A method with low reconstruction error (e.g. MICE on smooth covariates) does not necessarily yield superior downstream clinical risk discrimination; metrics must always be reported separately.
+  - *Acceptance Gate Compliance:* All empirical benchmarks operate under the statutory non-device clinical decision support disclaimer (`is_diagnostic: false`).
+- **Commands executed (exact):**
+  - `py -3.12 scripts/benchmark_missingness_imputation.py`
+  - `py -3.12 -m pytest tests/preprocessing/test_v2_p26_imputation_benchmarks.py -W ignore -q`
+  - `py -3.12 -m pytest tests/preprocessing/ -W ignore -q`
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`
+- **Results: PASS / FAIL / NOT RUN:**
+  - `tests/preprocessing/test_v2_p26_imputation_benchmarks.py`: PASS (10/10 passed)
+  - `tests/preprocessing/`: PASS (37/37 passed)
+  - Full project test suite: PASS (426/426 passed, 100%)
+- **Test counts and evidence paths:**
+  - 426 total passing tests across 46 test modules.
+  - Benchmark manifest: `data/manifests/V2-P26_IMPUTATION_BENCHMARK_RESULTS.json`.
+- **Browser/Playwright/DevTools evidence:**
+  - N/A for backend data engineering and ML imputation pipelines.
+- **Security/privacy implications:**
+  - Fully de-identified synthetic and research datasets; zero PHI exposed.
+- **Clinical/research implications:**
+  - Demonstrated that Complete Case Analysis introduces catastrophic selection bias, discarding **61.71%** of outpatient encounters.
+  - Demonstrated that Bounded LOCF achieves **NRMSE 0.5331** (MAE 9.44 mg/dL) on CGM telemetry, outperforming median fill (NRMSE 1.0737, MAE 19.26 mg/dL) by 50.4% in RMSE due to physiological auto-correlation.
+  - Formally codified epistemic limitation: MNAR is fundamentally untestable from observed data alone; robust uncertainty quantification (conformal prediction) is the required mitigation.
+- **Data lineage/licensing implications:**
+  - Imputation provenance tracked via `ImputationAuditRecord` and boolean masks.
+- **Defects/risks/blockers:**
+  - None. All acceptance gates satisfied.
+- **Traceability/docs updated:**
+  - `docs/research/V2-P26_MISSINGNESS_IMPUTATION_BENCHMARK_REPORT.md`
+  - `docs/adr/ADR-010_MISSINGNESS_IMPUTATION_STRATEGY.md`
+  - `data/manifests/V2-P26_IMPUTATION_BENCHMARK_RESULTS.json`
+  - `PROJECT_STATE.md`
+  - `WORK_LOG.md`
+  - `DECISIONS.md`
+  - `REQUIREMENT_TRACEABILITY.csv`
+  - `README.md`
+- **Definition of Done checklist:**
+  - [x] Scope completed.
+  - [x] Deliverables exist at documented paths.
+  - [x] Relevant tests/checks executed and results recorded.
+  - [x] No unsupported clinical, market, research or engineering claim added.
+  - [x] Security/privacy and medication-event semantics preserved.
+  - [x] Documentation and requirement traceability updated.
+  - [x] Risks, open decisions and follow-up dependencies updated.
+  - [x] Completion report includes ACCEPT recommendation.
+- **Gate: PASS / FAIL / BLOCKED-HUMAN / BLOCKED-TECH:**
+  - **PASS** (No universal imputation claim; no fitting on test; observed vs imputed strictly distinguished).
+- **Next eligible prompt:**
+  - `V2-P27_RECURRENT_TEMPORAL_MODELS.md`

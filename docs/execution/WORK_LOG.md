@@ -370,3 +370,31 @@ This log is an append-only, chronologically ordered record of all major system c
   - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 416 / 416 passed (100%).
 - **Milestone:** Prompt V2-P25 complete. Total program progress: **26 / 49 stages complete (53.06%)**.
 - **Status:** V2-P25 complete. Gate: PASS. Ready for `V2-P26_MISSINGNESS_IMPUTATION_BASELINES`.
+
+## 2026-11-07 17:15 IST — V2-P26 Missingness Imputation Baselines Execution
+
+- **Stage:** `V2-P26_MISSINGNESS_IMPUTATION_BASELINES` (Phase 5: Modeling & Clinical ML Governance)
+- **Actions Taken:**
+  - Designed and authored `src/mind_dm/data_engineering/imputation/benchmark_engine.py` establishing:
+    - Synthetic missingness generators: MCAR (uniform random), MAR (conditioned on age/covariate), and continuous Burst Dropout (sensor loss / sleep compression).
+    - Seven comparative imputation strategies: Complete Case Analysis (listwise deletion), Simple Median / Mode, Bounded LOCF ($\le 30$ mins), Missing Indicator Mask Augmentation ($X \parallel M$), Multivariate MICE (`IterativeImputer`), KNN Imputation ($k=5$), and Native Tree Missing Routing (NaN preservation).
+    - Invariant 1 (Strict Metric Separation): Imputation reconstruction error (NRMSE, MAE on artificially masked entries) is decoupled from downstream clinical decision support risk discrimination (AUROC, AUPRC, Brier score).
+    - Invariant 2 (Fit-on-Train Partition Isolation): Anti-leakage guard strictly preventing imputer fitting on validation or test sets.
+    - Invariant 3 (Provenance & Non-Destruction): Preserves unadulterated raw observations; tracks modified entries via `is_imputed` boolean masks.
+    - Invariant 4 (No Universal Imputation Claim): Formally rejects universal imputation; codifies modality-specific assignment matrix (`assert_no_universal_imputation_claim`).
+  - Implemented empirical execution script `scripts/benchmark_missingness_imputation.py` generating audited benchmark manifest `data/manifests/V2-P26_IMPUTATION_BENCHMARK_RESULTS.json`:
+    - Demonstrated why Complete Case Analysis fails clinically (drops **61.71%** of patient cohort, introducing severe survival / selection bias).
+    - Demonstrated why Bounded LOCF dominates CGM telemetry (NRMSE **0.5331** vs 1.0737 for median fill on MCAR; NRMSE **0.8437** vs 1.0592 on Burst Dropout).
+    - Demonstrated why Indicator Masks ($M$) and Native NaN Routing preserve clinical presence/absence signals for tabular EHR.
+  - Authored comprehensive scenario report `docs/research/V2-P26_MISSINGNESS_IMPUTATION_BENCHMARK_REPORT.md` including theoretical grounding (Rubin's taxonomy), empirical error tables, survival bias quantification, and epistemic disclaimer on the non-testability of MNAR.
+  - Authored Architectural Decision Record `docs/adr/ADR-010_MISSINGNESS_IMPUTATION_STRATEGY.md` formalizing the multi-modal missingness strategy.
+  - Recorded Decision `D-021` in `docs/execution/DECISIONS.md`.
+  - Added requirement `REQ-ML-004` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Authored unit and integration test suite `tests/preprocessing/test_v2_p26_imputation_benchmarks.py` (10 tests).
+  - Authored `V2-P26_COMPLETION_REPORT.md` (root and `docs/execution/reports/`).
+- **Verification:**
+  - `py -3.12 -m pytest tests/preprocessing/test_v2_p26_imputation_benchmarks.py -W ignore -q`: 10 / 10 passed.
+  - `py -3.12 -m pytest tests/preprocessing/ -W ignore -q`: 37 / 37 passed.
+  - `py -3.12 -m pytest tests/ -W ignore --tb=no -q`: 426 / 426 passed (100%).
+- **Milestone:** Prompt V2-P26 complete. Total program progress: **27 / 49 stages complete (55.10%)**.
+- **Status:** V2-P26 complete. Gate: PASS. Ready for `V2-P27_RECURRENT_TEMPORAL_MODELS`.

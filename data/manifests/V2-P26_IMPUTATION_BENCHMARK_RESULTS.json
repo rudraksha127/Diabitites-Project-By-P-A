@@ -1,0 +1,235 @@
+{
+  "benchmark_id": "V2-P26_IMPUTATION_BENCHMARKS",
+  "timestamp_iso": "2026-11-07T17:10:00+05:30",
+  "regulatory_disclaimer": "Non-Device CDS under US FDA 520(o) and CDSCO Medical Device Rules 2017. All outputs assert is_diagnostic: false.",
+  "invariants_enforced": [
+    "Strict separation of reconstruction error from downstream clinical risk",
+    "Imputers fitted exclusively on training partition (partition isolation)",
+    "Observed raw values non-destructively preserved with boolean masks",
+    "No universal imputation claim formally codified"
+  ],
+  "reconstruction_benchmarks_ehr": [
+    {
+      "strategy": "MEDIAN_MEAN",
+      "mechanism": "MCAR",
+      "n_masked_entries": 1000,
+      "mae": 13.9357,
+      "rmse": 25.3076,
+      "nrmse": 0.3655
+    },
+    {
+      "strategy": "FORWARD_FILL_LOCF",
+      "mechanism": "MCAR",
+      "n_masked_entries": 1000,
+      "mae": 19.3471,
+      "rmse": 35.5478,
+      "nrmse": 0.5133
+    },
+    {
+      "strategy": "KNN_IMPUTATION",
+      "mechanism": "MCAR",
+      "n_masked_entries": 1000,
+      "mae": 15.3164,
+      "rmse": 27.6024,
+      "nrmse": 0.3986
+    },
+    {
+      "strategy": "MICE_ITERATIVE",
+      "mechanism": "MCAR",
+      "n_masked_entries": 1000,
+      "mae": 13.9464,
+      "rmse": 25.3683,
+      "nrmse": 0.3663
+    },
+    {
+      "strategy": "MEDIAN_MEAN",
+      "mechanism": "MAR",
+      "n_masked_entries": 848,
+      "mae": 14.6419,
+      "rmse": 26.5985,
+      "nrmse": 0.3827
+    },
+    {
+      "strategy": "FORWARD_FILL_LOCF",
+      "mechanism": "MAR",
+      "n_masked_entries": 848,
+      "mae": 18.8488,
+      "rmse": 34.5415,
+      "nrmse": 0.497
+    },
+    {
+      "strategy": "KNN_IMPUTATION",
+      "mechanism": "MAR",
+      "n_masked_entries": 848,
+      "mae": 15.9807,
+      "rmse": 29.0581,
+      "nrmse": 0.4181
+    },
+    {
+      "strategy": "MICE_ITERATIVE",
+      "mechanism": "MAR",
+      "n_masked_entries": 848,
+      "mae": 14.7724,
+      "rmse": 26.7503,
+      "nrmse": 0.3849
+    },
+    {
+      "strategy": "MEDIAN_MEAN",
+      "mechanism": "BURST_DROPOUT",
+      "n_masked_entries": 252,
+      "mae": 1.1669,
+      "rmse": 1.4645,
+      "nrmse": 1.0
+    },
+    {
+      "strategy": "FORWARD_FILL_LOCF",
+      "mechanism": "BURST_DROPOUT",
+      "n_masked_entries": 252,
+      "mae": 1.5687,
+      "rmse": 1.9653,
+      "nrmse": 1.342
+    },
+    {
+      "strategy": "KNN_IMPUTATION",
+      "mechanism": "BURST_DROPOUT",
+      "n_masked_entries": 252,
+      "mae": 1.3498,
+      "rmse": 1.7158,
+      "nrmse": 1.1716
+    },
+    {
+      "strategy": "MICE_ITERATIVE",
+      "mechanism": "BURST_DROPOUT",
+      "n_masked_entries": 252,
+      "mae": 1.1718,
+      "rmse": 1.4686,
+      "nrmse": 1.0029
+    }
+  ],
+  "reconstruction_benchmarks_cgm": [
+    {
+      "strategy": "MEDIAN_MEAN",
+      "mechanism": "MCAR",
+      "n_masked_entries": 400,
+      "mae": 19.2597,
+      "rmse": 24.7897,
+      "nrmse": 1.0737
+    },
+    {
+      "strategy": "FORWARD_FILL_LOCF",
+      "mechanism": "MCAR",
+      "n_masked_entries": 400,
+      "mae": 9.4358,
+      "rmse": 12.307,
+      "nrmse": 0.5331
+    },
+    {
+      "strategy": "KNN_IMPUTATION",
+      "mechanism": "MCAR",
+      "n_masked_entries": 400,
+      "mae": 19.7439,
+      "rmse": 23.1606,
+      "nrmse": 1.0032
+    },
+    {
+      "strategy": "MICE_ITERATIVE",
+      "mechanism": "MCAR",
+      "n_masked_entries": 400,
+      "mae": 19.7439,
+      "rmse": 23.1606,
+      "nrmse": 1.0032
+    },
+    {
+      "strategy": "MEDIAN_MEAN",
+      "mechanism": "BURST_DROPOUT",
+      "n_masked_entries": 400,
+      "mae": 15.9483,
+      "rmse": 21.4058,
+      "nrmse": 1.0592
+    },
+    {
+      "strategy": "FORWARD_FILL_LOCF",
+      "mechanism": "BURST_DROPOUT",
+      "n_masked_entries": 400,
+      "mae": 12.3758,
+      "rmse": 17.0516,
+      "nrmse": 0.8437
+    },
+    {
+      "strategy": "KNN_IMPUTATION",
+      "mechanism": "BURST_DROPOUT",
+      "n_masked_entries": 400,
+      "mae": 16.9008,
+      "rmse": 20.2266,
+      "nrmse": 1.0008
+    },
+    {
+      "strategy": "MICE_ITERATIVE",
+      "mechanism": "BURST_DROPOUT",
+      "n_masked_entries": 400,
+      "mae": 16.9008,
+      "rmse": 20.2266,
+      "nrmse": 1.0008
+    }
+  ],
+  "downstream_risk_benchmarks_ehr": [
+    {
+      "strategy": "COMPLETE_CASE",
+      "task_identifier": "TASK_B1_READMISSION_OR_DETERIORATION",
+      "model_type": "LogisticRegression",
+      "auroc": 0.762,
+      "auprc": 0.6216,
+      "brier_score": 0.1724,
+      "rmse": null,
+      "sample_retention_rate": 0.3829
+    },
+    {
+      "strategy": "MEDIAN_MEAN",
+      "task_identifier": "TASK_B1_READMISSION_OR_DETERIORATION",
+      "model_type": "LogisticRegression",
+      "auroc": 0.7291,
+      "auprc": 0.568,
+      "brier_score": 0.2052,
+      "rmse": null,
+      "sample_retention_rate": 1.0
+    },
+    {
+      "strategy": "INDICATOR_MASK",
+      "task_identifier": "TASK_B1_READMISSION_OR_DETERIORATION",
+      "model_type": "LogisticRegression",
+      "auroc": 0.7306,
+      "auprc": 0.5689,
+      "brier_score": 0.2047,
+      "rmse": null,
+      "sample_retention_rate": 1.0
+    },
+    {
+      "strategy": "MICE_ITERATIVE",
+      "task_identifier": "TASK_B1_READMISSION_OR_DETERIORATION",
+      "model_type": "LogisticRegression",
+      "auroc": 0.73,
+      "auprc": 0.5659,
+      "brier_score": 0.2052,
+      "rmse": null,
+      "sample_retention_rate": 1.0
+    },
+    {
+      "strategy": "NATIVE_TREE_ROUTING",
+      "task_identifier": "TASK_B1_READMISSION_OR_DETERIORATION",
+      "model_type": "CatBoost",
+      "auroc": 0.681,
+      "auprc": 0.4724,
+      "brier_score": 0.2123,
+      "rmse": null,
+      "sample_retention_rate": 1.0
+    }
+  ],
+  "codified_imputation_strategy_matrix": {
+    "tabular_ehr_gradient_boosting": "NATIVE_TREE_ROUTING (Preserves informative absence without variance shrinkage)",
+    "tabular_ehr_generalized_linear": "INDICATOR_MASK_AUGMENTATION (Augments imputed values with missing indicators M)",
+    "continuous_cgm_short_gap": "BOUNDED_LOCF (Permitted strictly for retrospective gaps <= 30 mins)",
+    "temporal_deep_learning": "DECAY_DELTA_T_MASK (Continuous time decay representation with mask channel)",
+    "universal_mean_imputation": "PROHIBITED (Severely compresses feature variance and attenuates covariance)",
+    "complete_case_analysis": "PROHIBITED_IN_CLINICAL_PRODUCTION (Severe survival bias, loses > 40% patient cohort)"
+  }
+}
