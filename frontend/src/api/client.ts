@@ -4,6 +4,7 @@
  */
 
 import {
+  CdsAcknowledgeResponse,
   DuplicateCandidate,
   FieldMappingConfig,
   HealthStatus,
@@ -13,8 +14,11 @@ import {
   Patient,
   PatientMedicationLedger,
   PatientTimeline,
+  PreVisitSummary,
   ProblemDetails,
   QuarantinedRecord,
+  QueueItem,
+  ReviewQueueResponse,
   RouteEntry,
   SystemInfo,
 } from './types';
@@ -222,6 +226,59 @@ export class MindDmApiClient {
         resolution_note: resolutionNote,
         corrected_data: correctedData,
       }),
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Clinician Dashboard & Review Queue (V2-P40)
+  // ---------------------------------------------------------------------------
+
+  public async getReviewQueue(params?: {
+    priority?: string;
+    freshness?: string;
+    status?: string;
+    search?: string;
+  }): Promise<ReviewQueueResponse> {
+    const searchParams = new URLSearchParams();
+    if (params?.priority) searchParams.set('priority', params.priority);
+    if (params?.freshness) searchParams.set('freshness', params.freshness);
+    if (params?.status) searchParams.set('status', params.status);
+    if (params?.search) searchParams.set('search', params.search);
+
+    const query = searchParams.toString();
+    const endpoint = query ? `/api/v1/dashboard/queue?${query}` : '/api/v1/dashboard/queue';
+    return this.request<ReviewQueueResponse>(endpoint);
+  }
+
+  public async getPreVisitSummary(patientId: string): Promise<PreVisitSummary> {
+    return this.request<PreVisitSummary>(`/api/v1/patients/${patientId}/pre-visit-summary`);
+  }
+
+  public async evaluateCds(patientId: string, force = false): Promise<any> {
+    return this.request<any>('/api/v1/cds/evaluate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ patient_id: patientId, force_reevaluation: force }),
+    });
+  }
+
+  public async acknowledgeCdsWarning(
+    warningId: string,
+    disposition: string,
+    rationale?: string
+  ): Promise<CdsAcknowledgeResponse> {
+    return this.request<CdsAcknowledgeResponse>(`/api/v1/cds/warnings/${warningId}/ack`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ disposition, clinical_rationale: rationale }),
+    });
+  }
+
+  public async updateQueueStatus(queueId: string, queueStatus: string): Promise<QueueItem> {
+    return this.request<QueueItem>(`/api/v1/dashboard/queue/${queueId}/status`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ queue_status: queueStatus }),
     });
   }
 }

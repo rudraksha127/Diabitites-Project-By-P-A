@@ -79,7 +79,7 @@ class ValidationException(AppException):
         invalid_params: Optional[List[Dict[str, str]]] = None,
     ) -> None:
         super().__init__(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=422,
             error_code=error_code,
             title="Validation Error",
             detail=detail,
@@ -119,7 +119,7 @@ class DataSufficiencyException(AppException):
         detail: str = "Insufficient longitudinal data: Minimum 2 outpatient visits required (BR-CDS-003).",
     ) -> None:
         super().__init__(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=422,
             error_code="ERR-CDS-003",
             title="Data Sufficiency Intercept",
             detail=detail,

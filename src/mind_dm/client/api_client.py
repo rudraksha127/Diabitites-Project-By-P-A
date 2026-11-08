@@ -405,6 +405,78 @@ class MindDmClient:
         )
         return self._handle_response(resp)
 
+    # ---------------------------------------------------------------------------
+    # Clinician Dashboard, Review Queue & Non-Device CDS (V2-P40)
+    # ---------------------------------------------------------------------------
+
+    def get_review_queue(
+        self,
+        priority: Optional[str] = None,
+        freshness: Optional[str] = None,
+        status: Optional[str] = None,
+        search: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Query the outpatient clinical review queue."""
+        params: Dict[str, Any] = {}
+        if priority:
+            params["priority"] = priority
+        if freshness:
+            params["freshness"] = freshness
+        if status:
+            params["status"] = status
+        if search:
+            params["search"] = search
+
+        resp = self._client.get(
+            "/api/v1/dashboard/queue",
+            params=params,
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def get_pre_visit_summary(self, patient_id: str) -> Dict[str, Any]:
+        """Fetch 30-second glanceable pre-consultation summary."""
+        resp = self._client.get(
+            f"/api/v1/patients/{patient_id}/pre-visit-summary",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def evaluate_cds(self, patient_id: str, force: bool = False) -> Dict[str, Any]:
+        """Evaluate non-device CDS for a patient (ROLE_CLINICIAN_RMP only)."""
+        payload = {"patient_id": patient_id, "force_reevaluation": force}
+        resp = self._client.post(
+            "/api/v1/cds/evaluate",
+            json=payload,
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def acknowledge_cds_warning(
+        self,
+        warning_id: str,
+        disposition: str,
+        rationale: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Acknowledge or override a non-device CDS warning (ROLE_CLINICIAN_RMP only)."""
+        payload = {"disposition": disposition, "clinical_rationale": rationale}
+        resp = self._client.post(
+            f"/api/v1/cds/warnings/{warning_id}/ack",
+            json=payload,
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def update_queue_status(self, queue_id: str, status_value: str) -> Dict[str, Any]:
+        """Update workflow status of a patient in the outpatient review queue."""
+        payload = {"queue_status": status_value}
+        resp = self._client.post(
+            f"/api/v1/dashboard/queue/{queue_id}/status",
+            json=payload,
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
     def close(self) -> None:
         """Close underlying HTTP transport if applicable."""
         if hasattr(self._client, "close"):

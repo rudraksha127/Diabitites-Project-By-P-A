@@ -57,6 +57,10 @@ export type UserRole =
   | 'ROLE_PLATFORM_OPERATOR'
   | 'PUBLIC';
 
+// ----------------------------------------------------------------------------
+// Patient Registry & Longitudinal Timeline Types (V2-P38)
+// ----------------------------------------------------------------------------
+
 export interface Patient {
   id: string;
   tenant_id: string;
@@ -244,4 +248,173 @@ export interface ImportJob {
   completed_at?: string | null;
   error_summary?: string | null;
   is_diagnostic: boolean;
+}
+
+// ---------------------------------------------------------------------------
+// Clinician Dashboard, Review Queue & Non-Device CDS (V2-P40)
+// ---------------------------------------------------------------------------
+
+export type ReviewQueuePriority =
+  | 'HIGH_PRIORITY_REVIEW'
+  | 'ELEVATED_CARE_COORDINATION'
+  | 'ROUTINE_MONITORING'
+  | 'DATA_SUFFICIENCY_DEFICIT'
+  | 'UNEVALUATED_NEW_PATIENT';
+
+export type ClinicalTier = 'GREEN' | 'AMBER' | 'RED' | 'ABSTAINED' | 'NO_DATA';
+
+export type DataFreshnessCategory =
+  | 'FRESH_UNDER_90D'
+  | 'MODERATE_90_180D'
+  | 'STALE_OVER_180D'
+  | 'CRITICAL_STALE'
+  | 'NO_RECORDS';
+
+export type SufficiencyStatus =
+  | 'SUFFICIENT'
+  | 'SPARSE_DATA'
+  | 'STALE_DATA'
+  | 'INSUFFICIENT_SPAN'
+  | 'MISSING_BASELINE_HBA1C'
+  | 'NO_DATA';
+
+export type QueueItemStatus =
+  | 'SCHEDULED'
+  | 'CHECKED_IN'
+  | 'IN_WAITING_ROOM'
+  | 'IN_CONSULTATION'
+  | 'COMPLETED';
+
+export interface QueueItem {
+  queue_id: string;
+  patient_id: string;
+  tenant_id: string;
+  uhid: string;
+  full_name: string;
+  year_of_birth: number;
+  age: number;
+  biological_sex: string;
+  phone_masked: string;
+  appointment_time: string;
+  queue_status: QueueItemStatus;
+  priority: ReviewQueuePriority;
+  clinical_tier: ClinicalTier;
+  calibrated_risk_score?: number | null;
+  is_calibrated: boolean;
+  is_diagnostic: boolean;
+  freshness_days?: number | null;
+  freshness_category: DataFreshnessCategory;
+  data_sufficiency_status: SufficiencyStatus;
+  abstention_reason?: string | null;
+  approved_clinical_reason: string;
+  recommended_pathway: string;
+  last_hba1c?: number | null;
+  last_egfr?: number | null;
+  last_bp?: string | null;
+  active_medications_count: number;
+  has_quarantine_items?: boolean;
+}
+
+export interface ReviewQueueSummary {
+  total_in_queue: number;
+  high_priority_count: number;
+  elevated_coordination_count: number;
+  routine_monitoring_count: number;
+  data_deficit_count: number;
+  completed_count: number;
+}
+
+export interface ReviewQueueResponse {
+  tenant_id: string;
+  generated_at: string;
+  summary: ReviewQueueSummary;
+  items: QueueItem[];
+  regulatory_classification: string;
+  is_diagnostic: boolean;
+  statutory_disclaimer: string;
+}
+
+export interface TrajectoryGlance {
+  latest_hba1c?: number | null;
+  baseline_hba1c?: number | null;
+  hba1c_delta?: number | null;
+  latest_hba1c_date?: string | null;
+  latest_egfr?: number | null;
+  latest_egfr_date?: string | null;
+  egfr_slope_24m?: number | null;
+  latest_bp?: string | null;
+  mean_sbp_90d?: number | null;
+  adherence_pdc_180d?: number | null;
+  adherence_gap_detected: boolean;
+  freshness_category: DataFreshnessCategory;
+}
+
+export interface CdsDisposition {
+  delivery_status: string;
+  clinical_tier: ClinicalTier;
+  calibrated_risk_score?: number | null;
+  conformal_prediction_set: number[];
+  conformal_confidence_level: number;
+  coverage_guarantee: string;
+  is_sufficient: boolean;
+  abstention_reasons: string[];
+  approved_reasons: string[];
+  actionable_checklist: string[];
+  is_diagnostic: boolean;
+  statutory_watermark: string;
+}
+
+export interface ActiveMedicationSummary {
+  drug_concept_id: string;
+  brand_or_molecule_name: string;
+  dosage_and_frequency: string;
+  evidence_tier: string;
+  is_inferred_ingestion: boolean;
+  start_date: string;
+  days_of_supply?: number | null;
+}
+
+export interface RecentLabSummary {
+  observation_id: string;
+  test_name: string;
+  canonical_value: number;
+  canonical_unit: string;
+  effective_time: string;
+  recorded_time: string;
+  lab_facility_name: string;
+  is_abnormal: boolean;
+}
+
+export interface PreVisitSummary {
+  patient_id: string;
+  tenant_id: string;
+  uhid: string;
+  full_name: string;
+  age: number;
+  biological_sex: string;
+  phone_masked: string;
+  abha_id?: string | null;
+  primary_diabetologist: string;
+  generated_at: string;
+  trajectory_glance: TrajectoryGlance;
+  cds_disposition: CdsDisposition;
+  active_regimens: ActiveMedicationSummary[];
+  recent_labs: RecentLabSummary[];
+  has_quarantine_records: boolean;
+  regulatory_classification: string;
+  is_diagnostic: boolean;
+  statutory_disclaimer: string;
+}
+
+export interface CdsAcknowledgeRequest {
+  disposition: string;
+  clinical_rationale?: string;
+}
+
+export interface CdsAcknowledgeResponse {
+  warning_id: string;
+  status: string;
+  acknowledged_by: string;
+  timestamp: string;
+  audit_id: string;
 }

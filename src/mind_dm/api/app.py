@@ -15,7 +15,7 @@ from fastapi.responses import JSONResponse
 
 from mind_dm.api.errors import register_exception_handlers
 from mind_dm.api.middleware import RequestContextMiddleware, SecurityHeadersMiddleware
-from mind_dm.api.routes import admin, auth, medications, patients, system
+from mind_dm.api.routes import admin, auth, clinical, medications, patients, system
 from mind_dm.core.config import settings
 from mind_dm.core.logging import logger, setup_logging
 
@@ -77,6 +77,7 @@ def create_app() -> FastAPI:
     app.include_router(auth.router)
     app.include_router(patients.router)
     app.include_router(medications.router)
+    app.include_router(clinical.router)
     app.include_router(admin.router)
 
     # Root landing endpoint

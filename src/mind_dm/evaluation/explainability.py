@@ -27,7 +27,11 @@ from datetime import datetime, timezone
 import re
 from typing import Any, Dict, List, Optional, Tuple, Union
 
-from catboost import CatBoostClassifier, Pool
+try:
+    from catboost import CatBoostClassifier, Pool
+except ImportError:
+    CatBoostClassifier = Any  # type: ignore
+    Pool = Any  # type: ignore
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr

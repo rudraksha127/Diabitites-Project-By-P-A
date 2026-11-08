@@ -9,8 +9,17 @@ import { DuplicateReviewModal } from './components/patient/DuplicateReviewModal'
 import { LongitudinalTimelineView } from './components/patient/LongitudinalTimelineView';
 import { MedicationLedgerView } from './components/medication/MedicationLedgerView';
 import { MedicationImportWizard } from './components/medication/MedicationImportWizard';
+import { ClinicianDashboardView } from './components/dashboard/ClinicianDashboardView';
+import { PreVisitSummaryModal } from './components/dashboard/PreVisitSummaryModal';
 import { APP_ROUTES } from './routes/routes';
-import type { DuplicateCandidate, Patient, PatientTimeline, PatientMedicationLedger } from './api/types';
+import type {
+  DuplicateCandidate,
+  Patient,
+  PatientTimeline,
+  PatientMedicationLedger,
+  PreVisitSummary,
+} from './api/types';
+import { apiClient } from './api/client';
 import { Activity, Clock, Database, Users, LineChart, Pill } from 'lucide-react';
 
 const DEMO_PATIENTS: Patient[] = [
@@ -304,15 +313,125 @@ const DEMO_MED_LEDGER: PatientMedicationLedger = {
   ],
 };
 
+const DEMO_PRE_VISIT_SUMMARY: PreVisitSummary = {
+  patient_id: 'pat-del-001',
+  tenant_id: 'org-apollo-delhi',
+  uhid: 'DEL-2024-8101',
+  full_name: 'Vikram Malhotra',
+  age: 58,
+  biological_sex: 'M',
+  phone_masked: '+91 98111*** **123',
+  abha_id: 'vikram.malhotra@abdm',
+  primary_diabetologist: 'Dr. Rajesh Sharma, MD',
+  generated_at: new Date().toISOString(),
+  trajectory_glance: {
+    latest_hba1c: 8.8,
+    baseline_hba1c: 7.4,
+    hba1c_delta: 1.4,
+    latest_hba1c_date: '2026-10-10',
+    latest_egfr: 64,
+    latest_egfr_date: '2026-10-10',
+    egfr_slope_24m: -4.5,
+    latest_bp: '142/88',
+    mean_sbp_90d: 138,
+    adherence_pdc_180d: 0.68,
+    adherence_gap_detected: true,
+    freshness_category: 'FRESH_UNDER_90D',
+  },
+  cds_disposition: {
+    delivery_status: 'EVALUATED',
+    clinical_tier: 'RED',
+    calibrated_risk_score: 0.84,
+    conformal_prediction_set: [1],
+    conformal_confidence_level: 0.9,
+    coverage_guarantee: '90% Empirical Coverage (Split Conformal Guarantee)',
+    is_sufficient: true,
+    abstention_reasons: [],
+    approved_reasons: [
+      'Elevated HbA1c trajectory (8.8%) statistically associated with higher risk of prospective glycemic drift.',
+      'Prescription refill gap detected (estimated PDC 68%); secondary non-adherence suspected.',
+    ],
+    actionable_checklist: [
+      'Review oral antihyperglycemic regimen intensification (consider SGLT2i/GLP-1RA).',
+      'Screen for Metformin GI tolerability issues or dosage timing.',
+      'Order repeat HbA1c and metabolic panel in 6 weeks.',
+    ],
+    is_diagnostic: false,
+    statutory_watermark:
+      'Informational Decision Support Only. Treat the Patient, Not the Prediction. Not an autonomous diagnostic device under US FDA 520(o) and CDSCO Medical Device Rules 2017.',
+  },
+  active_regimens: [
+    {
+      drug_concept_id: 'RX-6809',
+      brand_or_molecule_name: 'Metformin Hydrochloride 500mg',
+      dosage_and_frequency: '500 mg BD (Twice daily)',
+      evidence_tier: 'TIER_1_PRESCRIPTION',
+      is_inferred_ingestion: false,
+      start_date: '2026-01-15',
+      days_of_supply: 90,
+    },
+    {
+      drug_concept_id: 'RX-274783',
+      brand_or_molecule_name: 'Empagliflozin 10mg',
+      dosage_and_frequency: '10 mg OD (Once daily)',
+      evidence_tier: 'TIER_1_PRESCRIPTION',
+      is_inferred_ingestion: false,
+      start_date: '2026-06-10',
+      days_of_supply: 90,
+    },
+  ],
+  recent_labs: [
+    {
+      observation_id: 'obs-001',
+      test_name: 'Hemoglobin A1c (HbA1c)',
+      canonical_value: 8.8,
+      canonical_unit: '%',
+      effective_time: '2026-10-10T08:15:00Z',
+      recorded_time: '2026-10-10T14:20:00Z',
+      lab_facility_name: 'Dr. Lal PathLabs National Reference Lab, Rohini',
+      is_abnormal: true,
+    },
+    {
+      observation_id: 'obs-002',
+      test_name: 'Fasting Plasma Glucose',
+      canonical_value: 178,
+      canonical_unit: 'mg/dL',
+      effective_time: '2026-10-10T08:15:00Z',
+      recorded_time: '2026-10-10T14:20:00Z',
+      lab_facility_name: 'Dr. Lal PathLabs National Reference Lab, Rohini',
+      is_abnormal: true,
+    },
+  ],
+  has_quarantine_records: false,
+  regulatory_classification: 'Non-Device Clinical Decision Support (US FDA 520(o) | CDSCO MDR 2017)',
+  is_diagnostic: false,
+  statutory_disclaimer:
+    'Informational Decision Support Only. Treat the Patient, Not the Prediction. Not an autonomous diagnostic device under US FDA 520(o) and CDSCO Medical Device Rules 2017.',
+};
+
 export const App: FC = () => {
   const [selectedRoute, setSelectedRoute] = useState<string>('PG-PAT-03');
   const [activeWindow, setActiveWindow] = useState<'6m' | '12m' | '24m' | 'all'>('24m');
-  const [activeTab, setActiveTab] = useState<'consultation' | 'registry' | 'timeline' | 'medications'>('consultation');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'consultation' | 'registry' | 'timeline' | 'medications'>('consultation');
   const [isDuplicateModalOpen, setIsDuplicateModalOpen] = useState(false);
   const [isImportWizardOpen, setIsImportWizardOpen] = useState(false);
+  const [isPreVisitModalOpen, setIsPreVisitModalOpen] = useState(false);
+  const [preVisitSummary, setPreVisitSummary] = useState<PreVisitSummary | null>(null);
   const [patients, setPatients] = useState<Patient[]>(DEMO_PATIENTS);
   const [duplicates, setDuplicates] = useState<DuplicateCandidate[]>(DEMO_DUPLICATES);
   const [medLedger] = useState<PatientMedicationLedger>(DEMO_MED_LEDGER);
+
+  const handleOpenPreVisitSummary = async (patientId: string) => {
+    try {
+      const summary = await apiClient.getPreVisitSummary(patientId);
+      setPreVisitSummary(summary);
+      setIsPreVisitModalOpen(true);
+    } catch (_err) {
+      // Fallback for offline demo
+      setPreVisitSummary(DEMO_PRE_VISIT_SUMMARY);
+      setIsPreVisitModalOpen(true);
+    }
+  };
 
   const handleMergeConfirm = async (sourceId: string, targetId: string, _reason: string) => {
     setPatients((prev) =>
@@ -336,6 +455,18 @@ export const App: FC = () => {
       {/* Navigation Tab Bar */}
       <div className="bg-white border-b border-surface-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex gap-6">
+          <button
+            onClick={() => setActiveTab('dashboard')}
+            data-testid="nav-dashboard-btn"
+            className={`py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
+              activeTab === 'dashboard'
+                ? 'border-brand-primary text-brand-primary'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            <Clock className="w-4 h-4" />
+            Outpatient Review Queue
+          </button>
           <button
             onClick={() => setActiveTab('consultation')}
             className={`py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
@@ -385,6 +516,13 @@ export const App: FC = () => {
 
       {/* 2. Main Workspace Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 flex flex-col gap-6">
+        {activeTab === 'dashboard' && (
+          <ClinicianDashboardView
+            onSelectPatient={(_patientId) => setActiveTab('timeline')}
+            onOpenPreVisitSummary={handleOpenPreVisitSummary}
+          />
+        )}
+
         {activeTab === 'registry' && (
           <PatientDirectory
             patients={patients}
@@ -641,6 +779,20 @@ export const App: FC = () => {
         <MedicationImportWizard
           onClose={() => setIsImportWizardOpen(false)}
           onImportComplete={(_job) => {}}
+        />
+      )}
+
+      {/* Pre-Visit Summary Modal */}
+      {isPreVisitModalOpen && (
+        <PreVisitSummaryModal
+          isOpen={isPreVisitModalOpen}
+          onClose={() => setIsPreVisitModalOpen(false)}
+          summary={preVisitSummary}
+          onOpenTimeline={(_patientId) => {
+            setIsPreVisitModalOpen(false);
+            setActiveTab('timeline');
+          }}
+          onAcknowledge={() => setIsPreVisitModalOpen(false)}
         />
       )}
 

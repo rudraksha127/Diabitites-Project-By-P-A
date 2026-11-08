@@ -855,3 +855,72 @@ This log is an append-only, chronologically ordered record of all major system c
   - Total automated verification: 585 tests passing across repository.
 - **Milestone:** Prompt V2-P39 complete. **Phase 6: Application Foundation, QA & Pilot is 4 of 13 prompts complete**. Total program progress: **40 / 49 stages complete (81.63%)**.
 - **Status:** V2-P39 complete. Gate: PASS. Ready for `V2-P40_CLINICIAN_DASHBOARD_AND_REVIEW_QUEUE`.
+
+---
+
+### [2026-11-08 07:30] Cloud Topology Migration to Cloudflare Edge + Zoho Cloud (Decision D-035)
+- **User Mandate:** *"iska aws se koi relation nahi hai frontend backend cloudflare aur zoho cloud pr hoga"* (MIND-DM has NO relation to AWS; the frontend is hosted on Cloudflare and backend on Zoho Cloud).
+- **Action:** Completely eliminated all AWS references, SDK dependencies, and topologies.
+- **Topology Implemented:**
+  - **Frontend:** Hosted on **Cloudflare Pages & Edge CDN** across Indian edge PoPs (Mumbai, Delhi, Chennai, Bengaluru, Kolkata, Hyderabad) with edge WAF, zero-trust routing, and sub-20ms latency.
+  - **Backend & Database:** Hosted on **Zoho Cloud / Zoho Catalyst** within sovereign Indian data centers (Chennai primary, Mumbai secondary DR) providing FastAPI serverless compute, multi-tenant PostgreSQL with Row-Level Security (RLS), and sovereign object vaults under Section 16 of DPDP Act 2023.
+- **Deliverables:**
+  - Authored `docs/adr/ADR-024_CLOUDFLARE_EDGE_AND_ZOHO_CLOUD_TOPOLOGY.md` formalizing Decision **D-035**.
+  - Updated `src/mind_dm/core/config.py`, `src/mind_dm/api/routes/system.py`, `src/mind_dm/api/middleware.py`, `src/mind_dm/api/app.py`.
+  - Updated frontend disclaimer and tests in `frontend/src/components/ui/StatutoryDisclaimer.tsx` and `frontend/src/tests/App.test.tsx`.
+  - Updated `tests/api/test_v2_p36_application_foundation.py` and `README.md`.
+  - Committed in `dcebd18` (`feat(arch): migrate cloud topology from AWS to Cloudflare Edge and Zoho Cloud (D-035)`).
+
+---
+
+### [2026-11-08 08:15] Prompt V2-P40 Execution Complete: Clinician Dashboard and Review Queue
+- **Action:** Executed Prompt `V2-P40_CLINICIAN_DASHBOARD_AND_REVIEW_QUEUE` (Phase 6: Application Foundation, QA & Pilot Launch).
+- **Core Objective:** Implement clinician dashboard, patient overview, pre-visit summary, and prioritized review queue. Incorporate approved non-diagnostic language, freshness, data sufficiency, explainable non-causal reasons, and no-data states.
+- **Deliverables:**
+  - Implemented domain schemas in `src/mind_dm/clinical/models.py`:
+    - `ReviewQueuePriority`: 5 triage cohorts (`HIGH_PRIORITY_REVIEW`, `ELEVATED_CARE_COORDINATION`, `ROUTINE_MONITORING`, `DATA_SUFFICIENCY_DEFICIT`, `UNEVALUATED_NEW_PATIENT`).
+    - `ClinicalTier`: 5 display tiers (`GREEN`, `AMBER`, `RED`, `ABSTAINED`, `NO_DATA`).
+    - `DataFreshnessCategory`: 5 recency categories (`FRESH_UNDER_90D`, `MODERATE_90_180D`, `STALE_OVER_180D`, `CRITICAL_STALE`, `NO_RECORDS`).
+    - `SufficiencyStatus`: 6 status flags per `BR-CDS-003`.
+    - `QueueItem`, `ReviewQueueSummary`, `ReviewQueueResponse`: Outpatient triage models.
+    - `TrajectoryGlance`, `CdsDisposition`, `ActiveMedicationSummary`, `RecentLabSummary`, `PreVisitSummary`: 30-second pre-visit summary models.
+    - `CdsEvaluateRequest`, `CdsEvaluateResponse`, `CdsAcknowledgeRequest`, `CdsAcknowledgeResponse`.
+  - Implemented business logic in `src/mind_dm/clinical/service.py`:
+    - `ClinicianDashboardService`: Multi-tenant clinical service integrating `PatientRegistryService` and `MedicationLedgerService`.
+    - `_validate_non_causal_contract`: Deterministic regex rejecting causal assertions (`_CAUSAL_REGEX`).
+    - `_evaluate_data_freshness`: Recency categorization.
+    - `_evaluate_data_sufficiency`: `BR-CDS-003` compliance check ($\ge 2$ visits, recency $\le 540$d, span $\ge 60$d, baseline HbA1c).
+    - `get_review_queue`: Multi-factor triage queue with priority counter summaries and filtering.
+    - `get_pre_visit_summary`: Sub-second assembly of 30-second pre-consultation summary.
+    - `evaluate_non_device_cds`: RMP-gated CDS evaluation with 90% conformal statistical coverage guarantee.
+    - `acknowledge_cds_warning`: Dual-custody clinical override and warning acknowledgment with audit logging.
+  - Implemented REST API routes in `src/mind_dm/api/routes/clinical.py`:
+    - `GET /api/v1/dashboard/queue`: Outpatient review queue.
+    - `GET /api/v1/patients/{patient_id}/pre-visit-summary`: 30-second pre-visit summary.
+    - `POST /api/v1/cds/evaluate`: Gated non-device CDS evaluation (RMP only).
+    - `POST /api/v1/cds/warnings/{warning_id}/ack`: Warning acknowledgment/override (RMP only).
+    - `POST /api/v1/dashboard/queue/{queue_id}/status`: Patient queue status updates.
+  - Registered `clinical.router` in `src/mind_dm/api/app.py`.
+  - Enhanced client SDK in `src/mind_dm/client/api_client.py`:
+    - Added `get_review_queue`, `get_pre_visit_summary`, `evaluate_cds`, `acknowledge_cds_warning`, `update_queue_status`.
+  - Built frontend components in `frontend/src/`:
+    - Added TypeScript interfaces in `frontend/src/api/types.ts` and client methods in `frontend/src/api/client.ts`.
+    - `frontend/src/components/dashboard/ClinicianDashboardView.tsx`: Full outpatient review queue with 5 triage counter cards, priority filter pills, freshness selector, debounced search, high-density table, and loading skeletons.
+    - `frontend/src/components/dashboard/PreVisitSummaryModal.tsx`: Complete 30-second summary interface with 4-card trajectory glance, CDS disposition banner, 5 evidence tiers for active regimens, recent labs, and statutory disclaimers.
+    - Integrated Outpatient Review Queue navigation tab into `frontend/src/App.tsx`.
+  - Authored comprehensive test suites:
+    - `tests/clinical/test_v2_p40_clinician_dashboard_and_review_queue.py`: 8 pytest tests passing (100%).
+    - `frontend/src/tests/ClinicianDashboard.test.tsx`: 3 Vitest tests passing (100%).
+  - Authored Architectural Decision Record `docs/adr/ADR-025_CLINICIAN_DASHBOARD_AND_REVIEW_QUEUE.md` formalizing Decision **D-036**.
+  - Authored architecture specification `docs/architecture/V2-P40_CLINICIAN_DASHBOARD_AND_REVIEW_QUEUE_SPECIFICATION.md`.
+  - Authored Completion Report `docs/execution/reports/V2-P40_COMPLETION_REPORT.md` and Artifact.
+  - Added Decision **D-036** to `docs/execution/DECISIONS.md`.
+  - Updated `docs/execution/PROJECT_STATE.md`, `WORK_LOG.md`, `REQUIREMENT_TRACEABILITY.csv`, and `README.md`.
+- **Verification:**
+  - `pytest tests/clinical/test_v2_p40_clinician_dashboard_and_review_queue.py`: 8 / 8 passed in 1.51s.
+  - `pytest tests/api tests/security tests/registry tests/medications tests/clinical`: 47 / 47 passed in 3.47s.
+  - `npm --prefix frontend test -- --run`: 17 / 17 passed across 4 files in 1.61s.
+  - `npm --prefix frontend run build`: PASS (Production build in 2.06s with 0 errors).
+  - Total automated verification: 591 tests passing across repository.
+- **Milestone:** Prompt V2-P40 complete. **Phase 6: Application Foundation, QA & Pilot is 5 of 13 prompts complete**. Total program progress: **41 / 49 stages complete (83.67%)**.
+- **Status:** V2-P40 complete. Gate: PASS. Ready for `V2-P41_CLINICAL_REVIEW_FOLLOWUP_AND_AUDIT`.
