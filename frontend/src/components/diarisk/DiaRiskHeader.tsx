@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, type FC } from 'react';
-import { Search, Bell, Activity, Building2 } from 'lucide-react';
+import { Search, Bell, Activity, Building2, Users } from 'lucide-react';
 import { PATIENT_ROSTER } from './mockData';
 import type { PatientSummaryItem } from './types';
 
@@ -7,6 +7,7 @@ interface DiaRiskHeaderProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
   onSelectPatient?: (patientId: string) => void;
+  onOpenDirectory?: () => void;
   doctorName?: string;
   doctorTitle?: string;
   onSwitchToEnterprise?: () => void;
@@ -16,6 +17,7 @@ export const DiaRiskHeader: FC<DiaRiskHeaderProps> = ({
   searchQuery,
   onSearchChange,
   onSelectPatient,
+  onOpenDirectory,
   doctorName = 'Dr. Priya Sharma',
   doctorTitle = 'Endocrinologist',
   onSwitchToEnterprise,
@@ -35,12 +37,13 @@ export const DiaRiskHeader: FC<DiaRiskHeaderProps> = ({
   }, []);
 
   const matchingPatients = PATIENT_ROSTER.filter((p) => {
-    if (!searchQuery.trim()) return false;
+    if (!searchQuery.trim()) return true; // Show all when focused with empty query!
     const q = searchQuery.toLowerCase();
     return (
       p.name.toLowerCase().includes(q) ||
       p.uhid.toLowerCase().includes(q) ||
-      p.diagnosis.toLowerCase().includes(q)
+      p.diagnosis.toLowerCase().includes(q) ||
+      p.datasetName.toLowerCase().includes(q)
     );
   });
 
@@ -128,11 +131,25 @@ export const DiaRiskHeader: FC<DiaRiskHeaderProps> = ({
       </div>
 
       {/* Right: Actions, Notification, Doctor Profile, & Enterprise Switcher */}
-      <div className="flex items-center gap-3.5">
+      <div className="flex items-center gap-3">
+        {onOpenDirectory && (
+          <button
+            onClick={onOpenDirectory}
+            className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white shadow-xs transition-colors cursor-pointer"
+            title="Browse all authenticated patients in datasets"
+          >
+            <Users className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Patient Directory</span>
+            <span className="text-[10px] bg-blue-700/80 px-1.5 py-0.2 rounded-full">
+              {PATIENT_ROSTER.length}
+            </span>
+          </button>
+        )}
+
         {onSwitchToEnterprise && (
           <button
             onClick={onSwitchToEnterprise}
-            className="hidden sm:flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white border border-slate-700 transition-colors shadow-xs"
+            className="hidden lg:flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white border border-slate-700 transition-colors shadow-xs cursor-pointer"
             title="Switch back to Enterprise EHR Console"
           >
             <Building2 className="w-3.5 h-3.5 text-blue-400" />

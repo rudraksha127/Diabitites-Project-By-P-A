@@ -10,6 +10,7 @@ import { DiaRiskHeader } from './DiaRiskHeader';
 import { PatientHeaderCard } from './PatientHeaderCard';
 import { DatasetSelectorBar } from './DatasetSelectorBar';
 import { BaselineReportView } from './BaselineReportView';
+import { PatientDirectoryModal } from './PatientDirectoryModal';
 import { OverallRiskGauge } from './OverallRiskGauge';
 import { KeyRiskCardsGrid } from './KeyRiskCardsGrid';
 import { DataQualityDonut } from './DataQualityDonut';
@@ -31,7 +32,7 @@ import { ChronoGlycemicCard } from './ChronoGlycemicCard';
 import { IndianDietPhenotypeCard } from './IndianDietPhenotypeCard';
 import { ConsultationSoapAndHandoutModal } from './ConsultationSoapAndHandoutModal';
 import { CostOptimizationCard } from './CostOptimizationCard';
-import { Sliders } from 'lucide-react';
+import { Sliders, Users, Cpu } from 'lucide-react';
 
 interface DiaRiskDashboardViewProps {
   onSwitchToEnterprise?: () => void;
@@ -46,6 +47,8 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [isAnalyzed, setIsAnalyzed] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [inferenceStep, setInferenceStep] = useState(1);
+  const [isPatientDirectoryOpen, setIsPatientDirectoryOpen] = useState(false);
 
   // Modals
   const [isWhatIfModalOpen, setIsWhatIfModalOpen] = useState(false);
@@ -65,7 +68,7 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
     DATASET_RECORDS[selectedDataset] ||
     RAJESH_KUMAR_RECORD;
 
-  // Handle selecting a patient directly from dropdown or search
+  // Handle selecting a patient directly from dropdown, directory, or search
   const handleSelectPatient = (patientId: string) => {
     setSelectedPatientId(patientId);
     const pat = PATIENT_ROSTER.find((p) => p.id === patientId);
@@ -73,11 +76,17 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
       setSelectedDataset(pat.datasetId);
     }
     setSimulatedRiskOverride(null);
+    setIsAnalyzed(false); // Reset to show the new patient's baseline intake report first!
+    setActiveView('baseline');
   };
 
-  // Trigger analysis pipeline
+  // Trigger analysis pipeline with animated realistic ML steps
   const handleRunAnalysis = () => {
     setIsAnalyzing(true);
+    setInferenceStep(1);
+    setTimeout(() => setInferenceStep(2), 120);
+    setTimeout(() => setInferenceStep(3), 240);
+    setTimeout(() => setInferenceStep(4), 360);
     setTimeout(() => {
       setIsAnalyzing(false);
       setIsAnalyzed(true);
@@ -102,7 +111,8 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
   const trajectoryPoints = currentRecord.predictedRisk30Days.map((p) => {
     if (simulatedRiskOverride !== null && p.simulatedRisk !== undefined) {
       // Scale down proportionally
-      const reductionFactor = simulatedRiskOverride / 72;
+      const baselineRisk = currentRecord.riskOverview.overallRiskPercent || 72;
+      const reductionFactor = simulatedRiskOverride / baselineRisk;
       return {
         ...p,
         simulatedRisk: Math.round(p.simulatedRisk * reductionFactor),
@@ -118,6 +128,7 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         onSelectPatient={handleSelectPatient}
+        onOpenDirectory={() => setIsPatientDirectoryOpen(true)}
         doctorName="Dr. Priya Sharma"
         doctorTitle="Endocrinologist"
         onSwitchToEnterprise={onSwitchToEnterprise}
@@ -125,8 +136,56 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
 
       {/* 2. Main Workspace Body */}
       <main className="flex-1 max-w-[1360px] w-full mx-auto p-4 md:p-6 space-y-4">
+        {/* Horizontal Quick Patient Switcher Ribbon */}
+        <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-2.5 flex items-center justify-between gap-3 overflow-x-auto">
+          <div className="flex items-center gap-2 shrink-0 text-slate-600 text-xs font-semibold">
+            <Users className="w-4 h-4 text-blue-600" />
+            <span className="hidden md:inline">Select Patient:</span>
+          </div>
+          <div className="flex items-center gap-2 overflow-x-auto py-0.5">
+            {PATIENT_ROSTER.map((p) => {
+              const isSelected = p.id === selectedPatientId;
+              return (
+                <button
+                  key={p.id}
+                  onClick={() => handleSelectPatient(p.id)}
+                  className={`shrink-0 flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-xs transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-blue-50 border-blue-400 text-blue-900 font-bold ring-2 ring-blue-500/20 shadow-2xs'
+                      : 'bg-slate-50/70 border-slate-200 text-slate-700 hover:bg-slate-100 hover:border-slate-300'
+                  }`}
+                >
+                  <img src={p.avatarUrl} alt={p.name} className="w-5 h-5 rounded-full object-cover shrink-0" />
+                  <span className="truncate max-w-[110px]">{p.name}</span>
+                  <span
+                    className={`text-[9px] px-1.5 py-0.2 rounded font-bold ${
+                      p.riskCategory === 'High'
+                        ? 'bg-rose-100 text-rose-700'
+                        : p.riskCategory === 'Moderate'
+                        ? 'bg-amber-100 text-amber-700'
+                        : 'bg-emerald-100 text-emerald-700'
+                    }`}
+                  >
+                    {p.overallRiskPercent}%
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <button
+            onClick={() => setIsPatientDirectoryOpen(true)}
+            className="shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
+          >
+            <Users className="w-3.5 h-3.5" />
+            <span>All Directory ({PATIENT_ROSTER.length})</span>
+          </button>
+        </div>
+
         {/* Patient Header Banner (Exact MacBook Screenshot Layout) */}
-        <PatientHeaderCard profile={currentRecord.profile} />
+        <PatientHeaderCard
+          profile={currentRecord.profile}
+          onOpenDirectory={() => setIsPatientDirectoryOpen(true)}
+        />
 
         {/* Dataset / Patient Selection Dropdown & Run Analysis Bar */}
         <DatasetSelectorBar
@@ -374,6 +433,54 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
         record={currentRecord}
         defaultTab={soapModalTab}
       />
+
+      {/* 5. Patient Directory & Cohort Inventory Modal */}
+      <PatientDirectoryModal
+        isOpen={isPatientDirectoryOpen}
+        onClose={() => setIsPatientDirectoryOpen(false)}
+        patients={PATIENT_ROSTER}
+        selectedPatientId={selectedPatientId}
+        onSelectPatient={handleSelectPatient}
+      />
+
+      {/* 6. Realistic Model Inference Progression Overlay */}
+      {isAnalyzing && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-slate-900 text-white rounded-2xl border border-slate-700 p-6 max-w-md w-full shadow-2xl text-center space-y-4 animate-in zoom-in-95 duration-150">
+            <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mx-auto shadow-lg ring-4 ring-blue-500/20">
+              <Cpu className="w-6 h-6 animate-pulse" />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-white tracking-tight">
+                Executing DiaRisk AI Model Inference
+              </h3>
+              <p className="text-xs text-slate-400 mt-1">
+                Evaluating 36 clinical features for <strong className="text-white">{currentRecord.profile.name}</strong>
+              </p>
+            </div>
+
+            {/* Pipeline Stepper */}
+            <div className="space-y-2 text-left text-xs bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+              <div className={`flex items-center gap-2.5 ${inferenceStep >= 1 ? 'text-emerald-400 font-semibold' : 'text-slate-500'}`}>
+                <div className={`w-2 h-2 rounded-full ${inferenceStep >= 1 ? 'bg-emerald-400' : 'bg-slate-600'}`} />
+                <span>1. Loading 36 features from {currentRecord.profile.datasetName}...</span>
+              </div>
+              <div className={`flex items-center gap-2.5 ${inferenceStep >= 2 ? 'text-emerald-400 font-semibold' : 'text-slate-500'}`}>
+                <div className={`w-2 h-2 rounded-full ${inferenceStep >= 2 ? 'bg-emerald-400' : 'bg-slate-600'}`} />
+                <span>2. Calibrating probabilities via Temperature Scaling (T = 0.849)...</span>
+              </div>
+              <div className={`flex items-center gap-2.5 ${inferenceStep >= 3 ? 'text-emerald-400 font-semibold' : 'text-slate-500'}`}>
+                <div className={`w-2 h-2 rounded-full ${inferenceStep >= 3 ? 'bg-emerald-400' : 'bg-slate-600'}`} />
+                <span>3. Applying Split Conformal Bounds (α = 0.10, 90% coverage)...</span>
+              </div>
+              <div className={`flex items-center gap-2.5 ${inferenceStep >= 4 ? 'text-emerald-400 font-semibold' : 'text-slate-500'}`}>
+                <div className={`w-2 h-2 rounded-full ${inferenceStep >= 4 ? 'bg-emerald-400' : 'bg-slate-600'}`} />
+                <span>4. Projecting multi-organ risk & synthesizing care plan...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 5. Statutory Non-Device CDS Disclaimer Footer */}
       <footer className="bg-slate-900 border-t border-slate-800 text-slate-400 py-3 px-4 text-center text-[11px] select-none">

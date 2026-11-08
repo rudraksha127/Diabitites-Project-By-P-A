@@ -1,12 +1,13 @@
 import { type FC } from 'react';
 import type { PatientProfile } from './types';
-import { User, Calendar, Scale, Droplet } from 'lucide-react';
+import { User, Calendar, Scale, Droplet, Users } from 'lucide-react';
 
 interface PatientHeaderCardProps {
   profile: PatientProfile;
+  onOpenDirectory?: () => void;
 }
 
-export const PatientHeaderCard: FC<PatientHeaderCardProps> = ({ profile }) => {
+export const PatientHeaderCard: FC<PatientHeaderCardProps> = ({ profile, onOpenDirectory }) => {
   return (
     <div className="bg-white rounded-xl border border-slate-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.03)] px-4 py-3 flex flex-wrap items-center justify-between gap-4">
       {/* Patient Avatar & Primary Identity */}
@@ -22,6 +23,16 @@ export const PatientHeaderCard: FC<PatientHeaderCardProps> = ({ profile }) => {
             <span className="text-[11px] font-mono text-slate-500 font-medium">
               ID: {profile.uhid}
             </span>
+            {onOpenDirectory && (
+              <button
+                onClick={onOpenDirectory}
+                className="text-[10px] font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2 py-0.5 rounded-full flex items-center gap-1 transition-colors cursor-pointer"
+                title="Select another patient from the dataset directory"
+              >
+                <Users className="w-2.5 h-2.5" />
+                <span>Switch Patient</span>
+              </button>
+            )}
           </div>
           <p className="text-xs text-slate-500">
             Age: <span className="font-semibold text-slate-700">{profile.age} years</span>

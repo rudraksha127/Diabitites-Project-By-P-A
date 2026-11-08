@@ -219,8 +219,49 @@ export interface Hba1cTwoYearTrendPoint {
   value: number;
 }
 
+export interface PatientBaselineIntake {
+  vitals: {
+    bloodPressure: string;
+    systolicBp: number;
+    diastolicBp: number;
+    pulseBpm: number;
+    weightKg: number;
+    heightCm: number;
+    waistCircumferenceCm: number;
+  };
+  labs: {
+    fastingBloodSugarMgDl: number;
+    postPrandialBloodSugarMgDl: number;
+    baselineHba1c: number;
+    serumCreatinineMgDl: number;
+    egfrMlMin: number;
+    kidneyStage: string;
+    uacrMgG: number;
+    totalCholesterolMgDl: number;
+    ldlMgDl: number;
+    hdlMgDl: number;
+    triglyceridesMgDl: number;
+  };
+  datasetProvenance: {
+    datasetSource: string;
+    rawSubjectId: string;
+    encounterCount: number;
+    telemetryFrequency: string;
+    missingValuesCount: number;
+    sensorNoiseDetected: boolean;
+    imputationMethod: string;
+    checksumSha256: string;
+  };
+  modelFeatureVectorGlance: Array<{
+    feature: string;
+    value: string | number;
+    description: string;
+  }>;
+}
+
 export interface CompletePatientDatasetRecord {
   profile: PatientProfile;
+  baselineIntake?: PatientBaselineIntake;
   riskOverview: RiskOverview;
   keyIndicators: KeyRiskIndicator[];
   dataQuality: DataQuality;

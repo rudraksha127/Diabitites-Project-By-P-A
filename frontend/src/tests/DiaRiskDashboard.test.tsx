@@ -14,7 +14,7 @@ describe('DiaRisk AI Clinical Dashboard & Beyond-The-Image Intelligence', () => 
     const patientNames = screen.getAllByText('Mr. Rajesh Kumar');
     expect(patientNames.length).toBeGreaterThanOrEqual(1);
 
-    expect(screen.getByText(/ID: DP001234/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/DP001234/i)[0]).toBeInTheDocument();
     expect(screen.getByText(/56 years/i)).toBeInTheDocument();
     expect(screen.getByText(/28.4 kg\/m²/i)).toBeInTheDocument();
     const hba1cElements = screen.getAllByText(/8.2%/i);
@@ -31,7 +31,7 @@ describe('DiaRisk AI Clinical Dashboard & Beyond-The-Image Intelligence', () => 
       screen.getByText(/Baseline Medical Record & Laboratory Inventory/i)
     ).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: /Run Comprehensive Risk Analysis/i })[0]).toBeInTheDocument();
-    expect(screen.getByText(/Available Lab History/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Available Lab History/i)[0]).toBeInTheDocument();
     expect(screen.getAllByText(/Active Medication Regimen/i)[0]).toBeInTheDocument();
     expect(screen.getByText(/Data Quality & Sufficiency/i)).toBeInTheDocument();
   });
@@ -141,5 +141,36 @@ describe('DiaRisk AI Clinical Dashboard & Beyond-The-Image Intelligence', () => 
     expect(screen.getAllByText(/Mr. Amit Deshmukh/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/DP007890/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/6.5%/i).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('opens Patient Directory Modal, filters by cohort, and runs analysis for chosen patient', async () => {
+    render(<DiaRiskDashboardView />);
+
+    // Click Browse All Directory button
+    const dirBtn = screen.getByRole('button', { name: /All Directory/i });
+    fireEvent.click(dirBtn);
+
+    // Modal opens
+    expect(screen.getByText(/Patient Cohort Directory & Clinical Inventory/i)).toBeInTheDocument();
+    expect(screen.getByText(/10 Authenticated Patients/i)).toBeInTheDocument();
+
+    // Inspect Vikram Verma
+    const inspectBtns = screen.getAllByRole('button', { name: /Inspect/i });
+    fireEvent.click(inspectBtns[0]); // clicks first inspectable patient in directory
+
+    // Baseline report should be shown first for the patient
+    expect(screen.getByText(/Baseline Medical Record & Laboratory Inventory/i)).toBeInTheDocument();
+
+    // Trigger analysis
+    const runBtns = screen.getAllByRole('button', { name: /Run Comprehensive Risk Analysis/i });
+    fireEvent.click(runBtns[0]);
+
+    // Dashboard unlocks with predicted risk for the patient
+    await waitFor(
+      () => {
+        expect(screen.getByText(/Overall Diabetes Risk/i)).toBeInTheDocument();
+      },
+      { timeout: 3000 }
+    );
   });
 });
