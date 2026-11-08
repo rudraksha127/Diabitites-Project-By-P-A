@@ -11,6 +11,7 @@ import { MedicationLedgerView } from './components/medication/MedicationLedgerVi
 import { MedicationImportWizard } from './components/medication/MedicationImportWizard';
 import { ClinicianDashboardView } from './components/dashboard/ClinicianDashboardView';
 import { PreVisitSummaryModal } from './components/dashboard/PreVisitSummaryModal';
+import { ClinicalReviewDispositionModal } from './components/dashboard/ClinicalReviewDispositionModal';
 import { APP_ROUTES } from './routes/routes';
 import type {
   DuplicateCandidate,
@@ -416,6 +417,8 @@ export const App: FC = () => {
   const [isDuplicateModalOpen, setIsDuplicateModalOpen] = useState(false);
   const [isImportWizardOpen, setIsImportWizardOpen] = useState(false);
   const [isPreVisitModalOpen, setIsPreVisitModalOpen] = useState(false);
+  const [isDispositionModalOpen, setIsDispositionModalOpen] = useState(false);
+  const [dispositionPatientId, setDispositionPatientId] = useState<string>('pat-del-001');
   const [preVisitSummary, setPreVisitSummary] = useState<PreVisitSummary | null>(null);
   const [patients, setPatients] = useState<Patient[]>(DEMO_PATIENTS);
   const [duplicates, setDuplicates] = useState<DuplicateCandidate[]>(DEMO_DUPLICATES);
@@ -431,6 +434,11 @@ export const App: FC = () => {
       setPreVisitSummary(DEMO_PRE_VISIT_SUMMARY);
       setIsPreVisitModalOpen(true);
     }
+  };
+
+  const handleOpenDisposition = (patientId: string) => {
+    setDispositionPatientId(patientId);
+    setIsDispositionModalOpen(true);
   };
 
   const handleMergeConfirm = async (sourceId: string, targetId: string, _reason: string) => {
@@ -520,6 +528,7 @@ export const App: FC = () => {
           <ClinicianDashboardView
             onSelectPatient={(_patientId) => setActiveTab('timeline')}
             onOpenPreVisitSummary={handleOpenPreVisitSummary}
+            onOpenDisposition={handleOpenDisposition}
           />
         )}
 
@@ -793,6 +802,18 @@ export const App: FC = () => {
             setActiveTab('timeline');
           }}
           onAcknowledge={() => setIsPreVisitModalOpen(false)}
+          onOpenDisposition={handleOpenDisposition}
+        />
+      )}
+
+      {/* Clinical Review & Care Plan Disposition Modal (V2-P41) */}
+      {isDispositionModalOpen && (
+        <ClinicalReviewDispositionModal
+          isOpen={isDispositionModalOpen}
+          onClose={() => setIsDispositionModalOpen(false)}
+          summary={preVisitSummary}
+          patientId={dispositionPatientId}
+          onSuccess={(_review) => {}}
         />
       )}
 

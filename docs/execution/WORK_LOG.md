@@ -924,3 +924,53 @@ This log is an append-only, chronologically ordered record of all major system c
   - Total automated verification: 591 tests passing across repository.
 - **Milestone:** Prompt V2-P40 complete. **Phase 6: Application Foundation, QA & Pilot is 5 of 13 prompts complete**. Total program progress: **41 / 49 stages complete (83.67%)**.
 - **Status:** V2-P40 complete. Gate: PASS. Ready for `V2-P41_CLINICAL_REVIEW_FOLLOWUP_AND_AUDIT`.
+
+---
+
+## 2026-11-08 08:35 IST — V2-P41 Clinical Review, Followup and Audit Execution
+
+- **Stage:** `V2-P41_CLINICAL_REVIEW_FOLLOWUP_AND_AUDIT` (Phase 6: Application Foundation, QA & Pilot Launch)
+- **Actions Taken:**
+  - Designed and authored clinical disposition state machine, model-human duality data structures, and audit models in `src/mind_dm/clinical/models.py`:
+    - `ClinicalReviewDisposition`: 4 disposition states (`ACKNOWLEDGED`, `DEFERRED`, `DISMISSED`, `OVERRIDDEN`).
+    - `ClinicalReviewStatus`: 5 state transitions (`PENDING_REVIEW`, `COMPLETED`, `DEFERRED_PENDING_LABS`, `DISMISSED`, `OVERRIDDEN`).
+    - `FollowupInterval`: 6 standardized review windows (`WEEKS_2`, `MONTH_1`, `MONTHS_3`, `MONTHS_6`, `ROUTINE_ANNUAL`, `AS_NEEDED_PRN`).
+    - `FollowupActionItem`: 9 structured clinical actions (`REPEAT_HBA1C`, `RENAL_PROFILE_EGFR_UACR`, `LIPID_PANEL`, `MEDICATION_ADHERENCE_COUNSELING`, `DIETITIAN_NUTRITION_REFERRAL`, `OPHTHALMOLOGY_FUNDUS_EXAM`, `DIABETIC_FOOT_ASSESSMENT`, `SELF_MONITORING_BLOOD_GLUCOSE_DIARY`, `PHYSICAL_EXERCISE_GUIDANCE`).
+    - `ModelOutputSnapshot`: Immutable cryptographic snapshot of CDS prediction, risk tier, conformal prediction set, calibrated probabilities, and top features.
+    - `HumanClinicalAction`: Separate model storing RMP disposition choice, clinical rationale, consultation notes, follow-up interval, selected actions, and RMP identity.
+    - `ClinicalReviewRecord`: Forensic combined record with SHA-256 tamper-evident provenance hash.
+    - `RecordReviewDispositionRequest`, `ClinicalReviewResponse`, `ClinicalReviewExportReport`.
+  - Implemented business logic and governance guards in `src/mind_dm/clinical/service.py`:
+    - `record_clinical_disposition`: Gated strictly to `ROLE_CLINICIAN_RMP`; returns 403 Forbidden for unauthorized roles; validates mandatory $\ge 10$-character rationale on `DISMISSED` and `OVERRIDDEN`; enforces `_CAUSAL_REGEX` regex rejection of causal assertions (`caused`, `because`, `due to`, `led to`, `leads to`) in clinician notes and rationales; persists separate `ModelOutputSnapshot` and `HumanClinicalAction`; computes deterministic SHA-256 provenance hash; logs to `audit_ledger`; updates review queue status.
+    - `get_clinical_review` and `list_patient_clinical_reviews`: Multi-tenant scoped retrieval with boundary validation.
+    - `export_clinical_review_report`: Assembles certified consultation report with statutory RMP ethical signoff and CDSCO Medical Device Rules 2017 disclaimer.
+  - Implemented REST API routes in `src/mind_dm/api/routes/clinical.py`:
+    - `POST /api/v1/clinical/reviews/disposition`: Gated disposition recording (RMP only).
+    - `GET /api/v1/clinical/reviews/{review_id}`: Review record retrieval.
+    - `GET /api/v1/patients/{patient_id}/clinical-reviews`: Patient clinical review history.
+    - `GET /api/v1/clinical/reviews/{review_id}/export`: Certified consultation report export.
+  - Updated API client SDK in `src/mind_dm/client/api_client.py`:
+    - Added `record_clinical_disposition`, `get_clinical_review`, `list_patient_clinical_reviews`, and `export_clinical_review_report`.
+  - Updated frontend components and API client in `frontend/src/`:
+    - `frontend/src/api/types.ts`: Added TypeScript models for dispositions, status, intervals, action items, snapshots, reviews, and reports.
+    - `frontend/src/api/client.ts`: Added typed API methods for disposition recording, review fetching, and report exporting.
+    - `frontend/src/components/dashboard/ClinicalReviewDispositionModal.tsx`: Complete dual-panel interactive modal with algorithmic context (model snapshot), 4 disposition choices (Acknowledge, Defer, Dismiss, Override), mandatory rationale container ($\ge 10$ chars), follow-up interval selector, 9-item action checklist, consultation notes textarea with real-time non-causal language banner, and report export trigger.
+    - `frontend/src/components/dashboard/PreVisitSummaryModal.tsx` & `ClinicianDashboardView.tsx`: Integrated `Review & Plan` trigger buttons wired to `onOpenDisposition`.
+    - `frontend/src/App.tsx`: Wired state management and modal rendering.
+  - Authored comprehensive test suites:
+    - `tests/clinical/test_v2_p41_clinical_review_followup_and_audit.py`: 9 pytest tests passing (100%).
+    - `frontend/src/tests/ClinicalReviewDisposition.test.tsx`: 4 Vitest tests passing (100%).
+  - Authored Architectural Decision Record `docs/adr/ADR-026_CLINICAL_REVIEW_DISPOSITION_STATE_MACHINE_AND_AUDIT.md` formalizing Decision **D-037**.
+  - Authored architecture specification `docs/architecture/V2-P41_CLINICAL_REVIEW_FOLLOWUP_AND_AUDIT_SPECIFICATION.md`.
+  - Authored Completion Report `docs/execution/reports/V2-P41_COMPLETION_REPORT.md` and Artifact.
+  - Added Decision **D-037** to `docs/execution/DECISIONS.md`.
+  - Updated `docs/execution/PROJECT_STATE.md`, `WORK_LOG.md`, `REQUIREMENT_TRACEABILITY.csv`, and `README.md`.
+- **Verification:**
+  - `py -3.12 -m pytest tests/clinical/test_v2_p41_clinical_review_followup_and_audit.py`: 9 / 9 passed in 1.64s.
+  - `py -3.12 -m pytest tests/api tests/security tests/registry tests/medications tests/clinical`: 56 / 56 passed in 4.46s.
+  - `py -3.12 -m pytest tests/`: 581 / 581 passed in 21.15s (100%).
+  - `npm --prefix frontend test -- --run`: 21 / 21 passed across 5 files in 2.30s.
+  - `npm --prefix frontend run build`: PASS (Production build in 1.92s with 0 errors).
+  - Total automated verification: 602 tests passing across repository (581 pytest + 21 vitest).
+- **Milestone:** Prompt V2-P41 complete. **Phase 6: Application Foundation, QA & Pilot is 6 of 13 prompts complete**. Total program progress: **42 / 49 stages complete (85.71%)**.
+- **Status:** V2-P41 complete. Gate: PASS. Ready for `V2-P42_OPTIONAL_PATIENT_CONTRIBUTION_PWA`.

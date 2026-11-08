@@ -260,3 +260,158 @@ class CdsAcknowledgeResponse(BaseModel):
     acknowledged_by: str
     timestamp: str
     audit_id: str
+
+
+# ---------------------------------------------------------------------------
+# Clinical Review, Followup & Audit Models (V2-P41)
+# ---------------------------------------------------------------------------
+
+class ClinicalReviewDisposition(str, Enum):
+    """Permitted clinical disposition actions under NMC ethics and CDSCO guidelines."""
+    ACKNOWLEDGED = "ACKNOWLEDGED"
+    DEFERRED = "DEFERRED"
+    DISMISSED = "DISMISSED"
+    OVERRIDDEN = "OVERRIDDEN"
+
+
+class ClinicalReviewStatus(str, Enum):
+    """Lifecycle states for clinical review and consultation encounters."""
+    PENDING_REVIEW = "PENDING_REVIEW"
+    COMPLETED = "COMPLETED"
+    DEFERRED_PENDING_LABS = "DEFERRED_PENDING_LABS"
+    DISMISSED = "DISMISSED"
+    OVERRIDDEN = "OVERRIDDEN"
+
+
+class FollowupInterval(str, Enum):
+    """Clinical recall and follow-up consultation timeframes."""
+    WEEKS_2 = "WEEKS_2"
+    MONTH_1 = "MONTH_1"
+    MONTHS_3 = "MONTHS_3"
+    MONTHS_6 = "MONTHS_6"
+    ROUTINE_ANNUAL = "ROUTINE_ANNUAL"
+    AS_NEEDED_PRN = "AS_NEEDED_PRN"
+
+
+class FollowupActionItem(str, Enum):
+    """Evidence-based clinical follow-up actions and orders."""
+    ORDER_REPEAT_HBA1C = "ORDER_REPEAT_HBA1C"
+    ORDER_RENAL_PROFILE = "ORDER_RENAL_PROFILE"
+    ORDER_LIPID_PANEL = "ORDER_LIPID_PANEL"
+    MEDICATION_ADHERENCE_COUNSELING = "MEDICATION_ADHERENCE_COUNSELING"
+    DIETITIAN_NUTRITION_REFERRAL = "DIETITIAN_NUTRITION_REFERRAL"
+    OPHTHALMOLOGY_FUNDUS_EXAM = "OPHTHALMOLOGY_FUNDUS_EXAM"
+    DIABETIC_FOOT_ASSESSMENT = "DIABETIC_FOOT_ASSESSMENT"
+    HOME_GLUCOSE_MONITORING_SMBG = "HOME_GLUCOSE_MONITORING_SMBG"
+    LIFESTYLE_EXERCISE_GUIDANCE = "LIFESTYLE_EXERCISE_GUIDANCE"
+
+
+class ModelOutputSnapshot(BaseModel):
+    """Immutable snapshot of algorithmic inference context at review time.
+    
+    Guarantees strict separation between algorithmic prediction and human clinical action.
+    """
+    evaluation_id: str
+    model_version: str = "v2.0-parsimonious-champion"
+    clinical_tier: ClinicalTier
+    calibrated_risk_score: Optional[float] = None
+    conformal_prediction_set: List[int] = Field(default_factory=list)
+    conformal_confidence_level: float = 0.90
+    data_sufficiency_status: SufficiencyStatus
+    approved_explanation: str
+    recommended_pathway: str
+    evaluated_at: str
+    is_diagnostic: bool = Field(False, description="Permanent non-diagnostic assertion")
+    statutory_disclaimer: str = Field(settings.NON_DEVICE_CDS_DISCLAIMER)
+
+
+class HumanClinicalAction(BaseModel):
+    """Human Registered Medical Practitioner (RMP) clinical decision and orders.
+    
+    Preserves physician autonomy and accountability under NMC regulations 2023.
+    """
+    disposition: ClinicalReviewDisposition
+    clinician_id: str
+    clinician_name: str
+    clinician_registration_no: Optional[str] = None
+    clinical_rationale: Optional[str] = Field(
+        None,
+        description="Mandatory justification when overriding or dismissing alert (min 10 chars)",
+    )
+    clinical_impression_notes: Optional[str] = Field(
+        None,
+        max_length=4000,
+        description="Physician impression, consultation notes, or counseling documentation",
+    )
+    followup_interval: FollowupInterval = FollowupInterval.MONTHS_3
+    followup_actions: List[FollowupActionItem] = Field(default_factory=list)
+    recorded_at: str
+    client_ip: Optional[str] = None
+
+
+class ClinicalReviewRecord(BaseModel):
+    """Complete audited clinical review record preserving model vs human duality."""
+    review_id: str
+    tenant_id: str
+    patient_id: str
+    status: ClinicalReviewStatus
+    model_snapshot: ModelOutputSnapshot
+    human_action: HumanClinicalAction
+    provenance_hash: str
+    audit_id: str
+    is_diagnostic: bool = Field(False, description="Permanent non-diagnostic assertion")
+    statutory_watermark: str = Field(settings.NON_DEVICE_CDS_DISCLAIMER)
+
+
+class RecordReviewDispositionRequest(BaseModel):
+    """Request payload for recording a clinician disposition and follow-up plan."""
+    patient_id: str = Field(..., description="Target patient UUID")
+    evaluation_id: Optional[str] = Field(None, description="Referenced CDS evaluation ID")
+    disposition: ClinicalReviewDisposition = Field(..., description="Clinical action taken")
+    clinical_rationale: Optional[str] = Field(
+        None,
+        description="Mandatory clinical rationale when disposition is OVERRIDDEN or DISMISSED (>=10 chars)",
+    )
+    clinical_impression_notes: Optional[str] = Field(
+        None,
+        max_length=4000,
+        description="Consultation notes and clinical impressions",
+    )
+    followup_interval: FollowupInterval = Field(
+        FollowupInterval.MONTHS_3,
+        description="Recommended interval for next follow-up consult",
+    )
+    followup_actions: List[FollowupActionItem] = Field(
+        default_factory=list,
+        description="Structured clinical action items and lab orders",
+    )
+
+
+class ClinicalReviewResponse(BaseModel):
+    """Response envelope for clinical review recording."""
+    review: ClinicalReviewRecord
+    is_diagnostic: bool = Field(False, description="Permanent non-diagnostic assertion")
+    statutory_disclaimer: str = Field(settings.NON_DEVICE_CDS_DISCLAIMER)
+
+
+class ClinicalReviewExportReport(BaseModel):
+    """Official clinical consultation and review export report."""
+    report_id: str
+    tenant_id: str
+    patient_id: str
+    uhid: str
+    full_name: str
+    review_id: str
+    status: ClinicalReviewStatus
+    model_snapshot: ModelOutputSnapshot
+    human_action: HumanClinicalAction
+    generated_at: str
+    signoff_statement: str = Field(
+        "I certify as the Registered Medical Practitioner (RMP) that I have independently "
+        "reviewed the patient's longitudinal clinical records and determined the care plan. "
+        "MIND-DM functioned solely as a non-diagnostic decision support aid under MDR 2017.",
+        description="Statutory RMP ethical sign-off statement",
+    )
+    is_diagnostic: bool = Field(False, description="Permanent non-diagnostic assertion")
+    statutory_disclaimer: str = Field(settings.NON_DEVICE_CDS_DISCLAIMER)
+

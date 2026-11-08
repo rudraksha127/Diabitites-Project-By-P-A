@@ -16,11 +16,13 @@ import { ErrorDisplay } from '../ui/ErrorDisplay';
 export interface ClinicianDashboardViewProps {
   onSelectPatient: (patientId: string) => void;
   onOpenPreVisitSummary: (patientId: string) => void;
+  onOpenDisposition?: (patientId: string) => void;
 }
 
 export const ClinicianDashboardView: FC<ClinicianDashboardViewProps> = ({
   onSelectPatient,
   onOpenPreVisitSummary,
+  onOpenDisposition,
 }) => {
   const [queueData, setQueueData] = useState<ReviewQueueResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -427,8 +429,19 @@ export const ClinicianDashboardView: FC<ClinicianDashboardViewProps> = ({
                         >
                           30s Summary
                         </Button>
+                        {onOpenDisposition && (
+                          <Button
+                            variant="primary"
+                            size="sm"
+                            onClick={() => onOpenDisposition(item.patient_id)}
+                            data-testid={`queue-disposition-btn-${item.queue_id}`}
+                            className="text-xs px-2.5 py-1"
+                          >
+                            Review &amp; Plan
+                          </Button>
+                        )}
                         <Button
-                          variant="primary"
+                          variant="outline"
                           size="sm"
                           onClick={() => onSelectPatient(item.patient_id)}
                           data-testid={`queue-timeline-btn-${item.queue_id}`}

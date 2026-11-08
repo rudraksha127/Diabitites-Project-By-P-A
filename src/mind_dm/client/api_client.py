@@ -477,6 +477,61 @@ class MindDmClient:
         )
         return self._handle_response(resp)
 
+    # -------------------------------------------------------------------------
+    # Domain: Clinical Review, Followup & Audit (V2-P41)
+    # -------------------------------------------------------------------------
+
+    def record_clinical_disposition(
+        self,
+        patient_id: str,
+        disposition: str,
+        clinical_rationale: Optional[str] = None,
+        clinical_impression_notes: Optional[str] = None,
+        followup_interval: str = "MONTHS_3",
+        followup_actions: Optional[List[str]] = None,
+        evaluation_id: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Record formal clinical review disposition and care plan (ROLE_CLINICIAN_RMP only)."""
+        payload = {
+            "patient_id": patient_id,
+            "disposition": disposition,
+            "clinical_rationale": clinical_rationale,
+            "clinical_impression_notes": clinical_impression_notes,
+            "followup_interval": followup_interval,
+            "followup_actions": followup_actions or [],
+            "evaluation_id": evaluation_id,
+        }
+        resp = self._client.post(
+            "/api/v1/clinical/reviews/disposition",
+            json=payload,
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def get_clinical_review(self, review_id: str) -> Dict[str, Any]:
+        """Fetch an audited clinical review record by ID."""
+        resp = self._client.get(
+            f"/api/v1/clinical/reviews/{review_id}",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def list_patient_clinical_reviews(self, patient_id: str) -> List[Dict[str, Any]]:
+        """List historical clinical review records for a patient."""
+        resp = self._client.get(
+            f"/api/v1/patients/{patient_id}/clinical-reviews",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def export_clinical_review_report(self, review_id: str) -> Dict[str, Any]:
+        """Export signed clinical review consultation report."""
+        resp = self._client.get(
+            f"/api/v1/clinical/reviews/{review_id}/export",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
     def close(self) -> None:
         """Close underlying HTTP transport if applicable."""
         if hasattr(self._client, "close"):

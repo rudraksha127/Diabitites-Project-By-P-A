@@ -5,6 +5,9 @@
 
 import {
   CdsAcknowledgeResponse,
+  ClinicalReviewExportReport,
+  ClinicalReviewRecord,
+  ClinicalReviewResponse,
   DuplicateCandidate,
   FieldMappingConfig,
   HealthStatus,
@@ -18,6 +21,7 @@ import {
   ProblemDetails,
   QuarantinedRecord,
   QueueItem,
+  RecordReviewDispositionRequest,
   ReviewQueueResponse,
   RouteEntry,
   SystemInfo,
@@ -280,6 +284,32 @@ export class MindDmApiClient {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ queue_status: queueStatus }),
     });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Clinical Review, Followup & Audit (V2-P41)
+  // ---------------------------------------------------------------------------
+
+  public async recordClinicalDisposition(
+    payload: RecordReviewDispositionRequest
+  ): Promise<ClinicalReviewResponse> {
+    return this.request<ClinicalReviewResponse>('/api/v1/clinical/reviews/disposition', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  }
+
+  public async getClinicalReview(reviewId: string): Promise<ClinicalReviewResponse> {
+    return this.request<ClinicalReviewResponse>(`/api/v1/clinical/reviews/${reviewId}`);
+  }
+
+  public async listPatientClinicalReviews(patientId: string): Promise<ClinicalReviewRecord[]> {
+    return this.request<ClinicalReviewRecord[]>(`/api/v1/patients/${patientId}/clinical-reviews`);
+  }
+
+  public async exportClinicalReviewReport(reviewId: string): Promise<ClinicalReviewExportReport> {
+    return this.request<ClinicalReviewExportReport>(`/api/v1/clinical/reviews/${reviewId}/export`);
   }
 }
 

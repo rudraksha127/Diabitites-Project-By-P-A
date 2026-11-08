@@ -20,6 +20,7 @@ export interface PreVisitSummaryModalProps {
   summary: PreVisitSummary | null;
   onOpenTimeline: (patientId: string) => void;
   onAcknowledge?: () => void;
+  onOpenDisposition?: (patientId: string) => void;
 }
 
 export const PreVisitSummaryModal: FC<PreVisitSummaryModalProps> = ({
@@ -28,6 +29,7 @@ export const PreVisitSummaryModal: FC<PreVisitSummaryModalProps> = ({
   summary,
   onOpenTimeline,
   onAcknowledge,
+  onOpenDisposition,
 }) => {
   if (!isOpen || !summary) return null;
 
@@ -381,8 +383,21 @@ export const PreVisitSummaryModal: FC<PreVisitSummaryModalProps> = ({
             >
               Open Timeline
             </Button>
+            {onOpenDisposition && (
+              <Button
+                variant="primary"
+                onClick={() => {
+                  onClose();
+                  onOpenDisposition(summary.patient_id);
+                }}
+                data-testid="pre-visit-disposition-btn"
+                className="text-xs"
+              >
+                Review &amp; Care Plan
+              </Button>
+            )}
             <Button
-              variant="primary"
+              variant="outline"
               onClick={() => {
                 if (onAcknowledge) onAcknowledge();
                 onClose();
@@ -390,7 +405,7 @@ export const PreVisitSummaryModal: FC<PreVisitSummaryModalProps> = ({
               data-testid="pre-visit-acknowledge-btn"
               className="text-xs"
             >
-              Acknowledge &amp; Proceed
+              Close
             </Button>
           </div>
         </div>

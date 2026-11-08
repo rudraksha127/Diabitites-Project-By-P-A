@@ -13,7 +13,7 @@ Statutory Invariants & Acceptance Gates:
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, status
 from pydantic import BaseModel, Field
 
@@ -22,9 +22,13 @@ from mind_dm.clinical.models import (
     CdsAcknowledgeResponse,
     CdsEvaluateRequest,
     CdsEvaluateResponse,
+    ClinicalReviewExportReport,
+    ClinicalReviewRecord,
+    ClinicalReviewResponse,
     PreVisitSummary,
     QueueItem,
     QueueItemStatus,
+    RecordReviewDispositionRequest,
     ReviewQueueResponse,
 )
 from mind_dm.clinical.service import clinician_dashboard_service
@@ -142,3 +146,104 @@ def update_queue_status(
         new_status=payload.queue_status,
         actor=user,
     )
+
+
+# ---------------------------------------------------------------------------
+# Clinical Review, Followup & Audit Routes (V2-P41)
+# ---------------------------------------------------------------------------
+
+@router.post(
+    "/clinical/reviews/disposition",
+    response_model=ClinicalReviewResponse,
+    summary="Record Clinical Review Disposition (V2-P41)",
+)
+def record_clinical_review_disposition(
+    payload: RecordReviewDispositionRequest,
+    user: UserSecurityContext = Depends(require_roles(UserRole.ROLE_CLINICIAN_RMP)),
+) -> ClinicalReviewResponse:
+    """Record formal clinician review disposition, impression notes, and follow-up plan.
+    
+    INVIOLABLE ACCEPTANCE GATE:
+    ROLE_CLINICIAN_RMP ONLY. Only licensed medical practitioners can perform clinical dispositions.
+    No automated treatment action is ever taken.
+    """
+    req_id = request_id_ctx.get()
+    record = clinician_dashboard_service.record_clinical_disposition(
+        actor=user,
+        req=payload,
+        correlation_id=req_id,
+    )
+    return ClinicalReviewResponse(
+        review=record,
+        is_diagnostic=False,
+    )
+
+
+@router.get(
+    "/clinical/reviews/{review_id}",
+    response_model=ClinicalReviewResponse,
+    summary="Get Clinical Review Record",
+)
+def get_clinical_review(
+    review_id: str,
+    user: UserSecurityContext = Depends(
+        require_roles(
+            UserRole.ROLE_CLINICIAN_RMP,
+            UserRole.ROLE_CARE_COORDINATOR,
+            UserRole.ROLE_CLINIC_ADMIN,
+        )
+    ),
+) -> ClinicalReviewResponse:
+    """Retrieve an audited clinical review record with model vs human separation."""
+    record = clinician_dashboard_service.get_clinical_review(
+        review_id=review_id,
+        actor=user,
+    )
+    return ClinicalReviewResponse(
+        review=record,
+        is_diagnostic=False,
+    )
+
+
+@router.get(
+    "/patients/{patient_id}/clinical-reviews",
+    response_model=List[ClinicalReviewRecord],
+    summary="List Patient Clinical Reviews",
+)
+def list_patient_clinical_reviews(
+    patient_id: str,
+    user: UserSecurityContext = Depends(
+        require_roles(
+            UserRole.ROLE_CLINICIAN_RMP,
+            UserRole.ROLE_CARE_COORDINATOR,
+            UserRole.ROLE_CLINIC_ADMIN,
+        )
+    ),
+) -> List[ClinicalReviewRecord]:
+    """List historical audited clinical review records for a patient in reverse chronological order."""
+    return clinician_dashboard_service.list_patient_clinical_reviews(
+        patient_id=patient_id,
+        actor=user,
+    )
+
+
+@router.get(
+    "/clinical/reviews/{review_id}/export",
+    response_model=ClinicalReviewExportReport,
+    summary="Export Clinical Review Consultation Report",
+)
+def export_clinical_review_report(
+    review_id: str,
+    user: UserSecurityContext = Depends(
+        require_roles(
+            UserRole.ROLE_CLINICIAN_RMP,
+            UserRole.ROLE_CLINIC_ADMIN,
+        )
+    ),
+) -> ClinicalReviewExportReport:
+    """Export formatted clinical consultation report with RMP signoff certification."""
+    return clinician_dashboard_service.export_clinical_review_report(
+        review_id=review_id,
+        actor=user,
+    )
+

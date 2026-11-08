@@ -418,3 +418,113 @@ export interface CdsAcknowledgeResponse {
   timestamp: string;
   audit_id: string;
 }
+
+// ---------------------------------------------------------------------------
+// Clinical Review, Followup & Audit Types (V2-P41)
+// ---------------------------------------------------------------------------
+
+export type ClinicalReviewDisposition =
+  | 'ACKNOWLEDGED'
+  | 'DEFERRED'
+  | 'DISMISSED'
+  | 'OVERRIDDEN';
+
+export type ClinicalReviewStatus =
+  | 'PENDING_REVIEW'
+  | 'COMPLETED'
+  | 'DEFERRED_PENDING_LABS'
+  | 'DISMISSED'
+  | 'OVERRIDDEN';
+
+export type FollowupInterval =
+  | 'WEEKS_2'
+  | 'MONTH_1'
+  | 'MONTHS_3'
+  | 'MONTHS_6'
+  | 'ROUTINE_ANNUAL'
+  | 'AS_NEEDED_PRN';
+
+export type FollowupActionItem =
+  | 'ORDER_REPEAT_HBA1C'
+  | 'ORDER_RENAL_PROFILE'
+  | 'ORDER_LIPID_PANEL'
+  | 'MEDICATION_ADHERENCE_COUNSELING'
+  | 'DIETITIAN_NUTRITION_REFERRAL'
+  | 'OPHTHALMOLOGY_FUNDUS_EXAM'
+  | 'DIABETIC_FOOT_ASSESSMENT'
+  | 'HOME_GLUCOSE_MONITORING_SMBG'
+  | 'LIFESTYLE_EXERCISE_GUIDANCE';
+
+export interface ModelOutputSnapshot {
+  evaluation_id: string;
+  model_version: string;
+  clinical_tier: ClinicalTier;
+  calibrated_risk_score?: number | null;
+  conformal_prediction_set: number[];
+  conformal_confidence_level: number;
+  data_sufficiency_status: SufficiencyStatus;
+  approved_explanation: string;
+  recommended_pathway: string;
+  evaluated_at: string;
+  is_diagnostic: boolean;
+  statutory_disclaimer: string;
+}
+
+export interface HumanClinicalAction {
+  disposition: ClinicalReviewDisposition;
+  clinician_id: string;
+  clinician_name: string;
+  clinician_registration_no?: string | null;
+  clinical_rationale?: string | null;
+  clinical_impression_notes?: string | null;
+  followup_interval: FollowupInterval;
+  followup_actions: FollowupActionItem[];
+  recorded_at: string;
+  client_ip?: string | null;
+}
+
+export interface ClinicalReviewRecord {
+  review_id: string;
+  tenant_id: string;
+  patient_id: string;
+  status: ClinicalReviewStatus;
+  model_snapshot: ModelOutputSnapshot;
+  human_action: HumanClinicalAction;
+  provenance_hash: string;
+  audit_id: string;
+  is_diagnostic: boolean;
+  statutory_watermark: string;
+}
+
+export interface RecordReviewDispositionRequest {
+  patient_id: string;
+  evaluation_id?: string | null;
+  disposition: ClinicalReviewDisposition;
+  clinical_rationale?: string | null;
+  clinical_impression_notes?: string | null;
+  followup_interval?: FollowupInterval;
+  followup_actions?: FollowupActionItem[];
+}
+
+export interface ClinicalReviewResponse {
+  review: ClinicalReviewRecord;
+  is_diagnostic: boolean;
+  statutory_disclaimer: string;
+}
+
+export interface ClinicalReviewExportReport {
+  report_id: string;
+  tenant_id: string;
+  patient_id: string;
+  uhid: string;
+  full_name: string;
+  review_id: string;
+  status: ClinicalReviewStatus;
+  model_snapshot: ModelOutputSnapshot;
+  human_action: HumanClinicalAction;
+  generated_at: string;
+  signoff_statement: string;
+  is_diagnostic: boolean;
+  statutory_disclaimer: string;
+}
+
