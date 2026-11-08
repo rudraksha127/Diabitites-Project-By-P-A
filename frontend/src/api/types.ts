@@ -685,3 +685,136 @@ export interface PatientPortalOverviewResponse {
   statutory_disclaimer: string;
 }
 
+// ============================================================================
+// Model Inference & Shadow Mode Types (V2-P43)
+// ============================================================================
+
+export type ModelOperationalMode = 'SHADOW_MODE' | 'LIVE_PILOT';
+export type ConcordanceStatus = 'CONCORDANT' | 'DISCORDANT' | 'PENDING_REVIEW' | 'N_A_ABSTAINED';
+
+export interface PinnedModelMetadata {
+  model_name: string;
+  model_version: string;
+  hyperparameter_hash: string;
+  architecture_family: string;
+  calibration_method: string;
+  calibration_temperature: number;
+  conformal_alpha: number;
+  conformal_coverage_guarantee_pct: number;
+  conformal_quantile: number;
+  cutoff_thresholds: {
+    red_alert: number;
+    amber_lower: number;
+    green_upper: number;
+  };
+  feature_count: number;
+  feature_names: string[];
+  regulatory_classification: string;
+  operational_mode: ModelOperationalMode;
+  is_circuit_breaker_active: boolean;
+  sovereign_hosting_region: string;
+}
+
+export interface FeatureVectorInput {
+  age?: number;
+  gender?: number;
+  systolic_bp?: number;
+  diastolic_bp?: number;
+  baseline_hba1c?: number;
+  mean_fasting_glucose?: number;
+  std_fasting_glucose?: number;
+  hba1c_drift_pre_index?: number;
+  pre_index_visit_count?: number;
+  mean_inter_visit_days?: number;
+  has_metformin?: number;
+  has_sglt2i?: number;
+  has_agi?: number;
+  has_su?: number;
+  has_insulin?: number;
+  has_dpp4i?: number;
+  polypharmacy_count?: number;
+  pdc_adherence_180d?: number;
+  adherence_binary_80?: number;
+  adherence_posterior_mean?: number;
+  adherence_posterior_var?: number;
+  adherence_ci_width_95?: number;
+  is_primary_non_adherent?: number;
+  tier1_prescription_count?: number;
+  tier2_dispensing_count?: number;
+  tier3_administration_count?: number;
+  tier4_self_report_count?: number;
+  tier5_verified_ingestion_count?: number;
+  total_medication_events?: number;
+  weighted_evidence_score?: number;
+  dispense_to_prescription_ratio?: number;
+  self_report_to_dispense_ratio?: number;
+  semantic_tier_entropy?: number;
+  recency_days_med_event?: number;
+  regimen_tenure_days?: number;
+  medication_switch_count?: number;
+}
+
+export interface FeatureAttributionGlance {
+  feature_name: string;
+  feature_value: number;
+  importance_weight: number;
+  observational_interpretation: string;
+}
+
+export interface InferencePredictionResponse {
+  evaluation_id: string;
+  patient_id: string;
+  model_version: string;
+  calibrated_risk_score: number;
+  uncalibrated_risk_score: number;
+  clinical_tier: 'RED' | 'AMBER' | 'GREEN' | 'ABSTAINED';
+  conformal_prediction_set: number[];
+  conformal_confidence_level: number;
+  is_conformal_singleton: boolean;
+  is_sufficient: boolean;
+  data_sufficiency_status: 'SUFFICIENT' | 'SPARSE_DATA' | 'STALE_DATA';
+  abstention_reasons: string[];
+  approved_explanation: string;
+  top_attributions: FeatureAttributionGlance[];
+  latency_ms: number;
+  is_fallback: boolean;
+  fallback_reason?: string | null;
+  shadow_mode: boolean;
+  statutory_disclaimer: string;
+  is_diagnostic: boolean;
+}
+
+export interface ShadowInferenceLogEntry {
+  log_id: string;
+  timestamp: string;
+  tenant_id: string;
+  pseudonymized_patient_id: string;
+  model_version: string;
+  feature_hash: string;
+  calibrated_risk_score: number;
+  clinical_tier: string;
+  conformal_set: number[];
+  latency_ms: number;
+  is_fallback: boolean;
+  shadow_mode: boolean;
+  human_action?: string | null;
+  concordance_status: ConcordanceStatus;
+  zero_phi_verified: boolean;
+}
+
+export interface ConcordanceAnalyticsResponse {
+  total_shadow_evaluations: number;
+  evaluated_count: number;
+  abstained_count: number;
+  fallback_count: number;
+  concordant_count: number;
+  discordant_count: number;
+  pending_review_count: number;
+  concordance_rate_pct: number;
+  mean_latency_ms: number;
+  p95_latency_ms: number;
+  circuit_breaker_active: boolean;
+  operational_mode: ModelOperationalMode;
+}
+
+

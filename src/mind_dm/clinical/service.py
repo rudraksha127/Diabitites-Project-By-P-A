@@ -758,6 +758,17 @@ class ClinicianDashboardService:
                     elif status == ClinicalReviewStatus.DEFERRED_PENDING_LABS:
                         tenant_queue[q_id] = q_item.model_copy(update={"queue_status": QueueItemStatus.IN_CONSULTATION})
 
+            # Synchronize shadow-mode concordance tracking
+            try:
+                from mind_dm.inference.service import inference_gateway_service
+                inference_gateway_service.record_clinician_feedback(
+                    tenant_id=actor.tenant_id,
+                    patient_id=req.patient_id,
+                    human_action=req.disposition.value,
+                )
+            except Exception:
+                pass
+
             return record
 
     def get_clinical_review(

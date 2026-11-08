@@ -664,6 +664,67 @@ class MindDmClient:
         resp = self._client.post("/api/v1/portal/consent", json=payload, params=params, headers=self._build_headers())
         return self._handle_response(resp)
 
+    # =========================================================================
+    # Inference Gateway & Shadow Mode Methods (V2-P43)
+    # =========================================================================
+
+    def get_model_info(self) -> Dict[str, Any]:
+        """Retrieve frozen champion model specifications, calibrator, and status."""
+        resp = self._client.get("/api/v1/inference/model-info", headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def predict_inference(
+        self,
+        patient_id: Optional[str] = None,
+        custom_features: Optional[Dict[str, Any]] = None,
+        shadow_mode: bool = True,
+    ) -> Dict[str, Any]:
+        """Invoke model inference with data sufficiency gate and conformal set."""
+        payload = {
+            "patient_id": patient_id,
+            "custom_features": custom_features,
+            "shadow_mode": shadow_mode,
+        }
+        resp = self._client.post("/api/v1/inference/predict", json=payload, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def trigger_shadow_inference(
+        self,
+        patient_id: Optional[str] = None,
+        custom_features: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Trigger background shadow inference for an encounter; creates zero-PHI shadow log entry."""
+        payload = {
+            "patient_id": patient_id,
+            "custom_features": custom_features,
+            "shadow_mode": True,
+        }
+        resp = self._client.post("/api/v1/inference/shadow/trigger", json=payload, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def list_shadow_logs(
+        self,
+        limit: int = 50,
+        clinical_tier: Optional[str] = None,
+    ) -> List[Dict[str, Any]]:
+        """Retrieve scrubbed zero-PHI shadow inference logs."""
+        params: Dict[str, Any] = {"limit": limit}
+        if clinical_tier:
+            params["clinical_tier"] = clinical_tier
+        resp = self._client.get("/api/v1/inference/shadow/logs", params=params, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def get_shadow_concordance(self) -> Dict[str, Any]:
+        """Get live concordance analytics between shadow model and clinician reviews."""
+        resp = self._client.get("/api/v1/inference/shadow/concordance", headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def toggle_circuit_breaker(self, active: bool) -> Dict[str, Any]:
+        """Toggle inference circuit breaker to test resilient fallback."""
+        payload = {"active": active}
+        resp = self._client.post("/api/v1/inference/circuit-breaker/toggle", json=payload, headers=self._build_headers())
+        return self._handle_response(resp)
+
     def close(self) -> None:
         """Close underlying HTTP transport if applicable."""
         if hasattr(self._client, "close"):

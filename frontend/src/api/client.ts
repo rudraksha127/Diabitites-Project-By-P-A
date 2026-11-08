@@ -8,12 +8,15 @@ import {
   ClinicalReviewExportReport,
   ClinicalReviewRecord,
   ClinicalReviewResponse,
+  ConcordanceAnalyticsResponse,
   DpdpConsentPreferences,
   DuplicateCandidate,
+  FeatureVectorInput,
   FieldMappingConfig,
   HealthStatus,
   ImportJob,
   ImportPreview,
+  InferencePredictionResponse,
   MedicationEvent,
   Patient,
   PatientAdherenceLogCreate,
@@ -25,6 +28,7 @@ import {
   PatientTimeline,
   PatientVitalsReadingCreate,
   PatientVitalsReadingResponse,
+  PinnedModelMetadata,
   PreVisitSummary,
   ProblemDetails,
   QuarantinedRecord,
@@ -32,6 +36,7 @@ import {
   RecordReviewDispositionRequest,
   ReviewQueueResponse,
   RouteEntry,
+  ShadowInferenceLogEntry,
   SystemInfo,
   UpdateConsentRequest,
 } from './types';
@@ -389,6 +394,56 @@ export class MindDmApiClient {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Model Serving & Shadow Mode (V2-P43)
+  // ---------------------------------------------------------------------------
+
+  public async getModelInfo(): Promise<PinnedModelMetadata> {
+    return this.request<PinnedModelMetadata>('/api/v1/inference/model-info');
+  }
+
+  public async predictInference(payload: {
+    patient_id?: string;
+    custom_features?: FeatureVectorInput;
+    shadow_mode?: boolean;
+  }): Promise<InferencePredictionResponse> {
+    return this.request<InferencePredictionResponse>('/api/v1/inference/predict', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  }
+
+  public async triggerShadowInference(payload: {
+    patient_id?: string;
+    custom_features?: FeatureVectorInput;
+  }): Promise<InferencePredictionResponse> {
+    return this.request<InferencePredictionResponse>('/api/v1/inference/shadow/trigger', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  }
+
+  public async listShadowLogs(limit: number = 50, clinicalTier?: string): Promise<ShadowInferenceLogEntry[]> {
+    const searchParams = new URLSearchParams();
+    searchParams.set('limit', limit.toString());
+    if (clinicalTier) searchParams.set('clinical_tier', clinicalTier);
+    return this.request<ShadowInferenceLogEntry[]>(`/api/v1/inference/shadow/logs?${searchParams.toString()}`);
+  }
+
+  public async getShadowConcordance(): Promise<ConcordanceAnalyticsResponse> {
+    return this.request<ConcordanceAnalyticsResponse>('/api/v1/inference/shadow/concordance');
+  }
+
+  public async toggleCircuitBreaker(active: boolean): Promise<{ status: string; circuit_breaker_active: boolean; message: string }> {
+    return this.request<{ status: string; circuit_breaker_active: boolean; message: string }>('/api/v1/inference/circuit-breaker/toggle', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ active }),
     });
   }
 }

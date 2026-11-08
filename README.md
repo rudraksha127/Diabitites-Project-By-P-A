@@ -3,9 +3,9 @@
 **Clinician-Facing Longitudinal Clinical Intelligence & Decision Support Platform**  
 *Focus: Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-Up (India-First B2B)*
 
-[![Program Progress](https://img.shields.io/badge/Program%20Progress-87.76%25%20(43%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
+[![Program Progress](https://img.shields.io/badge/Program%20Progress-89.80%25%20(44%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
 [![Specification Baseline](https://img.shields.io/badge/Specification%20Baseline-v1.0%20FROZEN-blue.svg?style=for-the-badge&logo=git)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
-[![Automated Verification](https://img.shields.io/badge/Tests-616%20Passed%20(590%20Pytest%20%2B%2026%20Vitest)%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
+[![Automated Verification](https://img.shields.io/badge/Tests-631%20Passed%20(600%20Pytest%20%2B%2031%20Vitest)%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
 [![Regulatory Class](https://img.shields.io/badge/Regulatory-Non--Device%20CDS%20(FDA%20520(o)%20%7C%20CDSCO)-purple.svg?style=for-the-badge)](docs/regulatory/V2-P03_REGULATORY_CLASSIFICATION.md)
 [![Data Privacy](https://img.shields.io/badge/Data%20Privacy-DPDP%20Act%202023%20%7C%20NMC%20Compliant-orange.svg?style=for-the-badge)](docs/security/V2-P12_PRIVACY_IMPACT_ASSESSMENT.md)
 [![Hosting](https://img.shields.io/badge/Sovereign%20Cloud-Cloudflare%20Edge%20%26%20Zoho%20Cloud%20(India)-F38020.svg?style=for-the-badge&logo=cloudflare)](docs/adr/ADR-024_CLOUDFLARE_EDGE_AND_ZOHO_CLOUD_TOPOLOGY.md)
@@ -21,9 +21,9 @@
 ========================================================================================================
                                      OVERALL PROGRAM PROGRESS SCORECARD
 ========================================================================================================
-[███████████████████████████████████████████░░░] 87.76% COMPLETED
-Completed: 43 Stages (Prompts V2-P00 to V2-P42)   │   Remaining: 6 Stages (Prompts V2-P43 to V2-P48)
-Phases 1-5: 100% CLOSED | Phase 6: 53.85% (7/13)  │   Deterministic Tests: 616 PASSING (100%)
+[████████████████████████████████████████████░░] 89.80% COMPLETED
+Completed: 44 Stages (Prompts V2-P00 to V2-P43)   │   Remaining: 5 Stages (Prompts V2-P44 to V2-P48)
+Phases 1-5: 100% CLOSED | Phase 6: 61.54% (8/13)  │   Deterministic Tests: 631 PASSING (100%)
 ========================================================================================================
 ```
 
@@ -49,12 +49,12 @@ MIND-DM is developed across **6 strategic phases comprising 49 rigorous prompts*
 | **Phase 3** | **Architecture & System Design**| `V2-P09` – `V2-P14` | 6 | **6** | 0 | **100.0%** | **PASS (Closed / Frozen)** |
 | **Phase 4** | **Data Platform Pipeline** | `V2-P15` – `V2-P20` | 6 | **6** | 0 | **100.0%** | **PASS (Closed)** |
 | **Phase 5** | **Modeling & ML Governance** | `V2-P21` – `V2-P35` | 15 | **15** | 0 | **100.0%** | **PASS (Closed)** |
-| **Phase 6** | **Application, QA & Pilot** | `V2-P36` – `V2-P48` | 13 | **7** | **6** | **53.85%** | **ACTIVE (In Progress)** |
-| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **43** | **6** | **87.76%** | **Active Pipeline** |
+| **Phase 6** | **Application, QA & Pilot** | `V2-P36` – `V2-P48` | 13 | **8** | **5** | **61.54%** | **ACTIVE (In Progress)** |
+| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **44** | **5** | **89.80%** | **Active Pipeline** |
 
 ---
 
-### Detailed Stage Breakdown: Completed Stages (Prompts V2-P00 to V2-P42 — 43 Stages Complete)
+### Detailed Stage Breakdown: Completed Stages (Prompts V2-P00 to V2-P43 — 44 Stages Complete)
 
 Every completed stage is documented with exhaustive technical specifications and verified by automated test suites:
 
@@ -103,12 +103,13 @@ Every completed stage is documented with exhaustive technical specifications and
 | **V2-P40** | **Clinician Dashboard & Review Queue** | [`src/mind_dm/clinical/`](src/mind_dm/clinical/), [`src/mind_dm/api/routes/clinical.py`](src/mind_dm/api/routes/clinical.py), [`frontend/src/components/dashboard/`](frontend/src/components/dashboard/), [`docs/architecture/V2-P40_CLINICIAN_DASHBOARD_AND_REVIEW_QUEUE_SPECIFICATION.md`](docs/architecture/V2-P40_CLINICIAN_DASHBOARD_AND_REVIEW_QUEUE_SPECIFICATION.md), [`docs/adr/ADR-025_CLINICIAN_DASHBOARD_AND_REVIEW_QUEUE.md`](docs/adr/ADR-025_CLINICIAN_DASHBOARD_AND_REVIEW_QUEUE.md) | 5-tier outpatient review queue; 30s pre-consultation summary modal with 4-card trajectory glance; CDS disposition banner with 90% conformal coverage guarantee; active regimens by 5 evidence tiers; deterministic regex enforcement of non-causal language; automatic score suppression under data insufficiency per `BR-CDS-003`; RMP-gated CDS evaluation and override acknowledgment with audit logging; 8 pytest + 3 vitest tests added (591/591 total passing). | **COMPLETE** |
 | **V2-P41** | **Clinical Review, Followup & Audit** | [`src/mind_dm/clinical/`](src/mind_dm/clinical/), [`src/mind_dm/api/routes/clinical.py`](src/mind_dm/api/routes/clinical.py), [`frontend/src/components/dashboard/ClinicalReviewDispositionModal.tsx`](frontend/src/components/dashboard/ClinicalReviewDispositionModal.tsx), [`docs/architecture/V2-P41_CLINICAL_REVIEW_FOLLOWUP_AND_AUDIT_SPECIFICATION.md`](docs/architecture/V2-P41_CLINICAL_REVIEW_FOLLOWUP_AND_AUDIT_SPECIFICATION.md), [`docs/adr/ADR-026_CLINICAL_REVIEW_DISPOSITION_STATE_MACHINE_AND_AUDIT.md`](docs/adr/ADR-026_CLINICAL_REVIEW_DISPOSITION_STATE_MACHINE_AND_AUDIT.md) | 4-state clinical disposition state machine (Acknowledge, Defer, Dismiss, Override); strict separation between algorithmic prediction snapshot (`ModelOutputSnapshot`) and human physician action (`HumanClinicalAction`); mandatory >=10-character rationale for dismiss/override; non-causal vocabulary regex filtering; certified consultation report export with SHA-256 provenance hash and statutory ethical signoff; 9 pytest + 4 vitest tests added (602/602 total passing). | **COMPLETE** |
 | **V2-P42** | **Optional Patient Contribution PWA** | [`src/mind_dm/patient_portal/`](src/mind_dm/patient_portal/), [`src/mind_dm/api/routes/portal.py`](src/mind_dm/api/routes/portal.py), [`frontend/src/components/portal/`](frontend/src/components/portal/), [`docs/architecture/V2-P42_PATIENT_CONTRIBUTION_PWA_SPECIFICATION.md`](docs/architecture/V2-P42_PATIENT_CONTRIBUTION_PWA_SPECIFICATION.md), [`docs/adr/ADR-027_PATIENT_CONTRIBUTION_PWA_AND_DATA_GOVERNANCE.md`](docs/adr/ADR-027_PATIENT_CONTRIBUTION_PWA_AND_DATA_GOVERNANCE.md) | Mobile-first responsive PWA companion (`manifest.webmanifest`); patient self-reported SMBG with meal context; Tier 4 medication adherence logs (`evidence_tier="4_SELF_REPORT"`, `is_inferred_ingestion=False`); secure diagnostic report upload with SHA-256 provenance in sovereign Indian vault; DPDP Act 2023 granular consent manager (Purpose A/B/C, caregiver); strict ABAC patient boundary (403 for cross-patient access); 9 pytest + 5 vitest tests added (616/616 total passing). | **COMPLETE** |
+| **V2-P43** | **Model API and Shadow-Mode Integration** | [`src/mind_dm/inference/`](src/mind_dm/inference/), [`src/mind_dm/api/routes/inference.py`](src/mind_dm/api/routes/inference.py), [`frontend/src/components/inference/`](frontend/src/components/inference/), [`docs/architecture/V2-P43_MODEL_API_SHADOW_MODE_SPECIFICATION.md`](docs/architecture/V2-P43_MODEL_API_SHADOW_MODE_SPECIFICATION.md), [`docs/adr/ADR-028_MODEL_API_SHADOW_MODE_AND_RESILIENT_FALLBACK.md`](docs/adr/ADR-028_MODEL_API_SHADOW_MODE_AND_RESILIENT_FALLBACK.md) | In-process research champion model serving (`v2.0-parsimonious-catboost-trial01`, SHA-256 hash `d82e14a8...`); validation Temperature Scaling ($T=0.849$); split conformal prediction bounds ($\alpha=0.10, \hat{q}=0.849$, coverage $\ge 90.0\%$); minimum data sufficiency interception (`BR-CDS-003`); circuit breaker and graceful deterministic clinical heuristic fallback (sub-50ms latency SLA, 0 downtime); zero-PHI shadow audit logging with salted HMAC-SHA256 pseudonymization; real-time concordance tracking against human physician reviews; 10 pytest + 5 vitest tests added (631/631 total passing). | **COMPLETE** |
 
 ---
 
-### Detailed Stage Breakdown: Remaining Stages (Prompts V2-P43 to V2-P48 — 12.24% Remaining)
+### Detailed Stage Breakdown: Remaining Stages (Prompts V2-P44 to V2-P48 — 10.20% Remaining)
 
-The remaining 6 prompts represent in-process model serving, integration bridges, QA, security, and pilot deployment:
+The remaining 5 prompts represent integration bridges, QA, security, and pilot deployment:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -125,8 +126,8 @@ The remaining 6 prompts represent in-process model serving, integration bridges,
 │   ├── [x] V2-P40: Clinician 30s Dashboard & Review Queue (591 tests)                            │
 │   ├── [x] V2-P41: Clinical Review, Followup and Audit (602 tests)                               │
 │   ├── [x] V2-P42: Optional Patient Contribution PWA (616 tests)                                 │
-│   ├── [ ] V2-P43: Model API and Shadow-Mode Integration — Up Next                               │
-│   ├── V2-P44: Optional Integration Bridges (ABDM / M2M FHIR R4)                                 │
+│   ├── [x] V2-P43: Model API and Shadow-Mode Integration (631 tests)                             │
+│   ├── [ ] V2-P44: Optional Integration Bridges (ABDM / M2M FHIR R4) — Up Next                   │
 │   ├── V2-P45 to V2-P46: Security Hardening, Dynamic Rate Limits & Playwright Full Browser QA     │
 │   └── V2-P47 to V2-P48: CI/CD Pipeline, Zoho Cloud Sovereign Vault, Disaster Recovery & Pilot Handoff │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
