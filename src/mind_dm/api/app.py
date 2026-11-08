@@ -14,8 +14,23 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from mind_dm.api.errors import register_exception_handlers
-from mind_dm.api.middleware import RequestContextMiddleware, SecurityHeadersMiddleware
-from mind_dm.api.routes import admin, auth, clinical, inference, interop, medications, patients, portal, system
+from mind_dm.api.middleware import (
+    RateLimitingMiddleware,
+    RequestContextMiddleware,
+    SecurityHeadersMiddleware,
+)
+from mind_dm.api.routes import (
+    admin,
+    auth,
+    clinical,
+    inference,
+    interop,
+    medications,
+    patients,
+    portal,
+    security_ops,
+    system,
+)
 from mind_dm.core.config import settings
 from mind_dm.core.logging import logger, setup_logging
 
@@ -53,6 +68,9 @@ def create_app() -> FastAPI:
     # 2. Attach Defensive Security & Statutory CDS Headers Middleware
     app.add_middleware(SecurityHeadersMiddleware)
 
+    # 3. Attach Sliding-Window Rate Limiting Middleware
+    app.add_middleware(RateLimitingMiddleware)
+
     # 3. Attach CORS Middleware
     app.add_middleware(
         CORSMiddleware,
@@ -82,6 +100,7 @@ def create_app() -> FastAPI:
     app.include_router(interop.router)
     app.include_router(portal.router)
     app.include_router(admin.router)
+    app.include_router(security_ops.router)
 
     # Root landing endpoint
     @app.get("/", tags=["Root"])

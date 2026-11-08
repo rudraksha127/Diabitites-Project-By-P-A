@@ -3,9 +3,9 @@
 **Clinician-Facing Longitudinal Clinical Intelligence & Decision Support Platform**  
 *Focus: Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-Up (India-First B2B)*
 
-[![Program Progress](https://img.shields.io/badge/Program%20Progress-91.84%25%20(45%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
+[![Program Progress](https://img.shields.io/badge/Program%20Progress-93.88%25%20(46%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
 [![Specification Baseline](https://img.shields.io/badge/Specification%20Baseline-v1.0%20FROZEN-blue.svg?style=for-the-badge&logo=git)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
-[![Automated Verification](https://img.shields.io/badge/Tests-647%20Passed%20(610%20Pytest%20%2B%2037%20Vitest)%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
+[![Automated Verification](https://img.shields.io/badge/Tests-657%20Passed%20(620%20Pytest%20%2B%2037%20Vitest)%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
 [![Regulatory Class](https://img.shields.io/badge/Regulatory-Non--Device%20CDS%20(FDA%20520(o)%20%7C%20CDSCO)-purple.svg?style=for-the-badge)](docs/regulatory/V2-P03_REGULATORY_CLASSIFICATION.md)
 [![Data Privacy](https://img.shields.io/badge/Data%20Privacy-DPDP%20Act%202023%20%7C%20NMC%20Compliant-orange.svg?style=for-the-badge)](docs/security/V2-P12_PRIVACY_IMPACT_ASSESSMENT.md)
 [![Hosting](https://img.shields.io/badge/Sovereign%20Cloud-Cloudflare%20Edge%20%26%20Zoho%20Cloud%20(India)-F38020.svg?style=for-the-badge&logo=cloudflare)](docs/adr/ADR-024_CLOUDFLARE_EDGE_AND_ZOHO_CLOUD_TOPOLOGY.md)
@@ -21,9 +21,9 @@
 ========================================================================================================
                                      OVERALL PROGRAM PROGRESS SCORECARD
 ========================================================================================================
-[█████████████████████████████████████████████░] 91.84% COMPLETED
-Completed: 45 Stages (Prompts V2-P00 to V2-P44)   │   Remaining: 4 Stages (Prompts V2-P45 to V2-P48)
-Phases 1-5: 100% CLOSED | Phase 6: 69.23% (9/13)  │   Deterministic Tests: 647 PASSING (100%)
+[██████████████████████████████████████████████░] 93.88% COMPLETED
+Completed: 46 Stages (Prompts V2-P00 to V2-P45)   │   Remaining: 3 Stages (Prompts V2-P46 to V2-P48)
+Phases 1-5: 100% CLOSED | Phase 6: 76.92% (10/13) │   Deterministic Tests: 657 PASSING (100%)
 ========================================================================================================
 ```
 
@@ -49,8 +49,8 @@ MIND-DM is developed across **6 strategic phases comprising 49 rigorous prompts*
 | **Phase 3** | **Architecture & System Design**| `V2-P09` – `V2-P14` | 6 | **6** | 0 | **100.0%** | **PASS (Closed / Frozen)** |
 | **Phase 4** | **Data Platform Pipeline** | `V2-P15` – `V2-P20` | 6 | **6** | 0 | **100.0%** | **PASS (Closed)** |
 | **Phase 5** | **Modeling & ML Governance** | `V2-P21` – `V2-P35` | 15 | **15** | 0 | **100.0%** | **PASS (Closed)** |
-| **Phase 6** | **Application, QA & Pilot** | `V2-P36` – `V2-P48` | 13 | **9** | **4** | **69.23%** | **ACTIVE (In Progress)** |
-| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **45** | **4** | **91.84%** | **Active Pipeline** |
+| **Phase 6** | **Application, QA & Pilot** | `V2-P36` – `V2-P48` | 13 | **10** | **3** | **76.92%** | **ACTIVE (In Progress)** |
+| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **46** | **3** | **93.88%** | **Active Pipeline** |
 
 ---
 
@@ -129,8 +129,8 @@ The remaining 4 prompts represent production hardening, browser QA, CI/CD, and p
 │   ├── [x] V2-P42: Optional Patient Contribution PWA (616 tests)                                 │
 │   ├── [x] V2-P43: Model API and Shadow-Mode Integration (631 tests)                             │
 │   ├── [x] V2-P44: Optional Integration Bridges (NRCeS FHIR R4 / ABDM M1-M3; 647 tests)          │
-│   ├── [ ] V2-P45: Security, Privacy & Reliability Hardening — Up Next                           │
-│   ├── V2-P46: Playwright & DevTools Full Browser QA                                              │
+│   ├── [x] V2-P45: Security, Privacy & Reliability Hardening (Rate Limiting, DPDP Dissociation, Sovereign DR; 657 tests)│
+│   ├── [ ] V2-P46: Playwright & DevTools Full Browser QA — Up Next                               │
 │   └── V2-P47 to V2-P48: CI/CD Pipeline, Zoho Cloud Sovereign Vault, Disaster Recovery & Pilot Handoff │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```

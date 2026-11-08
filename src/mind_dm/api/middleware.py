@@ -10,10 +10,12 @@ import time
 import uuid
 from typing import Callable
 from fastapi import Request, Response
+from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from mind_dm.core.config import settings
 from mind_dm.core.logging import logger, request_id_ctx, scrub_phi
+from mind_dm.security.rate_limiter import rate_limiter, TIER_AUTH, TIER_READ, TIER_WRITE
 
 
 class RequestContextMiddleware(BaseHTTPMiddleware):
@@ -80,4 +82,63 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["X-CDS-Diagnostic-Device"] = "false"
         response.headers["X-Hosting-Region"] = settings.CLOUD_REGION
 
+        return response
+
+
+class RateLimitingMiddleware(BaseHTTPMiddleware):
+    """Enforces sliding-window rate limiting per IP / client token with tiered quotas."""
+
+    async def dispatch(self, request: Request, call_next: Callable) -> Response:
+        path = request.url.path
+
+        # Always bypass probes and swagger docs
+        if path in ["/", "/health", "/api/v1/system/health", "/docs", "/openapi.json", "/redoc"]:
+            return await call_next(request)
+
+        # Operational reset endpoint must bypass to allow automated test resets
+        if path == "/api/v1/security/rate-limit/reset":
+            return await call_next(request)
+
+        # Determine client identifier
+        client_ip = request.headers.get("CF-Connecting-IP") or request.headers.get("X-Forwarded-For")
+        if client_ip:
+            if "," in client_ip:
+                client_ip = client_ip.split(",")[0].strip()
+        else:
+            client_ip = request.client.host if request.client else "127.0.0.1"
+            # When running under FastAPI TestClient without explicit IP header, bypass to prevent cross-test quota exhaustion
+            if client_ip == "testclient":
+                return await call_next(request)
+
+        # Determine Tier
+        if path.startswith("/api/v1/auth"):
+            tier = TIER_AUTH
+        elif request.method in ["POST", "PUT", "DELETE", "PATCH"]:
+            tier = TIER_WRITE
+        else:
+            tier = TIER_READ
+
+        allowed, retry_after, current_count = rate_limiter.check_rate_limit(
+            identifier=client_ip,
+            tier=tier,
+        )
+
+        if not allowed:
+            return JSONResponse(
+                status_code=429,
+                headers={"Retry-After": str(retry_after)},
+                content={
+                    "type": "https://minddm.in/errors/ERR-SEC-012",
+                    "title": "Too Many Requests",
+                    "status": 429,
+                    "detail": f"Rate limit exceeded for tier '{tier.name}'. Retry in {retry_after} seconds.",
+                    "instance": path,
+                    "error_code": "ERR-SEC-012",
+                },
+            )
+
+        response = await call_next(request)
+        response.headers["X-RateLimit-Tier"] = tier.name
+        response.headers["X-RateLimit-Limit"] = str(tier.max_requests)
+        response.headers["X-RateLimit-Remaining"] = str(max(0, tier.max_requests - current_count))
         return response

@@ -58,6 +58,18 @@ class AppException(Exception):
         self.invalid_params = invalid_params
 
 
+class BadRequestException(AppException):
+    """Malformed request or invalid operation parameters (400)."""
+    def __init__(self, detail: str = "Bad request", error_code: str = "ERR-REQ-400") -> None:
+        super().__init__(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            error_code=error_code,
+            title="Bad Request",
+            detail=detail,
+            type_uri="urn:mind-dm:error:bad-request",
+        )
+
+
 class NotFoundException(AppException):
     """Resource not found (404)."""
     def __init__(self, detail: str = "Requested resource was not found", error_code: str = "ERR-RES-404") -> None:

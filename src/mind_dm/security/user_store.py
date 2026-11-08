@@ -113,3 +113,22 @@ def get_user_by_email(email: str) -> Optional[UserAccount]:
 def get_tenant_by_id(tenant_id: str) -> Optional[Tenant]:
     """Look up tenant by ID."""
     return DEMO_TENANTS.get(tenant_id)
+
+
+def list_users(tenant_id: Optional[str] = None) -> List[UserAccount]:
+    """List users for a tenant or across all tenants if tenant_id is None."""
+    if tenant_id:
+        return [u for u in DEMO_USERS.values() if u.tenant_id == tenant_id]
+    return list(DEMO_USERS.values())
+
+
+class UserStore:
+    """Identity and tenant directory store."""
+
+    get_by_email = staticmethod(get_user_by_email)
+    get_tenant_by_id = staticmethod(get_tenant_by_id)
+    list_users = staticmethod(list_users)
+
+
+user_store = UserStore()
+

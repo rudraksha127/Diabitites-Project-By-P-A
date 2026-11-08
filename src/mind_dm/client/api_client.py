@@ -766,6 +766,77 @@ class MindDmClient:
         resp = self._client.post("/api/v1/interop/abdm/m2/hip/discover", json=payload, headers=self._build_headers())
         return self._handle_response(resp)
 
+    # =========================================================================
+    # Security, DPDP Retention & Disaster Recovery Methods (V2-P45)
+    # =========================================================================
+
+    def execute_cryptographic_dissociation(
+        self,
+        patient_id: str,
+        withdrawal_reason: str,
+        confirm_phrase: str = "CONFIRM_PERMANENT_DISSOCIATION",
+    ) -> Dict[str, Any]:
+        """Execute DPDP Section 12 Two-Phase Cryptographic Dissociation."""
+        payload = {
+            "patient_id": patient_id,
+            "withdrawal_reason": withdrawal_reason,
+            "confirm_phrase": confirm_phrase,
+        }
+        resp = self._client.post(
+            "/api/v1/security/retention/dissociate",
+            json=payload,
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def get_patient_retention_status(self, patient_id: str) -> Dict[str, Any]:
+        """Fetch DPDP and statutory retention policy standing for a patient."""
+        resp = self._client.get(
+            f"/api/v1/security/retention/{patient_id}",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def create_sovereign_backup(self) -> Dict[str, Any]:
+        """Trigger encrypted sovereign cloud backup in Zoho Indian Storage."""
+        resp = self._client.post(
+            "/api/v1/security/dr/backup",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def execute_restore_drill(self, backup_id: str) -> Dict[str, Any]:
+        """Execute automated disaster recovery restore drill from a backup."""
+        resp = self._client.post(
+            f"/api/v1/security/dr/restore-drill/{backup_id}",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def list_sovereign_backups(self) -> List[Dict[str, Any]]:
+        """List encrypted sovereign backups for the caller tenant."""
+        resp = self._client.get(
+            "/api/v1/security/dr/backups",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def get_access_review(self) -> Dict[str, Any]:
+        """Generate formal quarterly least-privilege access review audit."""
+        resp = self._client.get(
+            "/api/v1/security/access-review",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
+    def reset_rate_limiters(self) -> Dict[str, Any]:
+        """Operational reset of sliding-window rate limiters."""
+        resp = self._client.post(
+            "/api/v1/security/rate-limit/reset",
+            headers=self._build_headers(),
+        )
+        return self._handle_response(resp)
+
     def close(self) -> None:
         """Close underlying HTTP transport if applicable."""
         if hasattr(self._client, "close"):

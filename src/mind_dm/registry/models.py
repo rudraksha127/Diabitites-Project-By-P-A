@@ -22,6 +22,7 @@ class PatientStatus(str, Enum):
     ACTIVE = "ACTIVE"
     MERGED = "MERGED"
     INACTIVE = "INACTIVE"
+    DISSOCIATED_CLINICAL_ARCHIVE = "DISSOCIATED_CLINICAL_ARCHIVE"
 
 
 class DuplicateMatchType(str, Enum):

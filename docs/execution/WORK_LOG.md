@@ -1122,3 +1122,63 @@ This log is an append-only, chronologically ordered record of all major system c
   - Total automated verification: 647 tests passing across repository (610 pytest + 37 vitest).
 - **Milestone:** Prompt V2-P44 complete. **Phase 6: Application Foundation, QA & Pilot is 9 of 13 prompts complete**. Total program progress: **45 / 49 stages complete (91.84%)**.
 - **Status:** V2-P44 complete. Gate: PASS. Ready for `V2-P45_SECURITY_PRIVACY_RELIABILITY_HARDENING`.
+
+
+---
+
+### [2026-11-08] Security, Privacy & Reliability Hardening (V2-P45)
+- **Action:** Executed prompt V2-P45 from the Master Blueprint (`06_EXECUTION_CONTROL/PROMPTS/V2-P45_SECURITY_PRIVACY_RELIABILITY_HARDENING.md`).
+- **Core Architecture & Invariants Enforced:**
+  - Statutory Acceptance Gate: "No unresolved critical security issue; no PHI leak in logs/artifacts; legal/regulatory approvals remain separately tracked."
+  - Anti-Abuse Rate Limiter & Sliding Window Quotas (`src/mind_dm/security/rate_limiter.py` & `src/mind_dm/api/middleware.py`):
+    - Thread-safe sliding-window rate limiter enforcing tiered quotas: `TIER_AUTH` (10 req/min for `/api/v1/auth/*`), `TIER_WRITE` (60 req/min for mutating `POST`/`PUT`/`DELETE`/`PATCH`), and `TIER_READ` (300 req/min).
+    - Returns RFC 7807 429 Problem Details with standard `Retry-After` header.
+    - Automated anti-brute-force account lockout: 5 consecutive failed login attempts within 15 minutes trigger an automated 15-minute account lockout.
+  - Deep Recursive Indian PHI Sanitization Engine (`src/mind_dm/security/phi_sanitizer.py`):
+    - Authoritative regex patterns for Indian identifiers: Phone (`[REDACTED_PHONE]`), 12-digit Aadhaar (`[REDACTED_AADHAAR]`), Income Tax PAN (`[REDACTED_PAN]`), 14-digit ABHA (`[REDACTED_ABHA]`), email (`[REDACTED_EMAIL]`), and Bearer JWTs (`[REDACTED_JWT]`).
+    - Recursive dictionary/list scrubber `scrub_phi_recursive` masking sensitive keys (`password`, `phone_e164`, `aadhaar`, `pan`, `token`, etc.).
+    - Strict invariant checker `assert_zero_phi_leak` raising fatal `ValueError` on unredacted Aadhaar or phone patterns.
+  - DPDP Act 2023 Two-Phase Cryptographic Dissociation (`src/mind_dm/security/retention.py`):
+    - Deterministically resolves statutory conflict between DPDP Act 2023 Section 12 consent withdrawal / erasure and National Medical Commission (NMC) mandatory 3-year (1095 days) record retention rule.
+    - Phase 1: Immediately shreds identifiable demographics in memory (full_name -> `[DISSOCIATED_DATA_PRINCIPAL]`, phone -> `+91 000*** **000`, phone hash expunged from search index). Status updated to `DISSOCIATED_CLINICAL_ARCHIVE`. Issues immutable `DissociationReceipt` with SHA-256 audit digest.
+    - Phase 2: Locks de-identified longitudinal timeline for 1095 days. Hard physical purge is strictly denied by software policy until statutory retention expires.
+  - Secure Upload Guard & Anti-Polyglot Malware Inspection (`src/mind_dm/security/upload_guard.py`):
+    - Magic-byte verification for PDF (`%PDF-`), PNG (`\x89PNG\r\n\x1a\n`), and JPEG (`\xFF\xD8\xFF`). Extension/MIME spoofing rejected.
+    - Rejects executable binary headers: Windows PE (`MZ`), Linux ELF (`\x7fELF`), and Java bytecode (`\xCA\xFE\xBA\xBE`).
+    - Active script scanning: Rejects embedded `<script>`, `javascript:`, or malicious HTML event handlers (`onload=`).
+    - Sanitizes and blocks path traversal filenames (`../`, `..\\`).
+  - Sovereign Multi-Region Cloud Disaster Recovery & Automated Drills (`src/mind_dm/security/disaster_recovery.py`):
+    - Atomically snapshots patient registry, medication ledger, and chained audit ledger.
+    - Envelope encryption simulation with AES-256-GCM for Zoho Sovereign Cloud (Chennai & Mumbai).
+    - Automated restore drills (`execute_restore_drill`) verify SHA-256 checksum identity, asserting RTO < 15 minutes and RPO < 5 minutes (achieving sub-second recovery verification).
+  - Quarterly Least-Privilege Access Review Engine (`src/mind_dm/security/access_review.py`):
+    - Audits all 6 RBAC roles, MFA compliance rate (100% on operational roles), privileged identities (`ROLE_CLINIC_ADMIN`, `ROLE_PLATFORM_OPERATOR`), and historical break-glass elevation logs.
+  - Security Operations REST API (`src/mind_dm/api/routes/security_ops.py`):
+    - `POST /api/v1/security/retention/dissociate`
+    - `GET /api/v1/security/retention/{patient_id}`
+    - `POST /api/v1/security/dr/backup`
+    - `POST /api/v1/security/dr/restore-drill/{backup_id}`
+    - `GET /api/v1/security/dr/backups`
+    - `GET /api/v1/security/access-review`
+    - `POST /api/v1/security/rate-limit/reset`
+  - Client SDK Integration (`src/mind_dm/client/api_client.py`): Added typed helper methods for all security operations.
+  - Test Suite (`tests/security/test_v2_p45_security_hardening.py`):
+    - 10 comprehensive unit and integration tests passing in 1.70s.
+- **Documentation & Governance Deliverables:**
+  - Authored `docs/security/V2-P45_SECURITY_ASSESSMENT_AND_REMEDIATION_REPORT.md` (STRIDE threat remediation, OWASP API Top 10 evaluation, pen-test readiness).
+  - Authored `docs/security/V2-P45_ACCESS_REVIEW_AND_PERMISSIONS_AUDIT.md` (Least-privilege audit, break-glass elevation logs).
+  - Authored `docs/runbooks/V2-P45_DISASTER_RECOVERY_AND_INCIDENT_RESPONSE_RUNBOOK.md` (Sovereign backup restoration runbook, RTO/RPO targets, incident procedures).
+  - Authored Architectural Decision Record `docs/adr/ADR-030_SECURITY_PRIVACY_AND_RELIABILITY_HARDENING.md` formalizing Decision **D-041**.
+  - Authored architecture specification `docs/architecture/V2-P45_SECURITY_HARDENING_SPECIFICATION.md`.
+  - Authored Completion Report `docs/execution/reports/V2-P45_COMPLETION_REPORT.md` and Artifact.
+  - Added Decision **D-041** to `docs/execution/DECISIONS.md`.
+  - Added requirements `REQ-SEC-004` through `REQ-SEC-010` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Updated `docs/execution/PROJECT_STATE.md`, `WORK_LOG.md`, and `README.md`.
+- **Verification:**
+  - `py -3.12 -m pytest tests/security/test_v2_p45_security_hardening.py`: 10 / 10 passed in 1.70s (100%).
+  - `py -3.12 -m pytest tests/`: 620 / 620 passed in 17.31s (100%).
+  - `npm --prefix frontend test -- --run`: 37 / 37 passed across 8 files in 2.83s (100%).
+  - `npm --prefix frontend run build`: PASS (Production build in 2.01s with 0 errors).
+  - Total automated verification: 657 tests passing across repository (620 pytest + 37 vitest).
+- **Milestone:** Prompt V2-P45 complete. **Phase 6: Application Foundation, QA & Pilot is 10 of 13 prompts complete**. Total program progress: **46 / 49 stages complete (93.88%)**.
+- **Status:** V2-P45 complete. Gate: PASS. Ready for `V2-P46_BROWSER_QA_PLAYWRIGHT`.
