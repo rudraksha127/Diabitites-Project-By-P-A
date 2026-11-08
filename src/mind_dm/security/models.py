@@ -74,9 +74,12 @@ ROLE_PERMISSIONS_MAP: Dict[UserRole, Set[Permission]] = {
         Permission.INGESTION_MANAGE,
     },
     UserRole.ROLE_PATIENT_VIEWER: {
-        Permission.PATIENT_READ,  # ABAC constrained to own patient ID
-        Permission.OBSERVATION_READ,
-        Permission.MEDICATION_READ,
+        Permission.PATIENT_READ,        # ABAC constrained to own patient ID
+        Permission.OBSERVATION_READ,    # View own timeline and lab history
+        Permission.OBSERVATION_WRITE,   # Submit self-reported vitals and SMBG readings
+        Permission.MEDICATION_READ,     # View own active prescribed regimens
+        Permission.MEDICATION_WRITE,    # Submit Tier 4 self-reported adherence logs
+        Permission.PRIVACY_MANAGE,      # Manage own DPDP consent preferences
     },
     UserRole.ROLE_RESEARCH_STEWARD: {
         Permission.OBSERVATION_READ,  # De-identified cohorts only

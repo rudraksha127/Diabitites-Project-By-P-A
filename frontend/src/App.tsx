@@ -12,6 +12,7 @@ import { MedicationImportWizard } from './components/medication/MedicationImport
 import { ClinicianDashboardView } from './components/dashboard/ClinicianDashboardView';
 import { PreVisitSummaryModal } from './components/dashboard/PreVisitSummaryModal';
 import { ClinicalReviewDispositionModal } from './components/dashboard/ClinicalReviewDispositionModal';
+import { PatientPortalView } from './components/portal/PatientPortalView';
 import { APP_ROUTES } from './routes/routes';
 import type {
   DuplicateCandidate,
@@ -413,7 +414,7 @@ const DEMO_PRE_VISIT_SUMMARY: PreVisitSummary = {
 export const App: FC = () => {
   const [selectedRoute, setSelectedRoute] = useState<string>('PG-PAT-03');
   const [activeWindow, setActiveWindow] = useState<'6m' | '12m' | '24m' | 'all'>('24m');
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'consultation' | 'registry' | 'timeline' | 'medications'>('consultation');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'consultation' | 'registry' | 'timeline' | 'medications' | 'portal'>('consultation');
   const [isDuplicateModalOpen, setIsDuplicateModalOpen] = useState(false);
   const [isImportWizardOpen, setIsImportWizardOpen] = useState(false);
   const [isPreVisitModalOpen, setIsPreVisitModalOpen] = useState(false);
@@ -519,6 +520,18 @@ export const App: FC = () => {
             <Pill className="w-4 h-4" />
             Medication Ledger
           </button>
+          <button
+            onClick={() => setActiveTab('portal')}
+            data-testid="nav-portal-btn"
+            className={`py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
+              activeTab === 'portal'
+                ? 'border-brand-primary text-brand-primary'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            <span className="text-sm">📱</span>
+            Patient PWA
+          </button>
         </div>
       </div>
 
@@ -553,6 +566,13 @@ export const App: FC = () => {
             ledger={medLedger}
             onOpenImportWizard={() => setIsImportWizardOpen(true)}
             onRefresh={() => {}}
+          />
+        )}
+
+        {activeTab === 'portal' && (
+          <PatientPortalView
+            patientId="pat-del-001"
+            onNavigateToStaffRoster={() => setActiveTab('dashboard')}
           />
         )}
 

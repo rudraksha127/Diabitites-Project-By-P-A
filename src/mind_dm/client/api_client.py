@@ -532,6 +532,138 @@ class MindDmClient:
         )
         return self._handle_response(resp)
 
+    # -------------------------------------------------------------------------
+    # Domain: Patient Contribution PWA & Data Governance (V2-P42)
+    # -------------------------------------------------------------------------
+
+    def get_portal_overview(self, patient_id: Optional[str] = None) -> Dict[str, Any]:
+        """Get patient personal health overview for responsive PWA."""
+        params = {"patient_id": patient_id} if patient_id else {}
+        resp = self._client.get("/api/v1/portal/overview", params=params, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def record_portal_vitals(
+        self,
+        patient_id: str,
+        glucose_mg_dl: Optional[float] = None,
+        meal_context: Optional[str] = None,
+        systolic_bp: Optional[int] = None,
+        diastolic_bp: Optional[int] = None,
+        pulse_bpm: Optional[int] = None,
+        weight_kg: Optional[float] = None,
+        symptoms: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Record patient self-reported vitals or capillary blood glucose."""
+        payload = {
+            "patient_id": patient_id,
+            "glucose_mg_dl": glucose_mg_dl,
+            "meal_context": meal_context,
+            "systolic_bp": systolic_bp,
+            "diastolic_bp": diastolic_bp,
+            "pulse_bpm": pulse_bpm,
+            "weight_kg": weight_kg,
+            "symptoms": symptoms,
+        }
+        resp = self._client.post("/api/v1/portal/vitals", json=payload, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def list_portal_vitals(self, patient_id: Optional[str] = None, limit: int = 50) -> List[Dict[str, Any]]:
+        """List historical patient-reported vitals."""
+        params = {"limit": limit}
+        if patient_id:
+            params["patient_id"] = patient_id
+        resp = self._client.get("/api/v1/portal/vitals", params=params, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def record_portal_adherence(
+        self,
+        patient_id: str,
+        medication_name: str,
+        adherence_status: str,
+        scheduled_time: Optional[str] = None,
+        actual_taken_time: Optional[str] = None,
+        dose_taken_mg: Optional[float] = None,
+        reason_if_missed: Optional[str] = None,
+        side_effects_reported: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Record Tier 4 self-reported medication adherence."""
+        payload = {
+            "patient_id": patient_id,
+            "medication_name": medication_name,
+            "adherence_status": adherence_status,
+            "scheduled_time": scheduled_time,
+            "actual_taken_time": actual_taken_time,
+            "dose_taken_mg": dose_taken_mg,
+            "reason_if_missed": reason_if_missed,
+            "side_effects_reported": side_effects_reported,
+        }
+        resp = self._client.post("/api/v1/portal/medications/adherence", json=payload, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def list_portal_adherence(self, patient_id: Optional[str] = None, limit: int = 50) -> List[Dict[str, Any]]:
+        """List historical adherence logs."""
+        params = {"limit": limit}
+        if patient_id:
+            params["patient_id"] = patient_id
+        resp = self._client.get("/api/v1/portal/medications/adherence", params=params, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def upload_portal_document(
+        self,
+        patient_id: str,
+        document_name: str,
+        document_type: str,
+        mime_type: str,
+        file_bytes_base64: str,
+        lab_date: Optional[str] = None,
+        notes: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Upload diagnostic report or scan."""
+        payload = {
+            "patient_id": patient_id,
+            "document_name": document_name,
+            "document_type": document_type,
+            "mime_type": mime_type,
+            "file_bytes_base64": file_bytes_base64,
+            "lab_date": lab_date,
+            "notes": notes,
+        }
+        resp = self._client.post("/api/v1/portal/documents/upload", json=payload, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def list_portal_documents(self, patient_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        """List uploaded documents."""
+        params = {"patient_id": patient_id} if patient_id else {}
+        resp = self._client.get("/api/v1/portal/documents", params=params, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def get_portal_consent(self, patient_id: Optional[str] = None) -> Dict[str, Any]:
+        """Get DPDP consent preferences."""
+        params = {"patient_id": patient_id} if patient_id else {}
+        resp = self._client.get("/api/v1/portal/consent", params=params, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def update_portal_consent(
+        self,
+        purpose_b_testing_reminders: bool,
+        purpose_c_research_anonymized: bool,
+        caregiver_access_permitted: bool = False,
+        caregiver_name: Optional[str] = None,
+        caregiver_phone_e164: Optional[str] = None,
+        patient_id: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Update DPDP consent preferences."""
+        payload = {
+            "purpose_b_testing_reminders": purpose_b_testing_reminders,
+            "purpose_c_research_anonymized": purpose_c_research_anonymized,
+            "caregiver_access_permitted": caregiver_access_permitted,
+            "caregiver_name": caregiver_name,
+            "caregiver_phone_e164": caregiver_phone_e164,
+        }
+        params = {"patient_id": patient_id} if patient_id else {}
+        resp = self._client.post("/api/v1/portal/consent", json=payload, params=params, headers=self._build_headers())
+        return self._handle_response(resp)
+
     def close(self) -> None:
         """Close underlying HTTP transport if applicable."""
         if hasattr(self._client, "close"):

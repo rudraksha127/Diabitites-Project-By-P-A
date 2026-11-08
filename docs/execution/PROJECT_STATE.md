@@ -4,8 +4,8 @@
 **Product Class:** Clinician-facing decision-support & longitudinal clinical intelligence platform  
 **Initial Clinical Focus:** Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-up (India-first B2B)  
 **Current Date:** 2026-11-08  
-**Current Phase:** Phase 6 — Application Foundation, QA & Pilot Launch (6 of 13 Prompts Complete; 42/49 Stages Total - 85.71%)  
-**Active Prompt:** `V2-P42_OPTIONAL_PATIENT_CONTRIBUTION_PWA` (Up Next)  
+**Current Phase:** Phase 6 — Application Foundation, QA & Pilot Launch (7 of 13 Prompts Complete; 43/49 Stages Total - 87.76%)  
+**Active Prompt:** `V2-P43_MODEL_API_AND_SHADOW_MODE_INTEGRATION` (Up Next)  
 **Git Baseline Commit:** `9c1c34a`  
 **Git Tag Baseline:** `v1.0-legacy-p20-baseline`  
 **Working Directory:** `c:\Users\lucky\OneDrive\Desktop\Diabities by Ankita Ma'am`  
@@ -58,7 +58,7 @@
 | **V2-P39** | Medication Ledger and Imports | Application | **PASS** | 2026-11-07 | `src/mind_dm/medications/`, `src/mind_dm/api/routes/medications.py`, `frontend/src/components/medication/`, `docs/architecture/V2-P39_*.md`, `docs/adr/ADR-023_*.md`, `tests/medications/test_v2_p39_medication_ledger_and_imports.py`, `frontend/src/tests/MedicationLedger.test.tsx`, `V2-P39_COMPLETION_REPORT.md` |
 | **V2-P40** | Clinician Dashboard and Review Queue | Application | **PASS** | 2026-11-08 | `src/mind_dm/clinical/`, `src/mind_dm/api/routes/clinical.py`, `frontend/src/components/dashboard/`, `docs/architecture/V2-P40_*.md`, `docs/adr/ADR-025_*.md`, `tests/clinical/test_v2_p40_clinician_dashboard_and_review_queue.py`, `frontend/src/tests/ClinicianDashboard.test.tsx`, `V2-P40_COMPLETION_REPORT.md` |
 | **V2-P41** | Clinical Review, Followup and Audit | Application | **PASS** | 2026-11-08 | `src/mind_dm/clinical/`, `src/mind_dm/api/routes/clinical.py`, `frontend/src/components/dashboard/ClinicalReviewDispositionModal.tsx`, `docs/architecture/V2-P41_*.md`, `docs/adr/ADR-026_*.md`, `tests/clinical/test_v2_p41_clinical_review_followup_and_audit.py`, `frontend/src/tests/ClinicalReviewDisposition.test.tsx`, `V2-P41_COMPLETION_REPORT.md` |
-| **V2-P42** | Optional Patient Contribution PWA | Application | PENDING | — | — |
+| **V2-P42** | Optional Patient Contribution PWA | Application | **PASS** | 2026-11-08 | `src/mind_dm/patient_portal/`, `src/mind_dm/api/routes/portal.py`, `frontend/src/components/portal/`, `docs/architecture/V2-P42_*.md`, `docs/adr/ADR-027_*.md`, `tests/portal/test_v2_p42_patient_portal_pwa.py`, `frontend/src/tests/PatientPortal.test.tsx`, `V2-P42_COMPLETION_REPORT.md` |
 | **V2-P43** | Model API and Shadow-Mode Integration | Application | PENDING | — | — |
 | **V2-P44** | Optional FHIR and ABDM Interoperability | Application | PENDING | — | — |
 | **V2-P45** | Security, Privacy & Reliability Hardening | Production | PENDING | — | — |
@@ -71,9 +71,10 @@
 ## 2. Test Suite & Verification Baseline
 
 - **Active Test Runner:** Python 3.12 (`py -3.12 -m pytest tests/`) + Vitest (`npm test` in `frontend/`)
-- **Total Passing Tests:** 581 / 581 Python pytest passing (100%) + 21 / 21 Vitest frontend passing (100%) [602 Total Tests Passing]
-- **Execution Speed:** ~21s Python + ~2.3s Vitest
+- **Total Passing Tests:** 590 / 590 Python pytest passing (100%) + 26 / 26 Vitest frontend passing (100%) [616 Total Tests Passing]
+- **Execution Speed:** ~56s Python + ~2.4s Vitest
 - **Test Modules Monitored:**
+  - `tests/portal/` (Patient self-reported SMBG & vitals with PATIENT_REPORTED source tagging and is_certified_lab=False, Tier 4 adherence preservation with is_inferred_ingestion=False, secure document upload with 10MB limit and SHA-256 provenance checksum, DPDP Act 2023 granular consent management, ABAC boundary isolation for patient viewers, non-causal vocabulary contract enforcement, and clinician overview viewing)
   - `tests/clinical/` (Clinician dashboard triage queue with 5 cohorts, 30s pre-visit summary with 4-card trajectory glance, non-device CDS evaluation with 90% conformal coverage, data sufficiency gates BR-CDS-003, non-causal vocabulary regex filtering, 4-state clinical disposition state machine, strict model snapshot separation, RMP-only disposition execution RBAC, mandatory override and dismissal rationale validation, consultation report export with SHA-256 provenance hash and statutory ethical signoff)
   - `tests/registry/` (Patient registration, HMAC-SHA256 phone hashing, masked display, multi-tenant isolation, deterministic duplicate detection, probabilistic candidate detection, anti-silent merge invariant, authorized RMP merge, unauthorized role merge rejection, auditable wrong-patient unmerge correction, wrong-patient encounter reassignment, longitudinal timeline with 4-tier timestamps and certified lab provenance, freshness categorization, and vital sign timeline sync)
   - `tests/security/` (Deny-by-default authentication, server-derived identity derivation, anti-IDOR cross-tenant boundary isolation, RMP-only statutory encounter signing, encounter record immutability 409 Conflict, dual-custody break-glass emergency elevation, self-approval prevention 422, JTI token revocation deny-list, SHA-256 tamper-evident chained audit ledger with automated regex PHI scrubbing)

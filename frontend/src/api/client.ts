@@ -8,6 +8,7 @@ import {
   ClinicalReviewExportReport,
   ClinicalReviewRecord,
   ClinicalReviewResponse,
+  DpdpConsentPreferences,
   DuplicateCandidate,
   FieldMappingConfig,
   HealthStatus,
@@ -15,8 +16,15 @@ import {
   ImportPreview,
   MedicationEvent,
   Patient,
+  PatientAdherenceLogCreate,
+  PatientAdherenceLogResponse,
+  PatientDocumentResponse,
+  PatientDocumentUploadCreate,
   PatientMedicationLedger,
+  PatientPortalOverviewResponse,
   PatientTimeline,
+  PatientVitalsReadingCreate,
+  PatientVitalsReadingResponse,
   PreVisitSummary,
   ProblemDetails,
   QuarantinedRecord,
@@ -25,6 +33,7 @@ import {
   ReviewQueueResponse,
   RouteEntry,
   SystemInfo,
+  UpdateConsentRequest,
 } from './types';
 
 export class ApiError extends Error {
@@ -310,6 +319,77 @@ export class MindDmApiClient {
 
   public async exportClinicalReviewReport(reviewId: string): Promise<ClinicalReviewExportReport> {
     return this.request<ClinicalReviewExportReport>(`/api/v1/clinical/reviews/${reviewId}/export`);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Patient Contribution PWA & Data Governance (V2-P42)
+  // ---------------------------------------------------------------------------
+
+  public async getPortalOverview(patientId?: string): Promise<PatientPortalOverviewResponse> {
+    const endpoint = patientId ? `/api/v1/portal/overview?patient_id=${patientId}` : '/api/v1/portal/overview';
+    return this.request<PatientPortalOverviewResponse>(endpoint);
+  }
+
+  public async recordPortalVitals(
+    payload: PatientVitalsReadingCreate
+  ): Promise<PatientVitalsReadingResponse> {
+    return this.request<PatientVitalsReadingResponse>('/api/v1/portal/vitals', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  }
+
+  public async listPortalVitals(patientId?: string): Promise<PatientVitalsReadingResponse[]> {
+    const endpoint = patientId ? `/api/v1/portal/vitals?patient_id=${patientId}` : '/api/v1/portal/vitals';
+    return this.request<PatientVitalsReadingResponse[]>(endpoint);
+  }
+
+  public async recordPortalAdherence(
+    payload: PatientAdherenceLogCreate
+  ): Promise<PatientAdherenceLogResponse> {
+    return this.request<PatientAdherenceLogResponse>('/api/v1/portal/medications/adherence', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  }
+
+  public async listPortalAdherence(patientId?: string): Promise<PatientAdherenceLogResponse[]> {
+    const endpoint = patientId ? `/api/v1/portal/medications/adherence?patient_id=${patientId}` : '/api/v1/portal/medications/adherence';
+    return this.request<PatientAdherenceLogResponse[]>(endpoint);
+  }
+
+  public async uploadPortalDocument(
+    payload: PatientDocumentUploadCreate
+  ): Promise<PatientDocumentResponse> {
+    return this.request<PatientDocumentResponse>('/api/v1/portal/documents/upload', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  }
+
+  public async listPortalDocuments(patientId?: string): Promise<PatientDocumentResponse[]> {
+    const endpoint = patientId ? `/api/v1/portal/documents?patient_id=${patientId}` : '/api/v1/portal/documents';
+    return this.request<PatientDocumentResponse[]>(endpoint);
+  }
+
+  public async getPortalConsent(patientId?: string): Promise<DpdpConsentPreferences> {
+    const endpoint = patientId ? `/api/v1/portal/consent?patient_id=${patientId}` : '/api/v1/portal/consent';
+    return this.request<DpdpConsentPreferences>(endpoint);
+  }
+
+  public async updatePortalConsent(
+    payload: UpdateConsentRequest,
+    patientId?: string
+  ): Promise<DpdpConsentPreferences> {
+    const endpoint = patientId ? `/api/v1/portal/consent?patient_id=${patientId}` : '/api/v1/portal/consent';
+    return this.request<DpdpConsentPreferences>(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
   }
 }
 

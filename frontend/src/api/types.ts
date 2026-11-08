@@ -528,3 +528,160 @@ export interface ClinicalReviewExportReport {
   statutory_disclaimer: string;
 }
 
+// ---------------------------------------------------------------------------
+// Patient Contribution PWA Types (V2-P42)
+// ---------------------------------------------------------------------------
+
+export type GlucoseMealContext =
+  | 'FASTING'
+  | 'POST_PRANDIAL_2H'
+  | 'RANDOM'
+  | 'PRE_MEAL'
+  | 'BEDTIME';
+
+export type AdherenceStatus =
+  | 'TAKEN_AS_PRESCRIBED'
+  | 'MISSED_DOSE'
+  | 'MODIFIED_DOSE'
+  | 'SIDE_EFFECT_SKIPPED';
+
+export type DocumentType =
+  | 'LAB_REPORT_PDF'
+  | 'PRESCRIPTION_SCAN'
+  | 'GLUCOSE_LOG_IMAGE'
+  | 'OTHER_DOCUMENT';
+
+export type DocumentReviewStatus =
+  | 'PENDING_CLINICAL_REVIEW'
+  | 'VERIFIED_BY_CLINICIAN'
+  | 'DISMISSED_NOT_RELEVANT';
+
+export interface PatientVitalsReadingCreate {
+  patient_id: string;
+  recorded_time?: string | null;
+  glucose_mg_dl?: number | null;
+  meal_context?: GlucoseMealContext | null;
+  systolic_bp?: number | null;
+  diastolic_bp?: number | null;
+  pulse_bpm?: number | null;
+  weight_kg?: number | null;
+  symptoms?: string | null;
+}
+
+export interface PatientVitalsReadingResponse {
+  reading_id: string;
+  patient_id: string;
+  tenant_id: string;
+  recorded_time: string;
+  created_at: string;
+  glucose_mg_dl?: number | null;
+  meal_context?: GlucoseMealContext | null;
+  systolic_bp?: number | null;
+  diastolic_bp?: number | null;
+  pulse_bpm?: number | null;
+  weight_kg?: number | null;
+  symptoms?: string | null;
+  source: string;
+  is_certified_lab: boolean;
+  review_status: DocumentReviewStatus;
+  statutory_notice: string;
+}
+
+export interface PatientAdherenceLogCreate {
+  patient_id: string;
+  medication_name: string;
+  scheduled_time?: string | null;
+  actual_taken_time?: string | null;
+  adherence_status: AdherenceStatus;
+  dose_taken_mg?: number | null;
+  reason_if_missed?: string | null;
+  side_effects_reported?: string | null;
+}
+
+export interface PatientAdherenceLogResponse {
+  log_id: string;
+  patient_id: string;
+  tenant_id: string;
+  medication_name: string;
+  scheduled_time: string;
+  actual_taken_time?: string | null;
+  adherence_status: AdherenceStatus;
+  dose_taken_mg?: number | null;
+  reason_if_missed?: string | null;
+  side_effects_reported?: string | null;
+  evidence_tier: string;
+  is_inferred_ingestion: boolean;
+  created_at: string;
+}
+
+export interface PatientDocumentUploadCreate {
+  patient_id: string;
+  document_name: string;
+  document_type: DocumentType;
+  mime_type: string;
+  file_bytes_base64: string;
+  lab_date?: string | null;
+  notes?: string | null;
+}
+
+export interface PatientDocumentResponse {
+  document_id: string;
+  patient_id: string;
+  tenant_id: string;
+  document_name: string;
+  document_type: DocumentType;
+  mime_type: string;
+  file_size_bytes: number;
+  sha256_checksum: string;
+  uploaded_at: string;
+  review_status: DocumentReviewStatus;
+  clinical_notes?: string | null;
+  statutory_notice: string;
+}
+
+export interface DpdpConsentPreferences {
+  purpose_a_direct_care: boolean;
+  purpose_b_testing_reminders: boolean;
+  purpose_c_research_anonymized: boolean;
+  caregiver_access_permitted: boolean;
+  caregiver_name?: string | null;
+  caregiver_phone_masked?: string | null;
+  last_updated_at: string;
+  notice: string;
+}
+
+export interface UpdateConsentRequest {
+  purpose_b_testing_reminders: boolean;
+  purpose_c_research_anonymized: boolean;
+  caregiver_access_permitted: boolean;
+  caregiver_name?: string | null;
+  caregiver_phone_e164?: string | null;
+}
+
+export interface ActivePrescriptionView {
+  medication_name: string;
+  dosage: string;
+  frequency: string;
+  route: string;
+  prescribed_by: string;
+  instructions?: string | null;
+  is_active: boolean;
+}
+
+export interface PatientPortalOverviewResponse {
+  patient_id: string;
+  tenant_id: string;
+  full_name: string;
+  uhid: string;
+  age: number;
+  gender: string;
+  primary_diabetologist: string;
+  recent_readings: PatientVitalsReadingResponse[];
+  active_prescriptions: ActivePrescriptionView[];
+  recent_adherence_logs: PatientAdherenceLogResponse[];
+  recent_documents: PatientDocumentResponse[];
+  consent_preferences: DpdpConsentPreferences;
+  upcoming_followup?: string | null;
+  statutory_disclaimer: string;
+}
+

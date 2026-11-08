@@ -974,3 +974,60 @@ This log is an append-only, chronologically ordered record of all major system c
   - Total automated verification: 602 tests passing across repository (581 pytest + 21 vitest).
 - **Milestone:** Prompt V2-P41 complete. **Phase 6: Application Foundation, QA & Pilot is 6 of 13 prompts complete**. Total program progress: **42 / 49 stages complete (85.71%)**.
 - **Status:** V2-P41 complete. Gate: PASS. Ready for `V2-P42_OPTIONAL_PATIENT_CONTRIBUTION_PWA`.
+
+---
+
+## 2026-11-08 09:12 IST — V2-P42 Optional Patient Contribution PWA Execution
+
+- **Stage:** `V2-P42_OPTIONAL_PATIENT_CONTRIBUTION_PWA` (Phase 6: Application Foundation, QA & Pilot Launch)
+- **Actions Taken:**
+  - Designed and authored patient contribution domain models in `src/mind_dm/patient_portal/models.py`:
+    - `GlucoseMealContext`: 5 timing contexts (`FASTING`, `POST_PRANDIAL_2H`, `RANDOM`, `PRE_MEAL`, `BEDTIME`).
+    - `AdherenceStatus`: 4 intake compliance states (`TAKEN_AS_PRESCRIBED`, `MISSED_DOSE`, `MODIFIED_DOSE`, `SIDE_EFFECT_SKIPPED`).
+    - `DocumentType` & `DocumentReviewStatus`: Secure upload classification (`LAB_REPORT_PDF`, `PRESCRIPTION_SCAN`, `GLUCOSE_LOG_IMAGE`, `OTHER_DOCUMENT`) and review states (`PENDING_CLINICAL_REVIEW`, `VERIFIED_BY_CLINICIAN`, `DISMISSED_NOT_RELEVANT`).
+    - `PatientVitalsReadingCreate` & `PatientVitalsReadingResponse`: Home measurements permanently tagged `source="PATIENT_REPORTED"` and `is_certified_lab=False`.
+    - `PatientAdherenceLogCreate` & `PatientAdherenceLogResponse`: Tier 4 adherence logs strictly preserving `evidence_tier="4_SELF_REPORT"` and `is_inferred_ingestion=False`.
+    - `PatientDocumentUploadCreate` & `PatientDocumentResponse`: Secure document upload envelope with 64-character SHA-256 provenance checksum.
+    - `DpdpConsentPreferences` & `UpdateConsentRequest`: Granular DPDP Act 2023 consent settings (Purpose A mandatory, Purpose B alerts, Purpose C anonymized research, and designated family caregiver access).
+    - `ActivePrescriptionView` & `PatientPortalOverviewResponse`: Sub-second aggregated health view for responsive PWA with permanent non-device disclaimer watermark.
+  - Implemented business logic and security guards in `src/mind_dm/patient_portal/service.py`:
+    - `PatientPortalService`: Complete domain service enforcing ABAC boundary checks (restricting `ROLE_PATIENT_VIEWER` strictly to own patient profile), regex screening against causal assertions (`_CAUSAL_REGEX`), file size and MIME filtering ($\le 10\text{ MB}$, PDF/PNG/JPEG), and overview aggregation.
+  - Updated role permissions in `src/mind_dm/security/models.py` granting `ROLE_PATIENT_VIEWER` scoped self-service permissions (`OBSERVATION_WRITE`, `MEDICATION_WRITE`, `PRIVACY_MANAGE`).
+  - Implemented REST API routes in `src/mind_dm/api/routes/portal.py`:
+    - `GET /api/v1/portal/overview`: Consolidated health companion overview.
+    - `POST /api/v1/portal/vitals`: Record patient self-reported vitals/SMBG.
+    - `GET /api/v1/portal/vitals`: List patient self-reported vitals history.
+    - `POST /api/v1/portal/medications/adherence`: Record Tier 4 self-reported adherence.
+    - `GET /api/v1/portal/medications/adherence`: List patient adherence logs.
+    - `POST /api/v1/portal/documents/upload`: Secure lab report / scan upload.
+    - `GET /api/v1/portal/documents`: List uploaded documents.
+    - `GET /api/v1/portal/consent`: Get DPDP consent preferences.
+    - `POST /api/v1/portal/consent`: Update DPDP consent preferences.
+  - Mounted `portal.router` in `src/mind_dm/api/app.py`.
+  - Updated API client SDK in `src/mind_dm/client/api_client.py` with 9 portal methods.
+  - Built mobile-first responsive PWA frontend in `frontend/`:
+    - Created Web App Manifest in `frontend/public/manifest.webmanifest` (`display: standalone`, theme color `#0284c7`).
+    - Added TypeScript interfaces in `frontend/src/api/types.ts` and client methods in `frontend/src/api/client.ts`.
+    - `frontend/src/components/portal/VitalsLoggingCard.tsx`: Interactive SMBG & vitals entry form with real-time non-causal language banner, bounds checking, and `PATIENT REPORTED` badge.
+    - `frontend/src/components/portal/MedicationAdherenceCard.tsx`: Tier 4 adherence logger with active prescription selection, reason capture, and `TIER 4 (SELF-REPORT)` badge.
+    - `frontend/src/components/portal/ReportUploadCard.tsx`: Drag-and-drop document uploader with base64 conversion, SHA-256 checksum display, and Indian sovereign vault badge.
+    - `frontend/src/components/portal/ConsentPreferencesCard.tsx`: DPDP Act 2023 consent manager with Purpose A/B/C and caregiver toggles.
+    - `frontend/src/components/portal/PatientPortalView.tsx`: Master responsive PWA interface with online/offline connectivity badge, 5 navigation tabs, and permanent non-device disclaimer watermark.
+    - Integrated into `frontend/src/App.tsx` with navigation tab `📱 Patient PWA`.
+  - Authored comprehensive test suites:
+    - `tests/portal/test_v2_p42_patient_portal_pwa.py`: 9 pytest tests passing (100%).
+    - `frontend/src/tests/PatientPortal.test.tsx`: 5 Vitest tests passing (100%).
+  - Authored Architectural Decision Record `docs/adr/ADR-027_PATIENT_CONTRIBUTION_PWA_AND_DATA_GOVERNANCE.md` formalizing Decision **D-038**.
+  - Authored architecture specification `docs/architecture/V2-P42_PATIENT_CONTRIBUTION_PWA_SPECIFICATION.md`.
+  - Authored Completion Report `docs/execution/reports/V2-P42_COMPLETION_REPORT.md` and Artifact.
+  - Added Decision **D-038** to `docs/execution/DECISIONS.md`.
+  - Updated `docs/execution/PROJECT_STATE.md`, `WORK_LOG.md`, `REQUIREMENT_TRACEABILITY.csv`, and `README.md`.
+- **Verification:**
+  - `py -3.12 -m pytest tests/portal/test_v2_p42_patient_portal_pwa.py`: 9 / 9 passed in 2.22s.
+  - `py -3.12 -m pytest tests/api tests/security tests/registry tests/medications tests/clinical tests/portal`: 65 / 65 passed in 3.15s.
+  - `py -3.12 -m pytest tests/`: 590 / 590 passed in 56.77s (100%).
+  - `npm --prefix frontend test -- --run`: 26 / 26 passed across 6 files in 2.36s (100%).
+  - `npm --prefix frontend run build`: PASS (Production build in 2.88s with 0 errors).
+  - Total automated verification: 616 tests passing across repository (590 pytest + 26 vitest).
+- **Milestone:** Prompt V2-P42 complete. **Phase 6: Application Foundation, QA & Pilot is 7 of 13 prompts complete**. Total program progress: **43 / 49 stages complete (87.76%)**.
+- **Status:** V2-P42 complete. Gate: PASS. Ready for `V2-P43_MODEL_API_AND_SHADOW_MODE_INTEGRATION`.
