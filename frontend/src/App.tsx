@@ -14,6 +14,7 @@ import { PreVisitSummaryModal } from './components/dashboard/PreVisitSummaryModa
 import { ClinicalReviewDispositionModal } from './components/dashboard/ClinicalReviewDispositionModal';
 import { PatientPortalView } from './components/portal/PatientPortalView';
 import { ModelStatusDashboard } from './components/inference/ModelStatusDashboard';
+import { AbdmFhirConsole } from './components/interop/AbdmFhirConsole';
 import { APP_ROUTES } from './routes/routes';
 import type {
   DuplicateCandidate,
@@ -415,7 +416,7 @@ const DEMO_PRE_VISIT_SUMMARY: PreVisitSummary = {
 export const App: FC = () => {
   const [selectedRoute, setSelectedRoute] = useState<string>('PG-PAT-03');
   const [activeWindow, setActiveWindow] = useState<'6m' | '12m' | '24m' | 'all'>('24m');
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'consultation' | 'registry' | 'timeline' | 'medications' | 'portal' | 'model'>('consultation');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'consultation' | 'registry' | 'timeline' | 'medications' | 'portal' | 'model' | 'interop'>('consultation');
   const [isDuplicateModalOpen, setIsDuplicateModalOpen] = useState(false);
   const [isImportWizardOpen, setIsImportWizardOpen] = useState(false);
   const [isPreVisitModalOpen, setIsPreVisitModalOpen] = useState(false);
@@ -545,6 +546,18 @@ export const App: FC = () => {
             <span className="text-sm">🧠</span>
             Model & Shadow Mode
           </button>
+          <button
+            onClick={() => setActiveTab('interop')}
+            data-testid="nav-interop-btn"
+            className={`py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
+              activeTab === 'interop'
+                ? 'border-brand-primary text-brand-primary'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            <span className="text-sm">🌐</span>
+            FHIR & ABDM Interop
+          </button>
         </div>
       </div>
 
@@ -591,6 +604,10 @@ export const App: FC = () => {
 
         {activeTab === 'model' && (
           <ModelStatusDashboard />
+        )}
+
+        {activeTab === 'interop' && (
+          <AbdmFhirConsole />
         )}
 
         {activeTab === 'consultation' && (

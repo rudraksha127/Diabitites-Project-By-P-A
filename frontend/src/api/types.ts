@@ -818,3 +818,161 @@ export interface ConcordanceAnalyticsResponse {
 }
 
 
+
+// ---------------------------------------------------------------------------
+// NRCeS FHIR R4 & ABDM Interoperability Types (V2-P44)
+// ---------------------------------------------------------------------------
+
+export type AbdmConformanceStatus =
+  | 'MAPPING_AND_CONFORMANCE_READY'
+  | 'SANDBOX_CONNECTED'
+  | 'OFFICIALLY_CERTIFIED'
+  | 'NOT_APPLICABLE';
+
+export type AbdmMilestone =
+  | 'M1_ABHA_AUTHENTICATION'
+  | 'M2_HIP_HEALTH_INFORMATION_PROVIDER'
+  | 'M3_HIU_HEALTH_INFORMATION_USER';
+
+export interface AbdmStatusResponse {
+  implementation_guide: string;
+  conformance_status: AbdmConformanceStatus;
+  is_official_nha_certified: boolean;
+  statutory_gate_notice: string;
+  supported_milestones: string[];
+  sovereign_hosting_region: string;
+  disclaimer: string;
+}
+
+export interface AbhaVerificationRequest {
+  abha_id: string;
+}
+
+export interface AbhaVerificationResponse {
+  abha_id: string;
+  is_valid_format: boolean;
+  verification_status: string;
+  abha_number?: string | null;
+  abha_address?: string | null;
+  kyc_status: string;
+  auth_methods: string[];
+  message: string;
+}
+
+export interface CareContextItem {
+  care_context_reference: string;
+  display: string;
+}
+
+export interface HipDiscoveryRequest {
+  patient_phone: string;
+  gender: string;
+  year_of_birth: number;
+}
+
+export interface HipDiscoveryResponse {
+  matched: boolean;
+  patient_reference: string;
+  display_name: string;
+  care_contexts: CareContextItem[];
+  message: string;
+}
+
+export interface FhirCoding {
+  system: string;
+  code: string;
+  display: string;
+}
+
+export interface FhirCodeableConcept {
+  coding: FhirCoding[];
+  text?: string | null;
+}
+
+export interface FhirReference {
+  reference: string;
+  display?: string | null;
+}
+
+export interface FhirExtension {
+  url: string;
+  valueString?: string | null;
+  valueBoolean?: boolean | null;
+  valueDecimal?: number | null;
+  valueDateTime?: string | null;
+}
+
+export interface FhirMeta {
+  versionId: string;
+  lastUpdated: string;
+  profile: string[];
+}
+
+export interface FhirPatient {
+  resourceType: 'Patient';
+  id: string;
+  meta: FhirMeta;
+  identifier: any[];
+  active: boolean;
+  name: any[];
+  telecom: any[];
+  gender: string;
+  birthDate: string;
+}
+
+export interface FhirObservation {
+  resourceType: 'Observation';
+  id: string;
+  meta: FhirMeta;
+  status: string;
+  category: FhirCodeableConcept[];
+  code: FhirCodeableConcept;
+  subject: FhirReference;
+  effectiveDateTime: string;
+  issued: string;
+  performer: FhirReference[];
+  valueQuantity?: any | null;
+  valueString?: string | null;
+  extension?: FhirExtension[] | null;
+}
+
+export interface FhirMedicationStatement {
+  resourceType: 'MedicationStatement';
+  id: string;
+  meta: FhirMeta;
+  status: string;
+  medicationCodeableConcept: FhirCodeableConcept;
+  subject: FhirReference;
+  effectiveDateTime: string;
+  dateAsserted: string;
+  informationSource: FhirReference;
+  dosage: any[];
+  extension: FhirExtension[];
+}
+
+export interface FhirBundleEntry {
+  fullUrl: string;
+  resource: Record<string, any>;
+}
+
+export interface FhirBundle {
+  resourceType: 'Bundle';
+  id: string;
+  meta: FhirMeta;
+  identifier: any;
+  type: string;
+  timestamp: string;
+  total?: number | null;
+  entry: FhirBundleEntry[];
+}
+
+export interface FhirValidationRequest {
+  resource: Record<string, any>;
+}
+
+export interface FhirValidationResponse {
+  is_valid: boolean;
+  profile_checked: string;
+  issues_detected: string[];
+  message: string;
+}

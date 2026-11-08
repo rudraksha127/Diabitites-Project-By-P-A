@@ -15,7 +15,7 @@ from fastapi.responses import JSONResponse
 
 from mind_dm.api.errors import register_exception_handlers
 from mind_dm.api.middleware import RequestContextMiddleware, SecurityHeadersMiddleware
-from mind_dm.api.routes import admin, auth, clinical, inference, medications, patients, portal, system
+from mind_dm.api.routes import admin, auth, clinical, inference, interop, medications, patients, portal, system
 from mind_dm.core.config import settings
 from mind_dm.core.logging import logger, setup_logging
 
@@ -79,6 +79,7 @@ def create_app() -> FastAPI:
     app.include_router(medications.router)
     app.include_router(clinical.router)
     app.include_router(inference.router)
+    app.include_router(interop.router)
     app.include_router(portal.router)
     app.include_router(admin.router)
 

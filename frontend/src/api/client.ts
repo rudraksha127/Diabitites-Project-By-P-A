@@ -4,6 +4,9 @@
  */
 
 import {
+  AbdmStatusResponse,
+  AbhaVerificationRequest,
+  AbhaVerificationResponse,
   CdsAcknowledgeResponse,
   ClinicalReviewExportReport,
   ClinicalReviewRecord,
@@ -12,8 +15,14 @@ import {
   DpdpConsentPreferences,
   DuplicateCandidate,
   FeatureVectorInput,
+  FhirBundle,
+  FhirPatient,
+  FhirValidationRequest,
+  FhirValidationResponse,
   FieldMappingConfig,
   HealthStatus,
+  HipDiscoveryRequest,
+  HipDiscoveryResponse,
   ImportJob,
   ImportPreview,
   InferencePredictionResponse,
@@ -444,6 +453,46 @@ export class MindDmApiClient {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ active }),
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // NRCeS FHIR R4 & ABDM Interoperability (V2-P44)
+  // ---------------------------------------------------------------------------
+
+  public async getAbdmStatus(): Promise<AbdmStatusResponse> {
+    return this.request<AbdmStatusResponse>('/api/v1/interop/abdm/status');
+  }
+
+  public async exportFhirPatient(patientId: string): Promise<FhirPatient> {
+    return this.request<FhirPatient>(`/api/v1/interop/fhir/patient/${patientId}`);
+  }
+
+  public async exportPatientFhirBundle(patientId: string): Promise<FhirBundle> {
+    return this.request<FhirBundle>(`/api/v1/interop/fhir/patient/${patientId}/bundle`);
+  }
+
+  public async validateFhirResource(req: FhirValidationRequest): Promise<FhirValidationResponse> {
+    return this.request<FhirValidationResponse>('/api/v1/interop/fhir/validate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(req),
+    });
+  }
+
+  public async verifyAbha(req: AbhaVerificationRequest): Promise<AbhaVerificationResponse> {
+    return this.request<AbhaVerificationResponse>('/api/v1/interop/abdm/m1/verify-abha', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(req),
+    });
+  }
+
+  public async discoverHipPatient(req: HipDiscoveryRequest): Promise<HipDiscoveryResponse> {
+    return this.request<HipDiscoveryResponse>('/api/v1/interop/abdm/m2/hip/discover', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(req),
     });
   }
 }

@@ -725,6 +725,47 @@ class MindDmClient:
         resp = self._client.post("/api/v1/inference/circuit-breaker/toggle", json=payload, headers=self._build_headers())
         return self._handle_response(resp)
 
+    # =========================================================================
+    # Interoperability: FHIR R4 & ABDM Methods (V2-P44)
+    # =========================================================================
+
+    def get_abdm_status(self) -> Dict[str, Any]:
+        """Retrieve ABDM milestone status and non-certification disclaimer."""
+        resp = self._client.get("/api/v1/interop/abdm/status", headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def export_fhir_patient(self, patient_id: str) -> Dict[str, Any]:
+        """Export patient demographic record as NRCeS FHIR R4 Patient."""
+        resp = self._client.get(f"/api/v1/interop/fhir/patient/{patient_id}", headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def export_patient_fhir_bundle(self, patient_id: str) -> Dict[str, Any]:
+        """Export longitudinal record as NRCeS FHIR R4 Document Bundle."""
+        resp = self._client.get(f"/api/v1/interop/fhir/patient/{patient_id}/bundle", headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def validate_fhir_resource(self, resource: Dict[str, Any]) -> Dict[str, Any]:
+        """Validate any FHIR resource against NRCeS NDHM profiles."""
+        payload = {"resource": resource}
+        resp = self._client.post("/api/v1/interop/fhir/validate", json=payload, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def verify_abha(self, abha_id: str) -> Dict[str, Any]:
+        """Simulate ABDM M1 ABHA address or 14-digit number verification."""
+        payload = {"abha_id": abha_id}
+        resp = self._client.post("/api/v1/interop/abdm/m1/verify-abha", json=payload, headers=self._build_headers())
+        return self._handle_response(resp)
+
+    def discover_hip_patient(
+        self,
+        patient_phone: str,
+        patient_name: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Simulate ABDM M2 HIP patient discovery."""
+        payload = {"patient_phone": patient_phone, "patient_name": patient_name}
+        resp = self._client.post("/api/v1/interop/abdm/m2/hip/discover", json=payload, headers=self._build_headers())
+        return self._handle_response(resp)
+
     def close(self) -> None:
         """Close underlying HTTP transport if applicable."""
         if hasattr(self._client, "close"):
