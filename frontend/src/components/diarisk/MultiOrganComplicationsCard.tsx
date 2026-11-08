@@ -33,11 +33,8 @@ export const MultiOrganComplicationsCard: FC<MultiOrganComplicationsCardProps> =
           <div className="flex items-center gap-2">
             <ShieldAlert className="w-4 h-4 text-rose-600" />
             <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wide">
-              Multi-Organ Complication Progression Roadmap (Time-Resolved Bimariyan)
+              Multi-Organ Complication Progression Roadmap
             </h3>
-            <span className="text-[10px] bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded font-mono font-bold">
-              Superpower #2
-            </span>
           </div>
           <span className="text-[10px] text-slate-500 font-medium">UKPDS / ADVANCE Risk Engine</span>
         </div>

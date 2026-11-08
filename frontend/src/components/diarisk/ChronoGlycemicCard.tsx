@@ -14,13 +14,10 @@ export const ChronoGlycemicCard: FC<ChronoGlycemicCardProps> = ({ chrono }) => {
           <div className="flex items-center gap-2">
             <Sun className="w-4 h-4 text-amber-500" />
             <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wide">
-              Chrono-Glycemic & Dawn Phenomenon Analyzer (CGM Intelligence)
+              Chrono-Glycemic & Dawn Phenomenon Analyzer
             </h3>
-            <span className="text-[10px] bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded font-mono font-bold">
-              Superpower #4
-            </span>
           </div>
-          <span className="text-[10px] text-slate-500 font-medium">Track A High-Frequency Modeling</span>
+          <span className="text-[10px] text-slate-500 font-medium">Circadian High-Frequency Profiling</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">

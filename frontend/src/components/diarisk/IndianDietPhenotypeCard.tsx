@@ -16,11 +16,8 @@ export const IndianDietPhenotypeCard: FC<IndianDietPhenotypeCardProps> = ({ diet
             <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wide">
               Indian Diet & Seasonal Glycemic Phenotype
             </h3>
-            <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-mono font-bold">
-              Superpower #5
-            </span>
           </div>
-          <span className="text-[10px] text-slate-500 font-medium">India-First Nutritional Stratification</span>
+          <span className="text-[10px] text-slate-500 font-medium">India-Specific Nutritional Stratification</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">

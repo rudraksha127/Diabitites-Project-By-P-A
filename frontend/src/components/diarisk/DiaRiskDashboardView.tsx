@@ -28,10 +28,7 @@ import { ChronoGlycemicCard } from './ChronoGlycemicCard';
 import { IndianDietPhenotypeCard } from './IndianDietPhenotypeCard';
 import { ConsultationSoapAndHandoutModal } from './ConsultationSoapAndHandoutModal';
 import { CostOptimizationCard } from './CostOptimizationCard';
-import {
-  Sparkles,
-  Sliders,
-} from 'lucide-react';
+import { Sliders } from 'lucide-react';
 
 interface DiaRiskDashboardViewProps {
   onSwitchToEnterprise?: () => void;
@@ -42,7 +39,7 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
 }) => {
   const [selectedPatientId, setSelectedPatientId] = useState<string>('pat-rajesh-001');
   const [selectedDataset, setSelectedDataset] = useState<DatasetId>('SYNTH_INDIA_T2D');
-  const [activeView, setActiveView] = useState<'baseline' | 'analysis'>('baseline');
+  const [activeView, setActiveView] = useState<'overview' | 'intelligence' | 'baseline'>('baseline');
   const [searchQuery, setSearchQuery] = useState('');
   const [isAnalyzed, setIsAnalyzed] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -81,14 +78,14 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
     setTimeout(() => {
       setIsAnalyzing(false);
       setIsAnalyzed(true);
-      setActiveView('analysis');
+      setActiveView('overview');
     }, 500);
   };
 
-  // Change view explicitly between Baseline and Analysis
-  const handleChangeView = (view: 'baseline' | 'analysis') => {
+  // Change view explicitly
+  const handleChangeView = (view: 'overview' | 'intelligence' | 'baseline') => {
     setActiveView(view);
-    if (view === 'analysis') {
+    if (view === 'overview' || view === 'intelligence') {
       setIsAnalyzed(true);
     }
   };
@@ -112,7 +109,7 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
   });
 
   return (
-    <div className="min-h-screen bg-slate-100/80 text-slate-800 flex flex-col font-sans">
+    <div className="min-h-screen bg-slate-50/70 text-slate-800 flex flex-col font-sans">
       {/* 1. DiaRisk App Header with Instant Search & Patient Switcher */}
       <DiaRiskHeader
         searchQuery={searchQuery}
@@ -124,8 +121,8 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
       />
 
       {/* 2. Main Workspace Body */}
-      <main className="flex-1 max-w-[1400px] w-full mx-auto p-4 md:p-6 space-y-4">
-        {/* Patient Header Banner (Matching MacBook screenshot) */}
+      <main className="flex-1 max-w-[1360px] w-full mx-auto p-4 md:p-6 space-y-4">
+        {/* Patient Header Banner (Exact MacBook Screenshot Layout) */}
         <PatientHeaderCard profile={currentRecord.profile} />
 
         {/* Dataset / Patient Selection Dropdown & Run Analysis Bar */}
@@ -138,6 +135,7 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
           isAnalyzing={isAnalyzing}
           activeView={activeView}
           onChangeView={handleChangeView}
+          onOpenWhatIf={() => setIsWhatIfModalOpen(true)}
         />
 
         {/* Conditional View: Baseline Report Preview vs Full Analyzed Dashboard */}
@@ -149,7 +147,7 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
             isAnalyzing={isAnalyzing}
           />
         ) : (
-          /* Step 2: Full DiaRisk AI Dashboard Unfolded (After Click) */
+          /* Step 2: Full DiaRisk AI Dashboard Unfolded */
           <div className="space-y-4 animate-fadeIn">
             {/* ROW 1: Overall Risk Gauge + 6 Key Risk Indicators + Data Quality Donut */}
             <section className="grid grid-cols-1 md:grid-cols-12 gap-4">
@@ -235,33 +233,28 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
               </div>
             </section>
 
-            {/* SECTION 5: "BEYOND THE IMAGE" — 7 ADVANCED CLINICAL INTELLIGENCE SUPERPOWERS */}
-            <section className="bg-slate-900 text-white rounded-xl p-5 border border-slate-800 shadow-md space-y-4">
-              {/* Superpowers Header & Nav */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center">
-                    <Sparkles className="w-4 h-4 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold flex items-center gap-2">
-                      <span>Advanced Clinical Intelligence (Beyond The Image)</span>
-                      <span className="text-[10px] bg-purple-500/20 text-purple-300 border border-purple-400/30 px-2 py-0.5 rounded-full font-mono">
-                        7 Superpowers Active
-                      </span>
-                    </h3>
-                    <p className="text-[11px] text-slate-400">
-                      Multi-organ degradation timelines, TreeSHAP attributions, digital twin simulation, and culturally adapted Indian care planning.
-                    </p>
-                  </div>
+            {/* SECTION 5: ADVANCED CLINICAL INTELLIGENCE (Clean Hospital-Grade Card Container) */}
+            <section className="bg-white rounded-xl p-5 border border-slate-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
+              {/* Section Header & View Options */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <span>Advanced Clinical Intelligence (Beyond The Image)</span>
+                    <span className="text-[10px] bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded font-mono font-bold">
+                      TreeSHAP & Organ Degradation Models
+                    </span>
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Multi-organ complication roadmap (Kidneys, Eyes, Heart, Nerves, Liver), TreeSHAP feature drivers, dawn surge analysis, and Indian dietary phenotype.
+                  </p>
                 </div>
 
                 {/* Filter Pills */}
                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
                   {[
-                    { id: 'all', label: 'All Superpowers' },
-                    { id: 'organs', label: 'Time-Based Bimariyan' },
-                    { id: 'shap', label: 'Why 72%? (TreeSHAP)' },
+                    { id: 'all', label: 'All Modules' },
+                    { id: 'organs', label: 'Organ Roadmap' },
+                    { id: 'shap', label: 'TreeSHAP Drivers' },
                     { id: 'chrono', label: 'Dawn Phenomenon' },
                     { id: 'diet', label: 'Indian Diet' },
                     { id: 'cost', label: 'Generic Savings' },
@@ -271,8 +264,8 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
                       onClick={() => setActiveSuperpowerTab(tab.id as any)}
                       className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all ${
                         activeSuperpowerTab === tab.id
-                          ? 'bg-blue-600 text-white shadow-xs'
-                          : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                          ? 'bg-slate-900 text-white shadow-xs'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
                     >
                       {tab.label}
@@ -281,7 +274,7 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
 
                   <button
                     onClick={() => setIsWhatIfModalOpen(true)}
-                    className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 shadow-xs transition-colors"
+                    className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-1 shadow-xs transition-colors"
                   >
                     <Sliders className="w-3 h-3" />
                     <span>Open What-If Simulator</span>

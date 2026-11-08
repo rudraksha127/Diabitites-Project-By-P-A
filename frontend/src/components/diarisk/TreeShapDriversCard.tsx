@@ -19,9 +19,6 @@ export const TreeShapDriversCard: FC<TreeShapDriversCardProps> = ({ drivers }) =
             <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wide">
               TreeSHAP Feature Drivers — "Why 72% High Risk?"
             </h3>
-            <span className="text-[10px] bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded font-mono font-bold">
-              Superpower #3
-            </span>
           </div>
           <span className="text-[10px] text-slate-500 font-medium">Exact TreeSHAP Additivity</span>
         </div>

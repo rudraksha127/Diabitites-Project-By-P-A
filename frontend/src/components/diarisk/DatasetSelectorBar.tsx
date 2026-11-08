@@ -5,10 +5,12 @@ import {
   Sparkles,
   ChevronDown,
   User,
-  FileText,
-  Activity,
+  LayoutDashboard,
+  Layers,
+  FileSpreadsheet,
   Check,
   Search,
+  Sliders,
 } from 'lucide-react';
 
 interface DatasetSelectorBarProps {
@@ -18,8 +20,9 @@ interface DatasetSelectorBarProps {
   isAnalyzed: boolean;
   onRunAnalysis: () => void;
   isAnalyzing: boolean;
-  activeView: 'baseline' | 'analysis';
-  onChangeView: (view: 'baseline' | 'analysis') => void;
+  activeView: 'overview' | 'intelligence' | 'baseline';
+  onChangeView: (view: 'overview' | 'intelligence' | 'baseline') => void;
+  onOpenWhatIf?: () => void;
 }
 
 export const DatasetSelectorBar: FC<DatasetSelectorBarProps> = ({
@@ -31,6 +34,7 @@ export const DatasetSelectorBar: FC<DatasetSelectorBarProps> = ({
   isAnalyzing,
   activeView,
   onChangeView,
+  onOpenWhatIf,
 }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [filterQuery, setFilterQuery] = useState('');
@@ -62,61 +66,61 @@ export const DatasetSelectorBar: FC<DatasetSelectorBarProps> = ({
     );
   });
 
-  const getRiskBadgeColor = (category: 'High' | 'Moderate' | 'Low') => {
+  const getRiskChipStyle = (category: 'High' | 'Moderate' | 'Low') => {
     switch (category) {
       case 'High':
-        return 'bg-rose-500/20 text-rose-300 border-rose-500/30';
+        return 'bg-rose-50 text-rose-700 border-rose-200';
       case 'Moderate':
-        return 'bg-amber-500/20 text-amber-300 border-amber-500/30';
+        return 'bg-amber-50 text-amber-700 border-amber-200';
       case 'Low':
-        return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
     }
   };
 
-  const handlePatientChange = (patient: PatientSummaryItem) => {
+  const handlePatientSelect = (patient: PatientSummaryItem) => {
     onSelectPatient(patient.id);
     setIsDropdownOpen(false);
   };
 
   return (
-    <div className="bg-gradient-to-r from-slate-900 via-slate-850 to-indigo-950 text-white rounded-lg p-3 border border-slate-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-      {/* Left: Patient Dropdown Selector */}
-      <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
-        <div className="flex items-center gap-2">
-          <User className="w-4 h-4 text-blue-400" />
-          <span className="text-xs font-bold text-slate-200 whitespace-nowrap">
+    <div className="bg-white rounded-xl border border-slate-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.03)] p-2.5 sm:px-4 sm:py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      {/* Left: Patient Selector Dropdown */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="flex items-center gap-1.5 text-slate-500">
+          <User className="w-4 h-4 text-slate-400" />
+          <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
             Select Dataset / Patient:
           </span>
         </div>
 
-        {/* Interactive Custom Dropdown Menu with Popover */}
+        {/* Custom Clean Dropdown */}
         <div className="relative" ref={dropdownRef}>
           <button
             type="button"
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className="flex items-center justify-between gap-2.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-blue-500/50 rounded-md transition-all text-left shadow-xs min-w-[260px] sm:min-w-[320px]"
+            className="w-full sm:w-auto flex items-center justify-between gap-3 px-3 py-1.5 bg-slate-50/90 hover:bg-slate-100/80 border border-slate-200 hover:border-slate-300 rounded-lg transition-all text-left min-w-[280px]"
             aria-expanded={isDropdownOpen}
           >
-            <div className="flex items-center gap-2 min-w-0">
+            <div className="flex items-center gap-2.5 min-w-0">
               <img
                 src={currentPatient.avatarUrl}
                 alt={currentPatient.name}
-                className="w-6 h-6 rounded-full object-cover border border-blue-400/30 shrink-0"
+                className="w-6 h-6 rounded-full object-cover border border-slate-200 shrink-0"
               />
-              <div className="min-w-0 truncate">
-                <span className="text-xs font-bold text-slate-100 truncate block">
+              <div className="min-w-0">
+                <span className="text-xs font-bold text-slate-900 block truncate">
                   {currentPatient.name}
                 </span>
-                <span className="text-[10px] text-slate-400 truncate block">
-                  {currentPatient.uhid} • {currentPatient.age}y, {currentPatient.gender} • HbA1c{' '}
+                <span className="text-[10px] text-slate-500 block truncate font-mono">
+                  {currentPatient.uhid} • {currentPatient.age}y, {currentPatient.gender[0]} • HbA1c{' '}
                   {currentPatient.lastHba1c}%
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <span
-                className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${getRiskBadgeColor(
+                className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md border ${getRiskChipStyle(
                   currentPatient.riskCategory
                 )}`}
               >
@@ -130,13 +134,13 @@ export const DatasetSelectorBar: FC<DatasetSelectorBarProps> = ({
             </div>
           </button>
 
-          {/* Accessible Native Select for instant dropdown fallback & test automation */}
+          {/* Accessible Native Select for Automated Testing and Mobile */}
           <select
             aria-label="Select Patient"
             value={currentPatient.id}
             onChange={(e) => {
               const selected = PATIENT_ROSTER.find((p) => p.id === e.target.value);
-              if (selected) handlePatientChange(selected);
+              if (selected) handlePatientSelect(selected);
             }}
             className="sr-only"
           >
@@ -148,24 +152,24 @@ export const DatasetSelectorBar: FC<DatasetSelectorBarProps> = ({
             ))}
           </select>
 
-          {/* Dropdown Popover */}
+          {/* Dropdown Menu Popover */}
           {isDropdownOpen && (
-            <div className="absolute left-0 mt-1 w-full sm:w-[380px] bg-slate-900 border border-slate-700/80 rounded-lg shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-100">
-              {/* Dropdown Search Filter */}
-              <div className="p-2 border-b border-slate-800 bg-slate-950/70 flex items-center gap-2">
+            <div className="absolute left-0 mt-1.5 w-full sm:w-[380px] bg-white border border-slate-200 rounded-xl shadow-xl z-50 overflow-hidden divide-y divide-slate-100">
+              {/* Filter Input */}
+              <div className="p-2.5 bg-slate-50/70 flex items-center gap-2">
                 <Search className="w-3.5 h-3.5 text-slate-400 ml-1" />
                 <input
                   type="text"
-                  placeholder="Filter patients by name or ID..."
+                  placeholder="Search patient by name or ID..."
                   value={filterQuery}
                   onChange={(e) => setFilterQuery(e.target.value)}
-                  className="w-full text-xs bg-transparent text-slate-200 placeholder-slate-500 focus:outline-none"
+                  className="w-full text-xs bg-transparent text-slate-800 placeholder-slate-400 focus:outline-none"
                   autoFocus
                 />
               </div>
 
-              {/* Patient List */}
-              <div className="max-h-72 overflow-y-auto divide-y divide-slate-800/60 p-1">
+              {/* Roster Items */}
+              <div className="max-h-72 overflow-y-auto divide-y divide-slate-100 p-1">
                 {filteredPatients.length === 0 ? (
                   <div className="p-3 text-center text-xs text-slate-400">
                     No matching patients found.
@@ -177,30 +181,30 @@ export const DatasetSelectorBar: FC<DatasetSelectorBarProps> = ({
                       <button
                         key={patient.id}
                         type="button"
-                        onClick={() => handlePatientChange(patient)}
-                        className={`w-full text-left p-2 rounded-md transition-all flex items-center justify-between gap-2 ${
+                        onClick={() => handlePatientSelect(patient)}
+                        className={`w-full text-left p-2.5 rounded-lg transition-colors flex items-center justify-between gap-3 ${
                           isSelected
-                            ? 'bg-blue-600/25 border border-blue-500/40 text-white'
-                            : 'hover:bg-slate-800/80 text-slate-300'
+                            ? 'bg-blue-50/70 border border-blue-200 text-blue-900'
+                            : 'hover:bg-slate-50 text-slate-700'
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <img
                             src={patient.avatarUrl}
                             alt={patient.name}
-                            className="w-8 h-8 rounded-full object-cover border border-slate-600 shrink-0"
+                            className="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0"
                           />
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="text-xs font-bold text-slate-100 truncate">
+                              <span className="text-xs font-bold text-slate-900 truncate">
                                 {patient.name}
                               </span>
-                              {isSelected && <Check className="w-3 h-3 text-blue-400 shrink-0" />}
+                              {isSelected && <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" />}
                             </div>
-                            <p className="text-[10px] text-slate-400 truncate">
+                            <p className="text-[10px] text-slate-500 truncate">
                               {patient.uhid} • {patient.age}y, {patient.gender} • {patient.diagnosis}
                             </p>
-                            <p className="text-[9px] text-slate-500 font-mono">
+                            <p className="text-[9px] text-slate-400 font-mono">
                               HbA1c: {patient.lastHba1c}% • {patient.datasetName}
                             </p>
                           </div>
@@ -208,7 +212,7 @@ export const DatasetSelectorBar: FC<DatasetSelectorBarProps> = ({
 
                         <div className="text-right shrink-0">
                           <span
-                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded border inline-block ${getRiskBadgeColor(
+                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded border inline-block ${getRiskChipStyle(
                               patient.riskCategory
                             )}`}
                           >
@@ -223,73 +227,79 @@ export const DatasetSelectorBar: FC<DatasetSelectorBarProps> = ({
             </div>
           )}
         </div>
-
-        {/* Quick Cohort Badges (Exact photo match shortcuts) */}
-        <div className="hidden xl:flex items-center gap-1 ml-1">
-          {PATIENT_ROSTER.slice(0, 3).map((p) => {
-            const isSelected = currentPatient.id === p.id;
-            return (
-              <button
-                key={p.id}
-                onClick={() => handlePatientChange(p)}
-                className={`text-[11px] px-2.5 py-1 rounded-md font-medium transition-all ${
-                  isSelected
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-slate-800/80 hover:bg-slate-750 text-slate-300 border border-slate-700/80'
-                }`}
-              >
-                <span>{p.name.split(' ')[1] || p.name}</span>
-                <span className="ml-1 opacity-70">({p.overallRiskPercent}%)</span>
-              </button>
-            );
-          })}
-        </div>
       </div>
 
-      {/* Right: View Toggle & Run Analysis Button */}
-      <div className="flex flex-wrap items-center gap-2">
-        {/* Toggle View: Baseline Report vs AI Risk Dashboard */}
-        <div className="bg-slate-800/90 p-0.5 rounded-md border border-slate-700 flex items-center">
+      {/* Center & Right: Clean Segmented View Navigation & Run Button */}
+      <div className="flex flex-wrap items-center gap-2.5">
+        {/* Segmented View Switcher */}
+        <div className="bg-slate-100 p-0.5 rounded-lg border border-slate-200/60 flex items-center">
+          <button
+            type="button"
+            onClick={() => onChangeView('overview')}
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all flex items-center gap-1.5 ${
+              activeView === 'overview'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <LayoutDashboard className="w-3.5 h-3.5 text-blue-600" />
+            <span>Overview Dashboard</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onChangeView('intelligence')}
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all flex items-center gap-1.5 ${
+              activeView === 'intelligence'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5 text-indigo-600" />
+            <span>Clinical Intelligence</span>
+          </button>
+
           <button
             type="button"
             onClick={() => onChangeView('baseline')}
-            className={`px-2.5 py-1 text-xs font-semibold rounded transition-all flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all flex items-center gap-1.5 ${
               activeView === 'baseline'
-                ? 'bg-blue-600 text-white shadow-xs'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Baseline Report</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onChangeView('analysis')}
-            className={`px-2.5 py-1 text-xs font-semibold rounded transition-all flex items-center gap-1.5 ${
-              activeView === 'analysis'
-                ? 'bg-blue-600 text-white shadow-xs'
-                : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <Activity className="w-3.5 h-3.5" />
-            <span>AI Risk Analysis</span>
+            <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Baseline Records</span>
           </button>
         </div>
 
-        {/* Primary Action Button: Run Comprehensive Risk Analysis */}
+        {/* Quick Simulator Launcher */}
+        {onOpenWhatIf && (
+          <button
+            type="button"
+            onClick={onOpenWhatIf}
+            className="hidden sm:flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors shadow-xs"
+            title="Launch Interactive What-If Digital Twin"
+          >
+            <Sliders className="w-3.5 h-3.5 text-indigo-600" />
+            <span>What-If Twin</span>
+          </button>
+        )}
+
+        {/* Action Button: Run Comprehensive Risk Analysis */}
         <button
           onClick={onRunAnalysis}
           disabled={isAnalyzing}
-          className={`px-3.5 py-1.5 rounded-md font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-md ${
-            isAnalyzed && activeView === 'analysis'
-              ? 'bg-emerald-600 hover:bg-emerald-500 text-white ring-1 ring-emerald-400/50'
-              : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white animate-pulse'
+          className={`px-3.5 py-1.5 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs ${
+            isAnalyzed && activeView === 'overview'
+              ? 'bg-slate-900 hover:bg-slate-800 text-white'
+              : 'bg-blue-600 hover:bg-blue-700 text-white'
           } ${isAnalyzing ? 'opacity-70 cursor-not-allowed' : ''}`}
         >
           <Sparkles className="w-3.5 h-3.5 text-amber-300" />
           <span>
             {isAnalyzing
-              ? 'Running CatBoost Inference...'
+              ? 'Inferring CatBoost Pipeline...'
               : isAnalyzed
               ? '⚡ Re-Analyze Risk Trajectory'
               : '⚡ Run Comprehensive Risk Analysis'}
