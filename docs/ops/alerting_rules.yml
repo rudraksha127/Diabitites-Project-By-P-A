@@ -1,0 +1,53 @@
+# Prometheus Alerting Rules for MIND-DM Outpatient Clinical System
+groups:
+  - name: mind_dm_operational_alerts
+    rules:
+      - alert: HighHttpErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) / rate(http_requests_total[5m]) > 0.01
+        for: 2m
+        labels:
+          severity: critical
+          tier: backend
+        annotations:
+          summary: "MIND-DM API HTTP 5xx error rate exceeded 1%"
+          description: "Over 1% of backend API requests are returning server errors in the last 5 minutes."
+
+      - alert: HighApiLatencyBreach
+        expr: http_request_duration_seconds{quantile="0.95"} > 0.100
+        for: 5m
+        labels:
+          severity: warning
+          tier: performance
+        annotations:
+          summary: "API 95th percentile latency exceeded 100ms"
+          description: "Sub-50ms clinical consultation latency SLA is breached (current p95 > 100ms)."
+
+      - alert: QuarantineBacklogSpike
+        expr: sum(minddm_quarantine_records_total) > 50
+        for: 15m
+        labels:
+          severity: warning
+          tier: data-integrity
+        annotations:
+          summary: "Medication import quarantine queue backlog exceeds 50 rows"
+          description: "Unverified imported medication records require clinic coordinator review."
+
+      - alert: ConformalCoverageDegradation
+        expr: minddm_conformal_coverage_empirical < 0.90
+        for: 1m
+        labels:
+          severity: critical
+          tier: clinical-ml
+        annotations:
+          summary: "Conformal prediction statistical coverage dropped below 90%"
+          description: "Statutory 90% coverage guarantee violated. Model requires immediate recalibration."
+
+      - alert: RateLimitBruteForceSurge
+        expr: rate(minddm_rate_limit_rejections_total[5m]) > 0.33
+        for: 3m
+        labels:
+          severity: warning
+          tier: security
+        annotations:
+          summary: "Rate limiting rejection surge detected (>20 req/min)"
+          description: "Potential credential stuffing or API abuse against authentication endpoints."

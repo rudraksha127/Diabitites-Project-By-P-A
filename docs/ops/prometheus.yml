@@ -1,0 +1,24 @@
+# Prometheus Scrape Configuration for MIND-DM Sovereign Deployment
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    environment: "production"
+    cloud_provider: "zoho-sovereign-cloud"
+    region: "IN-SOUTH-CHENNAI"
+
+rule_files:
+  - "alerting_rules.yml"
+
+scrape_configs:
+  - job_name: "mind-dm-api"
+    metrics_path: "/api/v1/system/metrics"
+    static_configs:
+      - targets: ["backend:8000"]
+        labels:
+          tier: "backend-core"
+          service: "fastapi-modular-monolith"
+
+  - job_name: "mind-dm-node"
+    static_configs:
+      - targets: ["localhost:9100"]

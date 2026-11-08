@@ -3,9 +3,9 @@
 **Clinician-Facing Longitudinal Clinical Intelligence & Decision Support Platform**  
 *Focus: Adult Type 2 Diabetes Mellitus (T2DM) Outpatient Follow-Up (India-First B2B)*
 
-[![Program Progress](https://img.shields.io/badge/Program%20Progress-95.92%25%20(47%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
+[![Program Progress](https://img.shields.io/badge/Program%20Progress-97.96%25%20(48%2F49%20Stages)-brightgreen.svg?style=for-the-badge&logo=target)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
 [![Specification Baseline](https://img.shields.io/badge/Specification%20Baseline-v1.0%20FROZEN-blue.svg?style=for-the-badge&logo=git)](docs/freeze/V2-P14_SPEC_FREEZE_REPORT.md)
-[![Automated Verification](https://img.shields.io/badge/Tests-666%20Passed%20(620%20Pytest%20%2B%2037%20Vitest%20%2B%209%20Playwright)%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
+[![Automated Verification](https://img.shields.io/badge/Tests-672%20Passed%20(626%20Pytest%20%2B%2037%20Vitest%20%2B%209%20Playwright)%20%7C%200%20Failed-success.svg?style=for-the-badge&logo=pytest)](tests/)
 [![Regulatory Class](https://img.shields.io/badge/Regulatory-Non--Device%20CDS%20(FDA%20520(o)%20%7C%20CDSCO)-purple.svg?style=for-the-badge)](docs/regulatory/V2-P03_REGULATORY_CLASSIFICATION.md)
 [![Data Privacy](https://img.shields.io/badge/Data%20Privacy-DPDP%20Act%202023%20%7C%20NMC%20Compliant-orange.svg?style=for-the-badge)](docs/security/V2-P12_PRIVACY_IMPACT_ASSESSMENT.md)
 [![Hosting](https://img.shields.io/badge/Sovereign%20Cloud-Cloudflare%20Edge%20%26%20Zoho%20Cloud%20(India)-F38020.svg?style=for-the-badge&logo=cloudflare)](docs/adr/ADR-024_CLOUDFLARE_EDGE_AND_ZOHO_CLOUD_TOPOLOGY.md)
@@ -21,9 +21,9 @@
 ========================================================================================================
                                      OVERALL PROGRAM PROGRESS SCORECARD
 ========================================================================================================
-[███████████████████████████████████████████████] 95.92% COMPLETED
-Completed: 47 Stages (Prompts V2-P00 to V2-P46)   │   Remaining: 2 Stages (Prompts V2-P47 to V2-P48)
-Phases 1-5: 100% CLOSED | Phase 6: 84.62% (11/13) │   Deterministic Tests: 666 PASSING (100%)
+[████████████████████████████████████████████████] 97.96% COMPLETED
+Completed: 48 Stages (Prompts V2-P00 to V2-P47)   │   Remaining: 1 Stage (Prompt V2-P48)
+Phases 1-5: 100% CLOSED | Phase 6: 92.31% (12/13) │   Deterministic Tests: 672 PASSING (100%)
 ========================================================================================================
 ```
 
@@ -49,12 +49,12 @@ MIND-DM is developed across **6 strategic phases comprising 49 rigorous prompts*
 | **Phase 3** | **Architecture & System Design**| `V2-P09` – `V2-P14` | 6 | **6** | 0 | **100.0%** | **PASS (Closed / Frozen)** |
 | **Phase 4** | **Data Platform Pipeline** | `V2-P15` – `V2-P20` | 6 | **6** | 0 | **100.0%** | **PASS (Closed)** |
 | **Phase 5** | **Modeling & ML Governance** | `V2-P21` – `V2-P35` | 15 | **15** | 0 | **100.0%** | **PASS (Closed)** |
-| **Phase 6** | **Application, QA & Pilot** | `V2-P36` – `V2-P48` | 13 | **11** | **2** | **84.62%** | **ACTIVE (In Progress)** |
-| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **47** | **2** | **95.92%** | **Active Pipeline** |
+| **Phase 6** | **Application, QA & Pilot** | `V2-P36` – `V2-P48` | 13 | **12** | **1** | **92.31%** | **ACTIVE (In Progress)** |
+| **TOTAL** | **Full MIND-DM Program** | `V2-P00` – `V2-P48` | **49** | **48** | **1** | **97.96%** | **Active Pipeline** |
 
 ---
 
-### Detailed Stage Breakdown: Completed Stages (Prompts V2-P00 to V2-P46 — 47 Stages Complete)
+### Detailed Stage Breakdown: Completed Stages (Prompts V2-P00 to V2-P47 — 48 Stages Complete)
 
 Every completed stage is documented with exhaustive technical specifications and verified by automated test suites:
 
@@ -107,12 +107,13 @@ Every completed stage is documented with exhaustive technical specifications and
 | **V2-P44** | **Optional FHIR & ABDM Interoperability** | [`src/mind_dm/interop/`](src/mind_dm/interop/), [`frontend/src/components/interop/`](frontend/src/components/interop/), [`docs/architecture/V2-P44_FHIR_ABDM_INTEROPERABILITY_SPECIFICATION.md`](docs/architecture/V2-P44_FHIR_ABDM_INTEROPERABILITY_SPECIFICATION.md), [`docs/adr/ADR-029_FHIR_R4_AND_ABDM_NRCES_INTEROPERABILITY_ADAPTER.md`](docs/adr/ADR-029_FHIR_R4_AND_ABDM_NRCES_INTEROPERABILITY_ADAPTER.md) | Statutory non-certification acceptance gate (asserts `is_official_nha_certified = False`, `conformance_status: MAPPING_AND_CONFORMANCE_READY`); NRCeS NDHM FHIR R4 profile mapper (Patient, Observation, MedicationStatement, DocumentBundle, Provenance); LOINC, RxNorm, SNOMED CT terminologies; 5-tier medication semantics with `is_inferred_ingestion = False` extension; 4-tier decoupled timestamps (`effectiveDateTime != issued`); ABDM M1 (ABHA format & KYC simulation), M2 (HIP discovery & care contexts), and M3 (HIU exchange) simulation bridge; 10 pytest + 6 vitest tests added (647/647 total passing). | **COMPLETE** |
 | **V2-P45** | **Security, Privacy & Reliability Hardening** | [`src/mind_dm/security/`](src/mind_dm/security/), [`src/mind_dm/api/routes/security_ops.py`](src/mind_dm/api/routes/security_ops.py), [`docs/security/V2-P45_SECURITY_ASSESSMENT_AND_REMEDIATION_REPORT.md`](docs/security/V2-P45_SECURITY_ASSESSMENT_AND_REMEDIATION_REPORT.md), [`docs/adr/ADR-030_SECURITY_PRIVACY_AND_RELIABILITY_HARDENING.md`](docs/adr/ADR-030_SECURITY_PRIVACY_AND_RELIABILITY_HARDENING.md) | Anti-abuse sliding-window rate limiting (AUTH 10/min, WRITE 60/min, READ 300/min); anti-brute-force account lockout (5 failed attempts / 15m); recursive Indian PHI sanitization engine with zero-PHI leak assertion; DPDP Act 2023 Sec 12 Two-Phase Cryptographic Dissociation harmonized with NMC 3-year record retention; anti-polyglot magic-byte upload guard; sovereign cloud AES-256-GCM backup snapshots with sub-second restore drills (RTO < 15m, RPO < 5m); quarterly least-privilege RBAC audit; 10 pytest tests added (657/657 total passing). | **COMPLETE** |
 | **V2-P46** | **Playwright & DevTools Full Browser QA** | [`frontend/e2e/`](frontend/e2e/), [`frontend/playwright.config.ts`](frontend/playwright.config.ts), [`docs/qa/V2-P46_E2E_PLAYWRIGHT_TEST_REPORT.md`](docs/qa/V2-P46_E2E_PLAYWRIGHT_TEST_REPORT.md), [`docs/adr/ADR-031_PLAYWRIGHT_DEVTOOLS_E2E_QA.md`](docs/adr/ADR-031_PLAYWRIGHT_DEVTOOLS_E2E_QA.md) | Full headless Chrome E2E browser automation across all 8 route views and responsive mobile profiles (Pixel 5); automated dual-process orchestration (FastAPI backend + Vite preview); outpatient triage queue consultation flow, duplicate detection & merge, longitudinal timeline with certified lab provenance, medication ledger quarantine import wizard, patient portal PWA with SMBG logging, model shadow calibration dashboard, and FHIR/ABDM interop console; non-causal vocabulary contract enforcement; permanent non-device CDS watermark audit; 8 verified screenshots captured; 9 E2E tests added (666/666 total passing). | **COMPLETE** |
+| **V2-P47** | **CI/CD, Deployment, Monitoring, Backup & Rollback** | [`.github/workflows/`](.github/workflows/), [`catalyst.json`](catalyst.json), [`Dockerfile`](Dockerfile), [`frontend/wrangler.toml`](frontend/wrangler.toml), [`scripts/ops/`](scripts/ops/), [`docs/ops/`](docs/ops/), [`docs/runbooks/`](docs/runbooks/), [`docs/adr/ADR-032_CICD_SOVEREIGN_DEPLOYMENT_OBSERVABILITY_AND_ROLLBACK.md`](docs/adr/ADR-032_CICD_SOVEREIGN_DEPLOYMENT_OBSERVABILITY_AND_ROLLBACK.md) | Multi-stage GitHub Actions CI/CD workflows (`ci.yml`, `deploy-staging.yml`, `deploy-production.yml`); decoupled sovereign Indian cloud topology (Cloudflare Pages edge routing + Zoho Catalyst AppSail Chennai/Mumbai with zero AWS footprint); non-root UID 10001 container execution; Alembic database migration expand/contract framework with bidirectional rollback; OpenMetrics / Prometheus telemetry endpoint (`/api/v1/system/metrics`) with zero-PHI guarantees; Prometheus alerting rules (`alerting_rules.yml`); automated pre-deployment AES-256-GCM encrypted backup snapshots with SHA-256 checksums satisfying RPO < 5m and RTO < 15m; automated canary rollback drill demonstrating zero data loss and sub-second recovery (0.3159s); CERT-In 6-hour incident protocol; 6 pytest tests added (672/672 total passing). | **COMPLETE** |
 
 ---
 
-### Detailed Stage Breakdown: Remaining Stages (Prompts V2-P47 to V2-P48 — 4.08% Remaining)
+### Detailed Stage Breakdown: Remaining Stages (Prompt V2-P48 — 2.04% Remaining)
 
-The remaining 2 prompts represent pilot site training, CI/CD, and pilot deployment:
+The final remaining prompt represents production pilot readiness and formal operational handoff:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -133,8 +134,8 @@ The remaining 2 prompts represent pilot site training, CI/CD, and pilot deployme
 │   ├── [x] V2-P44: Optional Integration Bridges (NRCeS FHIR R4 / ABDM M1-M3; 647 tests)          │
 │   ├── [x] V2-P45: Security, Privacy & Reliability Hardening (Rate Limiting, DPDP Dissociation, Sovereign DR; 657 tests)│
 │   ├── [x] V2-P46: Playwright & DevTools Full Browser QA (9 E2E specs, 8 screenshots; 666 tests) │
-│   ├── [ ] V2-P47: Pilot Site Training & Rollout Strategy — Up Next                              │
-│   └── [ ] V2-P48: Production Pilot Deployment & Operational Handoff                             │
+│   ├── [x] V2-P47: CI/CD, Deployment, Monitoring, Backup & Rollback (Prometheus, Drills; 672 tests)│
+│   └── [ ] V2-P48: Production Pilot Readiness & Operational Handoff — Up Next (FINAL STAGE)      │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -247,9 +248,9 @@ A standalone, zero-dependency interactive prototype demonstrating the clinician 
 
 ## 5. Verification, Reproducibility & How to Run
 
-### Run the Automated Test Suite (666 Tests Passing)
+### Run the Automated Test Suite (672 Tests Passing)
 ```powershell
-# 1. Backend Pytest Suite (620 tests)
+# 1. Backend Pytest Suite (626 tests including CI/CD and ops verification)
 $env:PYTHONPATH="src"
 py -3.12 -m pytest tests/ -q
 

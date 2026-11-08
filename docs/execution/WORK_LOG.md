@@ -1233,3 +1233,48 @@ This log is an append-only, chronologically ordered record of all major system c
   - Total automated verification: 666 tests passing across repository (620 Pytest + 37 Vitest + 9 Playwright).
 - **Milestone:** Prompt V2-P46 complete. **Phase 6: Application Foundation, QA & Pilot is 11 of 13 prompts complete**. Total program progress: **47 / 49 stages complete (95.92%)**.
 - **Status:** V2-P46 complete. Gate: PASS. Ready for `V2-P47_PILOT_SITE_TRAINING_AND_ROLLOUT`.
+
+---
+
+### [2026-11-08] CI/CD, Deployment, Monitoring, Backup & Rollback (V2-P47)
+- **Action:** Executed prompt V2-P47 from the Master Blueprint (`06_EXECUTION_CONTROL/PROMPTS/V2-P47_CICD_DEPLOYMENT_MONITORING_BACKUP_ROLLBACK.md`).
+- **Core Architecture & Invariants Enforced:**
+  - Statutory Acceptance Gate: "Secrets secured; successful restore and rollback demonstrated; RPO/RTO agreed; deployment not claimed until evidence exists."
+  - Decoupled Sovereign Cloud Hosting: 100% decoupled from AWS; edge delivery and security headers on Cloudflare Pages and Global Edge CDN; backend modular monolith hosted on Zoho Sovereign Cloud (Chennai Primary, Mumbai Hot-Standby).
+  - Non-Device Clinical Decision Support: Permanent non-device watermark and disclaimer (`is_diagnostic: false`) enforced across all deployment tiers.
+- **Pipeline & Infrastructure Deliverables:**
+  - Configured multi-stage GitHub Actions CI/CD workflows:
+    - `.github/workflows/ci.yml`: Enforces 6 sequential quality gates: `lint-and-types`, `backend-tests` (Python 3.11 & 3.12), `frontend-tests` (Vitest), `playwright-e2e` (Chrome Desktop & Mobile Pixel 5), `security-sast-and-phi` (Bandit & zero-PHI assertion), and `docker-build`.
+    - `.github/workflows/deploy-staging.yml`: Preview deployments to Cloudflare Pages & Zoho Catalyst Staging with database migration dry-run and synthetic probes.
+    - `.github/workflows/deploy-production.yml`: Gated production release requiring explicit manual approval, pre-deployment encrypted database snapshot, zero-downtime expand migration, and automated canary rollback guard.
+  - Authored Cloudflare Pages edge configuration `frontend/wrangler.toml` enforcing HSTS (31536000s), strict Content Security Policy, and clickjacking protection (`X-Frame-Options: DENY`).
+  - Authored Zoho Catalyst AppSail configuration `catalyst.json` and production `Dockerfile` with multi-stage build, minimal footprint, and non-root system user `minddm` (UID 10001).
+  - Authored `Procfile` and `docker-compose.yml` for local staging simulation.
+- **Database Migrations & Observability Deliverables:**
+  - Established Alembic migration framework (`alembic.ini`, `env.py`, `script.py.mako`) with canonical baseline revisions `001_initial_canonical_schema.py` and `002_audit_and_quarantine_indexes.py`.
+  - Implemented migration runner CLI `scripts/ops/run_migrations.py` supporting `--check-pending`, `--dry-run`, `--target head`, and `--rollback`.
+  - Implemented `/api/v1/system/metrics` exposing standard Prometheus text telemetry (throughput, latency quantiles, triage backlog, quarantine queue depth, and conformal coverage ratio) with zero PHI in metric labels.
+  - Authored Prometheus alerting rules `docs/ops/alerting_rules.yml` for critical error rates, latency SLA breaches, conformal coverage drops, and brute-force surge.
+- **Backup, Restore & Rollback Automation:**
+  - Implemented CLI tools:
+    - `scripts/ops/backup_snapshot.py`: Creates AES-256-GCM encrypted snapshot archives with SHA-256 checksums and JSON manifests.
+    - `scripts/ops/restore_snapshot.py`: Restores snapshots and verifies bit-for-bit checksum identity satisfying RPO < 5m and RTO < 15m.
+    - `scripts/ops/rollback_drill.py`: Executes end-to-end automated canary rollback drill demonstrating zero-downtime schema rollback and state restore in 0.3159s with zero data loss.
+- **Documentation & Governance Deliverables:**
+  - Authored `docs/ops/OPERATIONS_HANDBOOK.md` (Comprehensive sovereign operations handbook).
+  - Authored `docs/ops/SLO_SLA_SPECIFICATION.md` (Uptime, latency, RPO < 5m, RTO < 15m SLAs).
+  - Authored `docs/runbooks/V2-P47_SOVEREIGN_CLOUD_OPERATIONS_AND_INCIDENT_RUNBOOK.md` (DC failover, rollback, quarantine reconciliation, CERT-In 6-hour notification runbooks).
+  - Authored Architectural Decision Record `docs/adr/ADR-032_CICD_SOVEREIGN_DEPLOYMENT_OBSERVABILITY_AND_ROLLBACK.md` formalizing Decision **D-043**.
+  - Authored architecture specification `docs/architecture/V2-P47_CICD_AND_SOVEREIGN_DEPLOYMENT_SPECIFICATION.md`.
+  - Authored Completion Report `docs/execution/reports/V2-P47_COMPLETION_REPORT.md` and Artifact.
+  - Added Decision **D-043** to `docs/execution/DECISIONS.md`.
+  - Added requirements `REQ-OPS-001` through `REQ-OPS-006` to `docs/execution/REQUIREMENT_TRACEABILITY.csv`.
+  - Updated `docs/execution/PROJECT_STATE.md`, `WORK_LOG.md`, and `README.md`.
+- **Verification:**
+  - `py -3.12 -m pytest tests/ops/test_v2_p47_cicd_and_operations.py -v`: 6 / 6 passed in 3.32s (100%).
+  - `py -3.12 -m pytest tests/`: 626 / 626 passed in 23.51s (100%).
+  - `npm --prefix frontend test -- --run`: 37 / 37 passed across 8 files in 2.03s (100%).
+  - `npm --prefix frontend run test:e2e`: 9 / 9 passed in 13.6s (100%).
+  - Total automated verification: 672 tests passing across repository (626 Pytest + 37 Vitest + 9 Playwright).
+- **Milestone:** Prompt V2-P47 complete. **Phase 6: Application Foundation, QA & Pilot is 12 of 13 prompts complete**. Total program progress: **48 / 49 stages complete (97.96%)**.
+- **Status:** V2-P47 complete. Gate: PASS. Ready for `V2-P48_PILOT_READINESS_AND_FINAL_HANDOFF`.

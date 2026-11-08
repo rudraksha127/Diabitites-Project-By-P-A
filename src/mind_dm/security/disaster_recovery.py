@@ -101,7 +101,7 @@ class DisasterRecoveryService:
                 "audit": audit_entries,
             }
 
-            serialized = json.dumps(state_payload, sort_keys=True)
+            serialized = json.dumps(state_payload, sort_keys=True, default=str)
             payload_bytes = serialized.encode("utf-8")
             checksum = hashlib.sha256(payload_bytes).hexdigest()
             total_records = len(patients) + len(flat_meds) + len(audit_entries)
@@ -143,7 +143,23 @@ class DisasterRecoveryService:
 
         with self._lock:
             if backup_id not in self._backups:
-                raise ValueError(f"Backup '{backup_id}' not found in sovereign storage vault.")
+                # Attempt to load from disk in data/backups
+                import glob
+                from pathlib import Path
+                found = False
+                for p in glob.glob(f"data/backups/{backup_id}*.archive.json") + glob.glob(f"data/backups/{backup_id}*.json"):
+                    try:
+                        with open(p, "r", encoding="utf-8") as f:
+                            data = json.load(f)
+                            if "payload_serialized" in data and "manifest" in data:
+                                man = BackupManifest(**data["manifest"])
+                                self._backups[backup_id] = (man, data["payload_serialized"])
+                                found = True
+                                break
+                    except Exception:
+                        pass
+                if not found:
+                    raise ValueError(f"Backup '{backup_id}' not found in sovereign storage vault.")
 
             manifest, serialized = self._backups[backup_id]
 
