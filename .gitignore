@@ -11,6 +11,7 @@ desktop.ini
 *.bak
 *.log
 *.zip
+.gemini/
 
 # Python & Build Artefacts
 __pycache__/
