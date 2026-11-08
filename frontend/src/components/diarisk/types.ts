@@ -193,6 +193,32 @@ export interface RecommendedActionItem {
   description: string;
 }
 
+export interface OrganRiskScoreItem {
+  name: string;
+  percentageOrStage: string;
+  level: 'Low' | 'Moderate' | 'High';
+  gaugePercent: number;
+  icon: 'heart' | 'kidney' | 'eye';
+}
+
+export interface OrganRiskScorecardData {
+  overallSummary: string;
+  scores: OrganRiskScoreItem[];
+}
+
+export interface CarePlanChecklistItem {
+  id: string;
+  testName: string;
+  statusText: string;
+  statusType: 'due_soon' | 'completed' | 'stable' | 'due_urgent' | 'controlled';
+  icon: 'eye' | 'foot' | 'kidney' | 'lipid' | 'bp';
+}
+
+export interface Hba1cTwoYearTrendPoint {
+  quarter: string;
+  value: number;
+}
+
 export interface CompletePatientDatasetRecord {
   profile: PatientProfile;
   riskOverview: RiskOverview;
@@ -201,6 +227,7 @@ export interface CompletePatientDatasetRecord {
   glucoseTrend14Days: GlucoseTrendPoint[];
   glucoseVariability: GlucoseVariability;
   hba1cHistory: Hba1cTrendPoint[];
+  hba1cTwoYearTrend?: Hba1cTwoYearTrendPoint[];
   medications: MedicationHistoryItem[];
   medicationResponseTrend: {
     changeDateLabel: string;
@@ -209,6 +236,8 @@ export interface CompletePatientDatasetRecord {
   earlyWarningAlerts: EarlyWarningAlert[];
   predictedRisk30Days: FutureRiskTrajectoryPoint[];
   organComplications: OrganComplication[];
+  organRiskScorecard?: OrganRiskScorecardData;
+  carePlanChecklist?: CarePlanChecklistItem[];
   shapDrivers: ShapDriver[];
   chronoMetrics: ChronoMetrics;
   dietMetrics: IndianDietMetrics;

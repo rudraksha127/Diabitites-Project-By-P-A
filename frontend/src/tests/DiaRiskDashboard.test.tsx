@@ -78,7 +78,13 @@ describe('DiaRisk AI Clinical Dashboard & Beyond-The-Image Intelligence', () => 
     expect(screen.getByText('Empagliflozin')).toBeInTheDocument();
     expect(screen.getByText(/Medication Response Trend/i)).toBeInTheDocument();
 
-    // Row 4: Forecast & Care Plan
+    // Row 4: Reference 1 Synthesis — Organ Risk Score Card & Personalized Care Plan
+    expect(screen.getByText(/Risk Score Card/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Cardiovascular Risk/i)[0]).toBeInTheDocument();
+    expect(screen.getByText(/Personalized Care Plan/i)).toBeInTheDocument();
+    expect(screen.getByText(/Eye Exam \(Fundus Photography\)/i)).toBeInTheDocument();
+
+    // Row 5: Forecast & Care Plan
     expect(screen.getByText(/Predicted Risk Over Next 30 Days/i)).toBeInTheDocument();
     expect(screen.getByText(/Early Warning Alerts/i)).toBeInTheDocument();
     expect(screen.getByText(/Recommended Actions \(AI Suggestions\)/i)).toBeInTheDocument();

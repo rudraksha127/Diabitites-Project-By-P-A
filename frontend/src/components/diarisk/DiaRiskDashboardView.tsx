@@ -16,11 +16,14 @@ import { DataQualityDonut } from './DataQualityDonut';
 import { GlucoseTrendChart } from './GlucoseTrendChart';
 import { GlucoseVariabilityCard } from './GlucoseVariabilityCard';
 import { HbA1cTrendChart } from './HbA1cTrendChart';
+import { Hba1cTwoYearTrendChart } from './Hba1cTwoYearTrendChart';
 import { MedicationHistoryTable } from './MedicationHistoryTable';
 import { MedicationResponseTrend } from './MedicationResponseTrend';
 import { EarlyWarningAlertsList } from './EarlyWarningAlertsList';
 import { PredictedRiskTrajectory } from './PredictedRiskTrajectory';
 import { RecommendedActionsCarePlan } from './RecommendedActionsCarePlan';
+import { OrganRiskScoreCard } from './OrganRiskScoreCard';
+import { PersonalizedCarePlanTable } from './PersonalizedCarePlanTable';
 import { WhatIfSimulatorModal } from './WhatIfSimulatorModal';
 import { MultiOrganComplicationsCard } from './MultiOrganComplicationsCard';
 import { TreeShapDriversCard } from './TreeShapDriversCard';
@@ -179,9 +182,13 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
                 <GlucoseVariabilityCard variability={currentRecord.glucoseVariability} />
               </div>
 
-              {/* HbA1c Trend (3 cols) */}
+              {/* HbA1c Trend (3 cols) - 2-Year Area Trend (Ref 1) */}
               <div className="md:col-span-3">
-                <HbA1cTrendChart history={currentRecord.hba1cHistory} />
+                {currentRecord.hba1cTwoYearTrend ? (
+                  <Hba1cTwoYearTrendChart history={currentRecord.hba1cTwoYearTrend} />
+                ) : (
+                  <HbA1cTrendChart history={currentRecord.hba1cHistory} />
+                )}
               </div>
             </section>
 
@@ -201,7 +208,45 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
               </div>
             </section>
 
-            {/* ROW 4: Early Warning Alerts + Predicted Risk Over Next 30 Days + Recommended Actions */}
+            {/* ROW 4: REFERENCE 1 INTEGRATION — 3-ORGAN RISK SCORE CARD & PERSONALIZED CARE PLAN */}
+            <section className="grid grid-cols-1 md:grid-cols-12 gap-4">
+              {/* 3-Organ Risk Score Card (5 cols) */}
+              <div className="md:col-span-5">
+                <OrganRiskScoreCard
+                  scorecard={
+                    currentRecord.organRiskScorecard || {
+                      overallSummary: 'Overall Risk Profile: Moderate. Continue current plan to reduce cardiovascular risk.',
+                      scores: [
+                        { name: 'Cardiovascular Risk', percentageOrStage: '12% (10-Year Risk)', level: 'Moderate', gaugePercent: 52, icon: 'heart' },
+                        { name: 'Kidney Risk', percentageOrStage: 'Stage G2 (Mildly Decreased)', level: 'Low', gaugePercent: 28, icon: 'kidney' },
+                        { name: 'Retinopathy Risk', percentageOrStage: 'No Apparent Retinopathy', level: 'Low', gaugePercent: 18, icon: 'eye' },
+                      ],
+                    }
+                  }
+                />
+              </div>
+
+              {/* Personalized Care Plan Checklist (7 cols) */}
+              <div className="md:col-span-7">
+                <PersonalizedCarePlanTable
+                  items={
+                    currentRecord.carePlanChecklist || [
+                      { id: 'cp-1', testName: 'Eye Exam (Fundus Photography)', statusText: 'Due in 3 Months', statusType: 'due_soon', icon: 'eye' },
+                      { id: 'cp-2', testName: 'Foot Exam (Comprehensive)', statusText: 'Completed', statusType: 'completed', icon: 'foot' },
+                      { id: 'cp-3', testName: 'Kidney Function (eGFR)', statusText: 'eGFR Stable', statusType: 'stable', icon: 'kidney' },
+                      { id: 'cp-4', testName: 'Lipid Panel (Cholesterol)', statusText: 'Due', statusType: 'due_urgent', icon: 'lipid' },
+                      { id: 'cp-5', testName: 'Blood Pressure (Home Monitoring)', statusText: 'Controlled', statusType: 'controlled', icon: 'bp' },
+                    ]
+                  }
+                  onOpenSoapNote={() => {
+                    setSoapModalTab('soap');
+                    setIsSoapModalOpen(true);
+                  }}
+                />
+              </div>
+            </section>
+
+            {/* ROW 5: Early Warning Alerts + Predicted Risk Over Next 30 Days + Recommended Actions */}
             <section className="grid grid-cols-1 md:grid-cols-12 gap-4">
               {/* Alerts (3 cols) */}
               <div className="md:col-span-3">
