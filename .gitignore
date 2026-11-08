@@ -134,6 +134,14 @@ frontend/dist/
 .vite/
 frontend/.vite/
 
+# Playwright Test Artefacts & Heavy Traces
+test-results/
+frontend/test-results/
+playwright-report/
+frontend/e2e-results/traces/
+frontend/e2e-results/test-artifacts/
+frontend/e2e-results/html-report/
+
 # Secrets, Credentials & Local Environment Files
 .env
 .env.*

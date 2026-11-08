@@ -962,8 +962,8 @@ class ClinicianDashboardService:
             ),
         ]
 
-        # Seed in default_tenant and org-apollo-delhi
-        for t_id in [default_tenant, "org-apollo-delhi"]:
+        # Seed in default_tenant, org-apollo-delhi, and tenant-apollo-mumbai
+        for t_id in [default_tenant, "org-apollo-delhi", "tenant-apollo-mumbai"]:
             t_queue = self._queues.setdefault(t_id, {})
             for item in seeded_items:
                 cloned = item.model_copy(update={"tenant_id": t_id})

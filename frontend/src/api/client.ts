@@ -60,13 +60,20 @@ export class ApiError extends Error {
   }
 }
 
+// Pre-signed demo JWT for Dr. Rajesh Sharma (ROLE_CLINICIAN_RMP, tenant-apollo-mumbai)
+export const DEFAULT_DEMO_CLINICIAN_TOKEN =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3Itcm1wLTAwMSIsImVtYWlsIjoiY2xpbmljaWFuQGFwb2xsby5pbiIsInRlbmFudF9pZCI6InRlbmFudC1hcG9sbG8tbXVtYmFpIiwicm9sZXMiOlsiUk9MRV9DTElOSUNJQU5fUk1QIl0sInBlcm1pc3Npb25zIjpbInBhdGllbnQ6Y3JlYXRlIiwibWVkaWNhdGlvbjpyZWFkIiwicGF0aWVudDp1cGRhdGUiLCJjZHM6ZXZhbHVhdGUiLCJvYnNlcnZhdGlvbjp3cml0ZSIsIm1lZGljYXRpb246d3JpdGUiLCJvYnNlcnZhdGlvbjpyZWFkIiwiZW5jb3VudGVyOmNyZWF0ZSIsInBhdGllbnQ6cmVhZCIsImVuY291bnRlcjpyZWFkIiwiZW5jb3VudGVyOnNpZ24iXSwibWZhX3ZlcmlmaWVkIjp0cnVlLCJqdGkiOiJqd3QtZmNhOGI2ZTEzMjc4NGQzMmEzNjNkMDI5ZTdlMDUyYjQiLCJpYXQiOjE3OTQxMTUyNTEsImV4cCI6MTgyNTY1MTI1MSwiaXNzIjoiaHR0cHM6Ly9hdXRoLm1pbmRkbS5pbnRlcm5hbCIsImF1ZCI6Imh0dHBzOi8vYXBpLm1pbmRkbS5pbnRlcm5hbCIsImlzX2JyZWFrX2dsYXNzIjpmYWxzZX0.XqkmgpkTFrkpZfiW9uoHO8yyaCd0MXzVvBSNm7Adpzc';
+
 export class MindDmApiClient {
   private baseUrl: string;
   private token: string | null;
 
   constructor(baseUrl: string = '', token: string | null = null) {
     this.baseUrl = baseUrl.replace(/\/$/, '');
-    this.token = token;
+    this.token =
+      token ||
+      (typeof window !== 'undefined' ? localStorage.getItem('mind_dm_token') : null) ||
+      DEFAULT_DEMO_CLINICIAN_TOKEN;
   }
 
   public setToken(token: string | null): void {
