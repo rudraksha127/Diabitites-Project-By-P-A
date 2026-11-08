@@ -92,6 +92,7 @@ data/canonical/*
 !data/canonical/.gitkeep
 data/quarantine/*
 !data/quarantine/.gitkeep
+data/backups/
 *.csv
 *.parquet
 *.feather

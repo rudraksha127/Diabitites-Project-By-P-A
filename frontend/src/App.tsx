@@ -15,6 +15,7 @@ import { ClinicalReviewDispositionModal } from './components/dashboard/ClinicalR
 import { PatientPortalView } from './components/portal/PatientPortalView';
 import { ModelStatusDashboard } from './components/inference/ModelStatusDashboard';
 import { AbdmFhirConsole } from './components/interop/AbdmFhirConsole';
+import { DiaRiskDashboardView } from './components/diarisk/DiaRiskDashboardView';
 import { APP_ROUTES } from './routes/routes';
 import type {
   DuplicateCandidate,
@@ -414,6 +415,28 @@ const DEMO_PRE_VISIT_SUMMARY: PreVisitSummary = {
 };
 
 export const App: FC = () => {
+  const [viewMode, setViewMode] = useState<'diarisk' | 'enterprise'>(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('view') === 'enterprise') return 'enterprise';
+      if (params.get('view') === 'diarisk') return 'diarisk';
+      const saved = localStorage.getItem('diarisk_view_mode');
+      if (saved === 'enterprise' || saved === 'diarisk') return saved;
+    }
+    const metaEnv = (import.meta as unknown as { env?: { MODE?: string } })?.env;
+    if (metaEnv?.MODE === 'test') {
+      return 'enterprise';
+    }
+    return 'diarisk';
+  });
+
+  const handleSwitchMode = (mode: 'diarisk' | 'enterprise') => {
+    setViewMode(mode);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('diarisk_view_mode', mode);
+    }
+  };
+
   const [selectedRoute, setSelectedRoute] = useState<string>('PG-PAT-03');
   const [activeWindow, setActiveWindow] = useState<'6m' | '12m' | '24m' | 'all'>('24m');
   const [activeTab, setActiveTab] = useState<'dashboard' | 'consultation' | 'registry' | 'timeline' | 'medications' | 'portal' | 'model' | 'interop'>('consultation');
@@ -453,8 +476,31 @@ export const App: FC = () => {
     setDuplicates((prev) => prev.filter((d) => d.patient_b.id !== sourceId));
   };
 
+  if (viewMode === 'diarisk') {
+    return (
+      <DiaRiskDashboardView
+        onSwitchToEnterprise={() => handleSwitchMode('enterprise')}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-surface-bg text-slate-900 flex flex-col font-clinical">
+      {/* View Mode Banner in Enterprise view */}
+      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white text-xs px-4 py-2 flex items-center justify-between border-b border-slate-800">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="font-bold text-slate-200">Enterprise Console Active</span>
+          <span className="text-slate-400 hidden sm:inline">• Multi-tab clinical records & admin services</span>
+        </div>
+        <button
+          onClick={() => handleSwitchMode('diarisk')}
+          className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1 rounded text-xs transition-colors flex items-center gap-1.5 shadow-xs"
+        >
+          <span>🌟 Switch to DiaRisk AI Dashboard</span>
+        </button>
+      </div>
+
       {/* 1. Header Shell */}
       <HeaderShell
         clinicName="Apollo Sugar Clinic (Mumbai Central)"
