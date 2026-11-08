@@ -8,6 +8,22 @@
 
 export type DatasetId = 'SYNTH_INDIA_T2D' | 'SHANGHAI_CGM' | 'UCI_130_INPATIENT';
 
+export interface PatientSummaryItem {
+  id: string;
+  uhid: string;
+  name: string;
+  age: number;
+  gender: 'Male' | 'Female' | 'Other';
+  avatarUrl: string;
+  datasetId: DatasetId;
+  datasetName: string;
+  diagnosis: string;
+  lastHba1c: number;
+  overallRiskPercent: number;
+  riskCategory: 'High' | 'Moderate' | 'Low';
+  badge: string;
+}
+
 export interface PatientProfile {
   id: string;
   uhid: string;

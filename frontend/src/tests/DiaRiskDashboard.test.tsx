@@ -117,4 +117,23 @@ describe('DiaRisk AI Clinical Dashboard & Beyond-The-Image Intelligence', () => 
     expect(screen.getByText(/Medication Adherence Goal/i)).toBeInTheDocument();
     expect(screen.getByText(/SGLT2i Titration \(Empagliflozin\)/i)).toBeInTheDocument();
   });
+
+  it('switches patient via dropdown and immediately displays their records', () => {
+    render(<DiaRiskDashboardView />);
+
+    // Select Sunita Patel from the dropdown
+    const select = screen.getByLabelText(/Select Patient/i);
+    fireEvent.change(select, { target: { value: 'pat-sunita-002' } });
+
+    // Expect Ms. Sunita Patel's details to appear immediately
+    expect(screen.getAllByText(/Ms. Sunita Patel/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/SH-CGM-104/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/7.6%/i).length).toBeGreaterThanOrEqual(1);
+
+    // Switch to Amit Deshmukh (Well controlled)
+    fireEvent.change(select, { target: { value: 'pat-amit-005' } });
+    expect(screen.getAllByText(/Mr. Amit Deshmukh/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/DP007890/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/6.5%/i).length).toBeGreaterThanOrEqual(1);
+  });
 });

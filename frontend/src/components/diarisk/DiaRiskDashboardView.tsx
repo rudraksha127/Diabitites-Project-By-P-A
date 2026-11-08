@@ -1,6 +1,11 @@
 import { useState, type FC } from 'react';
 import type { DatasetId, CompletePatientDatasetRecord } from './types';
-import { DATASET_RECORDS } from './mockData';
+import {
+  DATASET_RECORDS,
+  PATIENT_RECORDS,
+  PATIENT_ROSTER,
+  RAJESH_KUMAR_RECORD,
+} from './mockData';
 import { DiaRiskHeader } from './DiaRiskHeader';
 import { PatientHeaderCard } from './PatientHeaderCard';
 import { DatasetSelectorBar } from './DatasetSelectorBar';
@@ -35,7 +40,9 @@ interface DiaRiskDashboardViewProps {
 export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
   onSwitchToEnterprise,
 }) => {
+  const [selectedPatientId, setSelectedPatientId] = useState<string>('pat-rajesh-001');
   const [selectedDataset, setSelectedDataset] = useState<DatasetId>('SYNTH_INDIA_T2D');
+  const [activeView, setActiveView] = useState<'baseline' | 'analysis'>('baseline');
   const [searchQuery, setSearchQuery] = useState('');
   const [isAnalyzed, setIsAnalyzed] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -53,12 +60,18 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
   // Dynamic simulation applied values
   const [simulatedRiskOverride, setSimulatedRiskOverride] = useState<number | null>(null);
 
-  const currentRecord: CompletePatientDatasetRecord = DATASET_RECORDS[selectedDataset];
+  const currentRecord: CompletePatientDatasetRecord =
+    PATIENT_RECORDS[selectedPatientId] ||
+    DATASET_RECORDS[selectedDataset] ||
+    RAJESH_KUMAR_RECORD;
 
-  // Handle switching dataset
-  const handleSelectDataset = (id: DatasetId) => {
-    setSelectedDataset(id);
-    setIsAnalyzed(false); // Reset to baseline report so user can view report then click analyze
+  // Handle selecting a patient directly from dropdown or search
+  const handleSelectPatient = (patientId: string) => {
+    setSelectedPatientId(patientId);
+    const pat = PATIENT_ROSTER.find((p) => p.id === patientId);
+    if (pat) {
+      setSelectedDataset(pat.datasetId);
+    }
     setSimulatedRiskOverride(null);
   };
 
@@ -68,7 +81,16 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
     setTimeout(() => {
       setIsAnalyzing(false);
       setIsAnalyzed(true);
-    }, 600);
+      setActiveView('analysis');
+    }, 500);
+  };
+
+  // Change view explicitly between Baseline and Analysis
+  const handleChangeView = (view: 'baseline' | 'analysis') => {
+    setActiveView(view);
+    if (view === 'analysis') {
+      setIsAnalyzed(true);
+    }
   };
 
   // Callback from What-If Modal
@@ -91,10 +113,11 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
 
   return (
     <div className="min-h-screen bg-slate-100/80 text-slate-800 flex flex-col font-sans">
-      {/* 1. DiaRisk App Header */}
+      {/* 1. DiaRisk App Header with Instant Search & Patient Switcher */}
       <DiaRiskHeader
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
+        onSelectPatient={handleSelectPatient}
         doctorName="Dr. Priya Sharma"
         doctorTitle="Endocrinologist"
         onSwitchToEnterprise={onSwitchToEnterprise}
@@ -105,17 +128,20 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
         {/* Patient Header Banner (Matching MacBook screenshot) */}
         <PatientHeaderCard profile={currentRecord.profile} />
 
-        {/* Dataset / Patient Selection & Run Analysis Bar */}
+        {/* Dataset / Patient Selection Dropdown & Run Analysis Bar */}
         <DatasetSelectorBar
+          selectedPatientId={selectedPatientId}
+          onSelectPatient={handleSelectPatient}
           selectedDataset={selectedDataset}
-          onSelectDataset={handleSelectDataset}
           isAnalyzed={isAnalyzed}
           onRunAnalysis={handleRunAnalysis}
           isAnalyzing={isAnalyzing}
+          activeView={activeView}
+          onChangeView={handleChangeView}
         />
 
         {/* Conditional View: Baseline Report Preview vs Full Analyzed Dashboard */}
-        {!isAnalyzed ? (
+        {activeView === 'baseline' && !isAnalyzed ? (
           /* Step 1: Baseline Data Report Preview (Before Click) */
           <BaselineReportView
             record={currentRecord}
