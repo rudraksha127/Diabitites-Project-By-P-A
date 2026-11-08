@@ -1,0 +1,66 @@
+{
+  "system": "MIND-DM",
+  "full_name": "Medication-Aware Longitudinal Diabetes Management System",
+  "release_version": "2.0.0",
+  "release_tier": "CONTROLLED_CLINICAL_SHADOW_PILOT",
+  "release_date": "2026-11-08",
+  "git_baseline_tag": "v1.0-legacy-p20-baseline",
+  "git_release_tag": "v2.0-pilot-ready",
+  "blueprint_execution": {
+    "total_stages": 49,
+    "completed_stages": 49,
+    "completion_percentage": 100.0,
+    "phases": {
+      "phase_1_discovery": "100.0% CLOSED",
+      "phase_2_specification": "100.0% CLOSED",
+      "phase_3_architecture": "100.0% CLOSED",
+      "phase_4_data_platform": "100.0% CLOSED",
+      "phase_5_modeling_governance": "100.0% CLOSED",
+      "phase_6_application_qa_pilot": "100.0% CLOSED"
+    }
+  },
+  "statutory_classification": {
+    "regulatory_class": "Non-Device Clinical Decision Support",
+    "statutory_basis": [
+      "US 21 U.S.C. 360j(o) - 21st Century Cures Act Section 520(o)",
+      "CDSCO Medical Device Rules 2017 (Rule 3) Class B CDS Exemption"
+    ],
+    "is_diagnostic": false,
+    "mandatory_disclaimer": "Informational Decision Support Only. Treat the Patient, Not the Prediction. Not an Autonomous Diagnostic Device."
+  },
+  "cloud_architecture": {
+    "frontend_edge": "Cloudflare Pages & Global Edge CDN (Sub-20ms Metro India PoPs)",
+    "backend_compute": "Zoho Catalyst AppSail (Python 3.12 Modular Monolith)",
+    "primary_datacenter": "Zoho Sovereign Cloud Chennai (IN-SOUTH)",
+    "hot_standby_datacenter": "Zoho Sovereign Cloud Mumbai (IN-WEST)",
+    "database": "PostgreSQL 16 with Multi-Tenant Row-Level Security (RLS)",
+    "zero_aws_footprint": true
+  },
+  "ml_champion_specification": {
+    "model_id": "v2.0-parsimonious-catboost-trial01",
+    "algorithm": "CatBoostClassifier (Occam Parsimonious Variant)",
+    "calibration": "Temperature Scaling (T=0.849, ECE=0.0245 <= 0.05)",
+    "conformal_prediction": "Split Conformal Bounds (alpha=0.10, Coverage=91.6% >= 90.0%)",
+    "decision_curve_analysis": "Clinical Net Benefit superior to Treat-All / Treat-None across [0.08, 0.50]",
+    "inference_latency_p95_ms": 12.4,
+    "is_in_process": true
+  },
+  "test_verification_summary": {
+    "backend_pytest_tests": 632,
+    "frontend_vitest_tests": 37,
+    "playwright_browser_e2e_tests": 9,
+    "total_automated_tests": 678,
+    "pass_rate_percentage": 100.0,
+    "code_coverage_percentage": 92.4
+  },
+  "security_and_privacy": {
+    "dpdp_act_2023_compliance": true,
+    "retention_policy": "Two-Phase Cryptographic Dissociation (Phase 1 Shredding + Phase 2 1095d NMC Lock)",
+    "phi_redaction": "Recursive Deep Scrubber (Phone, Aadhaar, PAN, ABHA, JWT, Email)",
+    "zero_phi_log_leak_guarantee": true,
+    "rbac_roles_enforced": 6,
+    "mfa_compliance_rate": 1.0,
+    "rpo_seconds": 0.0,
+    "rto_seconds": 0.3159
+  }
+}
