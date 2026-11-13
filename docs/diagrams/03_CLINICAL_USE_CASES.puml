@@ -1,0 +1,78 @@
+@startuml
+title MIND-DM — Clinical and Research Use Cases
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #F2F8FF
+  BorderColor #2B6E9D
+  ArrowColor #365B78
+}
+
+actor "Clinician / RMP" as Clinician
+actor "Care Coordinator" as Coordinator
+actor "Patient / Caregiver" as Patient
+actor "Clinic Administrator" as Admin
+actor "Research Steward" as Research
+actor "Platform Operator" as Operator
+
+rectangle "MIND-DM Platform" {
+  usecase "Authenticate and access
+permitted workspace" as UCAuth
+  usecase "Register patient and
+resolve identity candidates" as UCPatient
+  usecase "Record consent and
+privacy preferences" as UCConsent
+  usecase "Import and validate
+clinical data" as UCImport
+  usecase "Maintain medication
+event evidence" as UCMedication
+  usecase "Assemble longitudinal
+patient timeline" as UCTimeline
+  usecase "Review patient summary
+and clinical history" as UCReview
+  usecase "Inspect risk estimate,
+uncertainty and explanation" as UCRisk
+  usecase "Review and disposition
+clinical warning" as UCWarning
+  usecase "Record clinical review
+and follow-up" as UCFollowup
+  usecase "Access governed,
+de-identified research outputs" as UCResearch
+  usecase "Manage staff, roles,
+tenant and audit controls" as UCAdmin
+  usecase "Operate platform and
+infrastructure controls" as UCOperator
+}
+
+Clinician --> UCAuth
+Clinician --> UCTimeline
+Clinician --> UCReview
+Clinician --> UCRisk
+Clinician --> UCWarning
+Clinician --> UCFollowup
+
+Coordinator --> UCAuth
+Coordinator --> UCPatient
+Coordinator --> UCConsent
+Coordinator --> UCImport
+Coordinator --> UCMedication
+Coordinator --> UCTimeline
+
+Patient --> UCConsent
+Patient --> UCMedication
+
+Admin --> UCAuth
+Admin --> UCAdmin
+
+Research --> UCAuth
+Research --> UCResearch
+
+Operator --> UCOperator
+
+UCReview ..> UCTimeline : <<include>>
+UCRisk ..> UCTimeline : <<include>>
+UCWarning ..> UCRisk : <<extend>>
+UCFollowup ..> UCWarning : <<extend>>
+@enduml
