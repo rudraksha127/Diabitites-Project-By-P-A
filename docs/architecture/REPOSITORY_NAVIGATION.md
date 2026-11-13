@@ -14,21 +14,20 @@ Diabitites-Project-By-P-A/
 ├── configs/                       # Dataset, model and application configuration
 ├── data/                          # Dataset manifests and protected/local data folders
 ├── docs/                          # Research and engineering documentation
-├── frontend/                      # React + TypeScript application
+├── frontend/                      # React + TypeScript application (Vercel root)
+├── backend/                       # FastAPI runtime package (Render root)
 ├── reports/                       # Project and experiment reports
 ├── schemas/                       # Canonical and interchange schemas
 ├── scripts/                       # Repeatable utilities and workflows
-├── src/mind_dm/                   # Python application and research packages
+├── src/                           # Legacy research / compatibility source trees (not deployed)
 ├── tests/                         # Automated verification
-├── .env.example
-├── pyproject.toml
-├── Dockerfile
+├── .env.example                   # Research/local environment template
 └── Dockerfile.frontend
 ```
 
 ## 2. Python source map
 
-The current Python package is organized by reusable domain responsibility, not by a single research objective:
+The canonical backend Python package is located at `backend/src/mind_dm/` and is organized by reusable domain responsibility, not by a single research objective:
 
 | Current package | Responsibility | Objectives it can support |
 |---|---|---|

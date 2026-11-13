@@ -176,12 +176,12 @@ The repository contains application code, research assets, datasets, documentati
 | `.github/` | CI and deployment workflows |
 | `docs/` | Research, architecture, workflows, UI, security and operating specifications |
 | `frontend/` | React application, routes, components, API client and frontend tests |
-| `src/mind_dm/` | Python application, data, clinical, medication, inference and modelling packages |
+| `backend/src/mind_dm/` | Canonical FastAPI application package (Render service root: `backend/`) |
 | `data/` | Dataset manifests and protected/local data locations |
 | `configs/` | Dataset, model and application configuration |
 | `research/` | Research investigations and experiment material |
 | `artifacts/` | Generated model and evaluation artifacts |
-| `scripts/` | Repeatable data, training and evaluation commands |
+| `src/` | Legacy research and compatibility source trees; excluded from the backend service image |\n| `scripts/` | Repeatable research and operations utilities |
 | `schemas/` | Canonical and interchange schemas |
 | `tests/` | Backend, data, model, API and integration tests |
 | `reports/` | Project and experiment reports |
@@ -248,15 +248,16 @@ source .venv/bin/activate
 .venv\Scripts\Activate.ps1
 
 python -m pip install --upgrade pip
-pip install -e ".[dev,api]"
+pip install -r backend/requirements.txt
+pip install -e "./backend[dev]"
 ```
 
 Install optional modelling extras only when needed:
 
 ```bash
-pip install -e ".[ml,xai]"
+pip install -e "./backend[ml,xai]"
 # Deep-learning workloads:
-pip install -e ".[deep-learning]"
+pip install -e "./backend[deep-learning]"
 ```
 
 ### 3. Run the frontend
@@ -274,7 +275,7 @@ The Vite development server prints the local URL in the terminal.
 Python tests:
 
 ```bash
-pytest
+pytest -c backend/pyproject.toml
 ```
 
 Frontend unit tests and production build:

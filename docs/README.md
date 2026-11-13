@@ -32,7 +32,8 @@ Welcome to the documentation library. Use this page as the starting point instea
 | [qa/](qa/) | Test strategy, verification and validation specifications |
 | [adr/](adr/) | Architecture Decision Records |
 | [execution/](execution/) and [handoff/](handoff/) | Delivery records, audit notes and project handoffs |
-| [deployment/](deployment/) | Vercel/Render deployment boundary, repository migration and service-root audit |\n| [reports/](../reports/) | Generated project and research reports |
+| [deployment/](deployment/) | Vercel/Render deployment boundary, repository migration and service-root audit |
+| [reports/](../reports/) | Generated project and research reports |
 
 ## Documentation rules
 
