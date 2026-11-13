@@ -20,8 +20,10 @@ From the repository root:
 python -m venv .venv
 # Activate the environment, then:
 python -m pip install --upgrade pip
-pip install -r backend/requirements.txt
-pip install -e "./backend[dev]"
+cd backend
+pip install -r requirements.txt
+pip install -e ".[dev]"
+cd ..
 PYTHONPATH=backend/src pytest -c backend/pyproject.toml
 ```
 

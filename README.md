@@ -248,8 +248,10 @@ source .venv/bin/activate
 .venv\Scripts\Activate.ps1
 
 python -m pip install --upgrade pip
-pip install -r backend/requirements.txt
-pip install -e "./backend[dev]"
+cd backend
+pip install -r requirements.txt
+pip install -e ".[dev]"
+cd ..
 ```
 
 Install optional modelling extras only when needed:

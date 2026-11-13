@@ -11,6 +11,7 @@ import argparse
 import logging
 import os
 import sys
+from pathlib import Path
 from typing import Optional
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -20,9 +21,17 @@ logger = logging.getLogger("mind_dm.ops.migrations")
 def get_alembic_config(config_path: str = "alembic.ini"):
     """Load Alembic configuration with environment variable overrides."""
     from alembic.config import Config
-    if not os.path.isabs(config_path):
-        config_path = os.path.abspath(config_path)
-    
+    candidate = Path(config_path)
+    if not candidate.is_absolute():
+        candidate = Path.cwd() / candidate
+        if not candidate.exists():
+            repository_root = Path(__file__).resolve().parents[2]
+            backend_config = repository_root / "backend" / config_path
+            if backend_config.exists():
+                candidate = backend_config
+        config_path = str(candidate.resolve())
+    else:
+        config_path = str(candidate)
     cfg = Config(config_path)
     db_url = os.getenv("DATABASE_URL")
     if db_url:
