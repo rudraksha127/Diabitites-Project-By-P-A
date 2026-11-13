@@ -195,7 +195,7 @@ The repository already contains a detailed workflow and modelling specification.
 
 - [System context](docs/diagrams/01_SYSTEM_CONTEXT.md)
 - [End-to-end research workflow](docs/diagrams/02_END_TO_END_RESEARCH_WORKFLOW.md)
-- [Clinical use-case diagram (PlantUML)](docs/diagrams/03_CLINICAL_USE_CASES.puml)
+- [Clinical use-case diagram (GitHub-rendered)](docs/diagrams/03_CLINICAL_USE_CASES.md) · [editable PlantUML source](docs/diagrams/03_CLINICAL_USE_CASES.puml)
 - [Patient review sequence diagram](docs/diagrams/04_PATIENT_REVIEW_SEQUENCE.md)
 - [Longitudinal data model / ERD](docs/diagrams/05_LONGITUDINAL_DATA_MODEL.md)
 - [Authoritative 11-use-case catalogue](docs/workflows/V2-P06_USE_CASE_CATALOG.md)
