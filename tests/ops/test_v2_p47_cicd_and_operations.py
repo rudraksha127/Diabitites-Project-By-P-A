@@ -82,7 +82,7 @@ def test_cloudflare_pages_and_zoho_catalyst_configs():
     assert "Chennai" in dcs
     assert "Mumbai" in dcs
 
-    dockerfile = Path("Dockerfile")
+    dockerfile = Path("backend/Dockerfile")
     assert dockerfile.exists()
     docker_text = dockerfile.read_text(encoding="utf-8")
     assert "USER minddm" in docker_text, "Container must execute as non-root user"
@@ -91,17 +91,25 @@ def test_cloudflare_pages_and_zoho_catalyst_configs():
 
 def test_alembic_migrations_and_runner():
     """Verify Alembic migration configuration and bidirectional expand/contract scripts."""
-    assert Path("alembic.ini").exists()
-    assert Path("src/mind_dm/data_platform/migrations/env.py").exists()
+    assert Path("backend/alembic.ini").exists()
+    assert Path("backend/src/mind_dm/data_platform/migrations/env.py").exists()
 
-    versions_dir = Path("src/mind_dm/data_platform/migrations/versions")
+    versions_dir = Path("backend/src/mind_dm/data_platform/migrations/versions")
     assert versions_dir.is_dir()
     revs = list(versions_dir.glob("*.py"))
     assert len(revs) >= 2, "Must contain at least 2 canonical migration revisions"
 
     # Verify dry run and pending checks
-    assert check_pending(), "Migration head revision check must succeed"
-    assert run_dry_run(target="head"), "Migration dry-run must pass"
+    assert check_pending(config_path="backend/alembic.ini"), "Migration head revision check must succeed"
+    assert run_dry_run(target="head", config_path="backend/alembic.ini"), "Migration dry-run must pass"
+
+
+def test_backend_service_root_is_self_contained():
+    """Verify that the Render service root contains the canonical API and runtime contract."""
+    assert Path("backend/pyproject.toml").exists()
+    assert Path("backend/requirements.txt").exists()
+    assert Path("backend/src/mind_dm/api/app.py").exists()
+    assert not Path("src/mind_dm").exists(), "The canonical API package must live only under backend/"
 
 
 def test_prometheus_metrics_endpoint(client: TestClient):
