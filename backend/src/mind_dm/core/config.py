@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import os
 from enum import Enum
-from typing import Any, List
+from typing import Any, List, Union
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     """Application settings conforming to 12-factor application methodology."""
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(".env", ".env.production"),
         env_file_encoding="utf-8",
         case_sensitive=True,
         extra="ignore",
@@ -51,13 +51,33 @@ class Settings(BaseSettings):
     # Server Networking
     HOST: str = "0.0.0.0"
     PORT: int = 8000
-    CORS_ORIGINS: List[str] = Field(
+    CORS_ORIGINS: Union[List[str], str] = Field(
         default_factory=lambda: [
             "http://localhost:3000",
             "http://localhost:5173",
             "https://app.mind-dm.in",
         ]
     )
+
+    @field_validator("CORS_ORIGINS")
+    @classmethod
+    def parse_cors_origins(cls, v: Any) -> List[str]:
+        if isinstance(v, list):
+            return [str(item).strip() for item in v if item]
+        if isinstance(v, str):
+            v = v.strip()
+            if not v:
+                return []
+            if v.startswith("[") and v.endswith("]"):
+                try:
+                    import json
+                    parsed = json.loads(v)
+                    if isinstance(parsed, list):
+                        return [str(item).strip() for item in parsed if item]
+                except Exception:
+                    pass
+            return [origin.strip() for origin in v.split(",") if origin.strip()]
+        return []
 
     # Security & Cryptography
     SECRET_KEY: str = Field(
