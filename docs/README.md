@@ -1,49 +1,20 @@
-# MIND-DM Documentation Hub
+# MIND-DM Documentation Knowledge Center
 
-Welcome to the documentation library. Use this page as the starting point instead of searching through every file.
+Welcome to the **MIND-DM** project knowledge center. This structured documentation suite is designed to be accessible to newcomers while serving as a comprehensive technical reference for clinical researchers and engineers.
 
-## Start here
+---
 
-| I want to... | Read |
-|---|---|
-| Understand the project | [Repository README](../README.md) |
-| Understand the five research objectives | [Research objective traceability](RESEARCH_OBJECTIVE_TRACEABILITY.md) |
-| Understand where code belongs | [Repository navigation](architecture/REPOSITORY_NAVIGATION.md) |
-| See how the research pipeline works | [End-to-end workflow](diagrams/02_END_TO_END_RESEARCH_WORKFLOW.md) |
-| Understand the application pages | [Patient workspace information architecture](frontend/PATIENT_WORKSPACE_INFORMATION_ARCHITECTURE.md) |
-| Understand the `/workflow` page | [Workflow page specification](frontend/WORKFLOW_PAGE_SPEC.md) |
+## Documentation Sections
 
-## Documentation map
-
-| Folder | Contents |
-|---|---|
-| [research/](research/) | Research questions, scope, prior work and experimental boundaries |
-| [architecture/](architecture/) | System architecture, repository structure, technical decisions and data contracts |
-| [diagrams/](diagrams/) | System context, workflows, use cases, sequence diagrams and ERD |
-| [workflows/](workflows/) | Authoritative workflow catalogue, BPMN/activity diagrams, sequence diagrams and state machines |
-| [ui/](ui/) | Sitemap, page inventory, interaction and design specifications |
-| [frontend/](frontend/) | Page-level frontend specifications and implementation guidance |
-| [datasets/](datasets/) | Dataset registry, access, licensing, feasibility and data dictionaries |
-| [models/](models/) | Model architecture and experiment-specific technical documents |
-| [model_cards/](model_cards/) | Model purpose, validation, intended use and limitations |
-| [api/](api/) | API contracts and endpoint specifications |
-| [data_model/](data_model/) and [data_architecture/](data_architecture/) | Canonical entities, relationships, provenance and longitudinal schemas |
-| [security/](security/) and [regulatory/](regulatory/) | Security, privacy, clinical intended-use and governance documents |
-| [qa/](qa/) | Test strategy, verification and validation specifications |
-| [adr/](adr/) | Architecture Decision Records |
-| [execution/](execution/) and [handoff/](handoff/) | Delivery records, audit notes and project handoffs |
-| [deployment/](deployment/) | Vercel/Render deployment boundary, repository migration and service-root audit |\n| [reports/](../reports/) | Generated project and research reports |
-
-## Documentation rules
-
-1. Link to an authoritative document rather than copying the same specification into multiple folders.
-2. Mark proposed capabilities as **Planned** or **Design target**; do not label them implemented without code and test evidence.
-3. Keep experiment results attached to their dataset, split protocol, model version and evaluation report.
-4. Update relevant diagrams when an API, workflow, data contract or user journey changes.
-5. Do not put identifiable patient data, credentials or private datasets in documentation or screenshots.
-
-## Diagram standards
-
-- Mermaid `.md` documents are used for GitHub-rendered flowcharts, sequence diagrams and ER diagrams.
-- PlantUML `.puml` files are retained as editable UML source.
-- Detailed specifications in [workflows/](workflows/) remain authoritative for business rules and acceptance criteria.
+| Section | Title | Description |
+| :--- | :--- | :--- |
+| [`00_START_HERE/`](00_START_HERE/) | **Getting Started** | Project overview, usage instructions, folder taxonomy, glossary, and local setup. |
+| [`01_RESEARCH_OBJECTIVES/`](01_RESEARCH_OBJECTIVES/) | **Five Research Objectives** | Deep dives into each core objective: Medication Monitoring, Data Quality, Medication Response, Risk Prediction, and Decision Support. |
+| [`02_SYSTEM_ARCHITECTURE/`](02_SYSTEM_ARCHITECTURE/) | **System Architecture** | Full-stack, end-to-end data flow, frontend, backend, AI models, database, and security topology. |
+| [`03_DATASETS/`](03_DATASETS/) | **Datasets & Governance** | Registries, data dictionaries, selection criteria, quality controls, and DPDP/HIPAA privacy policies. |
+| [`04_AI_MODELS/`](04_AI_MODELS/) | **AI Modeling Program** | Baselines, tree boosting, deep temporal architectures, multimodal fusion, training, evaluation, and comparisons. |
+| [`05_FRONTEND/`](05_FRONTEND/) | **Frontend Application** | Page guides, component hierarchies, design system tokens, 8-section patient workspace, and workflow journey. |
+| [`06_API/`](06_API/) | **API & Interoperability** | Endpoint specifications, authentication, RFC 7807 error formats, and FHIR/ABDM integration. |
+| [`07_VALIDATION_AND_RESULTS/`](07_VALIDATION_AND_RESULTS/) | **Clinical Validation & Metrics** | Metrics, empirical findings, clinical validation protocols, and model boundaries. |
+| [`08_REPORTS/`](08_REPORTS/) | **Engineering Reports** | Milestone completion reports, audit findings, research dossiers, and deployment verifications. |
+| [`09_DEPLOYMENT/`](09_DEPLOYMENT/) | **Production Deployment** | Independent Vercel frontend and Render backend deployment guides, environment variables, and CI/CD pipelines. |

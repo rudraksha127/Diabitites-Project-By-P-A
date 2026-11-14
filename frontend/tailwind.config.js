@@ -1,50 +1,29 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
       colors: {
         brand: {
-          primary: '#0F52BA',
-          hover: '#0A3C8A',
-          accent: '#008080',
+          50: '#eff6ff',
+          100: '#dbeafe',
+          200: '#bfdbfe',
+          500: '#3b82f6',
+          600: '#2563eb',
+          700: '#1d4ed8',
+          sidebar: '#081028',
+          sidebarBorder: '#1e293b',
+          surface: '#0f1b3b',
         },
-        surface: {
-          bg: '#F8F9FA',
-          card: '#FFFFFF',
-          border: '#E2E8F0',
-        },
-        clinical: {
-          stable: {
-            bg: '#E6F4EA',
-            text: '#137333',
-            border: '#A8DAB5',
-          },
-          review: {
-            bg: '#FEF7E0',
-            text: '#B06000',
-            border: '#FCD34D',
-          },
-          critical: {
-            bg: '#FCE8E6',
-            text: '#C5221F',
-            border: '#F87171',
-          },
-          info: {
-            bg: '#E8F0FE',
-            text: '#1A73E8',
-            border: '#93C5FD',
-          },
-        },
-      },
-      fontFamily: {
-        clinical: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
     },
   },
   plugins: [],
-}
+};

@@ -16,11 +16,12 @@ from pathlib import Path
 import pytest
 
 from scripts.ops.generate_handoff_bundle import should_include_file
+from tests.paths import REPO_ROOT
 
 
 def test_version_manifest_integrity():
     """Verify that VERSION_MANIFEST.json is valid, complete, and records 100% program completion."""
-    manifest_path = Path("docs/execution/VERSION_MANIFEST.json")
+    manifest_path = REPO_ROOT / "docs/execution/VERSION_MANIFEST.json"
     assert manifest_path.exists(), "VERSION_MANIFEST.json must exist"
 
     with open(manifest_path, "r", encoding="utf-8") as f:
@@ -42,7 +43,7 @@ def test_version_manifest_integrity():
 
 def test_release_readiness_matrix_and_gates():
     """Verify that RELEASE_READINESS.md documents all 7 milestone gates and operational tiers."""
-    rel_path = Path("docs/execution/RELEASE_READINESS.md")
+    rel_path = REPO_ROOT / "docs/execution/RELEASE_READINESS.md"
     assert rel_path.exists()
     content = rel_path.read_text(encoding="utf-8")
 
@@ -60,7 +61,7 @@ def test_release_readiness_matrix_and_gates():
 
 def test_go_no_go_decision_record():
     """Verify that GO_NO_GO_DECISION_RECORD.md records unanimous consortium approval."""
-    decision_path = Path("docs/execution/GO_NO_GO_DECISION_RECORD.md")
+    decision_path = REPO_ROOT / "docs/execution/GO_NO_GO_DECISION_RECORD.md"
     assert decision_path.exists()
     content = decision_path.read_text(encoding="utf-8")
 
@@ -74,8 +75,8 @@ def test_go_no_go_decision_record():
 
 def test_final_handoff_guide_and_architecture():
     """Verify that Master Handoff Guide and Final System Architecture are complete."""
-    handoff_path = Path("docs/handoff/FINAL_HANDOFF_GUIDE.md")
-    arch_path = Path("docs/architecture/FINAL_SYSTEM_ARCHITECTURE.md")
+    handoff_path = REPO_ROOT / "docs/handoff/FINAL_HANDOFF_GUIDE.md"
+    arch_path = REPO_ROOT / "docs/architecture/FINAL_SYSTEM_ARCHITECTURE.md"
 
     assert handoff_path.exists()
     assert arch_path.exists()
@@ -93,7 +94,7 @@ def test_final_handoff_guide_and_architecture():
 
 def test_user_and_admin_guide():
     """Verify that USER_AND_ADMIN_GUIDE.md provides role-specific manuals."""
-    guide_path = Path("docs/guides/USER_AND_ADMIN_GUIDE.md")
+    guide_path = REPO_ROOT / "docs/guides/USER_AND_ADMIN_GUIDE.md"
     assert guide_path.exists()
     guide_text = guide_path.read_text(encoding="utf-8")
 

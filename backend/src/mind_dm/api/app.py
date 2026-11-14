@@ -23,6 +23,7 @@ from mind_dm.api.routes import (
     admin,
     auth,
     clinical,
+    datasets,
     inference,
     interop,
     medications,
@@ -96,6 +97,7 @@ def create_app() -> FastAPI:
     app.include_router(patients.router)
     app.include_router(medications.router)
     app.include_router(clinical.router)
+    app.include_router(datasets.router)
     app.include_router(inference.router)
     app.include_router(interop.router)
     app.include_router(portal.router)

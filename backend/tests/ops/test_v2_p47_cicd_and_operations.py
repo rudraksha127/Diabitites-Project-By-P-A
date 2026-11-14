@@ -23,6 +23,7 @@ from scripts.ops.backup_snapshot import create_backup_snapshot
 from scripts.ops.restore_snapshot import restore_backup_snapshot
 from scripts.ops.rollback_drill import execute_rollback_drill
 from scripts.ops.run_migrations import check_pending, run_dry_run
+from tests.paths import BACKEND_ROOT, REPO_ROOT
 
 
 @pytest.fixture
@@ -33,7 +34,7 @@ def client() -> TestClient:
 
 def test_github_workflows_syntax_and_jobs():
     """Verify that CI and deployment workflows exist, parse as valid YAML, and contain expected jobs."""
-    workflows_dir = Path(".github/workflows")
+    workflows_dir = REPO_ROOT / ".github/workflows"
     assert workflows_dir.is_dir()
 
     ci_file = workflows_dir / "ci.yml"
@@ -66,14 +67,14 @@ def test_github_workflows_syntax_and_jobs():
 
 def test_cloudflare_pages_and_zoho_catalyst_configs():
     """Verify Cloudflare Pages configuration and Zoho Catalyst sovereign container specs."""
-    wrangler_file = Path("frontend/wrangler.toml")
+    wrangler_file = REPO_ROOT / "frontend/wrangler.toml"
     assert wrangler_file.exists()
     wrangler_text = wrangler_file.read_text(encoding="utf-8")
     assert 'name = "mind-dm-frontend"' in wrangler_text
     assert "Content-Security-Policy" in wrangler_text
     assert "Strict-Transport-Security" in wrangler_text
 
-    catalyst_file = Path("catalyst.json")
+    catalyst_file = REPO_ROOT / "catalyst.json"
     assert catalyst_file.exists()
     with open(catalyst_file, "r", encoding="utf-8") as f:
         catalyst_cfg = json.load(f)
@@ -82,7 +83,7 @@ def test_cloudflare_pages_and_zoho_catalyst_configs():
     assert "Chennai" in dcs
     assert "Mumbai" in dcs
 
-    dockerfile = Path("Dockerfile")
+    dockerfile = REPO_ROOT / "Dockerfile"
     assert dockerfile.exists()
     docker_text = dockerfile.read_text(encoding="utf-8")
     assert "USER minddm" in docker_text, "Container must execute as non-root user"
@@ -91,10 +92,10 @@ def test_cloudflare_pages_and_zoho_catalyst_configs():
 
 def test_alembic_migrations_and_runner():
     """Verify Alembic migration configuration and bidirectional expand/contract scripts."""
-    assert Path("alembic.ini").exists()
-    assert Path("src/mind_dm/data_platform/migrations/env.py").exists()
+    assert (BACKEND_ROOT / "alembic.ini").exists()
+    assert (BACKEND_ROOT / "src/mind_dm/data_platform/migrations/env.py").exists()
 
-    versions_dir = Path("src/mind_dm/data_platform/migrations/versions")
+    versions_dir = BACKEND_ROOT / "src/mind_dm/data_platform/migrations/versions"
     assert versions_dir.is_dir()
     revs = list(versions_dir.glob("*.py"))
     assert len(revs) >= 2, "Must contain at least 2 canonical migration revisions"

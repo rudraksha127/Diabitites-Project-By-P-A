@@ -3,10 +3,12 @@
 from pathlib import Path
 import yaml
 
+from tests.paths import REPO_ROOT
+
 
 def test_dataset_registry_structure_and_completeness():
     """Verify that dataset_registry.yaml exists, parses, and contains all audited candidates."""
-    registry_path = Path("configs/datasets/dataset_registry.yaml")
+    registry_path = REPO_ROOT / "configs/datasets/dataset_registry.yaml"
     assert registry_path.exists(), "configs/datasets/dataset_registry.yaml must exist"
 
     with open(registry_path, "r", encoding="utf-8") as f:

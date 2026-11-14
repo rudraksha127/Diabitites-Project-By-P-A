@@ -354,6 +354,12 @@ def test_secure_upload_guard_magic_bytes_and_rejections():
     assert res1.detected_mime == "application/pdf"
     assert len(res1.threats_detected) == 0
 
+    # 1b. Valid WebP image
+    valid_webp_bytes = b"RIFF\x10\x00\x00\x00WEBPVP8 " + b"\x00" * 8
+    res_webp = upload_guard.inspect_file(valid_webp_bytes, declared_filename="scan.webp")
+    assert res_webp.is_safe is True
+    assert res_webp.detected_mime == "image/webp"
+
     # 2. Executable Windows PE disguised as PDF (Polyglot)
     fake_pdf_pe = b"MZ\x90\x00%PDF-1.4 binary content"
     res2 = upload_guard.inspect_file(fake_pdf_pe, declared_filename="malicious.pdf")

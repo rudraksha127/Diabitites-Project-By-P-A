@@ -1,0 +1,57 @@
+name: Deployment Orchestrator (Vercel & Render)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: 'Deployment environment target'
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+        default: 'staging'
+      deploy_frontend:
+        description: 'Deploy frontend to Vercel'
+        type: boolean
+        default: true
+      deploy_backend:
+        description: 'Deploy backend to Render'
+        type: boolean
+        default: true
+
+concurrency:
+  group: deployment-${{ github.event.inputs.target_env }}
+  cancel-in-progress: false
+
+jobs:
+  validate-deployment:
+    name: Pre-deployment Contract Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Verify Deployment Boundaries
+        run: |
+          echo "Initiating deployment to ${{ github.event.inputs.target_env }}"
+          echo "Frontend Deploy: ${{ github.event.inputs.deploy_frontend }}"
+          echo "Backend Deploy: ${{ github.event.inputs.deploy_backend }}"
+
+  dispatch-staging:
+    name: Trigger Staging Pipeline
+    if: ${{ github.event.inputs.target_env == 'staging' }}
+    needs: validate-deployment
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Staging Deployment
+        run: echo "Staging pipeline triggered."
+
+  dispatch-production:
+    name: Trigger Production Pipeline
+    if: ${{ github.event.inputs.target_env == 'production' }}
+    needs: validate-deployment
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Production Deployment
+        run: echo "Production pipeline triggered."

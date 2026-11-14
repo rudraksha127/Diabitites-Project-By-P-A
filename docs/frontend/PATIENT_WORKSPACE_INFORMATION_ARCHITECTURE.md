@@ -1,6 +1,6 @@
 # Frontend Specification — Patient Workspace
 
-**Page scope:** One selected patient, one consistent workspace, eight focused pages.  
+**Page scope:** One selected patient, one consistent workspace, ten focused pages.
 **Status:** Design target and implementation guide.
 
 ## Navigation
@@ -9,14 +9,16 @@ The selected patient context is preserved across all pages.
 
 | Page | Proposed route suffix | Primary purpose |
 |---|---|---|
-| Overview | `/patients/:patientId` | Glanceable health and risk summary |
-| Health Timeline | `/patients/:patientId/timeline` | Longitudinal clinical events |
-| Medication & Response | `/patients/:patientId/medications` | Medication evidence and observed response |
-| Risk Prediction | `/patients/:patientId/risk` | Horizon, estimate, calibration and uncertainty |
-| Early Warnings | `/patients/:patientId/warnings` | Timestamped signals and evidence |
+| Overview | `/patients/:patientId/overview` | Glanceable health and risk summary |
+| Health Timeline | `/patients/:patientId/health-timeline` | Longitudinal clinical events |
+| Medication & Response | `/patients/:patientId/medication-response` | Medication evidence and observed response |
+| Risk Prediction | `/patients/:patientId/risk-prediction` | Horizon, estimate, calibration and uncertainty |
+| Early Warnings | `/patients/:patientId/early-warnings` | Timestamped signals and evidence |
 | Data Quality | `/patients/:patientId/data-quality` | Completeness, gaps, signal quality and readiness |
-| Complication Risk | `/patients/:patientId/complications` | Validated organ-specific assessments, when supported |
+| Complication Risk | `/patients/:patientId/complication-risk` | Validated organ-specific assessments, when supported |
 | Care Plan | `/patients/:patientId/care-plan` | Clinician-reviewed tasks and follow-up |
+| Clinical Data | `/patients/:patientId/clinical-data` | Structured evidence and baseline feature context |
+| AI Insights | `/patients/:patientId/ai-insights` | Existing trajectory, quality and explainability context |
 
 In the deployed tenant-scoped application, retain the tenant route boundary (for example `/:tenantSlug/patients/:patientId/...`). The suffixes above describe the patient workspace information architecture, not a replacement for tenant-scoped routing.
 
@@ -92,6 +94,18 @@ In the deployed tenant-scoped application, retain the tenant route boundary (for
 - Patient health journey.
 - Completed, upcoming and overdue statuses.
 - No autonomous medication or treatment changes.
+
+## 9. Clinical Data
+
+- Reuses the existing baseline feature and medication evidence components.
+- Identifies fixture-backed values as **Demo data**; it does not imply a live EHR connection.
+- A requested patient identifier without a loaded record must show an explicit unavailable state.
+
+## 10. AI Insights
+
+- Composes existing risk, trajectory, data-quality and TreeSHAP components only.
+- States that information is observational clinical decision support, not a diagnosis or new inference.
+- Keeps the visible demo-data label and persistent CDS disclaimer.
 
 ## Shared interaction and component rules
 

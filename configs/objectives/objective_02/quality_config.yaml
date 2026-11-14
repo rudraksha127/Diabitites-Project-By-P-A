@@ -1,0 +1,18 @@
+# Objective 02: Data Quality & Preprocessing Configuration
+
+objective_id: "OBJ-02"
+name: "Longitudinal Data Quality & Preprocessing"
+
+sensor_bounds:
+  cgm_min_mg_dl: 40.0
+  cgm_max_mg_dl: 400.0
+  rate_of_change_max_mg_dl_per_min: 5.0
+
+missingness:
+  max_acceptable_gap_hours: 2.0
+  imputation_strategy: "linear_interpolation_with_decay"
+  missing_indicator_binary: true
+
+normalization:
+  method: "robust_zscore"
+  clamp_outliers: true

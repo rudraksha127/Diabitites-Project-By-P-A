@@ -113,7 +113,7 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 minversion = "8.0"
 addopts = "-ra -q --strict-markers"
-testpaths = ["tests"]
+testpaths = ["tests", "src/mind_dm/objectives"]
 pythonpath = ["src"]
 markers = [
     "unit: fast isolated unit tests",

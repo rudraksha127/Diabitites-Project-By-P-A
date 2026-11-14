@@ -39,6 +39,7 @@ from mind_dm.patient_portal.models import (
 )
 from mind_dm.registry.service import PatientRegistryService, patient_registry_service
 from mind_dm.security.models import Permission, UserRole, UserSecurityContext
+from mind_dm.security.upload_guard import upload_guard
 
 
 _CAUSAL_REGEX = re.compile(r"\b(caused|causing|because|due to|led to|leads to)\b", re.IGNORECASE)
@@ -228,7 +229,7 @@ class PatientPortalService:
 
         # 2. Decode and validate file size
         try:
-            raw_bytes = base64.b64decode(req.file_bytes_base64)
+            raw_bytes = base64.b64decode(req.file_bytes_base64, validate=True)
         except Exception as exc:
             raise ValueError(f"Malformed base64 file payload: {exc}") from exc
 
@@ -239,6 +240,19 @@ class PatientPortalService:
             )
         if file_size == 0:
             raise ValueError("Uploaded document cannot be zero bytes")
+
+        inspection = upload_guard.inspect_file(
+            raw_bytes,
+            declared_filename=req.document_name,
+            declared_mime=req.mime_type.lower(),
+        )
+        if not inspection.is_safe:
+            raise ValueError(inspection.rejection_reason or "Uploaded media failed security inspection")
+        if inspection.detected_mime != req.mime_type.lower():
+            raise ValueError(
+                "Declared media type does not match the file content: "
+                f"declared {req.mime_type.lower()}, detected {inspection.detected_mime}"
+            )
 
         # 3. Compute SHA-256 provenance checksum
         sha256_hash = hashlib.sha256(raw_bytes).hexdigest()

@@ -1,0 +1,14 @@
+# Objective 03: Medication Response Analysis Configuration
+
+objective_id: "OBJ-03"
+name: "Medication Response & Trajectory Analysis"
+
+windows:
+  pre_intervention_days: 30
+  post_intervention_days: 90
+  washout_period_days: 14
+
+response_criteria:
+  hba1c_reduction_target_percent: 0.5
+  time_in_range_improvement_target: 0.05
+  hypo_event_threshold_mg_dl: 70.0

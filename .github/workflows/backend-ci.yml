@@ -45,7 +45,7 @@ jobs:
           MIND_DM_ENV: testing
           PYTHONPATH: backend/src
         run: |
-          pytest -v backend/tests/api backend/tests/clinical backend/tests/inference backend/tests/registry backend/tests/medications backend/tests/interop backend/tests/portal backend/tests/security -q
+          pytest -v backend/tests/api backend/tests/clinical backend/tests/inference backend/tests/registry backend/tests/medications backend/tests/interop backend/tests/portal backend/tests/security backend/src/mind_dm/objectives -q
 
       - name: Verify Live Render Boot Configuration
         env:

@@ -10,6 +10,8 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
+from tests.paths import REPO_ROOT
+
 from mind_dm.data_engineering.canonical_schemas import (
     AdherenceEvidenceEvent,
     CGMObservationRecord,
@@ -290,7 +292,7 @@ class TestJsonSchemaIntegrity:
     """Verifies that all 8 required JSON Schema files exist, are non-empty, and parse cleanly."""
 
     def test_json_schemas_exist_and_parse(self) -> None:
-        schemas_dir = Path("schemas")
+        schemas_dir = REPO_ROOT / "schemas"
         assert schemas_dir.exists(), "schemas directory must exist"
         required_schema_files = [
             "patient.schema.json",

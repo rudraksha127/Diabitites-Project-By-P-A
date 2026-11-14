@@ -1,0 +1,22 @@
+# Objective 01: Medication Monitoring & Ledger Configuration
+
+objective_id: "OBJ-01"
+name: "Medication Monitoring & Adherence Tracking"
+
+adherence:
+  pdc_threshold: 0.80  # Proportion of Days Covered threshold for adherence
+  gap_tolerance_days: 7
+  quarantine_unknown_medications: true
+
+ledger:
+  semantic_tiers:
+    - METFORMIN_BASE
+    - SULFONYLUREA
+    - SGLT2I
+    - DPP4I
+    - GLP1RA
+    - INSULIN_BASAL
+    - INSULIN_BOLUS
+
+pmbjp:
+  generic_savings_calculator_enabled: true

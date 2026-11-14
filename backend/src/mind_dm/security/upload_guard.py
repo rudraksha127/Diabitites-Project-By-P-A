@@ -19,6 +19,9 @@ from pydantic import BaseModel, Field
 MAGIC_PDF = b"%PDF-"
 MAGIC_PNG = b"\x89PNG\r\n\x1a\n"
 MAGIC_JPEG = b"\xff\xd8\xff"
+MAGIC_WEBP_PREFIX = b"RIFF"
+MAGIC_WEBP_MARKER_OFFSET = 8
+MAGIC_WEBP_MARKER = b"WEBP"
 
 # Dangerous Executable / Binary Signatures
 MAGIC_WINDOWS_PE = b"MZ"
@@ -101,6 +104,15 @@ class SecureUploadGuard:
             detected_mime = "image/png"
         elif content_bytes.startswith(MAGIC_JPEG):
             detected_mime = "image/jpeg"
+        elif (
+            content_bytes.startswith(MAGIC_WEBP_PREFIX)
+            and len(content_bytes) >= MAGIC_WEBP_MARKER_OFFSET + len(MAGIC_WEBP_MARKER)
+            and content_bytes[
+                MAGIC_WEBP_MARKER_OFFSET : MAGIC_WEBP_MARKER_OFFSET + len(MAGIC_WEBP_MARKER)
+            ]
+            == MAGIC_WEBP_MARKER
+        ):
+            detected_mime = "image/webp"
         else:
             threats.append("DISALLOWED_MAGIC_BYTES")
 

@@ -1,0 +1,15 @@
+# Objective 05: Digital Decision Support (CDS) Configuration
+
+objective_id: "OBJ-05"
+name: "Digital Decision Support & Clinical Workflow Integration"
+
+regulatory_mode: "NON_DEVICE_CDS"
+statutory_disclaimer: "MIND-DM provides advisory clinical decision support under US FDA 520(o) and CDSCO Medical Device Rules 2017. Clinical decisions remain the sole responsibility of the Registered Medical Practitioner."
+
+uncertainty:
+  abstention_threshold: 0.35  # If predictive uncertainty exceeds 0.35, abstain with clinical reason
+  conformal_coverage: 0.90
+
+feedback:
+  record_clinician_agreement: true
+  allow_disposition_notes: true

@@ -23,6 +23,8 @@ from mind_dm.mlops.experiment_config import (
 def test_valid_experiment_template_loads():
     """Verify that the canonical experiment template YAML loads and validates cleanly."""
     template_path = Path("configs/templates/experiment_template.yaml")
+    if not template_path.exists():
+        template_path = Path("../configs/templates/experiment_template.yaml")
     assert template_path.exists(), "Template file configs/templates/experiment_template.yaml must exist"
 
     config = ExperimentConfig.from_yaml(template_path)

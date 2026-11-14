@@ -1,0 +1,15 @@
+# Shared Research Configuration
+
+reproducibility:
+  seed: 42
+  deterministic_algorithms: true
+
+temporal:
+  cgm_interval_minutes: 5
+  lookback_days: 14
+  prediction_horizon_hours: 24
+
+compute:
+  device: "cuda"
+  num_workers: 4
+  mixed_precision: true

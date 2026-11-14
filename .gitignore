@@ -133,6 +133,10 @@ wandb/
 node_modules/
 frontend/node_modules/
 frontend/dist/
+.next/
+frontend/.next/
+out/
+frontend/out/
 .vite/
 frontend/.vite/
 

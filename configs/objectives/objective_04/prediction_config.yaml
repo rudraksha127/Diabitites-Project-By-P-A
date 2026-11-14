@@ -1,0 +1,20 @@
+# Objective 04: Risk Prediction Configuration
+
+objective_id: "OBJ-04"
+name: "Multimodal Diabetes Risk Prediction"
+
+models:
+  baseline: "logistic_regression"
+  gradient_boosting: "lightgbm"
+  deep_learning: "temporal_gru"
+  fusion: "multimodal_transformer"
+
+calibration:
+  method: "isotonic"
+  brier_score_target: 0.12
+
+endpoints:
+  - hypoglycemia_acute
+  - hba1c_deterioration_1yr
+  - diabetic_nephropathy_progression
+  - diabetic_retinopathy_onset

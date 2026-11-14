@@ -63,7 +63,7 @@ The work is organized around five connected objectives.
 | **O4** | Short-term risk escalation | Can sustained glucose instability and adverse clinical trends help estimate near-term risk? |
 | **O5** | Digital decision awareness | How can evidence-backed AI indicators be presented for timely clinician review? |
 
-Detailed objective mapping: [Research objectives and traceability](docs/RESEARCH_OBJECTIVE_TRACEABILITY.md).
+Detailed objective mapping: [Research objectives and traceability](docs/01_RESEARCH_OBJECTIVES/).
 
 ## How the system works
 
@@ -101,7 +101,7 @@ The patient workspace is designed to help a clinician understand a patient's hea
 | **Complication Risk** | Eligible cardiovascular, kidney and eye assessments when validated inputs/models exist | Extension |
 | **Care Plan** | Clinician-reviewed monitoring tasks and follow-up status | O5 |
 
-The page-by-page information architecture is maintained in [Patient workspace specification](docs/frontend/PATIENT_WORKSPACE_INFORMATION_ARCHITECTURE.md).
+The page-by-page information architecture is maintained in [Patient workspace specification](docs/05_FRONTEND/PATIENT_WORKSPACE.md).
 
 ## What makes the research direction distinctive
 
@@ -168,40 +168,153 @@ The diagram is a logical view; consult the implementation and architecture decis
 
 ## Repository organization
 
-The repository contains application code, research assets, datasets, documentation and verification suites. The map below is an orientation guide; it does not imply that every proposed UI page or research capability is already implemented.
+The repository follows a **numbered documentation architecture (00-09)** with independent frontend/backend deployment roots and five research objective modules.
 
 | Path | Purpose |
 |---|---|
 | `.agents/` | Repository-specific engineering roles and agent guidance |
 | `.github/` | CI and deployment workflows |
-| `docs/` | Research, architecture, workflows, UI, security and operating specifications |
-| `frontend/` | React application, routes, components, API client and frontend tests |
-| `src/mind_dm/` | Python application, data, clinical, medication, inference and modelling packages |
-| `data/` | Dataset manifests and protected/local data locations |
-| `configs/` | Dataset, model and application configuration |
-| `research/` | Research investigations and experiment material |
-| `artifacts/` | Generated model and evaluation artifacts |
-| `scripts/` | Repeatable data, training and evaluation commands |
-| `schemas/` | Canonical and interchange schemas |
-| `tests/` | Backend, data, model, API and integration tests |
-| `reports/` | Project and experiment reports |
+| `docs/` | **Numbered documentation center (00_START_HERE → 09_DEPLOYMENT)** |
+| `frontend/` | **React application (Vercel deployment root)** |
+| `backend/` | **Python FastAPI service (Render deployment root)** |
+| `backend/src/mind_dm/` | Canonical Python package |
+| `backend/src/mind_dm/objectives/` | **Five research objectives (O1-O5)** |
+| `data/` | Research datasets (raw, interim, processed, model-ready) |
+| `research/` | Literature reviews, experiments, notebooks, protocols |
+| `configs/` | Research configurations (datasets, models, objectives) |
+| `artifacts/` | Model checkpoints, metrics, figures, evaluation outputs |
+| `scripts/` | Automation scripts (data, preprocessing, training, evaluation) |
+| `schemas/` | Canonical JSON schemas (patient, medication, observations) |
+| `tests/` | Cross-project tests (integration, contract, end-to-end) |
+| `deployment/` | Deployment support (Docker, monitoring, scripts) |
+| `assets/` | Shared diagrams, images, README assets |
+| `reports/` | Legacy reports (see docs/08_REPORTS for organized reports) |
 | `MIND-DM-Antigravity-Autonomous-Handoff-v2.0/` | Historical implementation handoff and master blueprint |
 
-For the current code map and a safe objective-wise migration strategy, see [Repository navigation and structure](docs/architecture/REPOSITORY_NAVIGATION.md).
+### Documentation Structure (docs/)
+
+```
+docs/
+├── 00_START_HERE/                    # Entry point for newcomers
+│   ├── PROJECT_OVERVIEW.md
+│   ├── HOW_TO_USE_THIS_REPOSITORY.md
+│   ├── FOLDER_STRUCTURE.md
+│   ├── GLOSSARY.md
+│   └── DEVELOPMENT_SETUP.md
+├── 01_RESEARCH_OBJECTIVES/           # Five objective specifications
+│   ├── OBJECTIVE_01_MEDICATION_MONITORING.md
+│   ├── OBJECTIVE_02_DATA_QUALITY.md
+│   ├── OBJECTIVE_03_MEDICATION_RESPONSE.md
+│   ├── OBJECTIVE_04_RISK_PREDICTION.md
+│   └── OBJECTIVE_05_DIGITAL_DECISION_SUPPORT.md
+├── 02_SYSTEM_ARCHITECTURE/           # Architecture decision records
+│   ├── COMPLETE_SYSTEM_ARCHITECTURE.md
+│   ├── DATA_FLOW.md
+│   ├── FRONTEND_ARCHITECTURE.md
+│   ├── BACKEND_ARCHITECTURE.md
+│   ├── AI_ARCHITECTURE.md
+│   ├── DATABASE_ARCHITECTURE.md
+│   └── SECURITY_ARCHITECTURE.md
+├── 03_DATASETS/                      # Dataset documentation
+│   ├── DATASET_REGISTRY.md
+│   ├── DATA_DICTIONARY.md
+│   ├── DATASET_SELECTION.md
+│   ├── DATA_QUALITY.md
+│   └── DATA_PRIVACY.md
+├── 04_AI_MODELS/                     # Model documentation
+│   ├── BASELINE_MODELS.md
+│   ├── MACHINE_LEARNING.md
+│   ├── DEEP_LEARNING.md
+│   ├── TEMPORAL_MODELS.md
+│   ├── MEDICATION_FUSION.md
+│   ├── MODEL_TRAINING.md
+│   ├── MODEL_EVALUATION.md
+│   └── MODEL_COMPARISON.md
+├── 05_FRONTEND/                      # Frontend specifications
+│   ├── PAGE_GUIDE.md
+│   ├── COMPONENT_GUIDE.md
+│   ├── DESIGN_SYSTEM.md
+│   ├── PATIENT_WORKSPACE.md
+│   └── WORKFLOW_PAGE.md
+├── 06_API/                           # API documentation
+│   ├── API_OVERVIEW.md
+│   ├── API_ENDPOINTS.md
+│   ├── AUTHENTICATION.md
+│   └── API_ERROR_HANDLING.md
+├── 07_VALIDATION_AND_RESULTS/        # Evaluation & validation
+│   ├── EVALUATION_METRICS.md
+│   ├── EXPERIMENT_RESULTS.md
+│   ├── MODEL_LIMITATIONS.md
+│   ├── VALIDATION_PROTOCOL.md
+│   └── CLINICAL_VALIDATION.md
+├── 08_REPORTS/                       # Organized reports
+│   ├── COMPLETION_REPORTS/
+│   ├── RESEARCH_REPORTS/
+│   ├── AUDIT_REPORTS/
+│   └── DEPLOYMENT_REPORTS/
+└── 09_DEPLOYMENT/                    # Deployment guides
+    ├── VERCEL_DEPLOYMENT.md
+    ├── RENDER_DEPLOYMENT.md
+    ├── ENVIRONMENT_VARIABLES.md
+    └── CI_CD_GUIDE.md
+```
+
+### Backend Objective Modules (backend/src/mind_dm/objectives/)
+
+Each objective is an orchestration layer over the shared backend modules. It owns its
+input/output contract and its tests; the algorithms stay in the shared packages.
+
+```
+backend/src/mind_dm/objectives/
+├── README.md                          # Objective index, principles, data flow
+├── objective_01_medication_monitoring/
+│   ├── README.md                      # Purpose, inputs, processing, outputs, shared modules, tests
+│   ├── schemas/                       # MedicationMonitoringSnapshot, EvidenceTierCoverage
+│   ├── services/                      # MedicationMonitoringService (composes the medication ledger)
+│   └── tests/                         # Objective unit tests
+├── objective_02_data_quality/
+│   ├── README.md
+│   ├── schemas/                       # DataQualityAssessment
+│   ├── services/                      # DataQualityService (composes missingness + gap engines)
+│   └── tests/
+├── objective_03_medication_response/
+│   ├── README.md
+│   ├── schemas/                       # MedicationResponseComparison, ObservationWindow
+│   ├── services/                      # MedicationResponseService (association-only before/after)
+│   └── tests/
+├── objective_04_risk_prediction/
+│   ├── README.md
+│   ├── schemas/                       # RiskPredictionResult, DataSufficiencySummary
+│   ├── services/                      # RiskPredictionService (sufficiency gate + warning tiers)
+│   └── tests/
+└── objective_05_digital_decision_support/
+    ├── README.md
+    ├── schemas/                       # DecisionSupportCard
+    ├── services/                      # DecisionSupportService (clinician-facing card assembly)
+    └── tests/
+```
+
+Objectives never import each other: one objective's output is passed into the next as
+an argument by the calling service or API layer. Shared engines remain in
+`medications/`, `data_engineering/`, `evaluation/`, `inference/` and `risk_engine/`.
+
+For the current code map and a safe objective-wise migration strategy, see [Repository navigation and structure](docs/02_SYSTEM_ARCHITECTURE/COMPLETE_SYSTEM_ARCHITECTURE.md).
 
 ## Use cases and UML
 
-The repository already contains a detailed workflow and modelling specification. The diagrams below provide a quick entry point; the linked documents remain the detailed source of truth.
+The repository contains detailed workflow and modelling specifications. The diagrams below provide a quick entry point; the linked documents remain the detailed source of truth.
 
 - [System context](docs/diagrams/01_SYSTEM_CONTEXT.md)
 - [End-to-end research workflow](docs/diagrams/02_END_TO_END_RESEARCH_WORKFLOW.md)
-- [Clinical use-case diagram (GitHub-rendered)](docs/diagrams/03_CLINICAL_USE_CASES.md) · [editable PlantUML source](docs/diagrams/03_CLINICAL_USE_CASES.puml)
+- [Clinical use-case diagram](docs/diagrams/03_CLINICAL_USE_CASES.md) · [PlantUML source](docs/diagrams/03_CLINICAL_USE_CASES.puml)
 - [Patient review sequence diagram](docs/diagrams/04_PATIENT_REVIEW_SEQUENCE.md)
 - [Longitudinal data model / ERD](docs/diagrams/05_LONGITUDINAL_DATA_MODEL.md)
-- [Authoritative 11-use-case catalogue](docs/workflows/V2-P06_USE_CASE_CATALOG.md)
+- [Use case catalogue](docs/workflows/V2-P06_USE_CASE_CATALOG.md)
 - [BPMN and activity diagrams](docs/workflows/V2-P06_BPMN_ACTIVITY_DIAGRAMS.md)
 - [Sequence diagrams](docs/workflows/V2-P06_SEQUENCE_DIAGRAMS.md)
 - [State machines](docs/workflows/V2-P06_STATE_MACHINES.md)
+
+Architecture diagrams are also in [docs/02_SYSTEM_ARCHITECTURE/](docs/02_SYSTEM_ARCHITECTURE/).
 
 ## Technology stack
 
@@ -307,7 +420,9 @@ Read the [security and privacy specifications](docs/security/) and [clinical int
 
 ## Documentation & diagrams
 
-Start with [the documentation index](docs/README.md). It links the research objectives, architecture, datasets, models, workflows, frontend specifications, API contracts, testing, security and reports.
+Start with [the documentation index](docs/00_START_HERE/PROJECT_OVERVIEW.md). It links the research objectives, architecture, datasets, models, workflows, frontend specifications, API contracts, testing, security and reports.
+
+The documentation is organized in numbered sections **00_START_HERE** through **09_DEPLOYMENT** for beginner-friendly navigation.
 
 ## Contributing
 

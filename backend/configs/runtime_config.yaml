@@ -1,0 +1,14 @@
+# MIND-DM Backend Runtime Configuration (Render & Production)
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 2
+  log_level: "INFO"
+
+security:
+  cors_allowed_origins:
+    - "https://*.vercel.app"
+    - "http://localhost:5173"
+    - "http://localhost:3000"
+  cds_statutory_disclaimer: "MIND-DM is a Non-Device Clinical Decision Support system under US FDA 520(o) and CDSCO Medical Device Rules 2017."

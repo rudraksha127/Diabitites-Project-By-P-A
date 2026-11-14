@@ -39,6 +39,15 @@ class Settings(BaseSettings):
     ENVIRONMENT: EnvironmentEnum = EnvironmentEnum.DEVELOPMENT
     DEBUG: bool = False
 
+    @field_validator("DEBUG", mode="before")
+    @classmethod
+    def parse_debug(cls, v: Any) -> bool:
+        if isinstance(v, bool):
+            return v
+        if isinstance(v, str):
+            return v.strip().lower() in ("true", "1", "yes", "t", "debug")
+        return False
+
     # Server Networking
     HOST: str = "0.0.0.0"
     PORT: int = 8000
