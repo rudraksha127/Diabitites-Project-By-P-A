@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 
 from mind_dm.api.errors import register_exception_handlers
@@ -66,7 +67,10 @@ def create_app() -> FastAPI:
     # 1. Attach Request Context & Traceability Middleware
     app.add_middleware(RequestContextMiddleware)
 
-    # 2. Attach Defensive Security & Statutory CDS Headers Middleware
+    # 2. Attach GZip Response Compression Middleware (70%+ bandwidth reduction for clinical datasets)
+    app.add_middleware(GZipMiddleware, minimum_size=1000)
+
+    # 3. Attach Defensive Security & Statutory CDS Headers Middleware
     app.add_middleware(SecurityHeadersMiddleware)
 
     # 3. Attach Sliding-Window Rate Limiting Middleware

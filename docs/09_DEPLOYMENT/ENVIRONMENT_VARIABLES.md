@@ -9,11 +9,11 @@ This guide details how the **Next.js 14 Frontend** (hosted on Vercel) and the **
 ```
 ┌─────────────────────────────────┐                 ┌─────────────────────────────────┐
 │     Next.js 14 Frontend         │                 │         FastAPI Backend         │
-│  (Vercel / Sovereign CDN)       │  REST / JSON    │       (Render / Cloud Host)     │
+│     (Vercel Production)         │  REST / JSON    │        (Render Production)      │
 │                                 ├────────────────►│                                 │
 │  NEXT_PUBLIC_API_URL            │                 │  CORS_ORIGINS                   │
-│  = https://mind-dm-backend.     │◄────────────────┤  = https://*.vercel.app         │
-│    onrender.com                 │   CORS Allowed  │  PORT = 10000                   │
+│  = https://diabitites-project-  │◄────────────────┤  = https://diabitites-project-  │
+│    by-p-a.onrender.com          │   CORS Allowed  │    by-p-a.vercel.app            │
 └─────────────────────────────────┘                 └─────────────────────────────────┘
 ```
 
@@ -26,7 +26,7 @@ When deployed on Vercel, Next.js automatically loads `.env.production` during th
 
 ```bash
 # Public API URL pointing to the live backend
-NEXT_PUBLIC_API_URL=https://mind-dm-backend.onrender.com
+NEXT_PUBLIC_API_URL=https://diabitites-project-by-p-a.onrender.com
 
 # Metadata & Compliance
 NEXT_PUBLIC_APP_ENV=production

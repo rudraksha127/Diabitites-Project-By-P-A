@@ -6,12 +6,12 @@ version: "1"
 
 services:
   - type: web
-    name: mind-dm-backend
+    name: diabitites-project-by-p-a
     runtime: python
     region: oregon
     plan: starter
     rootDir: backend
-    buildCommand: pip install --upgrade pip setuptools wheel && pip install -e ".[api,inference]"
+    buildCommand: pip install -r requirements.txt && pip install -e .
     startCommand: uvicorn mind_dm.api.app:app --host 0.0.0.0 --port $PORT --workers 2
     healthCheckPath: /health/live
     autoDeploy: true
@@ -23,7 +23,7 @@ services:
       - key: PORT
         value: "10000"
       - key: CORS_ORIGINS
-        value: "https://*.vercel.app,http://localhost:5173,http://localhost:3000"
+        value: "https://diabitites-project-by-p-a.vercel.app,https://*.vercel.app,http://localhost:5173,http://localhost:3000"
       - key: LOG_LEVEL
         value: INFO
       - key: AUTH_ENABLED

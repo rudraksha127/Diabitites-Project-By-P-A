@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
     ENVIRONMENT: EnvironmentEnum = EnvironmentEnum.DEVELOPMENT
     DEBUG: bool = False
+    AUTH_ENABLED: bool = True
 
     @field_validator("DEBUG", mode="before")
     @classmethod
@@ -47,6 +48,15 @@ class Settings(BaseSettings):
         if isinstance(v, str):
             return v.strip().lower() in ("true", "1", "yes", "t", "debug")
         return False
+
+    @field_validator("AUTH_ENABLED", mode="before")
+    @classmethod
+    def parse_auth_enabled(cls, v: Any) -> bool:
+        if isinstance(v, bool):
+            return v
+        if isinstance(v, str):
+            return v.strip().lower() in ("true", "1", "yes", "t")
+        return True
 
     # Server Networking
     HOST: str = "0.0.0.0"

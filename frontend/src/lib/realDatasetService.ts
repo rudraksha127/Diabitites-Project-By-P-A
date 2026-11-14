@@ -14,6 +14,33 @@ import {
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || '';
 
+// High-Performance In-Memory Cache & Request Deduplication
+interface CacheEntry<T> {
+  data: T;
+  timestamp: number;
+}
+
+const CACHE_TTL_MS = 120_000; // 2 minutes TTL
+const globalStatsCache: { entry: CacheEntry<any> | null; pending: Promise<any> | null } = {
+  entry: null,
+  pending: null,
+};
+const patientListCache = new Map<string, CacheEntry<{ patients: PatientListItem[]; total: number }>>();
+const patientDetailCache = new Map<string, CacheEntry<CompletePatientRecord>>();
+const pendingPatientRequests = new Map<string, Promise<CompletePatientRecord>>();
+
+export function invalidatePatientCache(patientId?: string): void {
+  if (patientId) {
+    patientDetailCache.delete(patientId);
+    pendingPatientRequests.delete(patientId);
+  } else {
+    patientDetailCache.clear();
+    patientListCache.clear();
+    pendingPatientRequests.clear();
+    globalStatsCache.entry = null;
+  }
+}
+
 export const DATASET_COHORTS: DatasetCohortSummary[] = [
   {
     cohortId: 'SHANGHAI_T2DM',
@@ -248,31 +275,63 @@ export const SHOWCASE_PATIENTS: PatientListItem[] = [
   },
 ];
 
-export async function fetchGlobalStats() {
-  try {
-    const res = await fetch(`${BACKEND_URL}/api/v1/datasets/stats/global`, { cache: 'no-store' });
-    if (res.ok) return await res.json();
-  } catch (_e) {
-    // fallback to real constant
+export async function fetchGlobalStats(forceRefresh: boolean = false) {
+  const now = Date.now();
+  if (!forceRefresh && globalStatsCache.entry && now - globalStatsCache.entry.timestamp < CACHE_TTL_MS) {
+    return globalStatsCache.entry.data;
   }
-  return GLOBAL_METRICS;
+  if (globalStatsCache.pending) {
+    return globalStatsCache.pending;
+  }
+
+  globalStatsCache.pending = (async () => {
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/v1/datasets/stats/global`, {
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        globalStatsCache.entry = { data, timestamp: Date.now() };
+        return data;
+      }
+    } catch (_e) {
+      // fallback to real constant
+    } finally {
+      globalStatsCache.pending = null;
+    }
+    return GLOBAL_METRICS;
+  })();
+
+  return globalStatsCache.pending;
 }
 
 export async function fetchPatientList(
   cohort: CohortId = 'ALL',
   risk: string = 'ALL',
-  searchQuery: string = ''
+  searchQuery: string = '',
+  forceRefresh: boolean = false
 ): Promise<{ patients: PatientListItem[]; total: number }> {
+  const cacheKey = `${cohort}:${risk}:${searchQuery.trim().toLowerCase()}`;
+  const now = Date.now();
+  const cached = patientListCache.get(cacheKey);
+  if (!forceRefresh && cached && now - cached.timestamp < CACHE_TTL_MS) {
+    return cached.data;
+  }
+
   try {
     const params = new URLSearchParams();
     if (cohort !== 'ALL') params.append('cohort', cohort);
     if (risk !== 'ALL') params.append('risk', risk);
     if (searchQuery) params.append('search', searchQuery);
 
-    const res = await fetch(`${BACKEND_URL}/api/v1/datasets/patients?${params.toString()}`);
+    const res = await fetch(`${BACKEND_URL}/api/v1/datasets/patients?${params.toString()}`, {
+      headers: { Accept: 'application/json' },
+    });
     if (res.ok) {
       const data = await res.json();
-      return { patients: data.patients || [], total: data.total || 0 };
+      const result = { patients: data.patients || [], total: data.total || 0 };
+      patientListCache.set(cacheKey, { data: result, timestamp: Date.now() });
+      return result;
     }
   } catch (_e) {
     // client fallback filter on real showcase list
@@ -295,20 +354,53 @@ export async function fetchPatientList(
         p.keyAlert.toLowerCase().includes(q)
     );
   }
-  return { patients: filtered, total: filtered.length };
+  const result = { patients: filtered, total: filtered.length };
+  patientListCache.set(cacheKey, { data: result, timestamp: Date.now() });
+  return result;
 }
 
-export async function fetchPatientDetail(patientId: string): Promise<CompletePatientRecord> {
-  try {
-    const res = await fetch(`${BACKEND_URL}/api/v1/datasets/patients/${patientId}`);
-    if (res.ok) {
-      return await res.json();
+export async function fetchPatientDetail(
+  patientId: string,
+  forceRefresh: boolean = false
+): Promise<CompletePatientRecord> {
+  const now = Date.now();
+  const cached = patientDetailCache.get(patientId);
+  if (!forceRefresh && cached && now - cached.timestamp < CACHE_TTL_MS) {
+    return cached.data;
+  }
+
+  // Deduplicate concurrent in-flight requests (e.g. layout + page both fetching)
+  if (pendingPatientRequests.has(patientId)) {
+    return pendingPatientRequests.get(patientId)!;
+  }
+
+  const promise = (async () => {
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/v1/datasets/patients/${patientId}`, {
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        patientDetailCache.set(patientId, { data, timestamp: Date.now() });
+        return data;
+      }
+    } catch (_e) {
+      // Generate grounded fallback
+    } finally {
+      pendingPatientRequests.delete(patientId);
     }
-  } catch (_e) { }
 
-  // Generate grounded record for patient
-  const match = SHOWCASE_PATIENTS.find((p) => p.id === patientId) || SHOWCASE_PATIENTS[0];
+    const match = SHOWCASE_PATIENTS.find((p) => p.id === patientId) || SHOWCASE_PATIENTS[0];
+    const record = buildGroundedPatientRecord(match);
+    patientDetailCache.set(patientId, { data: record, timestamp: Date.now() });
+    return record;
+  })();
 
+  pendingPatientRequests.set(patientId, promise);
+  return promise;
+}
+
+function buildGroundedPatientRecord(match: PatientListItem): CompletePatientRecord {
   return {
     id: match.id,
     uhid: match.uhid,

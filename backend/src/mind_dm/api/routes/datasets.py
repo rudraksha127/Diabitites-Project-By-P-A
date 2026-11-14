@@ -53,8 +53,8 @@ def get_dataset_access_user(
         except Exception:
             pass
 
-    # Allow development / testing bypass for local frontend development
-    if settings.ENVIRONMENT in (EnvironmentEnum.DEVELOPMENT, EnvironmentEnum.TEST):
+    # Allow development / testing bypass or when AUTH_ENABLED is explicitly False
+    if not settings.AUTH_ENABLED or settings.ENVIRONMENT in (EnvironmentEnum.DEVELOPMENT, EnvironmentEnum.TEST):
         return UserSecurityContext(
             user_id="dev-researcher",
             email="research@mind-dm.internal",
