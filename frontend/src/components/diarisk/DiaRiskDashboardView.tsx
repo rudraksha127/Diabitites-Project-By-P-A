@@ -36,10 +36,14 @@ import { Sliders, Users, Cpu } from 'lucide-react';
 
 interface DiaRiskDashboardViewProps {
   onSwitchToEnterprise?: () => void;
+  onNavigateToWorkflow?: () => void;
+  onNavigateToPatients?: () => void;
 }
 
 export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
   onSwitchToEnterprise,
+  onNavigateToWorkflow,
+  onNavigateToPatients,
 }) => {
   const [selectedPatientId, setSelectedPatientId] = useState<string>('pat-rajesh-001');
   const [selectedDataset, setSelectedDataset] = useState<DatasetId>('SYNTH_INDIA_T2D');
@@ -132,6 +136,8 @@ export const DiaRiskDashboardView: FC<DiaRiskDashboardViewProps> = ({
         doctorName="Dr. Priya Sharma"
         doctorTitle="Endocrinologist"
         onSwitchToEnterprise={onSwitchToEnterprise}
+        onNavigateToWorkflow={onNavigateToWorkflow}
+        onNavigateToPatients={onNavigateToPatients}
       />
 
       {/* 2. Main Workspace Body */}

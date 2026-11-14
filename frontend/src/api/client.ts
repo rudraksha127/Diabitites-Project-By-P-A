@@ -504,4 +504,9 @@ export class MindDmApiClient {
   }
 }
 
-export const apiClient = new MindDmApiClient();
+// Resolve API Base URL from Vite environment variable with safe fallback for dev proxy
+const configuredBaseUrl = (typeof import.meta !== 'undefined' && (import.meta as unknown as { env?: { VITE_API_BASE_URL?: string } })?.env?.VITE_API_BASE_URL)
+  ? ((import.meta as unknown as { env?: { VITE_API_BASE_URL?: string } })?.env?.VITE_API_BASE_URL as string).replace(/\/$/, '')
+  : '';
+
+export const apiClient = new MindDmApiClient(configuredBaseUrl);

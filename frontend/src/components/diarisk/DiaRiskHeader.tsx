@@ -11,6 +11,8 @@ interface DiaRiskHeaderProps {
   doctorName?: string;
   doctorTitle?: string;
   onSwitchToEnterprise?: () => void;
+  onNavigateToWorkflow?: () => void;
+  onNavigateToPatients?: () => void;
 }
 
 export const DiaRiskHeader: FC<DiaRiskHeaderProps> = ({
@@ -21,6 +23,8 @@ export const DiaRiskHeader: FC<DiaRiskHeaderProps> = ({
   doctorName = 'Dr. Priya Sharma',
   doctorTitle = 'Endocrinologist',
   onSwitchToEnterprise,
+  onNavigateToWorkflow,
+  onNavigateToPatients,
 }) => {
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
@@ -132,6 +136,28 @@ export const DiaRiskHeader: FC<DiaRiskHeaderProps> = ({
 
       {/* Right: Actions, Notification, Doctor Profile, & Enterprise Switcher */}
       <div className="flex items-center gap-3">
+        {onNavigateToWorkflow && (
+          <button
+            onClick={onNavigateToWorkflow}
+            className="hidden md:flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-indigo-900/60 hover:bg-indigo-800 text-indigo-200 border border-indigo-700/50 transition-colors shadow-xs cursor-pointer"
+            title="Inspect 8-Stage Research & ML Pipeline"
+          >
+            <Activity className="w-3.5 h-3.5 text-indigo-400" />
+            <span>Research Pipeline</span>
+          </button>
+        )}
+
+        {onNavigateToPatients && (
+          <button
+            onClick={onNavigateToPatients}
+            className="hidden md:flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-teal-900/60 hover:bg-teal-800 text-teal-200 border border-teal-700/50 transition-colors shadow-xs cursor-pointer"
+            title="Open 8-Section Patient Workspace"
+          >
+            <Users className="w-3.5 h-3.5 text-teal-400" />
+            <span>Patient Workspace</span>
+          </button>
+        )}
+
         {onOpenDirectory && (
           <button
             onClick={onOpenDirectory}

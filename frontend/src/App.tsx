@@ -1,4 +1,4 @@
-import { useState, type FC } from 'react';
+import { useState, useEffect, type FC } from 'react';
 import { HeaderShell } from './components/ui/HeaderShell';
 import { StatutoryDisclaimer } from './components/ui/StatutoryDisclaimer';
 import { MetricCard } from './components/ui/Card';
@@ -16,6 +16,8 @@ import { PatientPortalView } from './components/portal/PatientPortalView';
 import { ModelStatusDashboard } from './components/inference/ModelStatusDashboard';
 import { AbdmFhirConsole } from './components/interop/AbdmFhirConsole';
 import { DiaRiskDashboardView } from './components/diarisk/DiaRiskDashboardView';
+import { WorkflowView } from './features/workflow/WorkflowView';
+import { PatientWorkspaceLayout, type PatientSection } from './features/patients/PatientWorkspaceLayout';
 import { APP_ROUTES } from './routes/routes';
 import type {
   DuplicateCandidate,
@@ -437,6 +439,29 @@ export const App: FC = () => {
     }
   };
 
+  // Browser path routing state for Vercel SPA direct links and navigation
+  const [currentPath, setCurrentPath] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      return window.location.pathname || '/';
+    }
+    return '/';
+  });
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(window.location.pathname);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigateTo = (path: string) => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', path);
+      setCurrentPath(path);
+    }
+  };
+
   const [selectedRoute, setSelectedRoute] = useState<string>('PG-PAT-03');
   const [activeWindow, setActiveWindow] = useState<'6m' | '12m' | '24m' | 'all'>('24m');
   const [activeTab, setActiveTab] = useState<'dashboard' | 'consultation' | 'registry' | 'timeline' | 'medications' | 'portal' | 'model' | 'interop'>('consultation');
@@ -476,10 +501,51 @@ export const App: FC = () => {
     setDuplicates((prev) => prev.filter((d) => d.patient_b.id !== sourceId));
   };
 
+  // 1. Direct path routing: Research Workflow journey (/workflow)
+  if (currentPath === '/workflow' || currentPath.startsWith('/workflow')) {
+    return (
+      <WorkflowView
+        onNavigateToDashboard={() => navigateTo('/')}
+        onSelectPatient={(id) => navigateTo(`/patients/${id}/overview`)}
+      />
+    );
+  }
+
+  // 2. Direct path routing: Patient Selection & 8-Section Workspace (/patients /patients/:patientId/:section?)
+  if (currentPath.startsWith('/patients')) {
+    const parts = currentPath.split('/').filter(Boolean); // e.g. ['patients', 'DP001234', 'health-timeline']
+    const patientId = parts[1] || 'DP001234';
+    const sectionCandidate = (parts[2] || 'overview') as PatientSection;
+    const validSections: PatientSection[] = [
+      'overview',
+      'health-timeline',
+      'medication-response',
+      'risk-prediction',
+      'early-warnings',
+      'data-quality',
+      'complication-risk',
+      'care-plan',
+    ];
+    const section = validSections.includes(sectionCandidate) ? sectionCandidate : 'overview';
+
+    return (
+      <PatientWorkspaceLayout
+        currentPatientId={patientId}
+        initialSection={section}
+        onNavigateToWorkflow={() => navigateTo('/workflow')}
+        onNavigateToPatients={() => navigateTo('/patients')}
+        onSelectPatient={(id) => navigateTo(`/patients/${id}/${section}`)}
+      />
+    );
+  }
+
+  // 3. Default viewMode is 'diarisk' (or 'enterprise' in test mode)
   if (viewMode === 'diarisk') {
     return (
       <DiaRiskDashboardView
         onSwitchToEnterprise={() => handleSwitchMode('enterprise')}
+        onNavigateToWorkflow={() => navigateTo('/workflow')}
+        onNavigateToPatients={() => navigateTo('/patients')}
       />
     );
   }
