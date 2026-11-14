@@ -527,6 +527,20 @@ class DatasetService:
                     pl.col("effective_time").min().cast(pl.String).alias("first_activity"),
                     pl.col("effective_time").max().cast(pl.String).alias("last_activity"),
                 ]).sort("patient_id")
+
+            elif dataset_id == "ALL":
+                def norm(df: pl.DataFrame, ds: str) -> pl.DataFrame:
+                    return df.with_columns([
+                        pl.lit(ds).alias("dataset_id"),
+                        pl.col("age").cast(pl.String) if "age" in df.columns else pl.lit(None, dtype=pl.String).alias("age"),
+                        pl.col("gender").cast(pl.String) if "gender" in df.columns else pl.lit("Unspecified", dtype=pl.String).alias("gender"),
+                    ])
+                idx = pl.concat([
+                    norm(self._get_patient_index("SYNTH_INDIA_T2D"), "SYNTH_INDIA_T2D"),
+                    norm(self._get_patient_index("SHANGHAI_T2DM"), "SHANGHAI_T2DM"),
+                    norm(self._get_patient_index("SHANGHAI_T1DM"), "SHANGHAI_T1DM"),
+                    norm(self._get_patient_index("UCI_130_HOSPITALS"), "UCI_130_HOSPITALS"),
+                ], how="diagonal").sort("patient_id")
             else:
                 raise ValueError(f"Unknown dataset_id: {dataset_id}")
 
@@ -562,7 +576,17 @@ class DatasetService:
         # Apply risk filter
         if filter_risk:
             fr = filter_risk.strip().upper()
-            if dataset_id == "UCI_130_HOSPITALS" and fr in ("READMITTED_30D", "HIGH"):
+            if dataset_id == "ALL" and fr in ("HIGH", "READMITTED_30D"):
+                idx = idx.filter(
+                    (pl.col("readmission_30d") == 1)
+                    | (pl.col("tar_pct") >= 25.0)
+                    | (pl.col("avg_hba1c") >= 9.0)
+                )
+            elif dataset_id == "ALL" and fr == "MODERATE":
+                idx = idx.filter((pl.col("avg_hba1c") >= 7.5) & (pl.col("avg_hba1c") < 9.0))
+            elif dataset_id == "ALL" and fr in ("LOW", "CONTROLLED", "OPTIMAL"):
+                idx = idx.filter((pl.col("avg_hba1c") < 7.5) | (pl.col("tir_pct") >= 85.0))
+            elif dataset_id == "UCI_130_HOSPITALS" and fr in ("READMITTED_30D", "HIGH"):
                 idx = idx.filter(pl.col("readmission_30d") == 1)
             elif dataset_id in ("SHANGHAI_T2DM", "SHANGHAI_T1DM") and fr == "HIGH":
                 idx = idx.filter(pl.col("tar_pct") >= 25.0)
@@ -585,15 +609,16 @@ class DatasetService:
         items: List[PatientSummaryItem] = []
         for row in paged_df.to_dicts():
             p_id = row["patient_id"]
-            if dataset_id in ("SHANGHAI_T2DM", "SHANGHAI_T1DM"):
-                tir = row.get("tir_pct", 0.0)
-                mean_gl = row.get("mean_glucose", 0.0)
+            row_ds = row.get("dataset_id", dataset_id)
+            if row_ds in ("SHANGHAI_T2DM", "SHANGHAI_T1DM"):
+                tir = row.get("tir_pct", 0.0) or 0.0
+                mean_gl = row.get("mean_glucose", 0.0) or 0.0
                 risk = "HIGH" if tir < 70.0 else ("MODERATE" if tir < 85.0 else "OPTIMAL")
                 items.append(
                     PatientSummaryItem(
                         patient_id=p_id,
-                        dataset_id=dataset_id,
-                        gender="Unspecified" if dataset_id.startswith("SHANGHAI") else row.get("gender"),
+                        dataset_id=row_ds,
+                        gender="Unspecified" if row_ds.startswith("SHANGHAI") else row.get("gender"),
                         age=None,
                         record_count=row["record_count"],
                         glycemic_summary=f"Mean Glucose: {mean_gl} mg/dL | TIR: {tir}%",
@@ -603,14 +628,14 @@ class DatasetService:
                         last_activity=row.get("last_activity"),
                     )
                 )
-            elif dataset_id == "UCI_130_HOSPITALS":
+            elif row_ds == "UCI_130_HOSPITALS":
                 readmit = row.get("readmission_30d", 0)
                 risk = "HIGH_READMISSION_RISK" if readmit == 1 else "STANDARD"
                 a1c = row.get("a1c_result", "None")
                 items.append(
                     PatientSummaryItem(
                         patient_id=p_id,
-                        dataset_id=dataset_id,
+                        dataset_id=row_ds,
                         gender=row.get("gender"),
                         age=row.get("age"),
                         record_count=row["record_count"],
@@ -621,14 +646,14 @@ class DatasetService:
                         last_activity=row.get("last_activity"),
                     )
                 )
-            elif dataset_id == "SYNTH_INDIA_T2D":
-                hba1c = row.get("avg_hba1c", 0.0)
-                adh = row.get("avg_adherence", 0.0)
+            else:
+                hba1c = row.get("avg_hba1c", 0.0) or 0.0
+                adh = row.get("avg_adherence", 0.0) or 0.0
                 risk = "HIGH_GLYCEMIC_BURDEN" if hba1c >= 9.0 else ("MODERATE" if hba1c >= 8.0 else "CONTROLLED")
                 items.append(
                     PatientSummaryItem(
                         patient_id=p_id,
-                        dataset_id=dataset_id,
+                        dataset_id=row_ds,
                         gender=row.get("gender"),
                         age=row.get("age"),
                         record_count=row["record_count"],

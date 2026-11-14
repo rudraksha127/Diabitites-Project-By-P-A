@@ -58,7 +58,7 @@ export default function WorkflowPage() {
       <div className="flex-1 flex flex-col min-w-0 bg-[#F8FAFC]">
         <Header />
 
-        <div className="p-6 space-y-6 max-w-[1700px] w-full mx-auto">
+        <div className="p-3 sm:p-5 md:p-6 lg:p-8 space-y-6 max-w-[1700px] w-full mx-auto">
           {/* Hero Banner */}
           <section className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>

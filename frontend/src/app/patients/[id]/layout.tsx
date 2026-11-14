@@ -60,7 +60,7 @@ export default function PatientWorkspaceLayout({
       <div className="flex-1 flex flex-col min-w-0 bg-[#F8FAFC]">
         <Header patient={patient || undefined} />
 
-        <div className="p-6 space-y-5 max-w-[1600px] w-full mx-auto">
+        <div className="p-3 sm:p-5 md:p-6 lg:p-8 space-y-5 max-w-[1700px] w-full mx-auto">
           {/* Patient Profile Ribbon */}
           {patient && (
             <div className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">

@@ -9,6 +9,7 @@ import {
   ChevronDown,
   Command,
   HelpCircle,
+  Menu,
   Search,
   ShieldCheck,
   User,
@@ -21,6 +22,7 @@ import {
 import { CompletePatientRecord } from '@/types/clinical';
 import { SHOWCASE_PATIENTS } from '@/lib/realDatasetService';
 import { useToast } from '@/components/ui/Toast';
+import { useNav } from '@/components/layout/NavContext';
 
 interface HeaderProps {
   patient?: CompletePatientRecord;
@@ -29,6 +31,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ patient }) => {
   const router = useRouter();
   const { toast } = useToast();
+  const { toggleMobileSidebar } = useNav();
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
@@ -115,9 +118,18 @@ export const Header: React.FC<HeaderProps> = ({ patient }) => {
 
   return (
     <>
-      <header className="h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-6 flex items-center justify-between sticky top-0 z-30 shadow-xs">
-        {/* Left: Search Bar & Context */}
-        <div className="flex items-center gap-4 flex-1 max-w-2xl relative">
+      <header className="h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-3 sm:px-6 flex items-center justify-between sticky top-0 z-30 shadow-xs">
+        {/* Left: Hamburger (Mobile) + Search Bar & Context */}
+        <div className="flex items-center gap-2 sm:gap-4 flex-1 max-w-2xl relative">
+          <button
+            type="button"
+            onClick={toggleMobileSidebar}
+            className="lg:hidden p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition shrink-0"
+            aria-label="Open Navigation Menu"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+
           <form onSubmit={handleSearchSubmit} className="relative w-full max-w-md">
             <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
               <Search className="w-4 h-4" />
@@ -246,7 +258,7 @@ export const Header: React.FC<HeaderProps> = ({ patient }) => {
 
             {/* Notifications Popover */}
             {showNotifications && (
-              <div className="absolute right-0 top-12 w-80 sm:w-96 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 p-3 space-y-2">
+              <div className="absolute right-0 top-12 w-[calc(100vw-2rem)] max-w-sm sm:w-96 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 p-3 space-y-2">
                 <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-bold text-slate-900">Clinical Early Warnings</span>

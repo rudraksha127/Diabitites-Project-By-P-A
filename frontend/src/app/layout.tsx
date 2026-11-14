@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { ToastProvider } from '@/components/ui/Toast';
+import { NavProvider } from '@/components/layout/NavContext';
 
 export const metadata: Metadata = {
   title: 'DiaRisk AI (MIND-DM) — Medication-Aware Longitudinal Diabetes Management',
@@ -16,7 +17,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-[#F8FAFC] text-slate-800 font-sans antialiased min-h-screen flex selection:bg-blue-100 selection:text-blue-900">
-        <ToastProvider>{children}</ToastProvider>
+        <ToastProvider>
+          <NavProvider>{children}</NavProvider>
+        </ToastProvider>
       </body>
     </html>
   );

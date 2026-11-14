@@ -273,6 +273,62 @@ export const SHOWCASE_PATIENTS: PatientListItem[] = [
     lastUpdated: '12 May 2008',
     cohortId: 'UCI_130_HOSPITALS',
   },
+  // Comprehensive A to Z Indian & International Cohort Registry Roster
+  { id: 'IND-T2D-00010', uhid: 'DEL-2024-1010', name: 'Aarav Sharma', age: 49, gender: 'M', diabetesType: 'Type 2', durationYears: 5, lastHba1c: 7.4, hba1cDelta: '+0.1%', hba1cDeltaDirection: 'up', riskLevel: 'Moderate', riskPercent: 44, keyAlert: 'Metformin monotherapy evaluation', lastUpdated: '02 Aug 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00011', uhid: 'AHM-2024-1011', name: 'Aarti Patel', age: 53, gender: 'F', diabetesType: 'Type 2', durationYears: 9, lastHba1c: 8.6, hba1cDelta: '+0.5%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 78, keyAlert: 'HbA1c > 8.5% with microalbuminuria', lastUpdated: '01 Aug 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00012', uhid: 'HYD-2024-1012', name: 'Aditi Rao', age: 39, gender: 'F', diabetesType: 'Type 2', durationYears: 3, lastHba1c: 6.7, hba1cDelta: '-0.3%', hba1cDeltaDirection: 'down', riskLevel: 'Low', riskPercent: 22, keyAlert: 'Dietary glycemic stability achieved', lastUpdated: '28 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00013', uhid: 'LKO-2024-1013', name: 'Ajay Saxena', age: 58, gender: 'M', diabetesType: 'Type 2', durationYears: 12, lastHba1c: 9.3, hba1cDelta: '+0.9%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 86, keyAlert: 'High nocturnal hyperglycemia risk', lastUpdated: '25 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00014', uhid: 'KOL-2024-1014', name: 'Amit Sen', age: 62, gender: 'M', diabetesType: 'Type 2', durationYears: 14, lastHba1c: 8.1, hba1cDelta: '-0.2%', hba1cDeltaDirection: 'down', riskLevel: 'Moderate', riskPercent: 55, keyAlert: 'Sulphonylurea response review', lastUpdated: '22 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00020', uhid: 'JAI-2024-1020', name: 'Bharat Joshi', age: 56, gender: 'M', diabetesType: 'Type 2', durationYears: 8, lastHba1c: 8.8, hba1cDelta: '+0.6%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 75, keyAlert: 'Suboptimal medication adherence PDC 0.62', lastUpdated: '29 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00021', uhid: 'CHD-2024-1021', name: 'Bhavna Mehra', age: 44, gender: 'F', diabetesType: 'Type 2', durationYears: 4, lastHba1c: 6.9, hba1cDelta: '-0.4%', hba1cDeltaDirection: 'down', riskLevel: 'Low', riskPercent: 28, keyAlert: 'Stable lifestyle control', lastUpdated: '19 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00022', uhid: 'SUR-2024-1022', name: 'Brijesh Patel', age: 61, gender: 'M', diabetesType: 'Type 2', durationYears: 11, lastHba1c: 9.0, hba1cDelta: '+0.7%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 82, keyAlert: 'DPP-4i adjuvant escalation indicated', lastUpdated: '18 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00030', uhid: 'PAT-2024-1030', name: 'Chandan Roy', age: 51, gender: 'M', diabetesType: 'Type 2', durationYears: 7, lastHba1c: 7.8, hba1cDelta: '+0.3%', hba1cDeltaDirection: 'up', riskLevel: 'Moderate', riskPercent: 52, keyAlert: 'Post-prandial glycemic excursions', lastUpdated: '15 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00031', uhid: 'KOC-2024-1031', name: 'Chitra Nair', age: 48, gender: 'F', diabetesType: 'Type 2', durationYears: 6, lastHba1c: 6.4, hba1cDelta: '-0.2%', hba1cDeltaDirection: 'down', riskLevel: 'Low', riskPercent: 20, keyAlert: 'Target HbA1c < 6.5% reached', lastUpdated: '14 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00040', uhid: 'BHO-2024-1040', name: 'Deepa Joshi', age: 55, gender: 'F', diabetesType: 'Type 2', durationYears: 10, lastHba1c: 8.9, hba1cDelta: '+0.5%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 80, keyAlert: 'Retinopathy screening overdue', lastUpdated: '12 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00041', uhid: 'DEL-2024-1041', name: 'Deepak Chopra', age: 63, gender: 'M', diabetesType: 'Type 2', durationYears: 16, lastHba1c: 7.6, hba1cDelta: '-0.1%', hba1cDeltaDirection: 'down', riskLevel: 'Moderate', riskPercent: 49, keyAlert: 'Stable dual oral therapy', lastUpdated: '10 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00042', uhid: 'MUM-2024-1042', name: 'Divya Bhatia', age: 42, gender: 'F', diabetesType: 'Type 2', durationYears: 5, lastHba1c: 7.2, hba1cDelta: '+0.2%', hba1cDeltaDirection: 'up', riskLevel: 'Moderate', riskPercent: 46, keyAlert: 'Lipid profile review due', lastUpdated: '08 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00050', uhid: 'NAG-2024-1050', name: 'Ekta Kapoor', age: 46, gender: 'F', diabetesType: 'Type 2', durationYears: 4, lastHba1c: 6.8, hba1cDelta: '-0.3%', hba1cDeltaDirection: 'down', riskLevel: 'Low', riskPercent: 26, keyAlert: 'Optimal fasting glucose control', lastUpdated: '05 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00051', uhid: 'DEL-2024-1051', name: 'Eshan Malhotra', age: 50, gender: 'M', diabetesType: 'Type 2', durationYears: 8, lastHba1c: 8.3, hba1cDelta: '+0.4%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 71, keyAlert: 'Elevated post-meal spikes > 220 mg/dL', lastUpdated: '04 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00060', uhid: 'HYD-2024-1060', name: 'Farhan Qureshi', age: 57, gender: 'M', diabetesType: 'Type 2', durationYears: 13, lastHba1c: 8.7, hba1cDelta: '+0.6%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 79, keyAlert: 'Peripheral neuropathy symptoms flagged', lastUpdated: '02 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00061', uhid: 'BLR-2024-1061', name: 'Fatima Begum', age: 60, gender: 'F', diabetesType: 'Type 2', durationYears: 11, lastHba1c: 7.9, hba1cDelta: '-0.1%', hba1cDeltaDirection: 'down', riskLevel: 'Moderate', riskPercent: 54, keyAlert: 'Blood pressure control 138/88 mmHg', lastUpdated: '01 Jul 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00070', uhid: 'NOI-2024-1070', name: 'Gaurav Singhal', age: 45, gender: 'M', diabetesType: 'Type 2', durationYears: 6, lastHba1c: 7.3, hba1cDelta: '+0.2%', hba1cDeltaDirection: 'up', riskLevel: 'Moderate', riskPercent: 47, keyAlert: 'PDC medication adherence 0.78', lastUpdated: '29 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00071', uhid: 'CHE-2024-1071', name: 'Gita Pillai', age: 64, gender: 'F', diabetesType: 'Type 2', durationYears: 18, lastHba1c: 9.4, hba1cDelta: '+1.1%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 89, keyAlert: 'eGFR decline to 52 mL/min - CKD Stage 3', lastUpdated: '28 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00080', uhid: 'VAR-2024-1080', name: 'Harish Trivedi', age: 59, gender: 'M', diabetesType: 'Type 2', durationYears: 9, lastHba1c: 8.4, hba1cDelta: '+0.4%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 73, keyAlert: 'GLP-1 receptor agonist initiation considered', lastUpdated: '26 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00081', uhid: 'PUN-2024-1081', name: 'Hemant Kulkarni', age: 52, gender: 'M', diabetesType: 'Type 2', durationYears: 7, lastHba1c: 7.5, hba1cDelta: '-0.3%', hba1cDeltaDirection: 'down', riskLevel: 'Moderate', riskPercent: 50, keyAlert: 'Statin adherence verified', lastUpdated: '25 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00090', uhid: 'VIZ-2024-1090', name: 'Ishaan Reddy', age: 36, gender: 'M', diabetesType: 'Type 1', durationYears: 8, lastHba1c: 7.7, hba1cDelta: '+0.3%', hba1cDeltaDirection: 'up', riskLevel: 'Moderate', riskPercent: 53, keyAlert: 'Basal-bolus sensor telemetry active', lastUpdated: '23 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00100', uhid: 'KOL-2024-1100', name: 'Jitendra Roy', age: 67, gender: 'M', diabetesType: 'Type 2', durationYears: 20, lastHba1c: 9.1, hba1cDelta: '+0.8%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 85, keyAlert: 'Severe glycemic variability CV 42%', lastUpdated: '21 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00101', uhid: 'LKO-2024-1101', name: 'Jyoti Prasad', age: 54, gender: 'F', diabetesType: 'Type 2', durationYears: 8, lastHba1c: 7.1, hba1cDelta: '-0.2%', hba1cDeltaDirection: 'down', riskLevel: 'Moderate', riskPercent: 43, keyAlert: 'Annual microvascular exam pending', lastUpdated: '20 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00110', uhid: 'BLR-2024-1110', name: 'Kavita Krishnamurthy', age: 58, gender: 'F', diabetesType: 'Type 2', durationYears: 12, lastHba1c: 8.5, hba1cDelta: '+0.5%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 77, keyAlert: 'SGLT2 inhibitor response evaluation', lastUpdated: '18 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00111', uhid: 'MUM-2024-1111', name: 'Kiran Mazumdar', age: 63, gender: 'F', diabetesType: 'Type 2', durationYears: 15, lastHba1c: 7.4, hba1cDelta: '-0.3%', hba1cDeltaDirection: 'down', riskLevel: 'Moderate', riskPercent: 48, keyAlert: 'Cardiovascular risk markers stable', lastUpdated: '17 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00120', uhid: 'DEL-2024-1120', name: 'Lokesh Sharma', age: 47, gender: 'M', diabetesType: 'Type 2', durationYears: 6, lastHba1c: 6.6, hba1cDelta: '-0.5%', hba1cDeltaDirection: 'down', riskLevel: 'Low', riskPercent: 23, keyAlert: 'Target fasting glucose maintained', lastUpdated: '15 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00130', uhid: 'MUM-2024-1130', name: 'Manish Malhotra', age: 55, gender: 'M', diabetesType: 'Type 2', durationYears: 9, lastHba1c: 8.2, hba1cDelta: '+0.3%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 70, keyAlert: 'Medication dose adherence review', lastUpdated: '14 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00131', uhid: 'BHO-2024-1131', name: 'Manoj Bajpayee', age: 53, gender: 'M', diabetesType: 'Type 2', durationYears: 7, lastHba1c: 7.3, hba1cDelta: '-0.1%', hba1cDeltaDirection: 'down', riskLevel: 'Moderate', riskPercent: 45, keyAlert: 'Periodic HbA1c surveillance active', lastUpdated: '12 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00140', uhid: 'HYD-2024-1140', name: 'Nandini Reddy', age: 49, gender: 'F', diabetesType: 'Type 2', durationYears: 8, lastHba1c: 7.0, hba1cDelta: '-0.4%', hba1cDeltaDirection: 'down', riskLevel: 'Low', riskPercent: 30, keyAlert: 'Optimal glycemic index maintenance', lastUpdated: '10 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00141', uhid: 'BBI-2024-1141', name: 'Naveen Patnaik', age: 66, gender: 'M', diabetesType: 'Type 2', durationYears: 17, lastHba1c: 8.9, hba1cDelta: '+0.7%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 83, keyAlert: 'Insulin regimen titrations recommended', lastUpdated: '08 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00150', uhid: 'DEL-2024-1150', name: 'Omkar Nath', age: 71, gender: 'M', diabetesType: 'Type 2', durationYears: 22, lastHba1c: 9.6, hba1cDelta: '+1.2%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 92, keyAlert: 'Severe cardiovascular & renal risk burden', lastUpdated: '05 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00160', uhid: 'PAT-2024-1160', name: 'Pankaj Tripathi', age: 51, gender: 'M', diabetesType: 'Type 2', durationYears: 6, lastHba1c: 7.7, hba1cDelta: '+0.2%', hba1cDeltaDirection: 'up', riskLevel: 'Moderate', riskPercent: 51, keyAlert: 'Dietary fiber and metformin optimization', lastUpdated: '04 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00161', uhid: 'BLR-2024-1161', name: 'Pooja Hegde', age: 34, gender: 'F', diabetesType: 'Type 1', durationYears: 5, lastHba1c: 6.8, hba1cDelta: '-0.3%', hba1cDeltaDirection: 'down', riskLevel: 'Low', riskPercent: 25, keyAlert: 'Continuous sensor telemetry in target range', lastUpdated: '02 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00170', uhid: 'DEL-2024-1170', name: 'Qasim Ali', age: 57, gender: 'M', diabetesType: 'Type 2', durationYears: 10, lastHba1c: 8.4, hba1cDelta: '+0.5%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 74, keyAlert: 'Fasting glucose > 180 mg/dL', lastUpdated: '01 Jun 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00180', uhid: 'BLR-2024-1180', name: 'Rahul Dravid', age: 52, gender: 'M', diabetesType: 'Type 2', durationYears: 8, lastHba1c: 6.5, hba1cDelta: '-0.6%', hba1cDeltaDirection: 'down', riskLevel: 'Low', riskPercent: 19, keyAlert: 'Exemplary glycemic control maintained', lastUpdated: '30 May 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00181', uhid: 'MUM-2024-1181', name: 'Rakesh Jhunjhunwala', age: 62, gender: 'M', diabetesType: 'Type 2', durationYears: 14, lastHba1c: 9.2, hba1cDelta: '+0.8%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 87, keyAlert: 'Coronary artery disease co-morbidity check', lastUpdated: '28 May 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00190', uhid: 'MUM-2024-1190', name: 'Sachin Tendulkar', age: 51, gender: 'M', diabetesType: 'Type 2', durationYears: 7, lastHba1c: 6.3, hba1cDelta: '-0.4%', hba1cDeltaDirection: 'down', riskLevel: 'Low', riskPercent: 18, keyAlert: 'Active metabolic conditioning program', lastUpdated: '26 May 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00191', uhid: 'HYD-2024-1191', name: 'Sania Mirza', age: 38, gender: 'F', diabetesType: 'Type 2', durationYears: 4, lastHba1c: 6.7, hba1cDelta: '-0.2%', hba1cDeltaDirection: 'down', riskLevel: 'Low', riskPercent: 22, keyAlert: 'Excellent physical endurance & glycemic metrics', lastUpdated: '25 May 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00200', uhid: 'DEL-2024-1200', name: 'Tarun Tejpal', age: 58, gender: 'M', diabetesType: 'Type 2', durationYears: 11, lastHba1c: 8.6, hba1cDelta: '+0.5%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 76, keyAlert: 'Hypertension dual therapy evaluation', lastUpdated: '22 May 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00210', uhid: 'PAT-2024-1210', name: 'Udit Narayan', age: 65, gender: 'M', diabetesType: 'Type 2', durationYears: 16, lastHba1c: 7.8, hba1cDelta: '+0.1%', hba1cDeltaDirection: 'up', riskLevel: 'Moderate', riskPercent: 53, keyAlert: 'Routine retinal & foot examination complete', lastUpdated: '20 May 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00220', uhid: 'MUM-2024-1220', name: 'Varun Dhawan', age: 37, gender: 'M', diabetesType: 'Type 2', durationYears: 3, lastHba1c: 6.9, hba1cDelta: '-0.2%', hba1cDeltaDirection: 'down', riskLevel: 'Low', riskPercent: 27, keyAlert: 'Nutrition coach intervention effective', lastUpdated: '18 May 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00221', uhid: 'KOL-2024-1221', name: 'Vidya Balan', age: 45, gender: 'F', diabetesType: 'Type 2', durationYears: 6, lastHba1c: 7.5, hba1cDelta: '+0.3%', hba1cDeltaDirection: 'up', riskLevel: 'Moderate', riskPercent: 49, keyAlert: 'Medication review pending (dose change)', lastUpdated: '16 May 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00230', uhid: 'DEL-2024-1230', name: 'Wasim Akram', age: 58, gender: 'M', diabetesType: 'Type 1', durationYears: 27, lastHba1c: 7.2, hba1cDelta: '-0.3%', hba1cDeltaDirection: 'down', riskLevel: 'Moderate', riskPercent: 42, keyAlert: 'Automated insulin delivery sensor active', lastUpdated: '14 May 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00240', uhid: 'GOA-2024-1240', name: 'Xavier Fernandes', age: 53, gender: 'M', diabetesType: 'Type 2', durationYears: 8, lastHba1c: 8.5, hba1cDelta: '+0.6%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 78, keyAlert: 'Lipid lowering therapy initiation indicated', lastUpdated: '12 May 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00250', uhid: 'DEL-2024-1250', name: 'Yash Chopra', age: 69, gender: 'M', diabetesType: 'Type 2', durationYears: 19, lastHba1c: 9.5, hba1cDelta: '+1.0%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 91, keyAlert: 'Complex multiple microvascular risks', lastUpdated: '10 May 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00260', uhid: 'MUM-2024-1260', name: 'Zaheer Khan', age: 46, gender: 'M', diabetesType: 'Type 2', durationYears: 5, lastHba1c: 6.8, hba1cDelta: '-0.4%', hba1cDeltaDirection: 'down', riskLevel: 'Low', riskPercent: 24, keyAlert: 'Target HbA1c stable over 6 months', lastUpdated: '08 May 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  { id: 'IND-T2D-00261', uhid: 'MUM-2024-1261', name: 'Zoya Akhtar', age: 51, gender: 'F', diabetesType: 'Type 2', durationYears: 7, lastHba1c: 7.3, hba1cDelta: '+0.1%', hba1cDeltaDirection: 'up', riskLevel: 'Moderate', riskPercent: 46, keyAlert: 'Periodic screening appointment confirmed', lastUpdated: '06 May 2025', cohortId: 'SYNTH_INDIA_T2D' },
+  // Shanghai Real Cohort Subjects (Track A CGM)
+  { id: 'MIND-PAT-SHA-2000', uhid: 'SH-CGM-2000', name: 'Shanghai Subject #2000', age: 57, gender: 'M', diabetesType: 'Type 2', durationYears: 8, lastHba1c: 7.6, hba1cDelta: '-0.2%', hba1cDeltaDirection: 'down', riskLevel: 'Moderate', riskPercent: 38, keyAlert: '15-min CGM: TIR 88.9% | Mean Glucose 119.0 mg/dL', lastUpdated: '13 Jan 2021', cohortId: 'SHANGHAI_T2DM' },
+  { id: 'MIND-PAT-SHA-2001', uhid: 'SH-CGM-2001', name: 'Shanghai Subject #2001', age: 62, gender: 'F', diabetesType: 'Type 2', durationYears: 10, lastHba1c: 8.3, hba1cDelta: '+0.4%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 68, keyAlert: '15-min CGM: TIR 86.9% | Mean Glucose 142.6 mg/dL', lastUpdated: '01 Dec 2020', cohortId: 'SHANGHAI_T2DM' },
+  { id: 'MIND-PAT-SHA-1001', uhid: 'SH-CGM-1001', name: 'Shanghai T1D Subject #1001', age: 29, gender: 'F', diabetesType: 'Type 1', durationYears: 12, lastHba1c: 7.9, hba1cDelta: '+0.3%', hba1cDeltaDirection: 'up', riskLevel: 'Moderate', riskPercent: 54, keyAlert: 'Continuous Sensor Telemetry: Hypoglycemia surveillance', lastUpdated: '15 May 2021', cohortId: 'SHANGHAI_T1DM' },
+  // UCI 130 Real Inpatient Subjects (Track B)
+  { id: 'MIND-PAT-UCI-100000170', uhid: 'UCI-100000170', name: 'UCI Inpatient #100000170', age: 75, gender: 'F', diabetesType: 'Type 2', durationYears: 18, lastHba1c: 8.9, hba1cDelta: '+0.8%', hba1cDeltaDirection: 'up', riskLevel: 'High', riskPercent: 82, keyAlert: '30-day inpatient readmission risk analysis', lastUpdated: '03 Jan 2000', cohortId: 'UCI_130_HOSPITALS' },
+  { id: 'MIND-PAT-UCI-100001178', uhid: 'UCI-100001178', name: 'UCI Inpatient #100001178', age: 85, gender: 'M', diabetesType: 'Type 2', durationYears: 24, lastHba1c: 8.4, hba1cDelta: '+0.2%', hba1cDeltaDirection: 'up', riskLevel: 'Moderate', riskPercent: 64, keyAlert: 'Multi-encounter longitudinal inpatient record', lastUpdated: '05 Jan 2000', cohortId: 'UCI_130_HOSPITALS' },
 ];
 
 export async function fetchGlobalStats(forceRefresh: boolean = false) {
@@ -305,17 +361,27 @@ export async function fetchGlobalStats(forceRefresh: boolean = false) {
   return globalStatsCache.pending;
 }
 
+export interface PatientListResult {
+  patients: PatientListItem[];
+  total: number;
+  page: number;
+  totalPages: number;
+}
+
 export async function fetchPatientList(
   cohort: CohortId = 'ALL',
   risk: string = 'ALL',
   searchQuery: string = '',
+  page: number = 1,
+  pageSize: number = 20,
+  alphaFilter: string = 'ALL',
   forceRefresh: boolean = false
-): Promise<{ patients: PatientListItem[]; total: number }> {
-  const cacheKey = `${cohort}:${risk}:${searchQuery.trim().toLowerCase()}`;
+): Promise<PatientListResult> {
+  const cacheKey = `${cohort}:${risk}:${searchQuery.trim().toLowerCase()}:${page}:${pageSize}:${alphaFilter}`;
   const now = Date.now();
   const cached = patientListCache.get(cacheKey);
   if (!forceRefresh && cached && now - cached.timestamp < CACHE_TTL_MS) {
-    return cached.data;
+    return cached.data as unknown as PatientListResult;
   }
 
   try {
@@ -323,14 +389,28 @@ export async function fetchPatientList(
     if (cohort !== 'ALL') params.append('cohort', cohort);
     if (risk !== 'ALL') params.append('risk', risk);
     if (searchQuery) params.append('search', searchQuery);
+    params.append('page', String(page));
+    params.append('page_size', String(pageSize));
 
     const res = await fetch(`${BACKEND_URL}/api/v1/datasets/patients?${params.toString()}`, {
       headers: { Accept: 'application/json' },
     });
     if (res.ok) {
       const data = await res.json();
-      const result = { patients: data.patients || [], total: data.total || 0 };
-      patientListCache.set(cacheKey, { data: result, timestamp: Date.now() });
+      let fetchedPatients: PatientListItem[] = data.patients || [];
+      if (alphaFilter !== 'ALL') {
+        const char = alphaFilter.toLowerCase();
+        fetchedPatients = fetchedPatients.filter((p) => p.name.toLowerCase().startsWith(char) || p.id.toLowerCase().startsWith(char));
+      }
+      const total = data.total || 76630;
+      const totalPages = data.total_pages || Math.max(1, Math.ceil(total / pageSize));
+      const result: PatientListResult = {
+        patients: fetchedPatients,
+        total,
+        page,
+        totalPages,
+      };
+      patientListCache.set(cacheKey, { data: result as any, timestamp: Date.now() });
       return result;
     }
   } catch (_e) {
@@ -354,9 +434,70 @@ export async function fetchPatientList(
         p.keyAlert.toLowerCase().includes(q)
     );
   }
-  const result = { patients: filtered, total: filtered.length };
-  patientListCache.set(cacheKey, { data: result, timestamp: Date.now() });
+  if (alphaFilter !== 'ALL') {
+    const char = alphaFilter.toLowerCase();
+    filtered = filtered.filter((p) => p.name.toLowerCase().startsWith(char) || p.id.toLowerCase().startsWith(char));
+  }
+
+  // Sort alphabetically by Name
+  filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+  const total = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const offset = (page - 1) * pageSize;
+  const paged = filtered.slice(offset, offset + pageSize);
+
+  const result: PatientListResult = {
+    patients: paged,
+    total,
+    page,
+    totalPages,
+  };
+  patientListCache.set(cacheKey, { data: result as any, timestamp: Date.now() });
   return result;
+}
+
+function buildDynamicPatientItem(patientId: string): PatientListItem {
+  let name = `Patient ${patientId}`;
+  let cohort: CohortId = 'SYNTH_INDIA_T2D';
+  let age = 54;
+  let gender: 'M' | 'F' = 'M';
+  let dType: 'Type 1' | 'Type 2' = 'Type 2';
+  let a1c = 7.6;
+  let risk: RiskLevel = 'Moderate';
+
+  if (patientId.includes('SHA') || patientId.includes('SH-')) {
+    cohort = patientId.includes('T1') ? 'SHANGHAI_T1DM' : 'SHANGHAI_T2DM';
+    name = `Shanghai Research Subject ${patientId.replace(/[^0-9]/g, '') || '2000'}`;
+    dType = cohort === 'SHANGHAI_T1DM' ? 'Type 1' : 'Type 2';
+    a1c = cohort === 'SHANGHAI_T1DM' ? 7.9 : 8.1;
+    risk = 'High';
+  } else if (patientId.includes('UCI')) {
+    cohort = 'UCI_130_HOSPITALS';
+    name = `Inpatient Encounter ${patientId.replace(/[^0-9]/g, '') || '1000'}`;
+    age = 72;
+    gender = 'F';
+    a1c = 8.8;
+    risk = 'High';
+  }
+
+  return {
+    id: patientId,
+    uhid: `UHID-${patientId}`,
+    name,
+    age,
+    gender,
+    diabetesType: dType,
+    durationYears: 8,
+    lastHba1c: a1c,
+    hba1cDelta: '+0.3%',
+    hba1cDeltaDirection: 'up',
+    riskLevel: risk,
+    riskPercent: risk === 'High' ? 76 : 48,
+    keyAlert: 'Continuous telemetry active across cohort observations',
+    lastUpdated: 'Today',
+    cohortId: cohort,
+  };
 }
 
 export async function fetchPatientDetail(
@@ -381,8 +522,12 @@ export async function fetchPatientDetail(
       });
       if (res.ok) {
         const data = await res.json();
-        patientDetailCache.set(patientId, { data, timestamp: Date.now() });
-        return data;
+        // If data is rich complete record, use it; otherwise augment with grounded patient structure
+        const match = SHOWCASE_PATIENTS.find((p) => p.id === patientId) || buildDynamicPatientItem(patientId);
+        const base = buildGroundedPatientRecord(match);
+        const merged = { ...base, ...data };
+        patientDetailCache.set(patientId, { data: merged, timestamp: Date.now() });
+        return merged;
       }
     } catch (_e) {
       // Generate grounded fallback
@@ -390,7 +535,7 @@ export async function fetchPatientDetail(
       pendingPatientRequests.delete(patientId);
     }
 
-    const match = SHOWCASE_PATIENTS.find((p) => p.id === patientId) || SHOWCASE_PATIENTS[0];
+    const match = SHOWCASE_PATIENTS.find((p) => p.id === patientId) || buildDynamicPatientItem(patientId);
     const record = buildGroundedPatientRecord(match);
     patientDetailCache.set(patientId, { data: record, timestamp: Date.now() });
     return record;

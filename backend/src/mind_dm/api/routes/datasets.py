@@ -128,9 +128,9 @@ def get_global_patients(
     user: UserSecurityContext = Depends(get_dataset_access_user),
 ) -> Dict[str, Any]:
     """Provides high-performance search across 100% of the ingested clinical cohort records."""
-    cid = (cohort or "SYNTH_INDIA_T2D").upper()
-    if cid not in ("SHANGHAI_T2DM", "SHANGHAI_T1DM", "UCI_130_HOSPITALS", "SYNTH_INDIA_T2D"):
-        cid = "SYNTH_INDIA_T2D"
+    cid = (cohort or "ALL").upper()
+    if cid not in ("ALL", "SHANGHAI_T2DM", "SHANGHAI_T1DM", "UCI_130_HOSPITALS", "SYNTH_INDIA_T2D"):
+        cid = "ALL"
 
     paginated = dataset_service.list_patients(
         dataset_id=cid,
