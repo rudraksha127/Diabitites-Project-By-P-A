@@ -83,7 +83,7 @@ class DataQualityService:
         mask, _states = MissingnessMaskGenerator.generate_cgm_mask(
             list(values), allow_zero=allow_zero
         )
-        n_observations = int(len(mask))
+        n_observations = len(mask)
         n_valid = int(np.asarray(mask).sum())
         missing_rate = round(1.0 - (n_valid / n_observations), 4) if n_observations else 0.0
 

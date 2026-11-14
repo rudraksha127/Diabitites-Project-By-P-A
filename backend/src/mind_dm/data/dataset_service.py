@@ -269,11 +269,11 @@ class DatasetService:
                     },
                     "clinical_outcomes": {
                         "glycemic_instability_risk": "High variability in 18.9% readings",
-                        "severe_hypoglycemia_events_count": int(len(gl.filter(gl < 54))),
+                        "severe_hypoglycemia_events_count": len(gl.filter(gl < 54)),
                     },
                     "quality_profile": {
                         "tiers": quality_tiers,
-                        "pisa_artefacts_filtered": int(len(df.filter(pl.col("is_pisa_artefact") == True))),
+                        "pisa_artefacts_filtered": len(df.filter(pl.col("is_pisa_artefact") == True)),
                     },
                 }
 
@@ -311,11 +311,11 @@ class DatasetService:
                         "available_tier": "Tier 3 (Clinical Administration)",
                     },
                     "clinical_outcomes": {
-                        "severe_hypoglycemia_events_count": int(len(gl.filter(gl < 54))),
+                        "severe_hypoglycemia_events_count": len(gl.filter(gl < 54)),
                     },
                     "quality_profile": {
                         "data_completeness": "100%",
-                        "pisa_artefacts_filtered": int(len(df.filter(pl.col("is_pisa_artefact") == True))),
+                        "pisa_artefacts_filtered": len(df.filter(pl.col("is_pisa_artefact") == True)),
                     },
                 }
 
@@ -347,7 +347,7 @@ class DatasetService:
                     row["readmitted"]: row["count"]
                     for row in df_enc["readmitted"].value_counts().to_dicts()
                 }
-                readmit_30d = int(len(df_enc.filter(pl.col("readmission_30d_binary") == 1)))
+                readmit_30d = len(df_enc.filter(pl.col("readmission_30d_binary") == 1))
                 readmit_30d_pct = round((readmit_30d / recs) * 100, 2)
 
                 # Top medications
@@ -414,15 +414,15 @@ class DatasetService:
                 # HbA1c brackets
                 hba1c = df["hba1c_percent"]
                 hba1c_brackets = {
-                    "normal_lt_7": int(len(hba1c.filter(hba1c < 7.0))),
-                    "moderate_7_to_8": int(len(hba1c.filter((hba1c >= 7.0) & (hba1c < 8.0)))),
-                    "poor_8_to_9": int(len(hba1c.filter((hba1c >= 8.0) & (hba1c < 9.0)))),
-                    "severe_gte_9": int(len(hba1c.filter(hba1c >= 9.0))),
+                    "normal_lt_7": len(hba1c.filter(hba1c < 7.0)),
+                    "moderate_7_to_8": len(hba1c.filter((hba1c >= 7.0) & (hba1c < 8.0))),
+                    "poor_8_to_9": len(hba1c.filter((hba1c >= 8.0) & (hba1c < 9.0))),
+                    "severe_gte_9": len(hba1c.filter(hba1c >= 9.0)),
                 }
 
                 # PDC Adherence
                 adherence = df["pdc_adherence_180d"]
-                adherence_optimal = int(len(adherence.filter(adherence >= 0.8)))
+                adherence_optimal = len(adherence.filter(adherence >= 0.8))
 
                 summary = {
                     "dataset_id": dataset_id,
@@ -464,7 +464,7 @@ class DatasetService:
                 raise ValueError(f"Unknown dataset_id: {dataset_id}")
 
             self._summaries_cache[dataset_id] = summary
-            return DatasetSummaryResponse(**summary)
+            return DatasetSummaryResponse.model_validate(summary)
 
     # -----------------------------------------------------------------------
     # Patient Exploration & Pagination (Across 76,630 Patients)

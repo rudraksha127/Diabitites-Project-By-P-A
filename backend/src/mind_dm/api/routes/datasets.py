@@ -154,9 +154,10 @@ def get_global_patients(
             pct = 50
 
         hba1c_val = 7.5
-        if "HbA1c:" in item.glycemic_summary:
+        glycemic = item.glycemic_summary
+        if isinstance(glycemic, str) and "HbA1c:" in glycemic:
             try:
-                hba1c_val = float(item.glycemic_summary.split("HbA1c:")[1].replace("%", "").strip())
+                hba1c_val = float(glycemic.split("HbA1c:")[1].replace("%", "").strip())
             except Exception:
                 pass
 

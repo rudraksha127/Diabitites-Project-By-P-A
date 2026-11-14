@@ -69,7 +69,7 @@ class BaselineEvaluator:
         zone_a, zone_b = BaselineEvaluator._compute_clarke_ega(yt_clean, yp_clean)
 
         return {
-            "n_samples": int(len(yt_clean)),
+            "n_samples": len(yt_clean),
             "mae": round(mae, 4),
             "rmse": round(rmse, 4),
             "mse": round(mse, 4),

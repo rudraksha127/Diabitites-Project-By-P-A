@@ -83,7 +83,7 @@ class SensorDriftDetector:
                 supporting_evidence={
                     "slope_mg_dl_per_day": float(slope),
                     "total_monitoring_hours": float(total_hours),
-                    "days_evaluated": int(len(days)),
+                    "days_evaluated": len(days),
                     "daily_medians": [float(m) for m in meds],
                 },
                 requires_clinical_review=True,
