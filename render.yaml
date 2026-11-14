@@ -15,10 +15,14 @@ services:
     startCommand: uvicorn mind_dm.api.app:app --host 0.0.0.0 --port $PORT --workers 2
     healthCheckPath: /health/live
     autoDeploy: true
+    disk:
+      name: mind-dm-data
+      mountPath: /data
+      sizeGB: 1
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.0
-      - key: MIND_DM_ENV
+      - key: ENVIRONMENT
         value: production
       - key: PORT
         value: "10000"
@@ -27,7 +31,7 @@ services:
       - key: LOG_LEVEL
         value: INFO
       - key: AUTH_ENABLED
-        value: "false"
+        value: "true"
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: JWT_ALGORITHM
@@ -37,4 +41,4 @@ services:
       - key: CDS_DISCLAIMER_ENFORCED
         value: "true"
       - key: DATABASE_URL
-        value: sqlite:////tmp/mind_dm_prod.db
+        value: sqlite:////data/mind_dm_prod.db

@@ -52,10 +52,12 @@ NEXT_PUBLIC_APP_NAME=DiaRisk AI (MIND-DM) [Local Dev]
 When running backend on Render, Railway, or VPS:
 
 ```bash
-# Environment & Debug
+# Environment & Deployment Configuration Resolver
 ENVIRONMENT=production
+# Note: MIND_DM_ENV is also accepted as an alias by the Pydantic Settings resolver.
 DEBUG=false
 LOG_LEVEL=INFO
+AUTH_ENABLED=true
 
 # Network Binding
 HOST=0.0.0.0
@@ -69,9 +71,17 @@ SECRET_KEY=mind-dm-clinical-cds-prod-secure-key-2026-regulatory-compliant-min32
 JWT_ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=60
 
-# Data Platform & Storage
-DATABASE_URL=sqlite:///data/canonical/mind_dm_prod.db
+# Data Platform & Durable Persistent Disk Storage
+# Render Blueprint mounts persistent disk `mind-dm-data` at /data
+DATABASE_URL=sqlite:////data/mind_dm_prod.db
 CLOUD_REGION=Cloudflare Edge & Zoho Cloud (India Data Centers)
+
+# Security Architecture Contract:
+# 1. Protected clinical records (/api/v1/patients/*, /api/v1/clinical/*, /api/v1/admin/*)
+#    independently enforce cryptographic JWT token verification via get_current_user and require_roles.
+#    Unauthenticated requests CANNOT retrieve protected clinical records.
+# 2. De-identified research cohorts (/api/v1/datasets/*) serve intentionally public research datasets
+#    (Shanghai T1D/T2D CGM, UCI 130-Hospitals, Synth India T2D) for clinical CDS and model benchmarking.
 
 # Non-Device CDS Statutory Regulatory Declaration
 NON_DEVICE_CDS_DISCLAIMER="Informational Decision Support Only. Treat the Patient, Not the Prediction. Not an autonomous diagnostic device under US FDA 520(o) and CDSCO Medical Device Rules 2017."

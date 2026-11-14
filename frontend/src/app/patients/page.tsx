@@ -317,10 +317,10 @@ export default function PatientsDirectoryPage() {
                     <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center justify-between text-xs">
                       <div>
                         <span className="text-slate-400 text-[10px]">HbA1c: </span>
-                        <strong className={p.lastHba1c >= 8.0 ? 'text-red-600' : p.lastHba1c >= 7.0 ? 'text-amber-600' : 'text-emerald-600'}>
-                          {p.lastHba1c}%
+                        <strong className={p.lastHba1c != null && p.lastHba1c >= 8.0 ? 'text-red-600' : p.lastHba1c != null && p.lastHba1c >= 7.0 ? 'text-amber-600' : p.lastHba1c != null ? 'text-emerald-600' : 'text-slate-400'}>
+                          {p.lastHba1c != null ? `${p.lastHba1c}%` : 'N/A'}
                         </strong>
-                        <span className="text-[10px] text-slate-400 ml-1">{p.hba1cDelta}</span>
+                        {p.hba1cDelta ? <span className="text-[10px] text-slate-400 ml-1">{p.hba1cDelta}</span> : null}
                       </div>
                       <div className="text-[10px] text-slate-500 truncate max-w-[180px]">
                         {p.keyAlert}
@@ -382,10 +382,10 @@ export default function PatientsDirectoryPage() {
                             </span>
                           </td>
                           <td className="py-3 px-4 font-bold">
-                            <span className={p.lastHba1c >= 8.0 ? 'text-red-600' : p.lastHba1c >= 7.0 ? 'text-amber-600' : 'text-emerald-600'}>
-                              {p.lastHba1c}%
+                            <span className={p.lastHba1c != null && p.lastHba1c >= 8.0 ? 'text-red-600' : p.lastHba1c != null && p.lastHba1c >= 7.0 ? 'text-amber-600' : p.lastHba1c != null ? 'text-emerald-600' : 'text-slate-400'}>
+                              {p.lastHba1c != null ? `${p.lastHba1c}%` : 'N/A'}
                             </span>
-                            <span className="text-[10px] ml-1 text-slate-400">{p.hba1cDelta}</span>
+                            {p.hba1cDelta ? <span className="text-[10px] ml-1 text-slate-400">{p.hba1cDelta}</span> : null}
                           </td>
                           <td className="py-3 px-4">
                             <span

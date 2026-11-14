@@ -29,17 +29,17 @@ export interface PatientListItem {
   id: string;
   uhid: string;
   name: string;
-  age: number;
-  gender: 'M' | 'F' | 'Other';
+  age?: number | null;
+  gender?: 'M' | 'F' | 'Other' | string | null;
   diabetesType: 'Type 1' | 'Type 2';
-  durationYears: number;
-  lastHba1c: number;
-  hba1cDelta: string;
-  hba1cDeltaDirection: 'up' | 'down';
+  durationYears?: number | null;
+  lastHba1c?: number | null;
+  hba1cDelta?: string | null;
+  hba1cDeltaDirection?: 'up' | 'down' | 'stable' | null;
   riskLevel: RiskLevel;
   riskPercent: number;
   keyAlert: string;
-  lastUpdated: string;
+  lastUpdated?: string | null;
   cohortId: CohortId;
 }
 

@@ -371,8 +371,8 @@ export default function HomeDashboardPage() {
                       <div className="flex items-center justify-between text-xs pt-1.5 border-t border-slate-200/60">
                         <div>
                           <span className="text-slate-400 text-[10px]">HbA1c: </span>
-                          <strong className={p.lastHba1c >= 8.0 ? 'text-red-600' : p.lastHba1c >= 7.0 ? 'text-amber-600' : 'text-emerald-600'}>
-                            {p.lastHba1c}%
+                          <strong className={p.lastHba1c != null && p.lastHba1c >= 8.0 ? 'text-red-600' : p.lastHba1c != null && p.lastHba1c >= 7.0 ? 'text-amber-600' : p.lastHba1c != null ? 'text-emerald-600' : 'text-slate-400'}>
+                            {p.lastHba1c != null ? `${p.lastHba1c}%` : 'N/A'}
                           </strong>
                         </div>
                         <span className="text-blue-600 text-[11px] font-bold flex items-center gap-1">
@@ -422,8 +422,8 @@ export default function HomeDashboardPage() {
                           <td className="py-2.5 px-3.5 text-slate-800">{p.diabetesType}</td>
                           <td className="py-2.5 px-3.5 font-mono text-[10px] text-slate-600">{p.cohortId}</td>
                           <td className="py-2.5 px-3.5 font-bold">
-                            <span className={p.lastHba1c >= 8.0 ? 'text-red-600' : p.lastHba1c >= 7.0 ? 'text-amber-600' : 'text-emerald-600'}>
-                              {p.lastHba1c}%
+                            <span className={p.lastHba1c != null && p.lastHba1c >= 8.0 ? 'text-red-600' : p.lastHba1c != null && p.lastHba1c >= 7.0 ? 'text-amber-600' : p.lastHba1c != null ? 'text-emerald-600' : 'text-slate-400'}>
+                              {p.lastHba1c != null ? `${p.lastHba1c}%` : 'N/A'}
                             </span>
                           </td>
                           <td className="py-2.5 px-3.5">

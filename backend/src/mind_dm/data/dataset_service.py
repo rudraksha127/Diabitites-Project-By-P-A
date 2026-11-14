@@ -576,22 +576,40 @@ class DatasetService:
         # Apply risk filter
         if filter_risk:
             fr = filter_risk.strip().upper()
-            if dataset_id == "ALL" and fr in ("HIGH", "READMITTED_30D"):
-                idx = idx.filter(
-                    (pl.col("readmission_30d") == 1)
-                    | (pl.col("tar_pct") >= 25.0)
-                    | (pl.col("avg_hba1c") >= 9.0)
-                )
-            elif dataset_id == "ALL" and fr == "MODERATE":
-                idx = idx.filter((pl.col("avg_hba1c") >= 7.5) & (pl.col("avg_hba1c") < 9.0))
-            elif dataset_id == "ALL" and fr in ("LOW", "CONTROLLED", "OPTIMAL"):
-                idx = idx.filter((pl.col("avg_hba1c") < 7.5) | (pl.col("tir_pct") >= 85.0))
-            elif dataset_id == "UCI_130_HOSPITALS" and fr in ("READMITTED_30D", "HIGH"):
-                idx = idx.filter(pl.col("readmission_30d") == 1)
-            elif dataset_id in ("SHANGHAI_T2DM", "SHANGHAI_T1DM") and fr == "HIGH":
-                idx = idx.filter(pl.col("tar_pct") >= 25.0)
-            elif dataset_id == "SYNTH_INDIA_T2D" and fr == "HIGH":
-                idx = idx.filter(pl.col("avg_hba1c") >= 9.0)
+            if fr in ("HIGH", "SEVERE", "CRITICAL", "READMITTED_30D"):
+                if dataset_id == "ALL":
+                    idx = idx.filter(
+                        (pl.col("readmission_30d") == 1)
+                        | (pl.col("tar_pct") >= 25.0)
+                        | (pl.col("avg_hba1c") >= 9.0)
+                    )
+                elif dataset_id == "UCI_130_HOSPITALS":
+                    idx = idx.filter(pl.col("readmission_30d") == 1)
+                elif dataset_id in ("SHANGHAI_T2DM", "SHANGHAI_T1DM"):
+                    idx = idx.filter(pl.col("tar_pct") >= 25.0)
+                elif dataset_id == "SYNTH_INDIA_T2D":
+                    idx = idx.filter(pl.col("avg_hba1c") >= 9.0)
+            elif fr in ("LOW", "CONTROLLED", "OPTIMAL"):
+                if dataset_id == "ALL":
+                    idx = idx.filter((pl.col("avg_hba1c") < 7.5) | (pl.col("tir_pct") >= 85.0))
+                elif dataset_id == "UCI_130_HOSPITALS":
+                    idx = idx.filter(pl.col("readmission_30d") == 0)
+                elif dataset_id in ("SHANGHAI_T2DM", "SHANGHAI_T1DM"):
+                    idx = idx.filter(pl.col("tir_pct") >= 85.0)
+                elif dataset_id == "SYNTH_INDIA_T2D":
+                    idx = idx.filter(pl.col("avg_hba1c") < 7.5)
+            elif fr in ("MODERATE", "STANDARD"):
+                if dataset_id == "ALL":
+                    idx = idx.filter(
+                        ((pl.col("avg_hba1c") >= 7.5) & (pl.col("avg_hba1c") < 9.0))
+                        | ((pl.col("tir_pct") >= 70.0) & (pl.col("tir_pct") < 85.0))
+                    )
+                elif dataset_id == "UCI_130_HOSPITALS":
+                    idx = idx.filter(pl.col("readmission_30d") == 0)
+                elif dataset_id in ("SHANGHAI_T2DM", "SHANGHAI_T1DM"):
+                    idx = idx.filter((pl.col("tir_pct") >= 70.0) & (pl.col("tir_pct") < 85.0))
+                elif dataset_id == "SYNTH_INDIA_T2D":
+                    idx = idx.filter((pl.col("avg_hba1c") >= 7.5) & (pl.col("avg_hba1c") < 9.0))
 
         # Apply sorting
         if sort_by and sort_by in idx.columns:

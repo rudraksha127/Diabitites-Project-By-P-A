@@ -10,7 +10,7 @@ from __future__ import annotations
 import os
 from enum import Enum
 from typing import Any, List, Union
-from pydantic import Field, field_validator
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -36,7 +36,10 @@ class Settings(BaseSettings):
     APP_NAME: str = "MIND-DM"
     APP_VERSION: str = "2.0.0"
     API_V1_STR: str = "/api/v1"
-    ENVIRONMENT: EnvironmentEnum = EnvironmentEnum.DEVELOPMENT
+    ENVIRONMENT: EnvironmentEnum = Field(
+        default=EnvironmentEnum.DEVELOPMENT,
+        validation_alias=AliasChoices("ENVIRONMENT", "MIND_DM_ENV"),
+    )
     DEBUG: bool = False
     AUTH_ENABLED: bool = True
 
