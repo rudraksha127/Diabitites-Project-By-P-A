@@ -11,7 +11,6 @@ import {
   ClipboardList,
   CheckCircle2,
   ArrowRight,
-  ExternalLink,
   ChevronRight,
   Layers,
   Sparkles,
