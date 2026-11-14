@@ -1,0 +1,40 @@
+# Render Blueprint Specification for MIND-DM Backend Service
+# Architecture: Monorepo with independent backend deployment root
+# Reference: https://render.com/docs/blueprint-spec
+
+version: "1"
+
+services:
+  - type: web
+    name: mind-dm-backend
+    runtime: python
+    region: oregon
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install --upgrade pip setuptools wheel && pip install -e ".[api,inference]"
+    startCommand: uvicorn mind_dm.api.app:app --host 0.0.0.0 --port $PORT --workers 2
+    healthCheckPath: /health/live
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: MIND_DM_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: CORS_ORIGINS
+        value: "https://*.vercel.app,http://localhost:5173,http://localhost:3000"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: AUTH_ENABLED
+        value: "false"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "15"
+      - key: CDS_DISCLAIMER_ENFORCED
+        value: "true"
+      - key: DATABASE_URL
+        value: sqlite:////tmp/mind_dm_prod.db

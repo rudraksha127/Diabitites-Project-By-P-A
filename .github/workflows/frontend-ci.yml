@@ -1,0 +1,53 @@
+name: Frontend CI & Vercel Verification
+
+on:
+  push:
+    branches: [ main, develop, 'refactor/**' ]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-ci.yml'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-ci.yml'
+
+concurrency:
+  group: frontend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-build-and-test:
+    name: Frontend Vitest Suite & Production Vite Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Dependencies
+        run: |
+          npm --prefix frontend ci
+
+      - name: Execute Vitest Suite
+        run: |
+          npm --prefix frontend test -- --run
+
+      - name: Run TypeScript Compile & Vite Production Build
+        env:
+          VITE_API_BASE_URL: https://mind-dm-api.onrender.com
+          VITE_APP_ENV: production
+        run: |
+          npm --prefix frontend run build
+
+      - name: Verify Build Artifacts
+        run: |
+          test -f frontend/dist/index.html
+          echo "Vercel output bundle validated successfully."

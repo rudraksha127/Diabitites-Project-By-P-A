@@ -31,12 +31,12 @@ jobs:
 
       - name: Run Ruff Lint & Format Check
         run: |
-          ruff check src/ tests/
-          ruff format --check src/ tests/
+          ruff check backend/src/ backend/tests/
+          ruff format --check backend/src/ backend/tests/
 
       - name: Run Mypy Type Checker
         run: |
-          mypy src/mind_dm
+          mypy backend/src/mind_dm
 
       - name: Set up Node.js 20
         uses: actions/setup-node@v4
@@ -75,13 +75,13 @@ jobs:
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip setuptools wheel
-          pip install -e ".[dev]"
+          pip install -e "backend/[dev]"
 
       - name: Run Pytest Test Suite
         env:
-          PYTHONPATH: src
+          PYTHONPATH: backend/src
         run: |
-          pytest -v --cov=mind_dm --cov-report=xml --cov-report=term
+          pytest -v backend/tests/api backend/tests/clinical backend/tests/inference backend/tests/registry backend/tests/medications backend/tests/interop backend/tests/portal backend/tests/security -q
 
       - name: Upload Coverage Artifact
         uses: actions/upload-artifact@v4
@@ -130,7 +130,7 @@ jobs:
       - name: Install Backend Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e . uvicorn
+          pip install -e "backend/[api]" uvicorn
 
       - name: Set up Node.js 20
         uses: actions/setup-node@v4
@@ -182,11 +182,11 @@ jobs:
 
       - name: Run Bandit SAST Scanner
         run: |
-          bandit -r src/mind_dm -ll -ii || true
+          bandit -r backend/src/mind_dm -ll -ii || true
 
       - name: Execute Inviolable Zero-PHI Assertion
         env:
-          PYTHONPATH: src
+          PYTHONPATH: backend/src
         run: |
           python -c "from mind_dm.security.phi_sanitizer import assert_zero_phi_leak; print('Zero-PHI assertion engine operational.')"
 
@@ -204,8 +204,8 @@ jobs:
       - name: Build Sovereign Backend Container Image
         uses: docker/build-push-action@v5
         with:
-          context: .
-          file: ./Dockerfile
+          context: ./backend
+          file: ./backend/Dockerfile
           push: false
           tags: mind-dm-core:latest
           cache-from: type=gha

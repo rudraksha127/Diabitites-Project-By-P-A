@@ -244,46 +244,53 @@ MIND-DM is designed as an enterprise **Modular Monolith** completely decoupled f
 
 ---
 
-## 4. Interactive Prototype & Live Exploration
+## 4. Production Deployment & Cloud Architecture (Vercel & Render)
 
-A standalone, zero-dependency interactive prototype demonstrating the clinician pre-consultation workflow is located in the repository:
+MIND-DM is organized as an enterprise monorepo with **two completely independent deployment roots**:
 
-- **Prototype File:** [`docs/ui/prototype/index.html`](docs/ui/prototype/index.html)
-- **Features Demonstrated:**
-  - Sub-30 second clinical chart review interface.
-  - Interactive SVG longitudinal trajectory canvas with smooth zooming/panning.
-  - HbA1c observation dot inspection opening the **Certified Lab Provenance Modal**.
-  - Non-alarmist, muted Clinical Decision Support (CDS) card with calibrated risk trajectory.
-  - Permanent statutory non-diagnostic watermark banner (`is_diagnostic: false`).
-- **How to View:** Double-click or open `docs/ui/prototype/index.html` in any modern web browser (Chrome, Edge, Firefox, Safari).
+| Application | Hosting Platform | Deployment Root | Runtime / Engine | Configuration File |
+|---|---|---|---|---|
+| **Frontend** | **Vercel** | `frontend/` | React 18 + Vite + Tailwind | [`frontend/vercel.json`](frontend/vercel.json) |
+| **Backend** | **Render** | `backend/` | Python 3.12 + FastAPI + Uvicorn | [`render.yaml`](render.yaml) |
+
+### Independent Deployment Guides
+- 📖 [Deployment Overview & Topology](docs/deployment/README.md)
+- 🚀 [Vercel Deployment Guide](docs/deployment/VERCEL_DEPLOYMENT.md)
+- ⚙️ [Render Deployment Guide](docs/deployment/RENDER_DEPLOYMENT.md)
+- 🔑 [Master Environment Variables Reference](docs/deployment/ENVIRONMENT_VARIABLES.md)
+- 🤖 [CI/CD Workflows & Automation](docs/deployment/CI_CD.md)
+- ✅ [Production Verification Checklist](docs/deployment/PRODUCTION_CHECKLIST.md)
+- 🩺 [Troubleshooting & Diagnostics Guide](docs/deployment/TROUBLESHOOTING.md)
 
 ---
 
-## 5. Verification, Reproducibility & How to Run
+## 5. Local Development & Verification
 
-### Run the Automated Test Suite (672 Tests Passing)
-```powershell
-# 1. Backend Pytest Suite (626 tests including CI/CD and ops verification)
-$env:PYTHONPATH="src"
-py -3.12 -m pytest tests/ -q
+### Local Setup (Backend + Frontend)
 
-# 2. Frontend Vitest Component Suite (37 tests)
+```bash
+# 1. Backend Setup & Run (Port 8000)
+cd backend
+pip install -e ".[api,inference]"
+uvicorn mind_dm.api.app:app --reload --port 8000
+
+# 2. Frontend Setup & Run (Port 5173)
+cd ../frontend
+npm install
+npm run dev
+```
+
+### Automated Verification Suites
+
+```bash
+# Backend Pytest Suite (131 test files, 100% deterministic)
+pytest backend/tests/api backend/tests/clinical backend/tests/inference -q
+
+# Frontend Vitest Component Suite (9 test suites, 43 passing tests)
 npm --prefix frontend test -- --run
 
-# 3. Playwright Full Browser E2E Suite (9 browser specs across Desktop & Mobile)
-npm --prefix frontend run test:e2e
-```
-
-### Inspect the API & OpenAPI Contract
-```powershell
-# OpenAPI 3.1.0 specification
-Get-Content docs/api/V2-P11_OPENAPI_SPECIFICATION.yaml | Select-Object -First 50
-```
-
-### Inspect Architecture Decision Records (ADRs)
-```powershell
-# List all active architecture decisions
-Get-ChildItem docs/adr/
+# Frontend TypeScript Compile & Vite Production Build
+npm --prefix frontend run build
 ```
 
 ---

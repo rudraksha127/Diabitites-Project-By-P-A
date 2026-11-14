@@ -11,6 +11,7 @@ import {
   ClipboardList,
   CheckCircle2,
   ArrowRight,
+  ExternalLink,
   ChevronRight,
   Layers,
   Sparkles,
@@ -269,17 +270,15 @@ export const WorkflowView: FC<WorkflowViewProps> = ({
                 <button
                   key={stage.id}
                   onClick={() => setSelectedStage(stage.id)}
-                  className={`text-left p-3 rounded-xl border transition-all flex flex-col justify-between ${
-                    isSelected
+                  className={`text-left p-3 rounded-xl border transition-all flex flex-col justify-between ${isSelected
                       ? 'bg-blue-600 text-white border-blue-600 shadow-md ring-2 ring-blue-400/40'
                       : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between w-full mb-2">
                     <span
-                      className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded ${
-                        isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                      }`}
+                      className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                        }`}
                     >
                       {stage.number}
                     </span>
@@ -404,15 +403,14 @@ export const WorkflowView: FC<WorkflowViewProps> = ({
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-slate-500">{pt.id}</span>
                   <span
-                    className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                      pt.status === 'CRITICAL'
+                    className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${pt.status === 'CRITICAL'
                         ? 'bg-red-100 text-red-800'
                         : pt.status === 'HIGH_RISK'
-                        ? 'bg-amber-100 text-amber-800'
-                        : pt.status === 'MODERATE'
-                        ? 'bg-blue-100 text-blue-800'
-                        : 'bg-emerald-100 text-emerald-800'
-                    }`}
+                          ? 'bg-amber-100 text-amber-800'
+                          : pt.status === 'MODERATE'
+                            ? 'bg-blue-100 text-blue-800'
+                            : 'bg-emerald-100 text-emerald-800'
+                      }`}
                   >
                     {pt.tag}
                   </span>
@@ -441,3 +439,4 @@ export const WorkflowView: FC<WorkflowViewProps> = ({
     </div>
   );
 };
+

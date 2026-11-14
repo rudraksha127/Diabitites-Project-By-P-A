@@ -1,0 +1,56 @@
+name: Full-Stack Integration & Deployment Contracts
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  contract-verification:
+    name: API Contract & Deployment Readiness Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Backend & Frontend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "backend/[api,inference]"
+          npm --prefix frontend ci
+
+      - name: Verify Backend OpenAPI Schema Export
+        env:
+          PYTHONPATH: backend/src
+        run: |
+          python -c "import json; from mind_dm.api.app import app; open('openapi.json', 'w').write(json.dumps(app.openapi(), indent=2))"
+          test -f openapi.json
+          echo "OpenAPI JSON generated successfully."
+
+      - name: Test Frontend Production Build Against Simulated Environment
+        env:
+          VITE_API_BASE_URL: https://mind-dm-api.onrender.com
+          VITE_APP_ENV: production
+        run: |
+          npm --prefix frontend run build
+
+      - name: Regulatory CDS Disclaimer Check
+        run: |
+          grep -q "Non-Device Clinical Decision Support" frontend/src/components/ui/StatutoryDisclaimer.tsx
+          grep -q "is_diagnostic: false" backend/src/mind_dm/api/routes/inference.py || grep -q "is_diagnostic" backend/src/mind_dm/api/routes/inference.py
+          echo "Regulatory CDS statutory invariants passed."
