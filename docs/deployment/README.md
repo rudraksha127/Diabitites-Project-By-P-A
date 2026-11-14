@@ -1,10 +1,21 @@
-# MIND-DM Production Deployment Architecture
+# MIND-DM Production Deployment Architecture & Migration Workstream
 
 This document provides the high-level architecture, deployment topology, and operational model for deploying **MIND-DM (Medication-Aware Longitudinal Diabetes Management)** into production.
 
 ---
 
-## 1. Monorepo & Deployment Topology
+## 1. Prompt Migration Workstream
+
+| Prompt | Scope | Status | Deliverables |
+|---|---|---|---|
+| **01 — Audit & Blueprint** | Comprehensive repository inventory, matrix & deployment blueprint | **COMPLETED** | [Repository audit and migration map](PROMPT_01_REPOSITORY_AUDIT_AND_MIGRATION_MAP.md) |
+| **02 — Backend Separation** | Decouple Python backend into self-contained `backend/` root (Render-ready) | **COMPLETED** | `backend/src/mind_dm/`, `backend/pyproject.toml`, `backend/Dockerfile` |
+| **03 — Frontend Separation** | Restructure React SPA into self-contained `frontend/` root (Vercel-ready) | **COMPLETED** | `frontend/src/features/`, 8-section patient workspace, `frontend/vercel.json` |
+| **04 — Deployment Readiness** | Vercel & Render configs, environment variables, CORS, CI/CD workflows | **COMPLETED** | `render.yaml`, `.github/workflows/`, `docs/deployment/` suite |
+
+---
+
+## 2. Monorepo & Deployment Topology
 
 MIND-DM operates as a coordinated monorepo with **two completely independent deployment roots**:
 
@@ -47,7 +58,7 @@ MIND-DM operates as a coordinated monorepo with **two completely independent dep
 
 ---
 
-## 2. Deployment Guides
+## 3. Production Deployment Guides
 
 - [Vercel Deployment Guide](VERCEL_DEPLOYMENT.md)
 - [Render Deployment Guide](RENDER_DEPLOYMENT.md)

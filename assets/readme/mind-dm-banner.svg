@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="420" viewBox="0 0 1440 420" role="img" aria-labelledby="title desc">
+  <title id="title">MIND-DM — Medication-Aware Longitudinal Diabetes Management</title>
+  <desc id="desc">A clinical intelligence research platform connecting patient timelines, medication evidence, data quality and explainable risk monitoring.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071a35"/>
+      <stop offset=".55" stop-color="#103d70"/>
+      <stop offset="1" stop-color="#087e87"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#58b8ff"/>
+      <stop offset="1" stop-color="#62e1c1"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#00112a" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <rect width="1440" height="420" rx="28" fill="url(#bg)"/>
+  <circle cx="1260" cy="38" r="220" fill="#5ed4cd" opacity=".08"/>
+  <circle cx="1120" cy="420" r="270" fill="#5caeff" opacity=".10"/>
+  <path d="M0 340 C220 270 320 430 560 340 S900 260 1100 340 S1320 400 1440 300" fill="none" stroke="#8de8d3" stroke-opacity=".13" stroke-width="2"/>
+  <g transform="translate(82 82)">
+    <rect width="82" height="82" rx="24" fill="#eaf8ff" opacity=".12" stroke="#a8e6ff" stroke-opacity=".45"/>
+    <path d="M41 13 L65 27 V51 C65 66 53 75 41 80 C29 75 17 66 17 51 V27 Z" fill="url(#accent)"/>
+    <path d="M41 26 C35 39 28 44 28 53 C28 61 34 67 41 67 C48 67 54 61 54 53 C54 44 47 39 41 26Z" fill="#07345a"/>
+    <path d="M32 52 L39 59 L52 44" fill="none" stroke="#ecffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="190" y="122" fill="#bcecff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">RESEARCH • ENGINEERING • CLINICAL INTELLIGENCE</text>
+  <text x="82" y="222" fill="#ffffff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="64" font-weight="800">MIND-DM</text>
+  <text x="84" y="267" fill="#e5f5ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="27" font-weight="600">Medication-Aware Longitudinal Diabetes Management</text>
+  <text x="84" y="315" fill="#c1dced" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18">Understand the timeline. Examine medication context. Respect data quality.</text>
+  <text x="84" y="344" fill="#c1dced" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18">Make risk estimates explainable and keep clinical decisions with clinicians.</text>
+  <g transform="translate(970 82)" filter="url(#shadow)">
+    <rect width="370" height="250" rx="22" fill="#f6fbff" fill-opacity=".97"/>
+    <text x="28" y="38" fill="#153859" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">LONGITUDINAL HEALTH SIGNALS</text>
+    <path d="M30 178 H340 M30 135 H340 M30 92 H340" stroke="#dbe8f2" stroke-width="1"/>
+    <path d="M30 160 C68 151 75 119 105 129 S153 148 180 112 S226 130 250 93 S302 100 340 70" fill="none" stroke="#1686d9" stroke-width="4" stroke-linecap="round"/>
+    <path d="M30 190 C71 185 78 174 105 178 S151 163 180 171 S226 153 250 162 S302 143 340 148" fill="none" stroke="#19a88c" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#1686d9"><circle cx="30" cy="160" r="5"/><circle cx="105" cy="129" r="5"/><circle cx="180" cy="112" r="5"/><circle cx="250" cy="93" r="5"/><circle cx="340" cy="70" r="5"/></g>
+    <g fill="#19a88c"><circle cx="30" cy="190" r="5"/><circle cx="105" cy="178" r="5"/><circle cx="180" cy="171" r="5"/><circle cx="250" cy="162" r="5"/><circle cx="340" cy="148" r="5"/></g>
+    <rect x="28" y="207" width="142" height="24" rx="12" fill="#e8f5ff"/>
+    <circle cx="42" cy="219" r="4" fill="#1686d9"/>
+    <text x="54" y="224" fill="#244969" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="600">Clinical observations</text>
+    <rect x="184" y="207" width="154" height="24" rx="12" fill="#e7f8f3"/>
+    <circle cx="198" cy="219" r="4" fill="#19a88c"/>
+    <text x="210" y="224" fill="#245e54" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="600">Medication events</text>
+  </g>
+  <text x="1340" y="390" text-anchor="end" fill="#c9eaf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" letter-spacing="2">MIND-DM / DIA RISK AI</text>
+</svg>
