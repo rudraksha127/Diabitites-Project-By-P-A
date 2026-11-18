@@ -5,8 +5,7 @@ clinical laboratory, physiological, and anthropometric metrics.
 Guarantees preservation of verbatim raw values, raw units, and conversion provenance.
 """
 
-import math
-from typing import Any, Dict, Optional, Tuple, Union
+from typing import Any
 
 
 class ClinicalUnitConverter:
@@ -25,8 +24,8 @@ class ClinicalUnitConverter:
     def convert_glucose(
         cls,
         raw_val: Any,
-        raw_unit: Optional[str] = None,
-    ) -> Dict[str, Any]:
+        raw_unit: str | None = None,
+    ) -> dict[str, Any]:
         """Converts glucose to canonical mg/dL (LOINC 2339-0)."""
         raw_unit_clean = str(raw_unit).lower().strip() if raw_unit else "mg/dl"
         try:
@@ -76,8 +75,8 @@ class ClinicalUnitConverter:
     def convert_hba1c(
         cls,
         raw_val: Any,
-        raw_unit: Optional[str] = None,
-    ) -> Dict[str, Any]:
+        raw_unit: str | None = None,
+    ) -> dict[str, Any]:
         """Converts HbA1c to canonical NGSP percentage (%) (LOINC 4548-4).
         
         Uses Hoelzel Master Equation: NGSP (%) = (0.09148 * IFCC [mmol/mol]) + 2.152
@@ -130,8 +129,8 @@ class ClinicalUnitConverter:
     def convert_creatinine(
         cls,
         raw_val: Any,
-        raw_unit: Optional[str] = None,
-    ) -> Dict[str, Any]:
+        raw_unit: str | None = None,
+    ) -> dict[str, Any]:
         """Converts serum creatinine to canonical mg/dL (LOINC 2160-0)."""
         raw_unit_clean = str(raw_unit).lower().strip() if raw_unit else "mg/dl"
         try:
@@ -181,9 +180,9 @@ class ClinicalUnitConverter:
     def convert_cholesterol(
         cls,
         raw_val: Any,
-        raw_unit: Optional[str] = None,
+        raw_unit: str | None = None,
         analyte: str = "total",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Converts lipid levels to canonical mg/dL."""
         raw_unit_clean = str(raw_unit).lower().strip() if raw_unit else "mg/dl"
         try:
@@ -235,8 +234,8 @@ class ClinicalUnitConverter:
     def convert_blood_pressure(
         cls,
         raw_val: Any,
-        raw_unit: Optional[str] = None,
-    ) -> Dict[str, Any]:
+        raw_unit: str | None = None,
+    ) -> dict[str, Any]:
         """Converts blood pressure to canonical mmHg (LOINC 8480-6 / 8462-4)."""
         raw_unit_clean = str(raw_unit).lower().strip() if raw_unit else "mmhg"
         try:

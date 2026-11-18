@@ -5,12 +5,11 @@ Orchestrates raw-to-canonical data transformation, dual representation,
 idempotent deduplication, atomic batch transactions, and quarantine routing.
 """
 
-from datetime import datetime, timezone, timedelta
 import hashlib
-import json
 import logging
-from typing import Any, Dict, List, Optional, Set, Tuple
 import uuid
+from datetime import UTC, datetime, timedelta
+from typing import Any
 
 from mind_dm.data.ingestion.models import (
     BatchIngestionSummary,
@@ -24,7 +23,6 @@ from mind_dm.data.ingestion.models import (
     RawRecord,
 )
 from mind_dm.data.ingestion.pii_scrubber import PIIScrubbingFormatter, scrub_payload
-
 
 logger = logging.getLogger("mind_dm.ingestion")
 if not logger.handlers:
@@ -63,11 +61,11 @@ class CanonicalEventPipeline:
 
     def __init__(self) -> None:
         # Committed persistent storage
-        self.observations: Dict[str, CanonicalObservation] = {}
-        self.medications: Dict[str, CanonicalMedication] = {}
-        self.quarantine: Dict[str, QuarantineRecord] = {}
-        self.committed_idempotency_keys: Set[str] = set()
-        self.batch_summaries: Dict[str, BatchIngestionSummary] = {}
+        self.observations: dict[str, CanonicalObservation] = {}
+        self.medications: dict[str, CanonicalMedication] = {}
+        self.quarantine: dict[str, QuarantineRecord] = {}
+        self.committed_idempotency_keys: set[str] = set()
+        self.batch_summaries: dict[str, BatchIngestionSummary] = {}
 
     def compute_record_idempotency_key(self, record: RawRecord) -> str:
         """Generates deterministic SHA-256 idempotency key for a raw record."""
@@ -75,7 +73,7 @@ class CanonicalEventPipeline:
         serialized = f"{record.source_system}:{record.patient_identifier}:{record.source_file}:{record.source_row_index}:{raw_items_sorted}"
         return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
 
-    def compute_batch_checksum(self, records: List[RawRecord]) -> str:
+    def compute_batch_checksum(self, records: list[RawRecord]) -> str:
         """Computes cryptographic SHA-256 checksum across all raw records in a batch."""
         hasher = hashlib.sha256()
         for rec in records:
@@ -85,12 +83,12 @@ class CanonicalEventPipeline:
     def build_decoupled_timestamps(
         self,
         event_time_raw: Any,
-        recorded_time_raw: Optional[Any] = None,
-        ingestion_time: Optional[datetime] = None,
+        recorded_time_raw: Any | None = None,
+        ingestion_time: datetime | None = None,
     ) -> DecoupledTimestamps:
         """Parses and validates 4-tier decoupled timestamps enforcing causality."""
-        now_utc = ingestion_time or datetime.now(timezone.utc)
-        
+        now_utc = ingestion_time or datetime.now(UTC)
+
         # Effective time parsing
         if isinstance(event_time_raw, datetime):
             eff_dt = event_time_raw
@@ -100,7 +98,7 @@ class CanonicalEventPipeline:
             eff_dt = now_utc
 
         if eff_dt.tzinfo is None:
-            eff_dt = eff_dt.replace(tzinfo=timezone.utc)
+            eff_dt = eff_dt.replace(tzinfo=UTC)
 
         # Recorded time parsing
         if recorded_time_raw is None:
@@ -113,7 +111,7 @@ class CanonicalEventPipeline:
             rec_dt = eff_dt
 
         if rec_dt.tzinfo is None:
-            rec_dt = rec_dt.replace(tzinfo=timezone.utc)
+            rec_dt = rec_dt.replace(tzinfo=UTC)
 
         # Enforce causality if recorded time was slightly prior to effective time due to system clocks
         if rec_dt < eff_dt:
@@ -134,9 +132,9 @@ class CanonicalEventPipeline:
 
     def ingest_batch(
         self,
-        records: List[RawRecord],
-        batch_id: Optional[str] = None,
-        simulate_failure_at_index: Optional[int] = None,
+        records: list[RawRecord],
+        batch_id: str | None = None,
+        simulate_failure_at_index: int | None = None,
     ) -> BatchIngestionSummary:
         """Ingests a batch of records atomically.
         
@@ -146,10 +144,10 @@ class CanonicalEventPipeline:
         batch_checksum = self.compute_batch_checksum(records)
 
         # Transaction staging buffers
-        staged_observations: List[CanonicalObservation] = []
-        staged_medications: List[CanonicalMedication] = []
-        staged_quarantine: List[QuarantineRecord] = []
-        staged_keys: Set[str] = set()
+        staged_observations: list[CanonicalObservation] = []
+        staged_medications: list[CanonicalMedication] = []
+        staged_quarantine: list[QuarantineRecord] = []
+        staged_keys: set[str] = set()
 
         duplicate_count = 0
         source_file_label = records[0].source_file if records else "unknown"
@@ -198,7 +196,7 @@ class CanonicalEventPipeline:
                 quarantined_records_count=len(staged_quarantine),
                 duplicate_records_skipped=duplicate_count,
                 status="COMMITTED",
-                created_at=datetime.now(timezone.utc),
+                created_at=datetime.now(UTC),
             )
             self.batch_summaries[b_id] = summary
             logger.info(
@@ -220,7 +218,7 @@ class CanonicalEventPipeline:
                 quarantined_records_count=0,
                 duplicate_records_skipped=0,
                 status="ROLLED_BACK",
-                created_at=datetime.now(timezone.utc),
+                created_at=datetime.now(UTC),
             )
             self.batch_summaries[b_id] = failed_summary
             raise
@@ -255,7 +253,7 @@ class CanonicalEventPipeline:
             quarantined_records_count=0,
             duplicate_records_skipped=summary.duplicate_records_skipped,
             status="ROLLED_BACK",
-            created_at=datetime.now(timezone.utc),
+            created_at=datetime.now(UTC),
         )
         self.batch_summaries[batch_id] = updated_summary
         logger.info(f"Batch {batch_id} successfully rolled back. Removed {len(obs_to_delete)} obs, {len(meds_to_delete)} meds, {len(quar_to_delete)} quar.")
@@ -266,9 +264,9 @@ class CanonicalEventPipeline:
         record: RawRecord,
         batch_id: str,
         idempotency_key: str,
-        staged_obs: List[CanonicalObservation],
-        staged_meds: List[CanonicalMedication],
-        staged_quar: List[QuarantineRecord],
+        staged_obs: list[CanonicalObservation],
+        staged_meds: list[CanonicalMedication],
+        staged_quar: list[QuarantineRecord],
     ) -> None:
         """Routes a single raw record to observation, medication, or quarantine."""
         payload = record.raw_payload
@@ -312,15 +310,15 @@ class CanonicalEventPipeline:
     def _process_observation(
         self,
         record: RawRecord,
-        payload: Dict[str, Any],
+        payload: dict[str, Any],
         timestamps: DecoupledTimestamps,
         batch_id: str,
         idempotency_key: str,
-        staged_obs: List[CanonicalObservation],
-        staged_quar: List[QuarantineRecord],
+        staged_obs: list[CanonicalObservation],
+        staged_quar: list[QuarantineRecord],
     ) -> None:
         obs_type_str = str(payload.get("observation_type") or payload.get("metric") or payload.get("type", "")).upper()
-        
+
         try:
             obs_type = ObservationType[obs_type_str]
         except KeyError:
@@ -421,12 +419,12 @@ class CanonicalEventPipeline:
     def _process_medication(
         self,
         record: RawRecord,
-        payload: Dict[str, Any],
+        payload: dict[str, Any],
         timestamps: DecoupledTimestamps,
         batch_id: str,
         idempotency_key: str,
-        staged_meds: List[CanonicalMedication],
-        staged_quar: List[QuarantineRecord],
+        staged_meds: list[CanonicalMedication],
+        staged_quar: list[QuarantineRecord],
     ) -> None:
         med_name = str(payload.get("medication_name") or payload.get("drug_name") or "").strip()
         if not med_name:
@@ -454,7 +452,7 @@ class CanonicalEventPipeline:
 
         raw_dose = payload.get("dose") or payload.get("dosage")
         raw_dose_str = str(raw_dose).strip() if raw_dose is not None else None
-        
+
         canonical_dose = None
         if raw_dose_str:
             try:
@@ -491,8 +489,8 @@ class CanonicalEventPipeline:
         self,
         obs_type: ObservationType,
         val: float,
-        raw_unit: Optional[str],
-    ) -> Tuple[Optional[float], Optional[str]]:
+        raw_unit: str | None,
+    ) -> tuple[float | None, str | None]:
         """Harmonizes raw units to canonical standard clinical units."""
         unit_clean = str(raw_unit).lower().strip() if raw_unit else ""
 
@@ -546,7 +544,7 @@ class CanonicalEventPipeline:
         batch_id: str,
         reason: QuarantineReasonCode,
         msg: str,
-        staged_quar: List[QuarantineRecord],
+        staged_quar: list[QuarantineRecord],
     ) -> None:
         """Securely logs and routes rejected records to quarantine without losing raw source data."""
         quar_id = f"QUAR-{uuid.uuid4().hex[:12].upper()}"
@@ -561,7 +559,7 @@ class CanonicalEventPipeline:
             reason_code=reason,
             diagnostic_message=msg,
             scrubbed_raw_data=scrubbed_data,
-            quarantine_timestamp=datetime.now(timezone.utc),
+            quarantine_timestamp=datetime.now(UTC),
             batch_id=batch_id,
         )
         staged_quar.append(quar_rec)

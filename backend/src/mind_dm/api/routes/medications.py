@@ -13,12 +13,12 @@ Endpoints enforce is_diagnostic: false and server-side RBAC/tenant isolation.
 from __future__ import annotations
 
 import base64
-from typing import List, Optional
-from fastapi import APIRouter, Depends, Header, Query, Response, status
+
+from fastapi import APIRouter, Depends, Query, status
 from fastapi.responses import PlainTextResponse
 
-from mind_dm.api.errors import ForbiddenException, NotFoundException, ValidationException
-from mind_dm.core.logging import logger, request_id_ctx
+from mind_dm.api.errors import NotFoundException, ValidationException
+from mind_dm.core.logging import request_id_ctx
 from mind_dm.medications.models import (
     FieldMappingConfig,
     ImportExecuteRequest,
@@ -32,7 +32,6 @@ from mind_dm.medications.models import (
 )
 from mind_dm.medications.service import medication_ledger_service
 from mind_dm.security.authorization import (
-    assert_tenant_isolation,
     get_current_user,
     require_roles,
 )
@@ -96,10 +95,10 @@ class PreviewRequest(MedicationEventCreate.__base__):  # BaseModel
 
 
 class CsvPreviewPayload(MedicationEventCreate.__base__):
-    csv_text: Optional[str] = None
-    file_content_base64: Optional[str] = None
+    csv_text: str | None = None
+    file_content_base64: str | None = None
     filename: str = "medication_import.csv"
-    field_mapping: Optional[FieldMappingConfig] = None
+    field_mapping: FieldMappingConfig | None = None
 
 
 @router.post(
@@ -177,12 +176,12 @@ def execute_medication_import(
 
 @router.get(
     "/medications/import/jobs",
-    response_model=List[ImportJobResponse],
+    response_model=list[ImportJobResponse],
     summary="List Batch Import Jobs",
 )
 def list_import_jobs(
     current_user: UserSecurityContext = Depends(get_current_user),
-) -> List[ImportJobResponse]:
+) -> list[ImportJobResponse]:
     """List all medication import batches executed for tenant."""
     return medication_ledger_service.list_import_jobs(tenant_id=current_user.tenant_id)
 

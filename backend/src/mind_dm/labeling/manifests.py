@@ -4,11 +4,11 @@ Builds immutable JSON manifests with SHA-256 fingerprints, class distributions,
 and provenance records for generated label artifacts.
 """
 
-from datetime import datetime, timezone
 import hashlib
 import json
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 
 class LabelsManifestManager:
@@ -27,14 +27,14 @@ class LabelsManifestManager:
     def generate_manifest(
         cls,
         output_manifest_path: Path,
-        track_a_labels: Dict[str, Any],
-        track_b_labels: Dict[str, Any],
-        task_registry_feasibility: Dict[str, Any],
+        track_a_labels: dict[str, Any],
+        track_b_labels: dict[str, Any],
+        task_registry_feasibility: dict[str, Any],
     ) -> Path:
         """Generate master label generation manifest."""
         manifest = {
             "manifest_name": "MIND_DM_PREDICTION_LABELS_MANIFEST",
-            "generation_timestamp": datetime.now(timezone.utc).isoformat(),
+            "generation_timestamp": datetime.now(UTC).isoformat(),
             "prompt_stage": "P15_PREDICTION_TARGET_ENGINEERING",
             "version": "1.0.0",
             "task_feasibility_matrix": task_registry_feasibility,

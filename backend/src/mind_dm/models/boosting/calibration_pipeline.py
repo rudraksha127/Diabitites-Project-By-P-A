@@ -9,13 +9,13 @@ Enforces:
 """
 
 from enum import Enum
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
-from pydantic import BaseModel, ConfigDict, Field
 from sklearn.isotonic import IsotonicRegression
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
+from sklearn.metrics import brier_score_loss
 
 from mind_dm.models.boosting.base_boosting import BaseBoostingModel
 
@@ -45,8 +45,8 @@ class CalibratedBoostingClassifier:
         self.calibration_method = calibration_method
         self.calibrator: Any = None
         self.is_calibrated: bool = False
-        self.val_brier_uncalibrated: Optional[float] = None
-        self.val_brier_calibrated: Optional[float] = None
+        self.val_brier_uncalibrated: float | None = None
+        self.val_brier_calibrated: float | None = None
 
     @staticmethod
     def compute_scale_pos_weight(y_train: np.ndarray) -> float:
@@ -60,11 +60,11 @@ class CalibratedBoostingClassifier:
 
     def fit_and_calibrate(
         self,
-        X_train: Union[np.ndarray, pd.DataFrame],
-        y_train: Union[np.ndarray, pd.Series],
-        X_val: Union[np.ndarray, pd.DataFrame],
-        y_val: Union[np.ndarray, pd.Series],
-        early_stopping_rounds: Optional[int] = 20,
+        X_train: np.ndarray | pd.DataFrame,
+        y_train: np.ndarray | pd.Series,
+        X_val: np.ndarray | pd.DataFrame,
+        y_val: np.ndarray | pd.Series,
+        early_stopping_rounds: int | None = 20,
     ) -> "CalibratedBoostingClassifier":
         """Fits base model on Train, then fits post-hoc calibrator strictly on Validation."""
         # 1. Fit base model on training partition with validation early stopping
@@ -99,7 +99,7 @@ class CalibratedBoostingClassifier:
 
         return self
 
-    def predict_proba(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict_proba(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         """Returns calibrated probabilities if calibrated, else base probabilities."""
         base_probs = self.base_model.predict_proba(X)
         if not self.is_calibrated or self.calibrator is None:
@@ -115,11 +115,11 @@ class CalibratedBoostingClassifier:
         cal_neg_prob = 1.0 - cal_pos_prob
         return np.column_stack([cal_neg_prob, cal_pos_prob])
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame], threshold: float = 0.50) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame, threshold: float = 0.50) -> np.ndarray:
         """Binary prediction using calibrated probability threshold."""
         probs = self.predict_proba(X)[:, 1]
         return (probs >= threshold).astype(int)
 
-    def get_feature_importances(self) -> Dict[str, float]:
+    def get_feature_importances(self) -> dict[str, float]:
         """Pass through to underlying base model feature importances."""
         return self.base_model.get_feature_importance_dict()

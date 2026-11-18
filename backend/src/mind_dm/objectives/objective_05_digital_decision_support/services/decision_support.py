@@ -17,7 +17,7 @@ Safety rules
 
 from __future__ import annotations
 
-from typing import List, Optional, Sequence
+from collections.abc import Sequence
 
 from mind_dm.evaluation.calibration import ClinicalWarningEngine, WarningTier
 from mind_dm.evaluation.explainability import assert_non_causal_language
@@ -58,7 +58,7 @@ class DecisionSupportService:
         patient_id: str,
         warning_tier: WarningTier,
         calibrated_risk_probability: float,
-        contributing_evidence: Optional[Sequence[str]] = None,
+        contributing_evidence: Sequence[str] | None = None,
         data_sufficiency_note: str = "Record meets the minimum longitudinal sufficiency gates.",
         max_evidence_items: int = MAX_EVIDENCE_ITEMS,
     ) -> DecisionSupportCard:

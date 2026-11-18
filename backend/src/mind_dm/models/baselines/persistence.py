@@ -4,16 +4,18 @@ Predicts future glucose values as the most recently observed valid measurement
 at prediction index time t0.
 """
 
-from typing import Any, Dict, Optional, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
+
 from mind_dm.models.baselines.base import BaseBaselineModel
 
 
 class LastValuePersistence(BaseBaselineModel):
     """Last-Value Persistence baseline for prospective time-series forecasting."""
 
-    def __init__(self, feature_col: str = "last_glucose", config: Optional[Dict[str, Any]] = None):
+    def __init__(self, feature_col: str = "last_glucose", config: dict[str, Any] | None = None):
         super().__init__(
             model_id="BASELINE_PERSISTENCE",
             model_name="Last-Value Persistence",
@@ -21,12 +23,12 @@ class LastValuePersistence(BaseBaselineModel):
         )
         self.feature_col = feature_col
 
-    def fit(self, X: Union[np.ndarray, pd.DataFrame], y: Optional[Union[np.ndarray, pd.Series]] = None) -> "LastValuePersistence":
+    def fit(self, X: np.ndarray | pd.DataFrame, y: np.ndarray | pd.Series | None = None) -> "LastValuePersistence":
         """Persistence requires no parameter estimation, marked as fitted immediately."""
         self.is_fitted = True
         return self
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         """Extract and return the most recent observation."""
         if isinstance(X, pd.DataFrame):
             if self.feature_col in X.columns:

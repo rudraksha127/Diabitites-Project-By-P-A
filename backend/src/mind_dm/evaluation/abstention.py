@@ -12,12 +12,12 @@ Statutory Invariants & Acceptance Gates:
 5. Communicates clear freshness and causal explanation to treating clinicians.
 """
 
+import math
 from dataclasses import asdict, dataclass
 from enum import Enum
-import math
-from typing import Any, Dict, List, Optional, Set, Tuple, Union
+from typing import Any
+
 import numpy as np
-import pandas as pd
 from pydantic import BaseModel, Field
 
 
@@ -51,10 +51,10 @@ class DataSufficiencyReport:
     recency_days: float
     has_baseline_hba1c: bool
     has_glucose: bool
-    rejection_reasons: List[AbstentionReason]
+    rejection_reasons: list[AbstentionReason]
     recommended_clinical_action: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["rejection_reasons"] = [r.value for r in self.rejection_reasons]
         return d
@@ -66,13 +66,13 @@ class ConformalPredictionResult:
     patient_id: str
     predicted_probability: float
     conformal_quantile: float
-    prediction_set: Set[int]
+    prediction_set: set[int]
     is_singleton: bool
     is_doubleton: bool
     is_empty: bool
     empirical_coverage_satisfied: bool
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "patient_id": self.patient_id,
             "predicted_probability": round(float(self.predicted_probability), 4),
@@ -89,11 +89,11 @@ class QualifiedWarningCard(BaseModel):
     """Pydantic v2 UI/API Contract for clinical decision support output."""
     patient_id: str = Field(..., description="Unique patient identifier")
     delivery_status: PredictionDeliveryStatus = Field(..., description="Evaluation delivery status")
-    calibrated_risk_probability: Optional[float] = Field(None, description="Calibrated risk probability if evaluated")
-    conformal_prediction_set: List[int] = Field(default_factory=list, description="Conformal prediction set {0}, {1}, or {0, 1}")
+    calibrated_risk_probability: float | None = Field(None, description="Calibrated risk probability if evaluated")
+    conformal_prediction_set: list[int] = Field(default_factory=list, description="Conformal prediction set {0}, {1}, or {0, 1}")
     conformal_confidence_level: float = Field(0.90, description="Guaranteed conformal confidence level (1 - alpha)")
     data_freshness_days: float = Field(..., description="Days elapsed since latest lab observation")
-    warning_tier: Optional[str] = Field(None, description="green, amber, or red tier if evaluated")
+    warning_tier: str | None = Field(None, description="green, amber, or red tier if evaluated")
     alert_badge: str = Field(..., description="Short badge text displayed on pre-consult dashboard")
     clinical_explanation: str = Field(..., description="Plain-language justification for clinician review")
     recommended_pathway: str = Field(..., description="Actionable clinical or coordinator next step")
@@ -119,7 +119,7 @@ class DataSufficiencyEngine:
         has_glucose: bool = True,
     ) -> DataSufficiencyReport:
         """Determines if a patient meets statutory data sufficiency thresholds for CDS evaluation."""
-        reasons: List[AbstentionReason] = []
+        reasons: list[AbstentionReason] = []
 
         if visit_count < cls.MIN_ENCOUNTERS:
             reasons.append(AbstentionReason.INSUFFICIENT_ENCOUNTERS)
@@ -179,7 +179,7 @@ class ConformalPredictionEngine:
         if not (0.0 < alpha < 1.0):
             raise ValueError(f"Significance level alpha must be in (0, 1), got {alpha}")
         self.alpha = float(alpha)
-        self.conformal_quantile: Optional[float] = None
+        self.conformal_quantile: float | None = None
         self.is_calibrated: bool = False
 
     def fit_calibration_set(
@@ -220,7 +220,7 @@ class ConformalPredictionEngine:
 
         # Candidate label y in C(x) iff (1 - prob(y)) <= q  <=>  prob(y) >= 1 - q
         threshold = 1.0 - q
-        pred_set: Set[int] = set()
+        pred_set: set[int] = set()
 
         # Class 1: Prospective Glycemic Deterioration
         if p >= threshold:
@@ -254,8 +254,8 @@ class ConformalPredictionEngine:
         self,
         calibrated_probs: np.ndarray,
         y_true: np.ndarray,
-        patient_ids: Optional[List[str]] = None,
-    ) -> Dict[str, Any]:
+        patient_ids: list[str] | None = None,
+    ) -> dict[str, Any]:
         """Evaluates empirical coverage, set size efficiency, and ambiguity rates across a cohort."""
         if not self.is_calibrated or self.conformal_quantile is None:
             raise RuntimeError("ConformalPredictionEngine must be calibrated via fit_calibration_set first.")
@@ -268,12 +268,12 @@ class ConformalPredictionEngine:
             patient_ids = [f"P_{i}" for i in range(n)]
 
         covered_count = 0
-        set_sizes: List[int] = []
+        set_sizes: list[int] = []
         singleton_count = 0
         doubleton_count = 0
         empty_count = 0
 
-        results: List[ConformalPredictionResult] = []
+        results: list[ConformalPredictionResult] = []
 
         for p, y, pid in zip(p_arr, y_arr, patient_ids):
             res = self.predict_conformal_set(p, patient_id=pid)
@@ -322,9 +322,9 @@ class OutOfDistributionDetector:
     }
 
     @classmethod
-    def audit_patient_features(cls, features_dict: Dict[str, float]) -> Tuple[bool, List[str]]:
+    def audit_patient_features(cls, features_dict: dict[str, float]) -> tuple[bool, list[str]]:
         """Audits a patient's feature vector for out-of-distribution values."""
-        anomalies: List[str] = []
+        anomalies: list[str] = []
 
         for feat, (b_low, b_high) in cls.PHYSIOLOGICAL_BOUNDS.items():
             if feat in features_dict:
@@ -364,7 +364,7 @@ class AbstentionDecisionEngine:
     def evaluate_clinical_case(
         self,
         patient_id: str,
-        features: Dict[str, float],
+        features: dict[str, float],
         visit_count: int,
         observation_span_days: float,
         recency_days: float,

@@ -2,11 +2,12 @@
 Prompt 20/54: Recurrent model for continuous glucose forecasting and longitudinal clinical trajectory regression.
 """
 
-from typing import Any, Dict, Optional
+from typing import Any
+
 import torch
 
-from mind_dm.models.gru.gru_base import BaseGRUModel
 from mind_dm.models.gru.components.regression_head import RegressionHead
+from mind_dm.models.gru.gru_base import BaseGRUModel
 
 
 class GRURegressor(BaseGRUModel):
@@ -18,8 +19,8 @@ class GRURegressor(BaseGRUModel):
         hidden_dim: int = 64,
         num_layers: int = 1,
         dropout: float = 0.0,
-        projection_dim: Optional[int] = None,
-        head_hidden_dim: Optional[int] = None,
+        projection_dim: int | None = None,
+        head_hidden_dim: int | None = None,
         out_features: int = 1,
         use_packed_sequence: bool = False,
     ):
@@ -44,7 +45,7 @@ class GRURegressor(BaseGRUModel):
     def forward(
         self,
         x: torch.Tensor,
-        lengths: Optional[torch.Tensor] = None,
+        lengths: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """Forward pass predicting continuous values from historical sequences.
         
@@ -58,7 +59,7 @@ class GRURegressor(BaseGRUModel):
         last_hidden, _ = self.encode(x, lengths=lengths)
         return self.head(last_hidden)
 
-    def get_config(self) -> Dict[str, Any]:
+    def get_config(self) -> dict[str, Any]:
         """Extends base configuration with regression head parameters."""
         cfg = super().get_config()
         cfg.update({

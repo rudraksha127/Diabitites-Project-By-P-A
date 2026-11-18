@@ -4,7 +4,6 @@ Measures pairwise and multi-variable missingness dependencies, correlation matri
 and structural co-absence patterns across clinical variables.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
@@ -16,7 +15,7 @@ class CoMissingnessAnalyzer:
     def compute_pairwise_comissingness(
         mask_a: np.ndarray,
         mask_b: np.ndarray,
-    ) -> Dict[str, float]:
+    ) -> dict[str, float]:
         """Compute contingency metrics and correlation between two observation masks.
         
         Note:
@@ -58,8 +57,8 @@ class CoMissingnessAnalyzer:
     @classmethod
     def compute_comissingness_matrix(
         cls,
-        masks: Dict[str, np.ndarray],
-    ) -> Tuple[pd.DataFrame, pd.DataFrame]:
+        masks: dict[str, np.ndarray],
+    ) -> tuple[pd.DataFrame, pd.DataFrame]:
         """Generate pairwise Phi correlation and Jaccard similarity matrices.
         
         Returns:

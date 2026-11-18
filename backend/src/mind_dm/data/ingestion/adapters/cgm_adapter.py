@@ -4,9 +4,9 @@ Converts Track A CGM raw sensor telemetry (e.g. Shanghai T2DM dataset, Abbott Fr
 Dexcom G6/G7) into standardized RawRecord payloads ready for the Canonical Event Pipeline.
 """
 
-from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import pandas as pd
 
 from mind_dm.data.ingestion.models import RawRecord
@@ -26,9 +26,9 @@ class CGMAdapter:
         time_col: str = "timestamp",
         glucose_col: str = "glucose",
         unit: str = "mmol/L",
-    ) -> List[RawRecord]:
+    ) -> list[RawRecord]:
         """Converts a pandas DataFrame of CGM readings into RawRecord objects."""
-        raw_records: List[RawRecord] = []
+        raw_records: list[RawRecord] = []
 
         for idx, row in df.iterrows():
             pat_id = str(row.get(patient_id_col, f"PAT_{idx}"))
@@ -36,7 +36,7 @@ class CGMAdapter:
             ts_str = str(ts_val) if ts_val is not None and not pd.isna(ts_val) else ""
             glu_val = row.get(glucose_col)
 
-            payload: Dict[str, Any] = {
+            payload: dict[str, Any] = {
                 "type": "OBSERVATION",
                 "observation_type": "CGM_GLUCOSE",
                 "timestamp": ts_str,
@@ -68,7 +68,7 @@ class CGMAdapter:
         time_col: str = "timestamp",
         glucose_col: str = "glucose",
         unit: str = "mmol/L",
-    ) -> List[RawRecord]:
+    ) -> list[RawRecord]:
         """Reads CSV file and parses to RawRecord stream."""
         df = pd.read_csv(file_path)
         return self.parse_dataframe(

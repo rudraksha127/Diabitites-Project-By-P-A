@@ -7,7 +7,7 @@ artifacts in accordance with DPDP Act 2023 and DISHA standards.
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Set, Union
+from typing import Any
 
 # Compiled authoritative Indian PHI & sensitive data patterns
 PHI_PATTERNS = [
@@ -27,7 +27,7 @@ PHI_PATTERNS = [
     (re.compile(r"\b(api[_-]?key|secret|password|access[_-]?token)\s*[:=]\s*['\"]?[A-Za-z0-9\-_=]{8,}['\"]?", re.IGNORECASE), r"\1=[REDACTED]"),
 ]
 
-SENSITIVE_KEY_NAMES: Set[str] = {
+SENSITIVE_KEY_NAMES: set[str] = {
     "password",
     "password_hash",
     "client_secret",
@@ -62,7 +62,7 @@ def scrub_phi_text(text: str) -> str:
 def scrub_phi_recursive(data: Any) -> Any:
     """Recursively scrub PHI from arbitrary nested dictionaries, lists, or primitive values."""
     if isinstance(data, dict):
-        cleaned: Dict[str, Any] = {}
+        cleaned: dict[str, Any] = {}
         for k, v in data.items():
             k_lower = str(k).lower().strip()
             if any(s in k_lower for s in SENSITIVE_KEY_NAMES):

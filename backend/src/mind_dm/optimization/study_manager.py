@@ -2,10 +2,11 @@
 Prompt 18/54: Creates, runs, persists, and resumes Optuna optimization studies.
 """
 
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable, Dict, Any, Optional
+from typing import Any
+
 import optuna
-import pandas as pd
 
 from mind_dm.optimization.pruning import create_pruner
 from mind_dm.optimization.resource_monitor import OptimizationResourceMonitor
@@ -18,11 +19,11 @@ class OptimizationStudyManager:
     def __init__(
         self,
         storage_dir: Path = Path("artifacts/optimization/p18/study_summaries"),
-        storage_url: Optional[str] = None,
+        storage_url: str | None = None,
     ):
         self.storage_dir = Path(storage_dir)
         self.storage_dir.mkdir(parents=True, exist_ok=True)
-        self.studies: Dict[str, optuna.Study] = {}
+        self.studies: dict[str, optuna.Study] = {}
         if storage_url is None:
             db_path = self.storage_dir / "optuna_p18.db"
             self.storage_url = f"sqlite:///{db_path.resolve()}"
@@ -90,7 +91,7 @@ class OptimizationStudyManager:
         pruner_type: str = "median",
         seed: int = 42,
         verbose: bool = False,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Executes optimization study under strict resource and budget constraints."""
         study = self.create_or_load_study(
             study_name=study_name,

@@ -2,8 +2,8 @@
 Prompt 19/54: Dynamically pads variable-length sequences and bundles padding/sequence masks.
 """
 
-from typing import Any, Dict, List, Optional
-import numpy as np
+from typing import Any
+
 import torch
 
 from mind_dm.data.sequence.padding import pad_sequence_batch
@@ -15,12 +15,12 @@ class LSTMSequenceCollator:
     def __init__(
         self,
         pad_value: float = 0.0,
-        fixed_max_len: Optional[int] = None,
+        fixed_max_len: int | None = None,
     ):
         self.pad_value = pad_value
         self.fixed_max_len = fixed_max_len
 
-    def __call__(self, batch: List[Dict[str, Any]]) -> Dict[str, torch.Tensor]:
+    def __call__(self, batch: list[dict[str, Any]]) -> dict[str, torch.Tensor]:
         """Collate callable for PyTorch DataLoader.
         
         Args:

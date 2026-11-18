@@ -5,7 +5,8 @@ distinguishing single-observation alerts from prespecified sustained episodes,
 handling sensor quality conditioning, and preventing conversion of missingness into negatives.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -17,7 +18,7 @@ class HypoglycemiaLabelGenerator:
 
     def __init__(
         self,
-        level_1_range: Tuple[float, float] = (54.0, 70.0),
+        level_1_range: tuple[float, float] = (54.0, 70.0),
         level_2_threshold: float = 54.0,
         min_coverage_pct: float = 67.0,
         time_col: str = "event_time",
@@ -37,7 +38,7 @@ class HypoglycemiaLabelGenerator:
         index_time: pd.Timestamp,
         window_minutes: float = 60.0,
         nominal_step_min: float = 15.0,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Evaluate hypoglycemia events occurring within (index_time, index_time + window_minutes].
         
         Returns:

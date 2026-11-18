@@ -13,21 +13,16 @@ is_diagnostic: false and are strictly segregated from certified laboratory diagn
 from __future__ import annotations
 
 import base64
-from datetime import datetime, timezone
 import hashlib
 import re
-from typing import Any, Dict, List, Optional
 import uuid
+from datetime import UTC, datetime
 
-from mind_dm.medications.models import MedicationEvidenceTier
 from mind_dm.medications.service import MedicationLedgerService, medication_ledger_service
 from mind_dm.patient_portal.models import (
     ActivePrescriptionView,
-    AdherenceStatus,
     DocumentReviewStatus,
-    DocumentType,
     DpdpConsentPreferences,
-    GlucoseMealContext,
     PatientAdherenceLogCreate,
     PatientAdherenceLogResponse,
     PatientDocumentResponse,
@@ -38,9 +33,8 @@ from mind_dm.patient_portal.models import (
     UpdateConsentRequest,
 )
 from mind_dm.registry.service import PatientRegistryService, patient_registry_service
-from mind_dm.security.models import Permission, UserRole, UserSecurityContext
+from mind_dm.security.models import UserRole, UserSecurityContext
 from mind_dm.security.upload_guard import upload_guard
-
 
 _CAUSAL_REGEX = re.compile(r"\b(caused|causing|because|due to|led to|leads to)\b", re.IGNORECASE)
 MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024  # 10 MB maximum
@@ -52,18 +46,18 @@ class PatientPortalService:
 
     def __init__(
         self,
-        registry_service: Optional[PatientRegistryService] = None,
-        medication_service: Optional[MedicationLedgerService] = None,
+        registry_service: PatientRegistryService | None = None,
+        medication_service: MedicationLedgerService | None = None,
     ) -> None:
         self.registry = registry_service or patient_registry_service
         self.medications = medication_service or medication_ledger_service
 
         # In-memory tenant-isolated data stores (persisted across service instances)
         # Key: (tenant_id, patient_id) -> list/dict
-        self._readings_store: Dict[str, List[PatientVitalsReadingResponse]] = {}
-        self._adherence_store: Dict[str, List[PatientAdherenceLogResponse]] = {}
-        self._documents_store: Dict[str, List[PatientDocumentResponse]] = {}
-        self._consent_store: Dict[str, DpdpConsentPreferences] = {}
+        self._readings_store: dict[str, list[PatientVitalsReadingResponse]] = {}
+        self._adherence_store: dict[str, list[PatientAdherenceLogResponse]] = {}
+        self._documents_store: dict[str, list[PatientDocumentResponse]] = {}
+        self._consent_store: dict[str, DpdpConsentPreferences] = {}
 
     def _scope_key(self, tenant_id: str, patient_id: str) -> str:
         return f"{tenant_id}:{patient_id}"
@@ -92,7 +86,7 @@ class PatientPortalService:
         if not any(actor.has_role(r) for r in allowed_staff_roles) and not actor.has_role(UserRole.ROLE_PATIENT_VIEWER):
             raise PermissionError(f"Role {actor.roles} is not authorized for patient portal operations")
 
-    def _validate_non_causal_contract(self, text: Optional[str], field_name: str) -> None:
+    def _validate_non_causal_contract(self, text: str | None, field_name: str) -> None:
         """Enforces Inviolable Non-Causal Vocabulary Contract on patient text fields."""
         if not text:
             return
@@ -118,8 +112,8 @@ class PatientPortalService:
             raise ValueError(f"Patient {req.patient_id} not found in tenant {actor.tenant_id}")
 
         reading_id = f"read_{uuid.uuid4().hex[:12]}"
-        now_iso = datetime.now(timezone.utc).isoformat()
-        rec_time = req.recorded_time or datetime.now(timezone.utc)
+        now_iso = datetime.now(UTC).isoformat()
+        rec_time = req.recorded_time or datetime.now(UTC)
 
         reading = PatientVitalsReadingResponse(
             reading_id=reading_id,
@@ -152,7 +146,7 @@ class PatientPortalService:
         patient_id: str,
         actor: UserSecurityContext,
         limit: int = 50,
-    ) -> List[PatientVitalsReadingResponse]:
+    ) -> list[PatientVitalsReadingResponse]:
         """Lists patient-reported vitals history."""
         self._assert_patient_access(actor, patient_id)
         key = self._scope_key(tenant_id, patient_id)
@@ -173,8 +167,8 @@ class PatientPortalService:
             raise ValueError(f"Patient {req.patient_id} not found in tenant {actor.tenant_id}")
 
         log_id = f"adh_{uuid.uuid4().hex[:12]}"
-        now_iso = datetime.now(timezone.utc).isoformat()
-        sched_time = req.scheduled_time or datetime.now(timezone.utc)
+        now_iso = datetime.now(UTC).isoformat()
+        sched_time = req.scheduled_time or datetime.now(UTC)
         taken_time = req.actual_taken_time.isoformat() if req.actual_taken_time else None
 
         log_entry = PatientAdherenceLogResponse(
@@ -206,7 +200,7 @@ class PatientPortalService:
         patient_id: str,
         actor: UserSecurityContext,
         limit: int = 50,
-    ) -> List[PatientAdherenceLogResponse]:
+    ) -> list[PatientAdherenceLogResponse]:
         """Lists patient-reported medication adherence logs."""
         self._assert_patient_access(actor, patient_id)
         key = self._scope_key(tenant_id, patient_id)
@@ -263,7 +257,7 @@ class PatientPortalService:
             raise ValueError(f"Patient {req.patient_id} not found in tenant {actor.tenant_id}")
 
         doc_id = f"doc_{uuid.uuid4().hex[:12]}"
-        now_iso = datetime.now(timezone.utc).isoformat()
+        now_iso = datetime.now(UTC).isoformat()
 
         doc_record = PatientDocumentResponse(
             document_id=doc_id,
@@ -291,7 +285,7 @@ class PatientPortalService:
         tenant_id: str,
         patient_id: str,
         actor: UserSecurityContext,
-    ) -> List[PatientDocumentResponse]:
+    ) -> list[PatientDocumentResponse]:
         """Lists patient-uploaded documents and review statuses."""
         self._assert_patient_access(actor, patient_id)
         key = self._scope_key(tenant_id, patient_id)
@@ -313,7 +307,7 @@ class PatientPortalService:
                 purpose_b_testing_reminders=True,
                 purpose_c_research_anonymized=False,
                 caregiver_access_permitted=False,
-                last_updated_at=datetime.now(timezone.utc).isoformat(),
+                last_updated_at=datetime.now(UTC).isoformat(),
             )
         return self._consent_store[key]
 
@@ -335,7 +329,7 @@ class PatientPortalService:
             else:
                 masked_phone = "****"
 
-        now_iso = datetime.now(timezone.utc).isoformat()
+        now_iso = datetime.now(UTC).isoformat()
         updated = DpdpConsentPreferences(
             purpose_a_direct_care=True,  # Invariant: Mandatory for ongoing care
             purpose_b_testing_reminders=req.purpose_b_testing_reminders,
@@ -365,7 +359,7 @@ class PatientPortalService:
             raise ValueError(f"Patient {patient_id} not found in tenant {tenant_id}")
 
         # 2. Fetch active prescriptions from medication ledger
-        prescriptions: List[ActivePrescriptionView] = []
+        prescriptions: list[ActivePrescriptionView] = []
         try:
             med_events = self.medications.list_patient_medications(
                 tenant_id=tenant_id,

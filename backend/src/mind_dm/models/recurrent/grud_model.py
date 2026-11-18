@@ -18,7 +18,6 @@ MATHEMATICAL SPECIFICATION:
    h_t = (1 - z_t) * h_{t-1}^* + z_t * h_tilde_t
 """
 
-from typing import Any, Dict, Optional, Tuple, Union
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -96,7 +95,7 @@ class GRUDCell(nn.Module):
         h_prev: torch.Tensor,
         x_last: torch.Tensor,
         x_mean: torch.Tensor,
-    ) -> Tuple[torch.Tensor, torch.Tensor]:
+    ) -> tuple[torch.Tensor, torch.Tensor]:
         """Executes a single GRU-D recurrence step.
         
         Args:
@@ -148,7 +147,7 @@ class GRUDModel(nn.Module):
         out_features: int = 1,
         dropout: float = 0.1,
         task_type: str = "regression",
-        feature_means: Optional[torch.Tensor] = None,
+        feature_means: torch.Tensor | None = None,
     ):
         super().__init__()
         self.input_dim = input_dim
@@ -179,7 +178,7 @@ class GRUDModel(nn.Module):
         x: torch.Tensor,
         masks: torch.Tensor,
         deltas: torch.Tensor,
-        lengths: Optional[torch.Tensor] = None,
+        lengths: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """Forward pass over sequential batches.
         

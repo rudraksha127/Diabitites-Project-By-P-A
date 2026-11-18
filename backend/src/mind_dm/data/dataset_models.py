@@ -7,7 +7,8 @@ and model benchmark results.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 
@@ -20,10 +21,10 @@ class DatasetCatalogItem(BaseModel):
     patient_count: int = Field(..., description="Total distinct patients")
     record_count: int = Field(..., description="Total observations/encounters")
     sampling_interval: str = Field(..., description="e.g. 15-minute intervals, episodic encounters")
-    modalities: List[str] = Field(default_factory=list, description="Clinical data modalities")
+    modalities: list[str] = Field(default_factory=list, description="Clinical data modalities")
     time_span: str = Field(..., description="Documented observation timeframe")
-    doi: Optional[str] = None
-    source_url: Optional[str] = None
+    doi: str | None = None
+    source_url: str | None = None
     license: str = Field(default="CC BY 4.0")
     sovereignty: str = Field(default="De-identified / Sovereign Research Data")
     is_active: bool = True
@@ -52,25 +53,25 @@ class DatasetSummaryResponse(BaseModel):
     name: str
     patient_count: int
     record_count: int
-    demographics: Dict[str, Any] = Field(default_factory=dict, description="Age, gender, race distributions")
-    glycemic_metrics: Dict[str, Any] = Field(default_factory=dict, description="Mean glucose, HbA1c, TIR/TAR/TBR")
-    medication_metrics: Dict[str, Any] = Field(default_factory=dict, description="Top compounds, tiers, adherence")
-    clinical_outcomes: Dict[str, Any] = Field(default_factory=dict, description="Readmissions, mortality, etc.")
-    quality_profile: Dict[str, Any] = Field(default_factory=dict, description="Data completeness, quality tiers")
+    demographics: dict[str, Any] = Field(default_factory=dict, description="Age, gender, race distributions")
+    glycemic_metrics: dict[str, Any] = Field(default_factory=dict, description="Mean glucose, HbA1c, TIR/TAR/TBR")
+    medication_metrics: dict[str, Any] = Field(default_factory=dict, description="Top compounds, tiers, adherence")
+    clinical_outcomes: dict[str, Any] = Field(default_factory=dict, description="Readmissions, mortality, etc.")
+    quality_profile: dict[str, Any] = Field(default_factory=dict, description="Data completeness, quality tiers")
 
 
 class PatientSummaryItem(BaseModel):
     """Glanceable patient item for paginated data tables."""
     patient_id: str
     dataset_id: str
-    gender: Optional[str] = None
-    age: Optional[Any] = None
+    gender: str | None = None
+    age: Any | None = None
     record_count: int = 0
-    glycemic_summary: Optional[str] = None
-    primary_metric: Optional[str] = None
-    risk_level: Optional[str] = None
-    first_activity: Optional[str] = None
-    last_activity: Optional[str] = None
+    glycemic_summary: str | None = None
+    primary_metric: str | None = None
+    risk_level: str | None = None
+    first_activity: str | None = None
+    last_activity: str | None = None
 
 
 class PaginatedPatientsResponse(BaseModel):
@@ -82,19 +83,19 @@ class PaginatedPatientsResponse(BaseModel):
     total_pages: int
     has_next: bool
     has_prev: bool
-    patients: List[PatientSummaryItem]
+    patients: list[PatientSummaryItem]
 
 
 class CgmTelemetryPoint(BaseModel):
     """Single or aggregated CGM telemetry observation."""
     timestamp: str
     glucose_value: float
-    glucose_min: Optional[float] = None
-    glucose_max: Optional[float] = None
-    sample_count: Optional[int] = None
-    rate_of_change: Optional[float] = None
-    quality_tier: Optional[str] = None
-    is_pisa_artefact: Optional[bool] = None
+    glucose_min: float | None = None
+    glucose_max: float | None = None
+    sample_count: int | None = None
+    rate_of_change: float | None = None
+    quality_tier: str | None = None
+    is_pisa_artefact: bool | None = None
 
 
 class PatientTimeseriesResponse(BaseModel):
@@ -108,36 +109,36 @@ class PatientTimeseriesResponse(BaseModel):
     tir_pct: float = Field(..., description="Time-in-Range (70-180 mg/dL)")
     tar_pct: float = Field(..., description="Time-above-Range (>180 mg/dL)")
     tbr_pct: float = Field(..., description="Time-below-Range (<70 mg/dL)")
-    series: List[CgmTelemetryPoint]
+    series: list[CgmTelemetryPoint]
 
 
 class EncounterItem(BaseModel):
     """Encounter observation record."""
     encounter_id: str
     patient_id: str
-    admit_time: Optional[str] = None
-    discharge_time: Optional[str] = None
-    length_of_stay_days: Optional[float] = None
-    num_lab_procedures: Optional[int] = None
-    num_medications: Optional[int] = None
-    diag_1: Optional[str] = None
-    diag_2: Optional[str] = None
-    diag_3: Optional[str] = None
-    readmitted: Optional[str] = None
-    readmission_30d: Optional[int] = None
-    details: Dict[str, Any] = Field(default_factory=dict)
+    admit_time: str | None = None
+    discharge_time: str | None = None
+    length_of_stay_days: float | None = None
+    num_lab_procedures: int | None = None
+    num_medications: int | None = None
+    diag_1: str | None = None
+    diag_2: str | None = None
+    diag_3: str | None = None
+    readmitted: str | None = None
+    readmission_30d: int | None = None
+    details: dict[str, Any] = Field(default_factory=dict)
 
 
 class MedicationItem(BaseModel):
     """Medication administration or prescription record."""
     event_id: str
     patient_id: str
-    encounter_id: Optional[str] = None
+    encounter_id: str | None = None
     medication_name: str
-    regimen_status: Optional[str] = None
-    change_type: Optional[str] = None
-    event_time: Optional[str] = None
-    semantic_tier: Optional[str] = None
+    regimen_status: str | None = None
+    change_type: str | None = None
+    event_time: str | None = None
+    semantic_tier: str | None = None
 
 
 class BenchmarkSummaryItem(BaseModel):
@@ -146,5 +147,5 @@ class BenchmarkSummaryItem(BaseModel):
     title: str
     phase: str
     generated_at: str
-    key_metrics: Dict[str, Any]
-    summary_findings: Dict[str, Any]
+    key_metrics: dict[str, Any]
+    summary_findings: dict[str, Any]

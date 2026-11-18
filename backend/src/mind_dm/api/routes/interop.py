@@ -14,7 +14,6 @@ Statutory Notice & Acceptance Gates:
 
 from __future__ import annotations
 
-from typing import Dict, Any
 from fastapi import APIRouter, Depends, Path, status
 
 from mind_dm.interop.adapter import abdm_fhir_adapter_service

@@ -15,9 +15,9 @@ from mind_dm.medications.models import (
     MedicationEventType,
     MedicationEvidenceTier,
     PatientMedicationLedgerResponse,
+    QuarantinedRecordResponse,
     QuarantineReason,
     QuarantineStatus,
-    QuarantinedRecordResponse,
     ReconcileQuarantineRequest,
 )
 from mind_dm.medications.service import (

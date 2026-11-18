@@ -22,10 +22,10 @@ Enforces:
      under US FDA 520(o) and CDSCO Medical Device Rules 2017.
 """
 
-from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
 import re
-from typing import Any, Dict, List, Optional, Tuple, Union
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
+from typing import Any
 
 try:
     from catboost import CatBoostClassifier, Pool
@@ -35,7 +35,6 @@ except ImportError:
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
-
 
 # ---------------------------------------------------------------------------
 # Inviolable Non-Causal Vocabulary Contract
@@ -89,11 +88,11 @@ class EvidenceProvenance:
     effective_time: str
     recorded_time: str
     encounter_id: str
-    semantic_tier: Optional[str] = None
+    semantic_tier: str | None = None
     source_record_type: str = "Clinical Record"
     model_version: str = "v2.0-parsimonious-catboost-trial01"
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -112,7 +111,7 @@ class FeatureAttribution:
     attribution_narrative: str
     provenance: EvidenceProvenance
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
         return data
 
@@ -127,11 +126,11 @@ class PatientExplanation:
     raw_model_score: float
     base_value: float
     shapley_additivity_error: float
-    top_accelerators: List[FeatureAttribution]
-    top_decelerators: List[FeatureAttribution]
-    all_attributions: List[FeatureAttribution]
-    channel_contributions: Dict[str, float]
-    channel_percentages: Dict[str, float]
+    top_accelerators: list[FeatureAttribution]
+    top_decelerators: list[FeatureAttribution]
+    all_attributions: list[FeatureAttribution]
+    channel_contributions: dict[str, float]
+    channel_percentages: dict[str, float]
     clinical_glance_summary: str
     is_diagnostic: bool = False
     statutory_disclaimer: str = (
@@ -140,7 +139,7 @@ class PatientExplanation:
         "or clinical causality. Not intended as a standalone diagnostic or treatment directive."
     )
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -150,12 +149,12 @@ class GlobalExplanation:
     model_version: str
     n_eval_samples: int
     base_value: float
-    mean_abs_shap: Dict[str, float]
-    channel_importance: Dict[str, float]
-    top_predictive_features: List[str]
+    mean_abs_shap: dict[str, float]
+    channel_importance: dict[str, float]
+    top_predictive_features: list[str]
     evaluation_timestamp: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -169,7 +168,7 @@ class StabilityMetrics:
     bootstrap_rank_stability_rho: float
     stability_gate_passed: bool
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -177,7 +176,7 @@ class StabilityMetrics:
 # Feature Channel Taxonomy & Clinical Dictionaries
 # ---------------------------------------------------------------------------
 
-FEATURE_CHANNEL_MAP: Dict[str, str] = {
+FEATURE_CHANNEL_MAP: dict[str, str] = {
     # Glycaemic Trajectory Channel
     "baseline_hba1c": "glycaemic_trajectory",
     "mean_fasting_glucose": "glycaemic_trajectory",
@@ -221,7 +220,7 @@ FEATURE_CHANNEL_MAP: Dict[str, str] = {
     "medication_switch_count": "medication_semantics",
 }
 
-FEATURE_CLINICAL_LABELS: Dict[str, str] = {
+FEATURE_CLINICAL_LABELS: dict[str, str] = {
     "baseline_hba1c": "Baseline Glycated Hemoglobin (HbA1c)",
     "mean_fasting_glucose": "Mean Fasting Plasma Glucose (FPG)",
     "std_fasting_glucose": "Longitudinal Fasting Glucose Glycemic Variability",
@@ -271,7 +270,7 @@ class TreeShapExplainer:
     def __init__(
         self,
         model: CatBoostClassifier,
-        feature_names: List[str],
+        feature_names: list[str],
         reference_cohort: pd.DataFrame,
         model_version: str = "v2.0-parsimonious-catboost-trial01",
     ):
@@ -281,8 +280,8 @@ class TreeShapExplainer:
         self.model_version = model_version
 
         # Calculate population reference statistics
-        self.ref_means: Dict[str, float] = self.reference_cohort.mean().to_dict()
-        self.ref_stds: Dict[str, float] = self.reference_cohort.std().replace(0.0, 1.0).to_dict()
+        self.ref_means: dict[str, float] = self.reference_cohort.mean().to_dict()
+        self.ref_stds: dict[str, float] = self.reference_cohort.std().replace(0.0, 1.0).to_dict()
 
     def explain_global(self, X_eval: pd.DataFrame) -> GlobalExplanation:
         """Computes global feature attribution across the evaluation cohort."""
@@ -301,7 +300,7 @@ class TreeShapExplainer:
         }
 
         # Aggregate by channel
-        channel_abs: Dict[str, float] = {}
+        channel_abs: dict[str, float] = {}
         total_abs = float(np.sum(mean_abs_shaps))
         for feat, val in mean_abs_dict.items():
             chan = FEATURE_CHANNEL_MAP.get(feat, "other")
@@ -321,15 +320,15 @@ class TreeShapExplainer:
             mean_abs_shap=mean_abs_dict,
             channel_importance=channel_pct,
             top_predictive_features=top_feats,
-            evaluation_timestamp=datetime.now(timezone.utc).isoformat(),
+            evaluation_timestamp=datetime.now(UTC).isoformat(),
         )
 
     def explain_patient(
         self,
         patient_id: str,
         x_row: pd.Series,
-        raw_history_df: Optional[pd.DataFrame] = None,
-        predicted_prob: Optional[float] = None,
+        raw_history_df: pd.DataFrame | None = None,
+        predicted_prob: float | None = None,
         top_k: int = 5,
     ) -> PatientExplanation:
         """Computes exact patient-level TreeSHAP attributions and resolves evidence provenance."""
@@ -354,7 +353,7 @@ class TreeShapExplainer:
             total_abs_shap = 1e-9
 
         # Build feature attribution records
-        attributions: List[FeatureAttribution] = []
+        attributions: list[FeatureAttribution] = []
         for i, feat in enumerate(self.feature_names):
             val = float(x_row[feat])
             phi = float(feature_shaps[i])
@@ -417,7 +416,7 @@ class TreeShapExplainer:
         top_dec = decelerators[:top_k]
 
         # Channel level aggregation
-        chan_contrib: Dict[str, float] = {}
+        chan_contrib: dict[str, float] = {}
         for a in attributions:
             chan_contrib[a.channel] = chan_contrib.get(a.channel, 0.0) + abs(a.shap_value)
 
@@ -462,10 +461,10 @@ class TreeShapExplainer:
         feat: str,
         val: float,
         patient_id: str,
-        raw_df: Optional[pd.DataFrame],
+        raw_df: pd.DataFrame | None,
     ) -> EvidenceProvenance:
         """Resolves feature provenance to clinical encounter, effective_time, and semantic tier."""
-        default_time = datetime.now(timezone.utc).isoformat()
+        default_time = datetime.now(UTC).isoformat()
         if raw_df is None or len(raw_df) == 0:
             return EvidenceProvenance(
                 effective_time=default_time,
@@ -562,8 +561,8 @@ class TreeShapExplainer:
         self,
         patient_id: str,
         prob: float,
-        top_acc: List[FeatureAttribution],
-        top_dec: List[FeatureAttribution],
+        top_acc: list[FeatureAttribution],
+        top_dec: list[FeatureAttribution],
     ) -> str:
         """Constructs an auditable, non-causal 30-second glanceable summary for outpatient clinicians."""
         risk_label = "ELEVATED" if prob >= 0.40 else "MODERATE" if prob >= 0.20 else "LOW"
@@ -595,9 +594,9 @@ class ExplanationStabilityEvaluator:
         cls,
         explainer: TreeShapExplainer,
         X_eval: pd.DataFrame,
-        epsilons: List[float] = [0.01, 0.02, 0.05],
+        epsilons: list[float] = [0.01, 0.02, 0.05],
         random_seed: int = 42,
-    ) -> Dict[str, StabilityMetrics]:
+    ) -> dict[str, StabilityMetrics]:
         """Measures explanation Lipschitz continuity under infinitesimal Gaussian measurement noise."""
         rng = np.random.RandomState(random_seed)
         features = explainer.feature_names
@@ -610,7 +609,7 @@ class ExplanationStabilityEvaluator:
         # Standard deviations of continuous features
         feat_stds = X_sub.std().replace(0.0, 1.0).to_numpy()
 
-        results: Dict[str, StabilityMetrics] = {}
+        results: dict[str, StabilityMetrics] = {}
 
         for eps in epsilons:
             noise = rng.normal(0.0, eps, size=X_sub.shape) * feat_stds
@@ -619,9 +618,9 @@ class ExplanationStabilityEvaluator:
             pool_pert = Pool(X_perturbed)
             pert_shaps = explainer.model.get_feature_importance(pool_pert, type="ShapValues")[:, :-1]
 
-            spearman_rhos: List[float] = []
-            jaccard_top5: List[float] = []
-            sign_consistency: List[float] = []
+            spearman_rhos: list[float] = []
+            jaccard_top5: list[float] = []
+            sign_consistency: list[float] = []
 
             for i in range(len(X_sub)):
                 phi_orig = base_shaps[i]
@@ -681,7 +680,7 @@ class ExplanationStabilityEvaluator:
         base_shaps = explainer.model.get_feature_importance(base_pool, type="ShapValues")[:, :-1]
         base_importance = np.mean(np.abs(base_shaps), axis=0)
 
-        pairwise_rhos: List[float] = []
+        pairwise_rhos: list[float] = []
 
         for _ in range(n_bootstraps):
             boot_idx = rng.randint(0, n, n)

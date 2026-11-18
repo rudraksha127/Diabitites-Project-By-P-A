@@ -4,13 +4,13 @@ Provides timezone-aware parsing, decoupled 4-tier timestamps, UCUM-standard unit
 conversions, LOINC/RxNorm terminology mapping, and clinical deduplication rules.
 """
 
-from mind_dm.data.normalization.temporal_normalizer import PrecisionTier, TemporalNormalizer
-from mind_dm.data.normalization.unit_converter import ClinicalUnitConverter
-from mind_dm.data.normalization.terminology_mapper import TerminologyMapper
 from mind_dm.data.normalization.deduplication_engine import (
     DeduplicationEngine,
     DuplicateClassification,
 )
+from mind_dm.data.normalization.temporal_normalizer import PrecisionTier, TemporalNormalizer
+from mind_dm.data.normalization.terminology_mapper import TerminologyMapper
+from mind_dm.data.normalization.unit_converter import ClinicalUnitConverter
 
 __all__ = [
     "ClinicalUnitConverter",

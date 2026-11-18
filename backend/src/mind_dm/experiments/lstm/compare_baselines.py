@@ -3,8 +3,8 @@ Prompt 19/54: Evaluates marginal gains from recurrent sequence modeling relative
 """
 
 from pathlib import Path
-from typing import Any, Dict, List
-import json
+from typing import Any
+
 import pandas as pd
 
 
@@ -17,7 +17,7 @@ class LSTMExperimentComparator:
 
     def generate_regression_comparison(
         self,
-        lstm_results: List[Dict[str, Any]],
+        lstm_results: list[dict[str, Any]],
     ) -> pd.DataFrame:
         """Merges LSTM regression results with previous P16, P17, and P18 baselines."""
         # Load P18 regression comparison CSV as reference
@@ -76,7 +76,7 @@ class LSTMExperimentComparator:
 
     def generate_readmission_comparison(
         self,
-        lstm_results: List[Dict[str, Any]],
+        lstm_results: list[dict[str, Any]],
     ) -> pd.DataFrame:
         """Merges LSTM readmission results with P16, P17, P18 benchmarks."""
         records = []
@@ -113,7 +113,7 @@ class LSTMExperimentComparator:
 
     def generate_ablation_report(
         self,
-        track_a_results: List[Dict[str, Any]],
+        track_a_results: list[dict[str, Any]],
     ) -> pd.DataFrame:
         """Generates structured report comparing raw glucose vs multi-channel and sequence length ablations."""
         records = []

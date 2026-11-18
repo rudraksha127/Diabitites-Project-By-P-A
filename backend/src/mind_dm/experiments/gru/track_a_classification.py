@@ -3,18 +3,18 @@ Prompt 20/54: Predicts impending hypoglycemia and hyperglycemia within 30-minute
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import numpy as np
-import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 
 from mind_dm.data.sequence.lstm_dataset import CGMSequenceDataset
 from mind_dm.data.sequence.sequence_collate import LSTMSequenceCollator
 from mind_dm.models.gru.gru_classifier import GRUClassifier
-from mind_dm.training.gru_trainer import GRUTrainer
-from mind_dm.training.early_stopping import EarlyStopping
 from mind_dm.training.checkpoint_manager import GRUCheckpointManager
+from mind_dm.training.early_stopping import EarlyStopping
+from mind_dm.training.gru_trainer import GRUTrainer
 from mind_dm.training.training_metrics import compute_classification_metrics
 
 
@@ -25,7 +25,7 @@ class TrackAGRUClassificationRunner:
         self,
         data_root: Path = Path("data/model_ready"),
         artifacts_dir: Path = Path("artifacts/models/gru"),
-        device: Optional[torch.device] = None,
+        device: torch.device | None = None,
     ):
         self.data_root = data_root
         self.artifacts_dir = artifacts_dir
@@ -46,7 +46,7 @@ class TrackAGRUClassificationRunner:
         patience: int = 8,
         use_pos_weight: bool = True,
         seed: int = 42,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Runs train-validation-test cycle for a single classification task."""
         torch.manual_seed(seed)
         np.random.seed(seed)

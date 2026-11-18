@@ -4,7 +4,8 @@ Formats temporal sequences with padding masks, explicit sequence masks,
 and length-bucketed batch grouping for recurrent neural architectures.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 import numpy as np
 
 from mind_dm.data_engineering.temporal.variable_length import VariableLengthSequenceManager
@@ -15,11 +16,11 @@ class LSTMMUSequenceAdapter:
 
     @staticmethod
     def format_batch(
-        sequence_list: List[Dict[str, Any]],
+        sequence_list: list[dict[str, Any]],
         max_length: int = 96,
-        feature_keys: List[str] = ["glucose_scaled", "delta_minutes", "sin_time_of_day", "cos_time_of_day"],
+        feature_keys: list[str] = ["glucose_scaled", "delta_minutes", "sin_time_of_day", "cos_time_of_day"],
         pad_value: float = 0.0,
-    ) -> Dict[str, np.ndarray]:
+    ) -> dict[str, np.ndarray]:
         """Convert a list of sequence dictionaries into padded 3D batch tensors.
         
         Args:
@@ -67,9 +68,9 @@ class LSTMMUSequenceAdapter:
 
     @staticmethod
     def bucket_sequences(
-        sequence_list: List[Dict[str, Any]],
-        bucket_boundaries: List[int] = [16, 32, 64, 96],
-    ) -> Dict[str, List[Dict[str, Any]]]:
+        sequence_list: list[dict[str, Any]],
+        bucket_boundaries: list[int] = [16, 32, 64, 96],
+    ) -> dict[str, list[dict[str, Any]]]:
         """Group sequences by length to eliminate padding overhead."""
         return VariableLengthSequenceManager.bucket_by_length(
             sequence_list, bucket_boundaries=bucket_boundaries

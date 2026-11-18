@@ -9,13 +9,12 @@ Literature Reference Grounding:
 - Lobo (2026), J Diabetes Sci Technol, DOI: 10.1177/19322968261469536.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
-from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory, ValidationStatus
 from mind_dm.data_engineering.signal_quality.evidence_records import ArtefactEvidenceRecord
 from mind_dm.data_engineering.signal_quality.signal_descriptors import SignalDescriptorExtractor
+from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory, ValidationStatus
 
 
 class PISACandidateDetector:
@@ -34,7 +33,7 @@ class PISACandidateDetector:
         max_duration_minutes: float = 180.0,
         min_rebound_rate_mg_dl_per_min: float = 1.5,
         rebound_recovery_ratio: float = 0.70,
-        nocturnal_hours: List[int] = [22, 23, 0, 1, 2, 3, 4, 5, 6],
+        nocturnal_hours: list[int] = [22, 23, 0, 1, 2, 3, 4, 5, 6],
     ) -> None:
         self.min_drop_rate = min_drop_rate_mg_dl_per_min
         self.min_drop_mag = min_drop_magnitude_mg_dl
@@ -47,11 +46,11 @@ class PISACandidateDetector:
     def screen_events(
         self,
         values: np.ndarray,
-        timestamps: Union[List[pd.Timestamp], pd.Series, np.ndarray],
+        timestamps: list[pd.Timestamp] | pd.Series | np.ndarray,
         patient_key: str = "PATIENT",
         dataset_id: str = "SHANGHAI_CGM",
         track_id: str = "track_a",
-    ) -> List[ArtefactEvidenceRecord]:
+    ) -> list[ArtefactEvidenceRecord]:
         """Screen telemetry for candidate PISA drop-nadir-rebound signatures.
         
         A PISA pattern is characterized by:
@@ -60,7 +59,7 @@ class PISACandidateDetector:
             3. A steep rebound (ROC >= min_rebound_rate) restoring >= 70% of baseline
         """
         n = len(values)
-        records: List[ArtefactEvidenceRecord] = []
+        records: list[ArtefactEvidenceRecord] = []
         if n < 5:
             return records
 

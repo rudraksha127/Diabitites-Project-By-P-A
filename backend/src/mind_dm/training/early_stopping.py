@@ -2,9 +2,9 @@
 Prompt 19/54: Monitors validation progress and halts training before overfitting occurs.
 """
 
-from typing import Any, Dict, Optional
 import copy
-import torch
+from typing import Any
+
 import torch.nn as nn
 
 
@@ -24,10 +24,10 @@ class EarlyStopping:
         self.verbose = verbose
 
         self.counter = 0
-        self.best_score: Optional[float] = None
+        self.best_score: float | None = None
         self.best_epoch = 0
         self.early_stop = False
-        self.best_state_dict: Optional[Dict[str, Any]] = None
+        self.best_state_dict: dict[str, Any] | None = None
 
         if self.mode not in ("min", "max"):
             raise ValueError(f"mode must be 'min' or 'max', got {mode}")

@@ -4,7 +4,8 @@ Produces structured 5-tuple tensors (X, M, Delta, S, Q) for continuous-time
 decay recurrent architectures and neural ODE models.
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import numpy as np
 
 
@@ -13,14 +14,14 @@ class MissingnessAwareAdapter:
 
     @staticmethod
     def format_grud_batch(
-        sequence_list: List[Dict[str, Any]],
+        sequence_list: list[dict[str, Any]],
         max_length: int = 96,
         value_key: str = "glucose_values",
         mask_key: str = "observation_masks",
         delta_key: str = "delta_minutes",
         var_delta_key: str = "variable_deltas",
         quality_key: str = "quality_scores",
-    ) -> Dict[str, np.ndarray]:
+    ) -> dict[str, np.ndarray]:
         """Assemble batch tensors for GRU-D models: (X, M, Delta, S, Q).
         
         Returns:

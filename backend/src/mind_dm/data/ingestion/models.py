@@ -10,9 +10,10 @@ Enforces:
 4. Zero-loss quarantine logging with machine-readable error reasons.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
-from typing import Any, Dict, List, Literal, Optional, Union
+from typing import Any, Literal
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
@@ -73,7 +74,7 @@ class DecoupledTimestamps(BaseModel):
         else:
             raise ValueError(f"Invalid timestamp format: {v}")
         if dt.tzinfo is None:
-            return dt.replace(tzinfo=timezone.utc)
+            return dt.replace(tzinfo=UTC)
         return dt
 
     def validate_temporal_order(self) -> bool:
@@ -93,7 +94,7 @@ class RawRecord(BaseModel):
     source_file: str = Field(..., description="Relative or absolute file name of raw data file")
     source_row_index: int = Field(..., ge=0, description="Row index in original file")
     patient_identifier: str = Field(..., description="Pseudonymized patient key")
-    raw_payload: Dict[str, Any] = Field(..., description="Exact key-value pairs from source line")
+    raw_payload: dict[str, Any] = Field(..., description="Exact key-value pairs from source line")
 
 
 class CanonicalObservation(BaseModel):
@@ -102,11 +103,11 @@ class CanonicalObservation(BaseModel):
 
     observation_id: str = Field(..., description="Deterministic unique identifier (SHA-256 derived)")
     patient_id: str = Field(..., description="Pseudonymous patient key")
-    loinc_code: Optional[str] = Field(None, description="Standard LOINC code (e.g. 2339-0, 4548-4)")
+    loinc_code: str | None = Field(None, description="Standard LOINC code (e.g. 2339-0, 4548-4)")
     observation_type: ObservationType = Field(..., description="Canonical clinical analyte type")
     timestamps: DecoupledTimestamps = Field(..., description="Decoupled 4-tier timestamps")
     raw_value: str = Field(..., description="Verbatim original recorded string from source")
-    raw_unit: Optional[str] = Field(None, description="Verbatim original recorded unit")
+    raw_unit: str | None = Field(None, description="Verbatim original recorded unit")
     canonical_value: float = Field(..., description="Harmonized numerical float in standard metric unit")
     canonical_unit: str = Field(..., description="UCUM standardized clinical unit (e.g. mg/dL, %)")
     source_system: str = Field(..., description="Source system identifier")
@@ -120,14 +121,14 @@ class CanonicalMedication(BaseModel):
 
     medication_event_id: str = Field(..., description="Deterministic unique identifier")
     patient_id: str = Field(..., description="Pseudonymous patient key")
-    rxnorm_cui: Optional[str] = Field(None, description="Standard RxNorm Concept Unique Identifier")
+    rxnorm_cui: str | None = Field(None, description="Standard RxNorm Concept Unique Identifier")
     medication_name: str = Field(..., description="Canonical generic medication name")
     medication_tier: MedicationTier = Field(..., description="5-tier semantic hierarchy category")
     timestamps: DecoupledTimestamps = Field(..., description="Decoupled 4-tier timestamps")
-    raw_dose: Optional[str] = Field(None, description="Verbatim source dosage string")
-    canonical_dose: Optional[float] = Field(None, ge=0.0, description="Standardized metric dose")
-    canonical_dose_unit: Optional[str] = Field(None, description="UCUM standard dose unit (e.g. mg, units)")
-    frequency: Optional[str] = Field(None, description="Dosing regimen frequency (e.g. QD, BID, PRN)")
+    raw_dose: str | None = Field(None, description="Verbatim source dosage string")
+    canonical_dose: float | None = Field(None, ge=0.0, description="Standardized metric dose")
+    canonical_dose_unit: str | None = Field(None, description="UCUM standard dose unit (e.g. mg, units)")
+    frequency: str | None = Field(None, description="Dosing regimen frequency (e.g. QD, BID, PRN)")
     source_system: str = Field(..., description="Source system identifier")
     provenance_hash: str = Field(..., description="SHA-256 provenance hash of raw inputs")
     batch_id: str = Field(..., description="Ingestion batch identifier")
@@ -144,8 +145,8 @@ class QuarantineRecord(BaseModel):
     source_row_index: int = Field(..., ge=0, description="Source row index")
     reason_code: QuarantineReasonCode = Field(..., description="Machine-readable rejection reason")
     diagnostic_message: str = Field(..., description="Clinical / technical explanation of error")
-    scrubbed_raw_data: Dict[str, Any] = Field(..., description="PII-scrubbed raw payload snippet for reconciliation")
-    quarantine_timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    scrubbed_raw_data: dict[str, Any] = Field(..., description="PII-scrubbed raw payload snippet for reconciliation")
+    quarantine_timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
     batch_id: str = Field(..., description="Ingestion batch identifier")
 
 
@@ -162,4 +163,4 @@ class BatchIngestionSummary(BaseModel):
     quarantined_records_count: int = Field(..., ge=0)
     duplicate_records_skipped: int = Field(..., ge=0)
     status: Literal["COMMITTED", "ROLLED_BACK", "PARTIALLY_COMMITTED"] = Field("COMMITTED")
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))

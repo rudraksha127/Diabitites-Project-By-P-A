@@ -4,13 +4,12 @@ Quantifies glucose velocity, enforces physiological rate limits,
 and distinguishes isolated spikes/drops from genuine rapid physiological trends.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
-from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory, ValidationStatus
 from mind_dm.data_engineering.signal_quality.evidence_records import ArtefactEvidenceRecord
 from mind_dm.data_engineering.signal_quality.signal_descriptors import SignalDescriptorExtractor
+from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory, ValidationStatus
 
 
 class RateOfChangeDetector:
@@ -29,11 +28,11 @@ class RateOfChangeDetector:
     def screen_events(
         self,
         values: np.ndarray,
-        timestamps: Union[List[pd.Timestamp], pd.Series, np.ndarray],
+        timestamps: list[pd.Timestamp] | pd.Series | np.ndarray,
         patient_key: str = "PATIENT",
         dataset_id: str = "SHANGHAI_CGM",
         track_id: str = "track_a",
-    ) -> Tuple[np.ndarray, List[ArtefactEvidenceRecord]]:
+    ) -> tuple[np.ndarray, list[ArtefactEvidenceRecord]]:
         """Screen observations for rate-of-change violations.
         
         Returns:
@@ -49,7 +48,7 @@ class RateOfChangeDetector:
         roc = SignalDescriptorExtractor.calculate_time_normalized_rate_of_change(
             values, dt_series, time_unit="minutes"
         )
-        records: List[ArtefactEvidenceRecord] = []
+        records: list[ArtefactEvidenceRecord] = []
 
         for i in range(1, n):
             rate = roc[i]

@@ -4,9 +4,11 @@ Applies exponentially decaying or linearly decreasing weights to historical
 observations in lookback window [t0 - W, t0].
 """
 
-from typing import Any, Dict, Optional, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
+
 from mind_dm.models.baselines.base import BaseBaselineModel
 
 
@@ -17,8 +19,8 @@ class WeightedMovingAverageBaseline(BaseBaselineModel):
         self,
         weighting_type: str = "exponential",
         decay_rate: float = 0.1,
-        window_size_points: Optional[int] = 12,
-        config: Optional[Dict[str, Any]] = None,
+        window_size_points: int | None = 12,
+        config: dict[str, Any] | None = None,
     ):
         super().__init__(
             model_id="BASELINE_WEIGHTED_AVERAGE",
@@ -29,11 +31,11 @@ class WeightedMovingAverageBaseline(BaseBaselineModel):
         self.decay_rate = decay_rate
         self.window_size_points = window_size_points
 
-    def fit(self, X: Union[np.ndarray, pd.DataFrame], y: Optional[Union[np.ndarray, pd.Series]] = None) -> "WeightedMovingAverageBaseline":
+    def fit(self, X: np.ndarray | pd.DataFrame, y: np.ndarray | pd.Series | None = None) -> "WeightedMovingAverageBaseline":
         self.is_fitted = True
         return self
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if isinstance(X, pd.DataFrame):
             # If tabular summary features: weight last_glucose (70%) and mean_glucose (30%)
             if "last_glucose" in X.columns and "mean_glucose" in X.columns:

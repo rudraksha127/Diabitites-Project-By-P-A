@@ -10,12 +10,12 @@ Statutory Invariants & Acceptance Gates:
    is_diagnostic: false; permanent non-diagnostic watermarks; clinician retains full diagnostic authority.
 """
 
+import math
 from dataclasses import asdict, dataclass
 from enum import Enum
-import math
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
-import pandas as pd
 from scipy.optimize import minimize_scalar
 from sklearn.isotonic import IsotonicRegression
 from sklearn.linear_model import LogisticRegression
@@ -48,7 +48,7 @@ class CalibrationMetrics:
     brier_gate_passed: bool
     ece_gate_passed: bool
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -63,7 +63,7 @@ class ReliabilityBin:
     sample_count: int
     standard_error: float
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -71,11 +71,11 @@ class ReliabilityBin:
 class ReliabilityDiagramData:
     """Structured data required to render clinical reliability curves."""
     method: str
-    bins: List[ReliabilityBin]
+    bins: list[ReliabilityBin]
     ece: float
     mce: float
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "method": self.method,
             "ece": self.ece,
@@ -104,7 +104,7 @@ class OperatingPoint:
     false_alarms_per_true_case: float
     accuracy: float
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -117,7 +117,7 @@ class DecisionCurvePoint:
     net_benefit_treat_none: float
     interventions_avoided_per_100: float
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -137,7 +137,7 @@ class ClinicalWarningThresholds:
                 f"Red threshold ({self.red_threshold})."
             )
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -153,7 +153,7 @@ class ClinicalWarningDecision:
     is_diagnostic: bool
     statutory_watermark: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["warning_tier"] = self.warning_tier.value
         return d
@@ -168,10 +168,10 @@ class ModelCalibrator:
 
     def __init__(self, random_seed: int = 42) -> None:
         self.random_seed = random_seed
-        self.platt_model: Optional[LogisticRegression] = None
-        self.isotonic_model: Optional[IsotonicRegression] = None
+        self.platt_model: LogisticRegression | None = None
+        self.isotonic_model: IsotonicRegression | None = None
         self.temperature: float = 1.0
-        self.is_fitted: Dict[CalibrationMethod, bool] = {
+        self.is_fitted: dict[CalibrationMethod, bool] = {
             CalibrationMethod.UNRECALIBRATED: True,
             CalibrationMethod.PLATT: False,
             CalibrationMethod.ISOTONIC: False,
@@ -310,7 +310,7 @@ class ModelCalibrator:
         n = len(y)
 
         bin_edges = np.linspace(0.0, 1.0, n_bins + 1)
-        bins_list: List[ReliabilityBin] = []
+        bins_list: list[ReliabilityBin] = []
         ece = 0.0
         mce = 0.0
 
@@ -426,8 +426,8 @@ class ThresholdTradeoffAnalyzer:
         cls,
         probs: np.ndarray,
         y_true: np.ndarray,
-        thresholds: Optional[List[float]] = None,
-    ) -> List[OperatingPoint]:
+        thresholds: list[float] | None = None,
+    ) -> list[OperatingPoint]:
         """Evaluates clinical characteristics across a dense spectrum of candidate thresholds."""
         if thresholds is None:
             thresholds = [round(t, 2) for t in np.linspace(0.05, 0.95, 19)]
@@ -435,7 +435,7 @@ class ThresholdTradeoffAnalyzer:
 
     @staticmethod
     def find_operating_point_by_npv(
-        points: List[OperatingPoint],
+        points: list[OperatingPoint],
         min_npv: float = 0.95,
     ) -> OperatingPoint:
         """Finds the highest threshold that guarantees NPV >= min_npv (Green safety cutoff)."""
@@ -448,7 +448,7 @@ class ThresholdTradeoffAnalyzer:
 
     @staticmethod
     def find_operating_point_by_alert_ceiling(
-        points: List[OperatingPoint],
+        points: list[OperatingPoint],
         max_alert_rate: float = 5.0,
     ) -> OperatingPoint:
         """Finds the lowest threshold that constrains alert rate to <= max_alert_rate (Red cutoff)."""
@@ -460,7 +460,7 @@ class ThresholdTradeoffAnalyzer:
         return min(valid, key=lambda p: p.threshold)
 
     @staticmethod
-    def find_optimal_youden_point(points: List[OperatingPoint]) -> OperatingPoint:
+    def find_optimal_youden_point(points: list[OperatingPoint]) -> OperatingPoint:
         """Finds operating point maximizing Youden's Index J = Sensitivity + Specificity - 1."""
         return max(points, key=lambda p: (p.sensitivity + p.specificity - 1.0))
 
@@ -523,8 +523,8 @@ class DecisionCurveAnalyzer:
         cls,
         probs: np.ndarray,
         y_true: np.ndarray,
-        thresholds: Optional[List[float]] = None,
-    ) -> List[DecisionCurvePoint]:
+        thresholds: list[float] | None = None,
+    ) -> list[DecisionCurvePoint]:
         """Calculates DCA curves across a range of clinically plausible decision thresholds."""
         if thresholds is None:
             # Common clinical threshold range for outpatient diabetes interventions (5% to 50%)
@@ -532,7 +532,7 @@ class DecisionCurveAnalyzer:
         return [cls.compute_net_benefit(probs, y_true, t) for t in thresholds]
 
     @staticmethod
-    def identify_utility_window(curve: List[DecisionCurvePoint]) -> Tuple[float, float]:
+    def identify_utility_window(curve: list[DecisionCurvePoint]) -> tuple[float, float]:
         """Identifies the probability range [p_min, p_max] where Model Net Benefit dominates both Treat All and Treat None."""
         beneficial = [
             pt for pt in curve
@@ -614,9 +614,9 @@ class ClinicalWarningEngine:
 
     def evaluate_cohort(
         self,
-        patient_ids: List[str],
-        calibrated_probs: Union[List[float], np.ndarray],
-    ) -> List[ClinicalWarningDecision]:
+        patient_ids: list[str],
+        calibrated_probs: list[float] | np.ndarray,
+    ) -> list[ClinicalWarningDecision]:
         """Evaluates an entire cohort of patients and generates actionable CDS payloads."""
         if len(patient_ids) != len(calibrated_probs):
             raise ValueError(
@@ -627,7 +627,7 @@ class ClinicalWarningEngine:
             for pid, p in zip(patient_ids, calibrated_probs)
         ]
 
-    def summarize_cohort(self, decisions: List[ClinicalWarningDecision]) -> Dict[str, Any]:
+    def summarize_cohort(self, decisions: list[ClinicalWarningDecision]) -> dict[str, Any]:
         """Aggregates cohort distribution and operational warning burden metrics."""
         n = len(decisions)
         if n == 0:

@@ -4,29 +4,29 @@ Guarantees idempotent pipeline re-runs, stage checkpointing,
 and safe failure modes when dependencies are missing.
 """
 
-from datetime import datetime, timezone
 import json
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 
 class PipelineRecoveryManager:
     """Manages stage checkpoints and verifies dependency availability."""
 
-    def __init__(self, checkpoint_dir: Union[str, Path] = "data/checkpoints/preprocessing") -> None:
+    def __init__(self, checkpoint_dir: str | Path = "data/checkpoints/preprocessing") -> None:
         self.checkpoint_dir = Path(checkpoint_dir)
         self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
 
     def save_stage_checkpoint(
         self,
         stage_name: str,
-        stage_metadata: Dict[str, Any],
+        stage_metadata: dict[str, Any],
     ) -> Path:
         """Record successful stage completion."""
         chk_file = self.checkpoint_dir / f"{stage_name}_checkpoint.json"
         data = {
             "stage_name": stage_name,
-            "completion_timestamp": datetime.now(timezone.utc).isoformat(),
+            "completion_timestamp": datetime.now(UTC).isoformat(),
             "status": "COMPLETED",
             "metadata": stage_metadata,
         }
@@ -40,14 +40,14 @@ class PipelineRecoveryManager:
         if not chk_file.exists():
             return False
         try:
-            with open(chk_file, "r", encoding="utf-8") as f:
+            with open(chk_file, encoding="utf-8") as f:
                 data = json.load(f)
             return data.get("status") == "COMPLETED"
         except Exception:
             return False
 
     @staticmethod
-    def verify_upstream_artifact(artifact_path: Union[str, Path]) -> bool:
+    def verify_upstream_artifact(artifact_path: str | Path) -> bool:
         """Fail-fast check ensuring required upstream files exist before running stage."""
         p = Path(artifact_path)
         if not p.exists():

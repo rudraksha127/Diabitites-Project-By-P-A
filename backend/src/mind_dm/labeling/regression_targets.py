@@ -4,12 +4,11 @@ Implements Task A1 continuous glucose target generation across approved horizons
 (15, 30, 60 minutes) with strict temporal provenance.
 """
 
-from typing import Any, Dict, List, Optional
-import numpy as np
+from typing import Any
+
 import pandas as pd
 
 from mind_dm.labeling.future_target_extraction import FutureTargetExtractor
-from mind_dm.labeling.task_contract import LabelStatus
 
 
 class GlucoseRegressionTargetGenerator:
@@ -17,8 +16,8 @@ class GlucoseRegressionTargetGenerator:
 
     def __init__(
         self,
-        horizons_minutes: List[float] = [15.0, 30.0, 60.0],
-        tolerances_minutes: Optional[Dict[float, float]] = None,
+        horizons_minutes: list[float] = [15.0, 30.0, 60.0],
+        tolerances_minutes: dict[float, float] | None = None,
         time_col: str = "event_time",
         value_col: str = "glucose_canonical_value",
     ) -> None:
@@ -31,7 +30,7 @@ class GlucoseRegressionTargetGenerator:
         self,
         df_future: pd.DataFrame,
         index_time: pd.Timestamp,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Extract regression targets across all configured horizons for a single index."""
         targets = {}
 

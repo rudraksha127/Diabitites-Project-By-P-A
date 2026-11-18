@@ -6,29 +6,31 @@ Provides:
    endpoints (MACE, DKD, Retinopathy).
 """
 
-from typing import Any, Dict, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
+
 from mind_dm.models.baselines.base import BaseBaselineModel
 
 
 class KaplanMeierBaseline(BaseBaselineModel):
     """Non-parametric Kaplan-Meier survival estimator."""
 
-    def __init__(self, config: Optional[Dict[str, Any]] = None):
+    def __init__(self, config: dict[str, Any] | None = None):
         super().__init__(
             model_id="BASELINE_KAPLAN_MEIER",
             model_name="Kaplan-Meier Survival Estimator",
             config=config,
         )
-        self.timeline: Optional[np.ndarray] = None
-        self.survival_probabilities: Optional[np.ndarray] = None
+        self.timeline: np.ndarray | None = None
+        self.survival_probabilities: np.ndarray | None = None
 
     def fit(
         self,
-        durations: Union[np.ndarray, pd.Series],
-        events: Union[np.ndarray, pd.Series],
+        durations: np.ndarray | pd.Series,
+        events: np.ndarray | pd.Series,
     ) -> "KaplanMeierBaseline":
         t = np.asarray(durations, dtype=float)
         e = np.asarray(events, dtype=int)
@@ -64,7 +66,7 @@ class KaplanMeierBaseline(BaseBaselineModel):
         idx = max(0, min(idx, len(self.survival_probabilities) - 1))
         return float(self.survival_probabilities[idx])
 
-    def predict(self, durations: Union[np.ndarray, pd.Series]) -> np.ndarray:
+    def predict(self, durations: np.ndarray | pd.Series) -> np.ndarray:
         t_arr = np.asarray(durations, dtype=float)
         return np.array([self.predict_survival_at(t) for t in t_arr])
 
@@ -72,21 +74,21 @@ class KaplanMeierBaseline(BaseBaselineModel):
 class CoxProportionalHazardsBaseline(BaseBaselineModel):
     """Cox Proportional Hazards model using partial likelihood maximization."""
 
-    def __init__(self, alpha: float = 0.01, config: Optional[Dict[str, Any]] = None):
+    def __init__(self, alpha: float = 0.01, config: dict[str, Any] | None = None):
         super().__init__(
             model_id="BASELINE_COX_PH",
             model_name="Cox Proportional Hazards Model",
             config=config,
         )
         self.alpha = float(alpha)
-        self.coefficients: Optional[np.ndarray] = None
-        self.feature_names: Optional[list] = None
+        self.coefficients: np.ndarray | None = None
+        self.feature_names: list | None = None
 
     def fit(
         self,
-        X: Union[np.ndarray, pd.DataFrame],
-        durations: Union[np.ndarray, pd.Series],
-        events: Union[np.ndarray, pd.Series],
+        X: np.ndarray | pd.DataFrame,
+        durations: np.ndarray | pd.Series,
+        events: np.ndarray | pd.Series,
     ) -> "CoxProportionalHazardsBaseline":
         if isinstance(X, pd.DataFrame):
             self.feature_names = list(X.columns)
@@ -125,14 +127,14 @@ class CoxProportionalHazardsBaseline(BaseBaselineModel):
         self.is_fitted = True
         return self
 
-    def predict_risk_score(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict_risk_score(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if not self.is_fitted or self.coefficients is None:
             raise RuntimeError("Model must be fitted before predict.")
         X_arr = X.to_numpy(dtype=float) if isinstance(X, pd.DataFrame) else np.asarray(X, dtype=float)
         clean_X = np.nan_to_num(X_arr, nan=0.0)
         return np.dot(clean_X, self.coefficients)
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         return self.predict_risk_score(X)
 
     @staticmethod

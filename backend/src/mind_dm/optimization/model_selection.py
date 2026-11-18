@@ -5,7 +5,8 @@ validation evidence, applies complexity penances, and freezes artifacts before t
 
 import hashlib
 import json
-from typing import Dict, Any, List, Optional
+from typing import Any
+
 import optuna
 
 
@@ -24,7 +25,7 @@ class BoostingModelSelector:
         self,
         study: optuna.Study,
         task_type: str = "regression",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         Selects candidate model based on validation evidence and stability.
         - Rejects failed, pruned, or divergent trials.

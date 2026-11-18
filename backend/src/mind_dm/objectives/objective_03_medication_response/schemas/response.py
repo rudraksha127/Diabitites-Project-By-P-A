@@ -9,7 +9,6 @@ interpretation string before it is returned.
 from __future__ import annotations
 
 from datetime import datetime
-from typing import List, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -23,7 +22,7 @@ class ObservationWindow(BaseModel):
     start: datetime
     end: datetime
     n_observations: int = Field(..., ge=0)
-    mean_value: Optional[float] = Field(
+    mean_value: float | None = Field(
         None, description="Mean metric value, or None when the window holds no readings"
     )
 
@@ -40,17 +39,17 @@ class MedicationResponseComparison(BaseModel):
     window_days: float = Field(..., gt=0.0, description="Half-width of each window in days")
     before: ObservationWindow
     after: ObservationWindow
-    absolute_change: Optional[float] = Field(
+    absolute_change: float | None = Field(
         None, description="after.mean - before.mean, None when either side is empty"
     )
-    relative_change_pct: Optional[float] = Field(
+    relative_change_pct: float | None = Field(
         None, description="Absolute change as a percentage of the before mean"
     )
     is_interpretable: bool = Field(
         ..., description="False when either window lacks enough readings to compare"
     )
     interpretation: str = Field(..., description="Non-causal, clinician-readable summary")
-    caveats: List[str] = Field(default_factory=list)
+    caveats: list[str] = Field(default_factory=list)
     is_diagnostic: bool = Field(default=False)
 
 

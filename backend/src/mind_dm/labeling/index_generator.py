@@ -4,8 +4,8 @@ Generates strictly causal prediction index timestamps (t0) for continuous teleme
 and episodic clinical encounters, enforcing historical lookback sufficiency.
 """
 
-from typing import Any, Dict, List, Optional
-import numpy as np
+from typing import Any
+
 import pandas as pd
 
 
@@ -20,7 +20,7 @@ class PredictionIndexGenerator:
         min_future_steps: int = 4,
         time_col: str = "event_time",
         patient_col: str = "patient_key",
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Identify candidate prediction indices t0 for continuous CGM streams.
         
         Args:
@@ -34,7 +34,7 @@ class PredictionIndexGenerator:
         Returns:
             List of index dictionaries with patient_key, index_time, lookback_start, and future_end.
         """
-        indices: List[Dict[str, Any]] = []
+        indices: list[dict[str, Any]] = []
 
         for pat_key, df_pat in df_telemetry.groupby(patient_col, observed=True):
             df_sorted = df_pat.sort_values(time_col).reset_index(drop=True)
@@ -67,9 +67,9 @@ class PredictionIndexGenerator:
         discharge_col: str = "discharge_time",
         patient_col: str = "patient_key",
         encounter_col: str = "encounter_id",
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Generate prediction indices for acute inpatient hospital encounters."""
-        indices: List[Dict[str, Any]] = []
+        indices: list[dict[str, Any]] = []
 
         for idx, row in df_encounters.iterrows():
             t0 = row[discharge_col] if index_type.upper() == "DISCHARGE" else row[admit_col]

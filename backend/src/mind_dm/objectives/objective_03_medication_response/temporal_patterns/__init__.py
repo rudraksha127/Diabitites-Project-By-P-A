@@ -1,10 +1,11 @@
 """Temporal patterns subpackage for Objective 03."""
 
 from typing import Dict, List
+
 import numpy as np
 
 
-def extract_diurnal_tir(values: List[float], nocturnal_mask: List[bool]) -> Dict[str, float]:
+def extract_diurnal_tir(values: list[float], nocturnal_mask: list[bool]) -> dict[str, float]:
     """Compute daytime vs nocturnal Time-in-Range (70-180 mg/dL)."""
     day_vals = [v for v, is_noc in zip(values, nocturnal_mask) if not is_noc and v is not None and not np.isnan(v)]
     noc_vals = [v for v, is_noc in zip(values, nocturnal_mask) if is_noc and v is not None and not np.isnan(v)]

@@ -1,11 +1,11 @@
 """MIND-DM: Normalization and Encoding Package."""
 
-from mind_dm.data_engineering.normalization.scaling import SplitAwareScaler
 from mind_dm.data_engineering.normalization.encoders import SplitAwareCategoricalEncoder
 from mind_dm.data_engineering.normalization.fitted_transformers import (
     TrackAFittedTransformers,
     TrackBFittedTransformers,
 )
+from mind_dm.data_engineering.normalization.scaling import SplitAwareScaler
 
 __all__ = [
     "SplitAwareScaler",

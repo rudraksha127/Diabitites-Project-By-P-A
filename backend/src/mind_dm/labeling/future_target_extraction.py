@@ -4,7 +4,8 @@ Extracts ground-truth future target observations respecting temporal tolerances,
 prohibiting synthetic interpolation, and preserving target provenance.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -22,7 +23,7 @@ class FutureTargetExtractor:
         tolerance_minutes: float = 5.0,
         time_col: str = "event_time",
         value_col: str = "glucose_canonical_value",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Extract a single future target observation at index_time + horizon_minutes.
         
         Args:
@@ -95,14 +96,14 @@ class FutureTargetExtractor:
     def extract_trajectory_vector(
         df_future: pd.DataFrame,
         index_time: pd.Timestamp,
-        horizons_minutes: List[float] = [15.0, 30.0, 45.0, 60.0],
+        horizons_minutes: list[float] = [15.0, 30.0, 45.0, 60.0],
         tolerance_minutes: float = 5.0,
         time_col: str = "event_time",
         value_col: str = "glucose_canonical_value",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Extract multi-step vector target for sequence forecasting."""
-        values: List[float] = []
-        actual_times: List[Optional[pd.Timestamp]] = []
+        values: list[float] = []
+        actual_times: list[pd.Timestamp | None] = []
         is_complete = True
 
         for h in horizons_minutes:

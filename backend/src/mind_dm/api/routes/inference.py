@@ -18,7 +18,6 @@ Statutory Invariants & Acceptance Gates:
 
 from __future__ import annotations
 
-from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, status
 from pydantic import BaseModel, Field
 
@@ -102,15 +101,15 @@ def trigger_shadow_inference(
 
 @router.get(
     "/shadow/logs",
-    response_model=List[ShadowInferenceLogEntry],
+    response_model=list[ShadowInferenceLogEntry],
     summary="Retrieve Zero-PHI Shadow Execution Logs",
     status_code=status.HTTP_200_OK,
 )
 def list_shadow_logs(
     limit: int = Query(50, ge=1, le=200, description="Max entries to return"),
-    clinical_tier: Optional[str] = Query(None, description="Optional tier filter (RED, AMBER, GREEN, ABSTAINED)"),
+    clinical_tier: str | None = Query(None, description="Optional tier filter (RED, AMBER, GREEN, ABSTAINED)"),
     actor: UserSecurityContext = Depends(get_current_user),
-) -> List[ShadowInferenceLogEntry]:
+) -> list[ShadowInferenceLogEntry]:
     """Retrieve scrubbed, pseudonymized shadow inference logs (Zero PHI; restricted to RMP, Safety Officer, Admin)."""
     return inference_gateway_service.list_shadow_logs(
         tenant_id=actor.tenant_id,

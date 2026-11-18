@@ -3,9 +3,9 @@ Prompt 20/54: Evaluates model errors across sequence lengths, glycemic variabili
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import numpy as np
-import pandas as pd
 
 
 class GRUErrorAnalyzer:
@@ -21,7 +21,7 @@ class GRUErrorAnalyzer:
         y_pred: np.ndarray,
         low_threshold: float = 120.0,
         high_threshold: float = 180.0,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Stratifies test errors across Hypoglycemic/Euglycemic/Hyperglycemic reference ranges."""
         errors = np.abs(y_true - y_pred)
 
@@ -30,7 +30,7 @@ class GRUErrorAnalyzer:
         mask_target = (y_true > low_threshold) & (y_true <= high_threshold)
         mask_hyper = y_true > high_threshold
 
-        def get_subgroup_stats(mask: np.ndarray, name: str) -> Dict[str, Any]:
+        def get_subgroup_stats(mask: np.ndarray, name: str) -> dict[str, Any]:
             n = int(np.sum(mask))
             if n == 0:
                 return {"name": name, "n_samples": 0, "mae": None, "rmse": None}
@@ -58,7 +58,7 @@ class GRUErrorAnalyzer:
         lengths: np.ndarray,
         y_true: np.ndarray,
         y_pred: np.ndarray,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Evaluates prediction error as a function of sequence valid length."""
         errors = np.abs(y_true - y_pred)
         median_len = np.median(lengths)

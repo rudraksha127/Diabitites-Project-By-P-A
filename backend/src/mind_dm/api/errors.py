@@ -8,7 +8,6 @@ statutory watermarking.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -30,10 +29,10 @@ class ProblemDetails(BaseModel):
     title: str = Field(..., description="Short, human-readable summary of problem type")
     status: int = Field(..., description="HTTP status code")
     detail: str = Field(..., description="Human-readable explanation specific to occurrence")
-    instance: Optional[str] = Field(None, description="URI reference identifying specific occurrence")
+    instance: str | None = Field(None, description="URI reference identifying specific occurrence")
     error_code: str = Field(..., description="MIND-DM internal error code from catalogue")
-    correlation_id: Optional[str] = Field(None, description="Unique trace request ID for auditability")
-    invalid_params: Optional[List[InvalidParam]] = Field(None, description="Validation errors if applicable")
+    correlation_id: str | None = Field(None, description="Unique trace request ID for auditability")
+    invalid_params: list[InvalidParam] | None = Field(None, description="Validation errors if applicable")
     is_diagnostic: bool = Field(False, description="Permanent non-device CDS statutory assertion")
 
 
@@ -46,8 +45,8 @@ class AppException(Exception):
         error_code: str,
         title: str,
         detail: str,
-        type_uri: Optional[str] = None,
-        invalid_params: Optional[List[Dict[str, str]]] = None,
+        type_uri: str | None = None,
+        invalid_params: list[dict[str, str]] | None = None,
     ) -> None:
         super().__init__(detail)
         self.status_code = status_code
@@ -88,7 +87,7 @@ class ValidationException(AppException):
         self,
         detail: str = "The request payload failed clinical or schema validation",
         error_code: str = "ERR-VAL-001",
-        invalid_params: Optional[List[Dict[str, str]]] = None,
+        invalid_params: list[dict[str, str]] | None = None,
     ) -> None:
         super().__init__(
             status_code=422,

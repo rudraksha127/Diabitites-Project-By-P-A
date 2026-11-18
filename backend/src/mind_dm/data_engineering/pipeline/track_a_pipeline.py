@@ -4,19 +4,19 @@ Executes end-to-end preprocessing for high-frequency continuous glucose monitori
 with strict disjoint-patient split isolation and multi-adapter tensor generation.
 """
 
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
-from mind_dm.data_engineering.temporal.sequence_builder import HistoricalSequenceBuilder
-from mind_dm.data_engineering.temporal.temporal_encoding import TemporalEncoder
-from mind_dm.data_engineering.signal_quality.quality_assessment import SignalQualityAssessor
-from mind_dm.data_engineering.normalization.fitted_transformers import TrackAFittedTransformers
-from mind_dm.data_engineering.adapters.tabular_ml import TabularMLAdapter
 from mind_dm.data_engineering.adapters.lstm_gru import LSTMMUSequenceAdapter
 from mind_dm.data_engineering.adapters.missingness_aware import MissingnessAwareAdapter
+from mind_dm.data_engineering.adapters.tabular_ml import TabularMLAdapter
 from mind_dm.data_engineering.adapters.transformer import TransformerSequenceAdapter
+from mind_dm.data_engineering.normalization.fitted_transformers import TrackAFittedTransformers
+from mind_dm.data_engineering.signal_quality.quality_assessment import SignalQualityAssessor
+from mind_dm.data_engineering.temporal.sequence_builder import HistoricalSequenceBuilder
+from mind_dm.data_engineering.temporal.temporal_encoding import TemporalEncoder
 
 
 class TrackAPreprocessingPipeline:
@@ -43,7 +43,7 @@ class TrackAPreprocessingPipeline:
         val_ratio: float = 0.15,
         test_ratio: float = 0.15,
         random_seed: int = 42,
-    ) -> Dict[str, List[str]]:
+    ) -> dict[str, list[str]]:
         """Assign unique patients to mutually disjoint train, validation, and test sets."""
         unique_pats = sorted(df[patient_col].unique().tolist())
         rng = np.random.RandomState(random_seed)
@@ -80,7 +80,7 @@ class TrackAPreprocessingPipeline:
         val_ratio: float = 0.15,
         test_ratio: float = 0.15,
         max_windows_per_patient: int = 25,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Execute complete split-aware preprocessing on a continuous glucose cohort.
         
         Returns:
@@ -110,7 +110,7 @@ class TrackAPreprocessingPipeline:
 
         for split_name in ["train", "validation", "test"]:
             pats_in_split = splits[split_name]
-            split_windows: List[Dict[str, Any]] = []
+            split_windows: list[dict[str, Any]] = []
 
             for pat_id in pats_in_split:
                 df_pat = df_canonical[df_canonical[patient_col] == pat_id].sort_values(time_col).reset_index(drop=True)

@@ -4,7 +4,8 @@ Identifies continuous episodes of hypoglycemia or hyperglycemia, grouping consec
 abnormal observations and computing episode duration, extrema, and persistence.
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -14,11 +15,11 @@ class ClinicalEpisodeGrouper:
 
     @staticmethod
     def identify_episodes(
-        timestamps: List[pd.Timestamp],
+        timestamps: list[pd.Timestamp],
         values: np.ndarray,
         is_event_mask: np.ndarray,
         max_step_gap_minutes: float = 20.0,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Identify contiguous episodes from boolean event mask.
         
         Args:
@@ -30,7 +31,7 @@ class ClinicalEpisodeGrouper:
         Returns:
             List of episode dictionaries with start, end, duration_min, reading_count, and extremum.
         """
-        episodes: List[Dict[str, Any]] = []
+        episodes: list[dict[str, Any]] = []
         n = len(is_event_mask)
         in_episode = False
         start_idx = 0

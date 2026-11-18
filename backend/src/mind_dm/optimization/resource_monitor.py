@@ -3,7 +3,7 @@ Prompt 18/54: Enforces execution budgets, memory limits, and trial timeouts.
 """
 
 import time
-from typing import Dict, Any, Optional
+from typing import Any
 
 
 class OptimizationResourceMonitor:
@@ -13,7 +13,7 @@ class OptimizationResourceMonitor:
         self.trial_timeout_seconds = trial_timeout_seconds
         self.study_timeout_seconds = study_timeout_seconds
         self.study_start_time = time.time()
-        self.current_trial_start: Optional[float] = None
+        self.current_trial_start: float | None = None
 
     def start_trial(self) -> None:
         self.current_trial_start = time.time()
@@ -36,7 +36,7 @@ class OptimizationResourceMonitor:
     def get_study_duration(self) -> float:
         return round(time.time() - self.study_start_time, 3)
 
-    def get_resource_summary(self) -> Dict[str, Any]:
+    def get_resource_summary(self) -> dict[str, Any]:
         return {
             "elapsed_study_seconds": self.get_study_duration(),
             "trial_timeout_seconds": self.trial_timeout_seconds,

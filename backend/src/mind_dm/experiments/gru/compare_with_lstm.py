@@ -2,18 +2,17 @@
 Prompt 20/54: Direct controlled head-to-head evaluation between GRU and LSTM across identical tasks and cohorts.
 """
 
-from pathlib import Path
-from typing import Any, Dict, List, Optional
 import json
 import time
+from pathlib import Path
+from typing import Any
+
 import numpy as np
 import pandas as pd
 import torch
 
-from mind_dm.models.lstm.lstm_regressor import LSTMRegressor
 from mind_dm.models.gru.gru_regressor import GRURegressor
-from mind_dm.models.lstm.lstm_classifier import LSTMClassifier
-from mind_dm.models.gru.gru_classifier import GRUClassifier
+from mind_dm.models.lstm.lstm_regressor import LSTMRegressor
 
 
 class GRUvsLSTMComparator:
@@ -28,7 +27,7 @@ class GRUvsLSTMComparator:
         input_dim: int,
         hidden_dim: int,
         num_layers: int = 1,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Calculates exact parameter counts and architectural theoretical scaling."""
         gru_model = GRURegressor(input_dim=input_dim, hidden_dim=hidden_dim, num_layers=num_layers)
         lstm_model = LSTMRegressor(input_dim=input_dim, hidden_dim=hidden_dim, num_layers=num_layers)
@@ -64,7 +63,7 @@ class GRUvsLSTMComparator:
         input_dim: int = 4,
         hidden_dim: int = 64,
         num_trials: int = 50,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Empirically measures microsecond inference latency and throughput on CPU."""
         gru_model = GRURegressor(input_dim=input_dim, hidden_dim=hidden_dim).eval()
         lstm_model = LSTMRegressor(input_dim=input_dim, hidden_dim=hidden_dim).eval()
@@ -107,13 +106,13 @@ class GRUvsLSTMComparator:
 
     def generate_direct_comparison_table(
         self,
-        gru_reg_results: List[Dict[str, Any]],
+        gru_reg_results: list[dict[str, Any]],
         p19_summary_path: Path = Path("artifacts/experiments/p19/p19_comprehensive_summary.json"),
     ) -> pd.DataFrame:
         """Constructs a direct tabular comparison of GRU and LSTM metrics across prediction horizons."""
         lstm_data = {}
         if p19_summary_path.exists():
-            with open(p19_summary_path, "r", encoding="utf-8") as f:
+            with open(p19_summary_path, encoding="utf-8") as f:
                 p19_json = json.load(f)
                 for rec in p19_json.get("track_a_regression_summary", []):
                     key = (rec["dataset"], rec["horizon_minutes"])

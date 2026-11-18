@@ -10,11 +10,11 @@ import platform
 import random
 import subprocess
 import sys
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from datetime import UTC, datetime
+from typing import Any
 
 
-def get_git_commit_hash() -> Optional[str]:
+def get_git_commit_hash() -> str | None:
     """Retrieve the current Git commit hash if in a Git repository."""
     try:
         commit_hash = subprocess.check_output(
@@ -27,7 +27,7 @@ def get_git_commit_hash() -> Optional[str]:
         return None
 
 
-def get_git_dirty_status() -> Optional[bool]:
+def get_git_dirty_status() -> bool | None:
     """Check if the Git working directory has uncommitted changes."""
     try:
         status_output = subprocess.check_output(
@@ -40,7 +40,7 @@ def get_git_dirty_status() -> Optional[bool]:
         return None
 
 
-def get_nondeterministic_operations_disclosure() -> List[Dict[str, str]]:
+def get_nondeterministic_operations_disclosure() -> list[dict[str, str]]:
     """Return an explicit disclosure list of known non-deterministic hardware/library operations.
 
     Scientific Integrity Invariant: Never claim perfectly deterministic execution
@@ -80,7 +80,7 @@ def get_nondeterministic_operations_disclosure() -> List[Dict[str, str]]:
     ]
 
 
-def set_seed(seed: int = 42, deterministic: bool = True) -> Dict[str, Any]:
+def set_seed(seed: int = 42, deterministic: bool = True) -> dict[str, Any]:
     """Initialize random seeds across all applicable libraries.
 
     Args:
@@ -90,8 +90,8 @@ def set_seed(seed: int = 42, deterministic: bool = True) -> Dict[str, Any]:
     Returns:
         A dictionary containing the reproducibility metadata and environment state.
     """
-    metadata: Dict[str, Any] = {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+    metadata: dict[str, Any] = {
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "seed": seed,
         "requested_deterministic": deterministic,
         "python_hash_seed_set": False,
@@ -154,10 +154,10 @@ def set_seed(seed: int = 42, deterministic: bool = True) -> Dict[str, Any]:
     return metadata
 
 
-def get_environment_metadata() -> Dict[str, Any]:
+def get_environment_metadata() -> dict[str, Any]:
     """Capture full environment provenance metadata for an experiment run."""
     return {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
         "python_version": sys.version,
         "platform": platform.platform(),
         "processor": platform.processor(),

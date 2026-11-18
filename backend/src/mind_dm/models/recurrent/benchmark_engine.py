@@ -11,27 +11,15 @@ CRITICAL ACCEPTANCE GATES ENFORCED:
    to production if they fail to beat calibrated boosted trees by statistically meaningful margins.
 """
 
-from dataclasses import dataclass, asdict
-from enum import Enum
 import time
-from typing import Any, Dict, List, Optional, Tuple, Union
+from dataclasses import dataclass
+from enum import Enum
+from typing import Any
+
 import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
-from sklearn.metrics import (
-    average_precision_score,
-    brier_score_loss,
-    mean_absolute_error,
-    mean_squared_error,
-    roc_auc_score,
-)
-
-from mind_dm.models.gru.gru_classifier import GRUClassifier
-from mind_dm.models.gru.gru_regressor import GRURegressor
-from mind_dm.models.lstm.lstm_classifier import LSTMClassifier
-from mind_dm.models.lstm.lstm_regressor import LSTMRegressor
-from mind_dm.models.recurrent.grud_model import GRUDModel
 
 
 class PromotionStatus(str, Enum):
@@ -51,7 +39,7 @@ class ModelResourceProfile:
     training_time_per_epoch_sec: float
     inference_latency_p95_ms: float
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "model_architecture": self.model_architecture,
             "trainable_parameters": self.trainable_parameters,
@@ -77,7 +65,7 @@ class RecurrentBenchmarkResult:
     promotion_verdict: str
     rationale: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "track": self.track,
             "task_identifier": self.task_identifier,
@@ -98,7 +86,7 @@ class CausalIndexTimeGuard:
 
     @staticmethod
     def validate_causal_temporal_ordering(
-        sequence_timestamps: Union[List[pd.Timestamp], pd.DatetimeIndex],
+        sequence_timestamps: list[pd.Timestamp] | pd.DatetimeIndex,
         prediction_index_time: pd.Timestamp,
     ) -> bool:
         """Asserts that all timestamps in sequence strictly precede prediction_index_time.
@@ -128,7 +116,7 @@ class RecurrentResourceProfiler:
     def profile_model(
         cls,
         model: nn.Module,
-        dummy_input: Tuple[torch.Tensor, ...],
+        dummy_input: tuple[torch.Tensor, ...],
         n_warmup: int = 10,
         n_eval: int = 50,
     ) -> ModelResourceProfile:
@@ -176,7 +164,7 @@ class RecurrentPromotionGate:
         recurrent_auroc: float,
         boosted_tree_auroc: float,
         task_id: str,
-    ) -> Tuple[str, str]:
+    ) -> tuple[str, str]:
         diff = recurrent_auroc - boosted_tree_auroc
         if diff >= cls.MIN_AUROC_INCREMENT:
             return (
@@ -198,7 +186,7 @@ class RecurrentPromotionGate:
         recurrent_rmse: float,
         boosted_tree_rmse: float,
         task_id: str,
-    ) -> Tuple[str, str]:
+    ) -> tuple[str, str]:
         # Positive reduction means lower error
         reduction_pct = (boosted_tree_rmse - recurrent_rmse) / boosted_tree_rmse
         if reduction_pct >= cls.MIN_RMSE_REDUCTION_PCT:

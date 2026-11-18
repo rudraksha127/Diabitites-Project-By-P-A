@@ -7,8 +7,8 @@ CRITICAL INVARIANT: Disabled by default. Only enabled when explicitly approved
 by an experimental configuration.
 """
 
-from typing import Any, Dict, List, Optional
-import numpy as np
+from typing import Any
+
 import pandas as pd
 
 from mind_dm.data_engineering.temporal.fixed_grid_adapter import FixedGridAdapter
@@ -36,7 +36,7 @@ class FixedGridModelAdapter:
         end_time: pd.Timestamp,
         time_col: str = "event_time",
         value_col: str = "glucose_canonical_value",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Align sequence observations to uniform regular grid slots."""
         return self.adapter.adapt_to_grid(
             df_sequence=df_sequence,

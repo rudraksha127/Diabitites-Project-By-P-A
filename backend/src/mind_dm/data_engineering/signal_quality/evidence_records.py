@@ -4,9 +4,9 @@ Provides immutable, auditable evidence records for every signal quality detectio
 preventing silent data deletion and guaranteeing clinical transparency.
 """
 
-from dataclasses import dataclass, field, asdict
-from datetime import datetime
-from typing import Any, Dict, List, Optional
+from dataclasses import asdict, dataclass, field
+from typing import Any
+
 from mind_dm.data_engineering.signal_quality.taxonomy import (
     ArtefactCategory,
     SignalQualityStatus,
@@ -31,11 +31,11 @@ class ArtefactEvidenceRecord:
     unit: str
     validation_status: ValidationStatus
     flag_reason: str
-    supporting_evidence: Dict[str, Any]
+    supporting_evidence: dict[str, Any]
     requires_clinical_review: bool
     is_true_extreme_protected: bool = True
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Convert evidence record to JSON-serializable dictionary."""
         d = asdict(self)
         d["artefact_category"] = self.artefact_category.value
@@ -53,13 +53,13 @@ class ObservationQualityRecord:
     glucose_value: float
     composite_quality_score: float
     assigned_status: SignalQualityStatus
-    dimensional_scores: Dict[str, float]
-    detected_artefacts: List[ArtefactCategory] = field(default_factory=list)
+    dimensional_scores: dict[str, float]
+    detected_artefacts: list[ArtefactCategory] = field(default_factory=list)
     is_hypo_extreme: bool = False
     is_hyper_extreme: bool = False
     alarm_suppression_prevented: bool = True
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Convert observation quality record to JSON-serializable dictionary."""
         return {
             "observation_id": self.observation_id,
@@ -87,13 +87,13 @@ class QualityAuditSummary:
     suspected_artefact_count: int
     unconfirmed_issue_count: int
     insufficient_evidence_count: int
-    artefact_counts_by_category: Dict[str, int]
+    artefact_counts_by_category: dict[str, int]
     true_hypoglycemia_protected_count: int
     true_hyperglycemia_protected_count: int
     total_evidence_records_generated: int
     zero_raw_values_mutated: bool = True
     zero_raw_values_deleted: bool = True
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize audit summary."""
         return asdict(self)

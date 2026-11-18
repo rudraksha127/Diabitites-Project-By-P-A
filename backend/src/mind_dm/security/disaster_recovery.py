@@ -10,15 +10,14 @@ Guarantees:
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import hashlib
 import json
 import threading
 import time
-from typing import Any, Dict, List, Optional
 import uuid
+from datetime import UTC, datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 from mind_dm.medications.service import medication_ledger_service
 from mind_dm.registry.service import patient_registry_service
@@ -64,9 +63,9 @@ class DisasterRecoveryService:
     def __init__(self) -> None:
         self._lock = threading.RLock()
         # backup_id -> (manifest, raw_serialized_json)
-        self._backups: Dict[str, Tuple[BackupManifest, str]] = {}
+        self._backups: dict[str, Tuple[BackupManifest, str]] = {}
         # drill_id -> DrRestoreDrillReport
-        self._drill_reports: Dict[str, DrRestoreDrillReport] = {}
+        self._drill_reports: dict[str, DrRestoreDrillReport] = {}
 
     def create_sovereign_backup(
         self,
@@ -75,7 +74,7 @@ class DisasterRecoveryService:
     ) -> BackupManifest:
         """Create an encrypted sovereign backup snapshot of tenant clinical and audit state."""
         with self._lock:
-            now_iso = datetime.now(timezone.utc).isoformat()
+            now_iso = datetime.now(UTC).isoformat()
             backup_id = f"bak-{uuid.uuid4().hex[:12]}"
 
             # 1. Snapshot Patient Registry
@@ -145,11 +144,10 @@ class DisasterRecoveryService:
             if backup_id not in self._backups:
                 # Attempt to load from disk in data/backups
                 import glob
-                from pathlib import Path
                 found = False
                 for p in glob.glob(f"data/backups/{backup_id}*.archive.json") + glob.glob(f"data/backups/{backup_id}*.json"):
                     try:
-                        with open(p, "r", encoding="utf-8") as f:
+                        with open(p, encoding="utf-8") as f:
                             data = json.load(f)
                             if "payload_serialized" in data and "manifest" in data:
                                 man = BackupManifest(**data["manifest"])
@@ -180,7 +178,7 @@ class DisasterRecoveryService:
                 drill_id=drill_id,
                 backup_id=backup_id,
                 tenant_id=manifest.tenant_id,
-                executed_at_utc=datetime.now(timezone.utc).isoformat(),
+                executed_at_utc=datetime.now(UTC).isoformat(),
                 rto_seconds=duration_s,
                 rpo_seconds=0.0,  # Zero data loss in drill
                 rto_sla_met=(duration_s < 900.0),  # < 15 minutes
@@ -207,7 +205,7 @@ class DisasterRecoveryService:
 
             return report
 
-    def list_backups(self, tenant_id: str) -> List[BackupManifest]:
+    def list_backups(self, tenant_id: str) -> list[BackupManifest]:
         """List all sovereign backups for tenant."""
         with self._lock:
             return [m for m, _ in self._backups.values() if m.tenant_id == tenant_id]

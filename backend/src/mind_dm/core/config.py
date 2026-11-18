@@ -7,9 +7,9 @@ detected in production.
 
 from __future__ import annotations
 
-import os
 from enum import Enum
-from typing import Any, List, Union
+from typing import Any
+
 from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -64,7 +64,7 @@ class Settings(BaseSettings):
     # Server Networking
     HOST: str = "0.0.0.0"
     PORT: int = 8000
-    CORS_ORIGINS: Union[List[str], str] = Field(
+    CORS_ORIGINS: list[str] | str = Field(
         default_factory=lambda: [
             "http://localhost:3000",
             "http://localhost:5173",
@@ -74,7 +74,7 @@ class Settings(BaseSettings):
 
     @field_validator("CORS_ORIGINS")
     @classmethod
-    def parse_cors_origins(cls, v: Any) -> List[str]:
+    def parse_cors_origins(cls, v: Any) -> list[str]:
         if isinstance(v, list):
             return [str(item).strip() for item in v if item]
         if isinstance(v, str):

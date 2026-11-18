@@ -79,6 +79,10 @@ all = [
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.pyrefly]
+search-path = ["src"]
+site-package-path = [".venv/Lib/site-packages"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py311"
@@ -87,7 +91,7 @@ target-version = "py311"
 select = [
     "E", "W", "F", "I", "B", "C4", "UP", "ARG", "SIM"
 ]
-ignore = ["E501"]
+ignore = ["E501", "B008", "ARG001"]
 
 [tool.mypy]
 python_version = "3.11"

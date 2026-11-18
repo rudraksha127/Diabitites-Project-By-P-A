@@ -2,11 +2,12 @@
 Prompt 19/54: Recurrent model for continuous glucose forecasting and longitudinal clinical trajectory regression.
 """
 
-from typing import Any, Dict, Optional
+from typing import Any
+
 import torch
 
-from mind_dm.models.lstm.lstm_base import BaseLSTMModel
 from mind_dm.models.lstm.components.regression_head import RegressionHead
+from mind_dm.models.lstm.lstm_base import BaseLSTMModel
 
 
 class LSTMRegressor(BaseLSTMModel):
@@ -18,8 +19,8 @@ class LSTMRegressor(BaseLSTMModel):
         hidden_dim: int = 64,
         num_layers: int = 1,
         dropout: float = 0.0,
-        projection_dim: Optional[int] = None,
-        head_hidden_dim: Optional[int] = None,
+        projection_dim: int | None = None,
+        head_hidden_dim: int | None = None,
         out_features: int = 1,
         use_packed_sequence: bool = False,
     ):
@@ -44,7 +45,7 @@ class LSTMRegressor(BaseLSTMModel):
     def forward(
         self,
         x: torch.Tensor,
-        lengths: Optional[torch.Tensor] = None,
+        lengths: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """Forward pass predicting continuous values from historical sequences.
         
@@ -58,7 +59,7 @@ class LSTMRegressor(BaseLSTMModel):
         last_hidden, _ = self.encode(x, lengths=lengths)
         return self.head(last_hidden)
 
-    def get_config(self) -> Dict[str, Any]:
+    def get_config(self) -> dict[str, Any]:
         """Extends base configuration with regression head parameters."""
         cfg = super().get_config()
         cfg.update({

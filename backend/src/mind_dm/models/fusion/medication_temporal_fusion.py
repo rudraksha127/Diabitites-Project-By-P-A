@@ -18,19 +18,18 @@ Enforces:
 5. Non-Adherence Perturbation Sensitivity Bounds (+/-20%) (RQ9).
 """
 
-from dataclasses import asdict, dataclass
-from enum import Enum
-import json
-from pathlib import Path
 import time
-from typing import Any, Dict, List, Optional, Tuple
-from catboost import CatBoostClassifier
+from dataclasses import dataclass
+from enum import Enum
+from typing import Any
+
 import numpy as np
 import pandas as pd
+from catboost import CatBoostClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
 
-from mind_dm.mlops.split_protocol import FrozenSplitProtocol, SplitName
+from mind_dm.mlops.split_protocol import SplitName
 from mind_dm.models.fusion.medication_channel import (
     BetaBinomialAdherenceEngine,
     MedicationFeaturePipeline,
@@ -47,7 +46,7 @@ class AblationVariant(str, Enum):
 
 
 # Feature channel subsets
-FEATURE_CHANNELS: Dict[str, List[str]] = {
+FEATURE_CHANNELS: dict[str, list[str]] = {
     AblationVariant.CLINICAL_ONLY.value: [
         "age",
         "gender",
@@ -177,7 +176,7 @@ class AblationMetricsRecord:
     brier_gate_passed: bool
     is_diagnostic: bool = False
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "variant": self.variant.value,
             "feature_count": self.feature_count,
@@ -249,7 +248,7 @@ class MedicationTemporalFusionModel:
         self,
         X: pd.DataFrame,
         decision_threshold: float = 0.50,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Inference payload asserting Non-Device CDS statutory constraints."""
         probs = self.predict_proba(X)
         preds = (probs >= decision_threshold).astype(int)
@@ -284,7 +283,7 @@ class AblationBenchmarkEngine:
     def prepare_dataset_and_targets(
         cls,
         df_parquet: pd.DataFrame,
-    ) -> Tuple[pd.DataFrame, pd.Series]:
+    ) -> tuple[pd.DataFrame, pd.Series]:
         """Extracts features strictly for t <= t_index and assigns prospective target for t > t_index."""
         df = df_parquet.copy()
         df["_dt"] = pd.to_datetime(df["effective_time"])
@@ -331,8 +330,8 @@ class AblationBenchmarkEngine:
         cls,
         feat_df: pd.DataFrame,
         target_series: pd.Series,
-        splits: Dict[SplitName, List[str]],
-    ) -> Tuple[List[AblationMetricsRecord], Dict[str, Any]]:
+        splits: dict[SplitName, list[str]],
+    ) -> tuple[list[AblationMetricsRecord], dict[str, Any]]:
         """Runs the 5 ablation variants across the frozen patient-disjoint partitions."""
         train_pats = set(splits[SplitName.TRAIN])
         val_pats = set(splits[SplitName.VALIDATION])
@@ -346,8 +345,8 @@ class AblationBenchmarkEngine:
         X_val, y_val = feat_df.loc[val_mask], target_series.loc[val_mask]
         X_test, y_test = feat_df.loc[test_mask], target_series.loc[test_mask]
 
-        metrics_list: List[AblationMetricsRecord] = []
-        predictions_by_variant: Dict[str, np.ndarray] = {}
+        metrics_list: list[AblationMetricsRecord] = []
+        predictions_by_variant: dict[str, np.ndarray] = {}
 
         for variant in AblationVariant:
             model = MedicationTemporalFusionModel(variant=variant, random_seed=42)
@@ -435,9 +434,9 @@ class AblationBenchmarkEngine:
         cls,
         feat_df: pd.DataFrame,
         target_series: pd.Series,
-        splits: Dict[SplitName, List[str]],
-        perturbations: Tuple[float, float] = (-0.20, +0.20),
-    ) -> Dict[str, Any]:
+        splits: dict[SplitName, list[str]],
+        perturbations: tuple[float, float] = (-0.20, +0.20),
+    ) -> dict[str, Any]:
         """Evaluates model stability under +/-20% unmeasured non-adherence distortion (RQ9)."""
         train_pats = set(splits[SplitName.TRAIN])
         val_pats = set(splits[SplitName.VALIDATION])

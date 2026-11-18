@@ -19,10 +19,10 @@ Provides:
    - Automated clinical drift alerting and recalibration triggers.
 """
 
-from dataclasses import asdict, dataclass, field
-from enum import Enum
 import math
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from dataclasses import asdict, dataclass
+from enum import Enum
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -93,21 +93,21 @@ class SubgroupMetrics:
     event_count: int
     prevalence: float
     is_suppressed: bool = False
-    suppression_reason: Optional[str] = None
-    auroc: Optional[float] = None
-    auroc_ci_lower: Optional[float] = None
-    auroc_ci_upper: Optional[float] = None
-    auprc: Optional[float] = None
-    auprc_ci_lower: Optional[float] = None
-    auprc_ci_upper: Optional[float] = None
-    brier_score: Optional[float] = None
-    ece: Optional[float] = None
-    tpr: Optional[float] = None
-    fpr: Optional[float] = None
-    ppv: Optional[float] = None
-    npv: Optional[float] = None
+    suppression_reason: str | None = None
+    auroc: float | None = None
+    auroc_ci_lower: float | None = None
+    auroc_ci_upper: float | None = None
+    auprc: float | None = None
+    auprc_ci_lower: float | None = None
+    auprc_ci_upper: float | None = None
+    brier_score: float | None = None
+    ece: float | None = None
+    tpr: float | None = None
+    fpr: float | None = None
+    ppv: float | None = None
+    npv: float | None = None
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -125,7 +125,7 @@ class SubgroupDisparity:
     is_fairness_gate_passed: bool
     interpretation: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -144,7 +144,7 @@ class PerturbationResult:
     is_robustness_gate_passed: bool
     clinical_risk_tier: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -159,7 +159,7 @@ class DriftMetricRecord:
     ks_p_value: float
     action_required: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         res = asdict(self)
         res["drift_severity"] = self.drift_severity.value
         return res
@@ -289,8 +289,8 @@ class SubgroupFairnessEvaluator:
         df: pd.DataFrame,
         y_true_col: str,
         y_prob_col: str,
-        subgroup_definitions: Dict[str, pd.Series],
-    ) -> List[SubgroupMetrics]:
+        subgroup_definitions: dict[str, pd.Series],
+    ) -> list[SubgroupMetrics]:
         """Evaluates all declared subgroup partitions across multiple demographic categories."""
         results = []
         for cat_name, group_series in subgroup_definitions.items():
@@ -309,7 +309,7 @@ class SubgroupFairnessEvaluator:
 
     def compute_pairwise_disparity(
         self,
-        subgroup_records: List[SubgroupMetrics],
+        subgroup_records: list[SubgroupMetrics],
         category: str,
         group_a_name: str,
         group_b_name: str,
@@ -379,7 +379,7 @@ class SubgroupFairnessEvaluator:
         )
 
     @staticmethod
-    def adjust_disparities_fdr(disparities: List[SubgroupDisparity], alpha: float = 0.05) -> List[SubgroupDisparity]:
+    def adjust_disparities_fdr(disparities: list[SubgroupDisparity], alpha: float = 0.05) -> list[SubgroupDisparity]:
         """Applies Benjamini-Hochberg False Discovery Rate multiplicity correction."""
         if not disparities:
             return disparities
@@ -414,7 +414,7 @@ class RobustnessStressSuite:
         self.rng = np.random.default_rng(random_seed)
 
     @staticmethod
-    def assert_no_real_world_mnar_inferred(metadata: Dict[str, Any]) -> None:
+    def assert_no_real_world_mnar_inferred(metadata: dict[str, Any]) -> None:
         """Acceptance Gate Invariant: Enforces that simulation results do not claim real-world MNAR."""
         disclaimer = metadata.get("statutory_mnar_disclaimer", "")
         if "DO NOT INFER REAL-WORLD MNAR FROM SIMULATIONS" not in disclaimer:
@@ -430,8 +430,8 @@ class RobustnessStressSuite:
         X: pd.DataFrame,
         rate: float,
         mechanism: PerturbationType = PerturbationType.MISSINGNESS_MCAR,
-        target_features: Optional[List[str]] = None,
-        seed: Optional[int] = None,
+        target_features: list[str] | None = None,
+        seed: int | None = None,
     ) -> pd.DataFrame:
         """Injects missingness (NaNs) into feature matrix using an identical corruption pattern."""
         local_rng = np.random.default_rng(seed if seed is not None else self.random_seed)
@@ -462,8 +462,8 @@ class RobustnessStressSuite:
         self,
         X: pd.DataFrame,
         sigma_ratio: float,
-        target_features: Optional[List[str]] = None,
-        seed: Optional[int] = None,
+        target_features: list[str] | None = None,
+        seed: int | None = None,
     ) -> pd.DataFrame:
         """Injects additive zero-mean Gaussian noise scaled to feature standard deviations."""
         local_rng = np.random.default_rng(seed if seed is not None else self.random_seed)
@@ -483,7 +483,7 @@ class RobustnessStressSuite:
         self,
         X: pd.DataFrame,
         gap_severity: float,
-        seed: Optional[int] = None,
+        seed: int | None = None,
     ) -> pd.DataFrame:
         """Simulates missed outpatient encounters and prolonged inter-visit gaps."""
         local_rng = np.random.default_rng(seed if seed is not None else self.random_seed)
@@ -500,7 +500,7 @@ class RobustnessStressSuite:
         self,
         X: pd.DataFrame,
         thinning_rate: float,
-        seed: Optional[int] = None,
+        seed: int | None = None,
     ) -> pd.DataFrame:
         """Simulates sparse record histories from infrequent healthcare utilization."""
         X_pert = X.copy()
@@ -513,7 +513,7 @@ class RobustnessStressSuite:
     def remove_feature_channel(
         self,
         X: pd.DataFrame,
-        channel_features: List[str],
+        channel_features: list[str],
     ) -> pd.DataFrame:
         """Ablates an entire modality or feature group to evaluate graceful degradation."""
         X_pert = X.copy()
@@ -526,8 +526,8 @@ class RobustnessStressSuite:
         self,
         X: pd.DataFrame,
         error_rate: float,
-        binary_cols: Optional[List[str]] = None,
-        seed: Optional[int] = None,
+        binary_cols: list[str] | None = None,
+        seed: int | None = None,
     ) -> pd.DataFrame:
         """Simulates categorical misclassification and drug class coding errors."""
         local_rng = np.random.default_rng(seed if seed is not None else self.random_seed)
@@ -687,8 +687,8 @@ class DriftAndShiftMonitor:
         cls,
         ref_df: pd.DataFrame,
         tgt_df: pd.DataFrame,
-        features: List[str],
-    ) -> List[DriftMetricRecord]:
+        features: list[str],
+    ) -> list[DriftMetricRecord]:
         """Audits drift across all modeled features."""
         records = []
         for feat in features:

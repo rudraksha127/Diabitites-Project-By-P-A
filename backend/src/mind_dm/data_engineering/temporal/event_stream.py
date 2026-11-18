@@ -5,10 +5,9 @@ Builds Representation A (Raw Continuous Event Streams) and Representation D
 """
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple, Union
-import pandas as pd
+from typing import Any
 
-from mind_dm.data_engineering.canonical_schemas import EventType
+import pandas as pd
 
 
 class EventStreamBuilder:
@@ -21,9 +20,9 @@ class EventStreamBuilder:
         variable_col: str = "source_dataset_id",
         value_col: str = "glucose_canonical_value",
         quality_col: str = "data_quality_status",
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Construct Representation A: Raw event stream preserving exact observed metadata."""
-        stream: List[Dict[str, Any]] = []
+        stream: list[dict[str, Any]] = []
         for idx, row in df_events.iterrows():
             stream.append({
                 "stream_index": idx,
@@ -40,9 +39,9 @@ class EventStreamBuilder:
     @staticmethod
     def build_representation_d_clinical_tokens(
         encounters_df: pd.DataFrame,
-        medications_df: Optional[pd.DataFrame] = None,
-        patient_key: Optional[str] = None,
-    ) -> List[Dict[str, Any]]:
+        medications_df: pd.DataFrame | None = None,
+        patient_key: str | None = None,
+    ) -> list[dict[str, Any]]:
         """Construct Representation D: Chronological token sequence for longitudinal EHR and medications.
         
         Strictly differentiates:
@@ -50,7 +49,7 @@ class EventStreamBuilder:
             - Laboratory observations (A1C, glucose serum)
             - Regimen change events (titration status: Up, Down, Steady)
         """
-        tokens: List[Dict[str, Any]] = []
+        tokens: list[dict[str, Any]] = []
 
         enc_sub = encounters_df if patient_key is None else encounters_df[encounters_df["patient_key"] == patient_key]
 
@@ -121,7 +120,7 @@ class EventStreamBuilder:
                 })
 
         # Deterministic chronological sort
-        def token_sort_key(item: Dict[str, Any]) -> Tuple[datetime, str]:
+        def token_sort_key(item: dict[str, Any]) -> tuple[datetime, str]:
             return pd.to_datetime(item["timestamp"]), item.get("encounter_id", "")
 
         return sorted(tokens, key=token_sort_key)

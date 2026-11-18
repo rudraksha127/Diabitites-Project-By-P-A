@@ -4,8 +4,8 @@ Tracks observation counts from raw source telemetry to model-ready tensor inputs
 verifying that zero unexplained event loss occurs.
 """
 
-from dataclasses import dataclass, asdict
-from typing import Any, Dict, List, Optional
+from dataclasses import asdict, dataclass
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -25,7 +25,7 @@ class DatasetLineageRecord:
     unexplained_event_loss: int = 0
     is_fully_reconciled: bool = True
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 

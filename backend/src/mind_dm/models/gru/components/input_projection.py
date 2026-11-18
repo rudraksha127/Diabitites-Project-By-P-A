@@ -2,7 +2,6 @@
 Prompt 20/54: Feature projection, normalization, and nonlinear mapping prior to recurrent encoding.
 """
 
-from typing import Optional
 import torch
 import torch.nn as nn
 

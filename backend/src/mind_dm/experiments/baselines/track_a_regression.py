@@ -5,22 +5,22 @@ across Shanghai T1DM and Shanghai T2DM cohorts.
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
-import numpy as np
+from typing import Any
+
 import pandas as pd
 
-from mind_dm.models.baselines import (
-    LastValuePersistence,
-    MovingAverageBaseline,
-    WeightedMovingAverageBaseline,
-    LinearTrendExtrapolation,
-    AutoregressiveBaseline,
-    LinearRegressionBaseline,
-    RidgeRegressionBaseline,
-    LassoRegressionBaseline,
-    ElasticNetBaseline,
-)
 from mind_dm.experiments.baselines.evaluation import BaselineEvaluator
+from mind_dm.models.baselines import (
+    AutoregressiveBaseline,
+    ElasticNetBaseline,
+    LassoRegressionBaseline,
+    LastValuePersistence,
+    LinearRegressionBaseline,
+    LinearTrendExtrapolation,
+    MovingAverageBaseline,
+    RidgeRegressionBaseline,
+    WeightedMovingAverageBaseline,
+)
 
 
 class TrackARegressionExperimentRunner:
@@ -29,7 +29,7 @@ class TrackARegressionExperimentRunner:
     def __init__(self, data_root: Path = Path("data/model_ready")):
         self.data_root = data_root
 
-    def load_dataset(self, dataset_slug: str, split: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    def load_dataset(self, dataset_slug: str, split: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         feat_path = self.data_root / "track_a" / dataset_slug / split / "tabular_features.parquet"
         label_path = self.data_root / "labels" / dataset_slug / split / "prediction_labels.parquet"
 
@@ -42,14 +42,14 @@ class TrackARegressionExperimentRunner:
 
     def run_experiments(
         self,
-        datasets: Optional[List[str]] = None,
-        horizons: Optional[List[int]] = None,
-        save_artifacts_dir: Optional[Path] = None,
-    ) -> List[Dict[str, Any]]:
+        datasets: list[str] | None = None,
+        horizons: list[int] | None = None,
+        save_artifacts_dir: Path | None = None,
+    ) -> list[dict[str, Any]]:
         target_datasets = datasets or ["shanghai_t1dm", "shanghai_t2dm"]
         target_horizons = horizons or [15, 30, 60]
 
-        all_results: List[Dict[str, Any]] = []
+        all_results: list[dict[str, Any]] = []
 
         for ds in target_datasets:
             print(f"[*] Running Track A Regression Baselines for {ds}...")
@@ -100,7 +100,7 @@ class TrackARegressionExperimentRunner:
                         "y_pred": preds,
                     })
 
-                    def metric_fn(sub_df: pd.DataFrame) -> Dict[str, float]:
+                    def metric_fn(sub_df: pd.DataFrame) -> dict[str, float]:
                         m = BaselineEvaluator.evaluate_regression(
                             sub_df["y_true"].to_numpy(),
                             sub_df["y_pred"].to_numpy(),

@@ -4,9 +4,9 @@ Provides robust temporal parsing, precision classification, and timezone
 standardization across diverse clinical sources without inventing missing clock times.
 """
 
-from datetime import date, datetime, timezone
 import re
-from typing import Any, Dict, Optional, Tuple
+from datetime import UTC, date, datetime
+from typing import Any
 
 from mind_dm.data_engineering.canonical_schemas import TimestampPrecision
 
@@ -20,8 +20,8 @@ class TimestampNormalizer:
     def normalize(
         self,
         raw_val: Any,
-        expected_timezone: Optional[str] = None,
-    ) -> Dict[str, Any]:
+        expected_timezone: str | None = None,
+    ) -> dict[str, Any]:
         """Normalize raw timestamp input into structured canonical temporal record.
         
         Returns:
@@ -69,7 +69,7 @@ class TimestampNormalizer:
         if re.match(r"^\d{9,10}(\.\d+)?$", raw_str):
             try:
                 epoch_sec = float(raw_str)
-                dt = datetime.fromtimestamp(epoch_sec, tz=timezone.utc)
+                dt = datetime.fromtimestamp(epoch_sec, tz=UTC)
                 return {
                     "original_value": raw_str,
                     "normalized_datetime": dt,

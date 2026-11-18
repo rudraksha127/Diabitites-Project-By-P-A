@@ -2,16 +2,15 @@
 Prompt 19/54: Strict differentiation between missing data, artificial batch padding, and terminal positions.
 """
 
-from typing import List, Optional, Tuple, Union
 import numpy as np
 import torch
 
 
 def pad_sequence_batch(
-    sequences: List[np.ndarray],
-    max_len: Optional[int] = None,
+    sequences: list[np.ndarray],
+    max_len: int | None = None,
     pad_value: float = 0.0,
-) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Pads a list of 2D numpy arrays [seq_len, num_features] into a single 3D batch array.
     
     Args:

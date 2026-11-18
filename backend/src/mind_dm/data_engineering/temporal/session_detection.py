@@ -4,9 +4,8 @@ Segments continuous biosignals and episodic encounters into distinct, auditable
 monitoring sessions without merging discontinuous periods or discarding boundary records.
 """
 
-from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple, Union
-import numpy as np
+from typing import Any
+
 import pandas as pd
 
 
@@ -33,13 +32,13 @@ class SessionDetector:
         """
         df_out = df.sort_values([patient_col, time_col]).reset_index(drop=True).copy()
         n = len(df_out)
-        session_ids: List[str] = []
-        step_indices: List[int] = []
+        session_ids: list[str] = []
+        step_indices: list[int] = []
 
-        current_pat: Optional[str] = None
+        current_pat: str | None = None
         current_sess_idx = 0
-        current_sess_start: Optional[pd.Timestamp] = None
-        prev_t: Optional[pd.Timestamp] = None
+        current_sess_start: pd.Timestamp | None = None
+        prev_t: pd.Timestamp | None = None
         curr_step = 0
 
         for i in range(n):
@@ -81,7 +80,7 @@ class SessionDetector:
         session_col: str = "session_id",
         patient_col: str = "patient_key",
         time_col: str = "event_time",
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Extract summary metadata for every identified monitoring session."""
         sessions = []
         for sess_id, grp in df_with_sessions.groupby(session_col, sort=False):

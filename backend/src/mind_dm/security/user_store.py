@@ -6,12 +6,11 @@ and prototype demonstration across all 6 discrete clinical roles and multi-site 
 
 from __future__ import annotations
 
-from typing import Dict, Optional
 from mind_dm.security.models import Tenant, UserAccount, UserRole
 from mind_dm.security.tokens import PasswordService
 
 # Pre-seeded organizations
-DEMO_TENANTS: Dict[str, Tenant] = {
+DEMO_TENANTS: dict[str, Tenant] = {
     "tenant-apollo-mumbai": Tenant(
         id="tenant-apollo-mumbai",
         slug="apollo-mumbai",
@@ -41,7 +40,7 @@ DEMO_TENANTS: Dict[str, Tenant] = {
 # Pre-seeded user credentials (password: "ClinicalPass2026!")
 _PWD_HASH, _SALT = PasswordService.hash_password("ClinicalPass2026!")
 
-DEMO_USERS: Dict[str, UserAccount] = {
+DEMO_USERS: dict[str, UserAccount] = {
     "clinician@apollo.in": UserAccount(
         id="usr-rmp-001",
         email="clinician@apollo.in",
@@ -105,17 +104,17 @@ DEMO_USERS: Dict[str, UserAccount] = {
 }
 
 
-def get_user_by_email(email: str) -> Optional[UserAccount]:
+def get_user_by_email(email: str) -> UserAccount | None:
     """Look up user account by email address."""
     return DEMO_USERS.get(email.lower().strip())
 
 
-def get_tenant_by_id(tenant_id: str) -> Optional[Tenant]:
+def get_tenant_by_id(tenant_id: str) -> Tenant | None:
     """Look up tenant by ID."""
     return DEMO_TENANTS.get(tenant_id)
 
 
-def list_users(tenant_id: Optional[str] = None) -> List[UserAccount]:
+def list_users(tenant_id: str | None = None) -> List[UserAccount]:
     """List users for a tenant or across all tenants if tenant_id is None."""
     if tenant_id:
         return [u for u in DEMO_USERS.values() if u.tenant_id == tenant_id]

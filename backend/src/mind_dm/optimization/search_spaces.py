@@ -3,7 +3,8 @@ Prompt 18/54: Defines scientifically justified, bounded search spaces for
 XGBoost, CatBoost, and LightGBM across regression and classification tasks.
 """
 
-from typing import Any, Dict
+from typing import Any
+
 import optuna
 
 
@@ -11,7 +12,7 @@ class BoostingSearchSpaces:
     """Provides bounded, domain-specific hyperparameter search spaces."""
 
     @staticmethod
-    def sample_xgboost_params(trial: optuna.Trial, task_type: str = "regression") -> Dict[str, Any]:
+    def sample_xgboost_params(trial: optuna.Trial, task_type: str = "regression") -> dict[str, Any]:
         """
         Samples XGBoost hyperparameters:
         - Controls tree complexity (max_depth 3-6) to prevent overfitting physiological noise.
@@ -33,7 +34,7 @@ class BoostingSearchSpaces:
         return params
 
     @staticmethod
-    def sample_catboost_params(trial: optuna.Trial, task_type: str = "regression") -> Dict[str, Any]:
+    def sample_catboost_params(trial: optuna.Trial, task_type: str = "regression") -> dict[str, Any]:
         """
         Samples CatBoost hyperparameters:
         - Depth (3-6) for oblivious trees (2^depth leaves).
@@ -52,7 +53,7 @@ class BoostingSearchSpaces:
         return params
 
     @staticmethod
-    def sample_lightgbm_params(trial: optuna.Trial, task_type: str = "regression") -> Dict[str, Any]:
+    def sample_lightgbm_params(trial: optuna.Trial, task_type: str = "regression") -> dict[str, Any]:
         """
         Samples LightGBM hyperparameters:
         - num_leaves constrained relative to max_depth (e.g. max_depth=4 -> max leaves=16).
@@ -78,7 +79,7 @@ class BoostingSearchSpaces:
         return params
 
     @classmethod
-    def sample_params(cls, model_family: str, trial: optuna.Trial, task_type: str = "regression") -> Dict[str, Any]:
+    def sample_params(cls, model_family: str, trial: optuna.Trial, task_type: str = "regression") -> dict[str, Any]:
         fam = model_family.lower()
         if fam == "xgboost":
             return cls.sample_xgboost_params(trial, task_type)

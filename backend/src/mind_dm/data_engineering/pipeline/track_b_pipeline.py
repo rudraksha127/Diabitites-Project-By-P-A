@@ -4,13 +4,13 @@ Executes end-to-end preprocessing for acute inpatient hospitalization cohorts
 with strict patient-grouped split isolation and tabular/event model adapters.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
-from mind_dm.data_engineering.normalization.fitted_transformers import TrackBFittedTransformers
 from mind_dm.data_engineering.adapters.tabular_ml import TabularMLAdapter
-from mind_dm.data_engineering.adapters.event_based import EventBasedModelAdapter
+from mind_dm.data_engineering.normalization.fitted_transformers import TrackBFittedTransformers
 from mind_dm.data_engineering.signal_quality.quality_assessment import SignalQualityAssessor
 
 
@@ -28,7 +28,7 @@ class TrackBPreprocessingPipeline:
         val_ratio: float = 0.15,
         test_ratio: float = 0.15,
         random_seed: int = 42,
-    ) -> Dict[str, List[str]]:
+    ) -> dict[str, list[str]]:
         """Assign all admissions for a given patient exclusively to one partition."""
         unique_pats = sorted(df_encounters[patient_col].unique().tolist())
         rng = np.random.RandomState(random_seed)
@@ -55,10 +55,10 @@ class TrackBPreprocessingPipeline:
         df_encounters: pd.DataFrame,
         dataset_id: str = "UCI_130_INPATIENT",
         patient_col: str = "patient_key",
-        numeric_cols: Optional[List[str]] = None,
-        categorical_cols: Optional[List[str]] = None,
-        sample_limit: Optional[int] = 2000,
-    ) -> Dict[str, Any]:
+        numeric_cols: list[str] | None = None,
+        categorical_cols: list[str] | None = None,
+        sample_limit: int | None = 2000,
+    ) -> dict[str, Any]:
         """Execute split-aware preprocessing on inpatient encounter records."""
         df_work = df_encounters.head(sample_limit).copy() if sample_limit else df_encounters.copy()
 

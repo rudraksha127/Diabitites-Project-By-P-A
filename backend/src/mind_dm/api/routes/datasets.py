@@ -11,10 +11,11 @@ Provides 100% complete RESTful API coverage for all MIND-DM canonical clinical d
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Optional
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
+from typing import Any
 
-from mind_dm.api.errors import NotFoundException, UnauthorizedException
+from fastapi import APIRouter, Depends, Header, Query
+
+from mind_dm.api.errors import NotFoundException
 from mind_dm.core.config import EnvironmentEnum, settings
 from mind_dm.data.dataset_models import (
     BenchmarkSummaryItem,
@@ -34,7 +35,7 @@ router = APIRouter(prefix="/api/v1/datasets", tags=["Research Datasets & Cohorts
 
 
 def get_dataset_access_user(
-    authorization: Optional[str] = Header(None, alias="Authorization"),
+    authorization: str | None = Header(None, alias="Authorization"),
 ) -> UserSecurityContext:
     """Validate user access for dataset exploration, permitting research roles and dev mode.
 
@@ -94,12 +95,12 @@ def get_dataset_access_user(
 
 @router.get(
     "",
-    response_model=List[DatasetCatalogItem],
+    response_model=list[DatasetCatalogItem],
     summary="List Registered Datasets",
 )
 def list_datasets(
     user: UserSecurityContext = Depends(get_dataset_access_user),
-) -> List[DatasetCatalogItem]:
+) -> list[DatasetCatalogItem]:
     """Retrieve catalog cards for all registered clinical datasets."""
     return dataset_service.get_catalog()
 
@@ -122,12 +123,12 @@ def get_global_stats(
 
 @router.get(
     "/benchmarks/all",
-    response_model=List[BenchmarkSummaryItem],
+    response_model=list[BenchmarkSummaryItem],
     summary="List All Model Benchmarks & Evidence Results",
 )
 def list_benchmarks(
     user: UserSecurityContext = Depends(get_dataset_access_user),
-) -> List[BenchmarkSummaryItem]:
+) -> list[BenchmarkSummaryItem]:
     """Return all 10 benchmark results (imputation, recurrent, calibration, abstention, robustness, SHAP)."""
     return dataset_service.get_all_benchmarks()
 
@@ -141,13 +142,13 @@ def list_benchmarks(
     summary="Global Patient Query across Cohorts",
 )
 def get_global_patients(
-    cohort: Optional[str] = Query(None, description="Cohort filter"),
-    risk: Optional[str] = Query(None, description="Risk filter"),
-    search: Optional[str] = Query(None, description="Search query"),
+    cohort: str | None = Query(None, description="Cohort filter"),
+    risk: str | None = Query(None, description="Risk filter"),
+    search: str | None = Query(None, description="Search query"),
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
     user: UserSecurityContext = Depends(get_dataset_access_user),
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Provides high-performance search across 100% of the ingested clinical cohort records."""
     cid = (cohort or "ALL").upper()
     if cid not in ("ALL", "SHANGHAI_T2DM", "SHANGHAI_T1DM", "UCI_130_HOSPITALS", "SYNTH_INDIA_T2D"):
@@ -179,21 +180,22 @@ def get_global_patients(
         if any(h in r_raw for h in ("HIGH", "SEVERE", "CRITICAL")):
             norm_risk = "High"
             pct = 75
-        elif any(l in r_raw for l in ("LOW", "CONTROLLED", "OPTIMAL")):
+        elif any(label in r_raw for label in ("LOW", "CONTROLLED", "OPTIMAL")):
             norm_risk = "Low"
             pct = 25
         else:
             norm_risk = "Moderate"
             pct = 50
 
-        hba1c_val: Optional[float] = None
+        hba1c_val: float | None = None
         glycemic = item.glycemic_summary
-        if isinstance(glycemic, str) and "HbA1c:" in glycemic:
+        if glycemic is not None and isinstance(glycemic, str) and "HbA1c:" in glycemic:
             try:
-                after_hba1c = glycemic.split("HbA1c:")[1]
-                match = re.search(r"[-+]?\d+(?:\.\d+)?", after_hba1c)
-                if match:
-                    hba1c_val = float(match.group(0))
+                parts = glycemic.split("HbA1c:")
+                if len(parts) > 1:
+                    match = re.search(r"[-+]?\d+(?:\.\d+)?", parts[1])
+                    if match:
+                        hba1c_val = float(match.group(0))
             except Exception:
                 hba1c_val = None
 
@@ -233,9 +235,9 @@ def get_global_patients(
 )
 def get_global_patient_dossier(
     patient_id: str,
-    cohort: Optional[str] = Query(None),
+    cohort: str | None = Query(None),
     user: UserSecurityContext = Depends(get_dataset_access_user),
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Retrieve full clinical patient record for any patient across cohorts."""
     cohorts_to_check = [cohort.upper()] if cohort else ["SYNTH_INDIA_T2D", "SHANGHAI_T2DM", "SHANGHAI_T1DM", "UCI_130_HOSPITALS"]
     for c in cohorts_to_check:
@@ -265,7 +267,7 @@ def get_dataset_summary(
     try:
         return dataset_service.get_dataset_summary(dataset_id)
     except ValueError as exc:
-        raise NotFoundException(detail=str(exc))
+        raise NotFoundException(detail=str(exc)) from exc
 
 
 # ---------------------------------------------------------------------------
@@ -281,9 +283,9 @@ def list_dataset_patients(
     dataset_id: str,
     page: int = Query(1, ge=1, description="Page number (1-indexed)"),
     page_size: int = Query(20, ge=1, le=100, description="Items per page"),
-    search: Optional[str] = Query(None, description="Search by ID, gender, or age"),
-    filter_risk: Optional[str] = Query(None, description="Filter by risk category (HIGH, READMITTED_30D, etc.)"),
-    sort_by: Optional[str] = Query(None, description="Column to sort by"),
+    search: str | None = Query(None, description="Search by ID, gender, or age"),
+    filter_risk: str | None = Query(None, description="Filter by risk category (HIGH, READMITTED_30D, etc.)"),
+    sort_by: str | None = Query(None, description="Column to sort by"),
     sort_dir: str = Query("asc", pattern="^(asc|desc)$", description="Sort direction"),
     user: UserSecurityContext = Depends(get_dataset_access_user),
 ) -> PaginatedPatientsResponse:
@@ -299,7 +301,7 @@ def list_dataset_patients(
             sort_dir=sort_dir,
         )
     except ValueError as exc:
-        raise NotFoundException(detail=str(exc))
+        raise NotFoundException(detail=str(exc)) from exc
 
 
 # ---------------------------------------------------------------------------
@@ -308,14 +310,14 @@ def list_dataset_patients(
 
 @router.get(
     "/{dataset_id}/patients/{patient_id}",
-    response_model=Dict[str, Any],
+    response_model=dict[str, Any],
     summary="Patient Clinical Detail & Profile",
 )
 def get_dataset_patient_detail(
     dataset_id: str,
     patient_id: str,
     user: UserSecurityContext = Depends(get_dataset_access_user),
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Retrieve detailed clinical profile, vitals, and trajectory summary for a patient."""
     detail = dataset_service.get_patient_detail(dataset_id=dataset_id, patient_id=patient_id)
     if detail is None:
@@ -357,14 +359,14 @@ def get_patient_cgm_series(
 
 @router.get(
     "/{dataset_id}/patients/{patient_id}/encounters",
-    response_model=List[EncounterItem],
+    response_model=list[EncounterItem],
     summary="Patient Encounters & Hospital Admissions",
 )
 def get_patient_encounters(
     dataset_id: str,
     patient_id: str,
     user: UserSecurityContext = Depends(get_dataset_access_user),
-) -> List[EncounterItem]:
+) -> list[EncounterItem]:
     """Retrieve all inpatient admissions or outpatient visits documented for this patient."""
     return dataset_service.get_patient_encounters(dataset_id=dataset_id, patient_id=patient_id)
 
@@ -375,13 +377,13 @@ def get_patient_encounters(
 
 @router.get(
     "/{dataset_id}/patients/{patient_id}/medications",
-    response_model=List[MedicationItem],
+    response_model=list[MedicationItem],
     summary="Patient Medication Administrations & Prescriptions",
 )
 def get_patient_medications(
     dataset_id: str,
     patient_id: str,
     user: UserSecurityContext = Depends(get_dataset_access_user),
-) -> List[MedicationItem]:
+) -> list[MedicationItem]:
     """Retrieve all medication events and active compounds tracked for this patient."""
     return dataset_service.get_patient_medications(dataset_id=dataset_id, patient_id=patient_id)

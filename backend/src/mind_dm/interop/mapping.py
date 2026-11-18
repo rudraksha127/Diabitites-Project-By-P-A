@@ -18,10 +18,10 @@ Enforces:
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import hashlib
-from typing import Any, Dict, List, Optional
 import uuid
+from datetime import UTC, datetime
+from typing import Any
 
 from mind_dm.core.config import settings
 from mind_dm.interop.models import (
@@ -56,7 +56,7 @@ EXT_AVAILABLE_TIME = "http://minddm.in/fhir/StructureDefinition/available-time"
 EXT_DISCLAIMER = "http://minddm.in/fhir/StructureDefinition/non-device-disclaimer"
 
 # Authoritative LOINC Mapping Dictionary
-LOINC_MAP: Dict[str, Dict[str, str]] = {
+LOINC_MAP: dict[str, dict[str, str]] = {
     "Hemoglobin A1c (HbA1c)": {"code": "4548-4", "display": "Hemoglobin A1c/Hemoglobin.total in Blood", "unit": "%"},
     "HbA1c": {"code": "4548-4", "display": "Hemoglobin A1c/Hemoglobin.total in Blood", "unit": "%"},
     "Fasting Blood Sugar": {"code": "1558-6", "display": "Fasting glucose [Mass/volume] in Blood", "unit": "mg/dL"},
@@ -70,7 +70,7 @@ LOINC_MAP: Dict[str, Dict[str, str]] = {
 }
 
 # Authoritative RxNorm & SNOMED CT Antidiabetic Drug Mapping
-DRUG_TERMINOLOGY_MAP: Dict[str, Dict[str, str]] = {
+DRUG_TERMINOLOGY_MAP: dict[str, dict[str, str]] = {
     "metformin": {"rxnorm": "6809", "snomed": "372567009", "display": "Metformin"},
     "empagliflozin": {"rxnorm": "1545653", "snomed": "703123005", "display": "Empagliflozin"},
     "dapagliflozin": {"rxnorm": "1488564", "snomed": "703121007", "display": "Dapagliflozin"},
@@ -86,11 +86,11 @@ class FhirMappingEngine:
     @staticmethod
     def map_patient_to_fhir(patient: PatientResponse) -> FhirPatient:
         """Map MIND-DM Patient to NRCeS FHIR R4 Patient."""
-        now_iso = datetime.now(timezone.utc).isoformat()
+        now_iso = datetime.now(UTC).isoformat()
         patient_ref = f"Patient/{patient.id}"
 
         # Identifiers (UHID and ABHA if available)
-        identifiers: List[Dict[str, Any]] = [
+        identifiers: list[dict[str, Any]] = [
             {
                 "system": "https://healthid.ndhm.gov.in/uhid",
                 "value": patient.uhid,
@@ -164,7 +164,7 @@ class FhirMappingEngine:
         patient_id: str,
     ) -> FhirObservation:
         """Map MIND-DM laboratory/vitals TimelineEvent to NRCeS FHIR R4 Observation."""
-        now_iso = datetime.now(timezone.utc).isoformat()
+        now_iso = datetime.now(UTC).isoformat()
         obs_name = event.observation_name
         mapping_info = LOINC_MAP.get(obs_name, {"code": event.observation_code or "2339-0", "display": obs_name, "unit": event.canonical_unit or ""})
 
@@ -241,7 +241,7 @@ class FhirMappingEngine:
         
         Strict Invariant: is_inferred_ingestion = False is carried through the FHIR extension.
         """
-        now_iso = datetime.now(timezone.utc).isoformat()
+        now_iso = datetime.now(UTC).isoformat()
         med_lower = med.medication_name.lower()
 
         # Find matching concept
@@ -251,7 +251,7 @@ class FhirMappingEngine:
                 concept_match = v
                 break
 
-        codings: List[FhirCoding] = []
+        codings: list[FhirCoding] = []
         if concept_match:
             codings.append(
                 FhirCoding(
@@ -332,13 +332,13 @@ class FhirMappingEngine:
 
     @staticmethod
     def map_provenance_to_fhir(
-        target_ids: List[str],
+        target_ids: list[str],
         rmp_id: str,
         received_time: str,
         provenance_hash: str,
     ) -> FhirProvenance:
         """Map cryptographic provenance and server arrival time to NRCeS FHIR R4 Provenance."""
-        now_iso = datetime.now(timezone.utc).isoformat()
+        now_iso = datetime.now(UTC).isoformat()
         return FhirProvenance(
             id=f"prov-{uuid.uuid4().hex[:12]}",
             meta=FhirMeta(
@@ -381,13 +381,13 @@ class FhirMappingEngine:
     def assemble_patient_bundle(
         cls,
         patient: PatientResponse,
-        observations: List[TimelineEventResponse],
-        medications: List[MedicationEventResponse],
+        observations: list[TimelineEventResponse],
+        medications: list[MedicationEventResponse],
     ) -> FhirBundle:
         """Package a complete patient outpatient history into an NRCeS-compliant Document Bundle."""
-        now_iso = datetime.now(timezone.utc).isoformat()
+        now_iso = datetime.now(UTC).isoformat()
         bundle_id = f"bundle-{uuid.uuid4().hex[:12]}"
-        entries: List[FhirBundleEntry] = []
+        entries: list[FhirBundleEntry] = []
 
         # 1. Patient Resource
         fhir_patient = cls.map_patient_to_fhir(patient)
@@ -423,7 +423,7 @@ class FhirMappingEngine:
             target_refs.append(f"MedicationStatement/{med.event_id}")
 
         # 4. Provenance
-        bundle_hash = hashlib.sha256(f"{patient.id}|{len(observations)}|{len(medications)}|{now_iso}".encode("utf-8")).hexdigest()
+        bundle_hash = hashlib.sha256(f"{patient.id}|{len(observations)}|{len(medications)}|{now_iso}".encode()).hexdigest()
         fhir_prov = cls.map_provenance_to_fhir(
             target_ids=target_refs,
             rmp_id=patient.primary_diabetologist or "MCI-RMP-77491",

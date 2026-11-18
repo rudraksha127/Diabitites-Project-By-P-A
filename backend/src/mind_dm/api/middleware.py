@@ -8,14 +8,15 @@ from __future__ import annotations
 
 import time
 import uuid
-from typing import Callable
+from collections.abc import Callable
+
 from fastapi import Request, Response
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from mind_dm.core.config import settings
 from mind_dm.core.logging import logger, request_id_ctx, scrub_phi
-from mind_dm.security.rate_limiter import rate_limiter, TIER_AUTH, TIER_READ, TIER_WRITE
+from mind_dm.security.rate_limiter import TIER_AUTH, TIER_READ, TIER_WRITE, rate_limiter
 
 
 class RequestContextMiddleware(BaseHTTPMiddleware):

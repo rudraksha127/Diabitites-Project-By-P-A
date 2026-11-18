@@ -5,16 +5,17 @@ model adapter dispatch, artifact persistence, and lineage reconciliation.
 """
 
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
+
 import pandas as pd
 import yaml
 
-from mind_dm.data_engineering.pipeline.track_a_pipeline import TrackAPreprocessingPipeline
-from mind_dm.data_engineering.pipeline.track_b_pipeline import TrackBPreprocessingPipeline
 from mind_dm.data_engineering.pipeline.artifact_manager import ModelReadyArtifactManager
-from mind_dm.data_engineering.pipeline.validation import PreprocessingValidator
 from mind_dm.data_engineering.pipeline.lineage import LineageReconciler
 from mind_dm.data_engineering.pipeline.recovery import PipelineRecoveryManager
+from mind_dm.data_engineering.pipeline.track_a_pipeline import TrackAPreprocessingPipeline
+from mind_dm.data_engineering.pipeline.track_b_pipeline import TrackBPreprocessingPipeline
+from mind_dm.data_engineering.pipeline.validation import PreprocessingValidator
 
 
 class IntegratedPreprocessingOrchestrator:
@@ -32,7 +33,7 @@ class IntegratedPreprocessingOrchestrator:
 
         # Load configs
         if self.config_path.exists():
-            with open(self.config_path, "r", encoding="utf-8") as f:
+            with open(self.config_path, encoding="utf-8") as f:
                 self.config = yaml.safe_load(f)
         else:
             self.config = {}
@@ -41,7 +42,7 @@ class IntegratedPreprocessingOrchestrator:
         self,
         run_track_a: bool = True,
         run_track_b: bool = True,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Execute end-to-end preprocessing and produce model-ready artifacts."""
         results = {
             "track_a": {},

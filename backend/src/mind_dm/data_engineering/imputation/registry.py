@@ -5,7 +5,7 @@ the native no-imputation baseline remains the benchmark standard.
 """
 
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 
 class ImputationStrategy(str, Enum):
@@ -21,7 +21,7 @@ class ImputationStrategy(str, Enum):
     SAITS = "SAITS"
 
 
-IMPUTATION_SPECIFICATIONS: Dict[ImputationStrategy, Dict[str, Any]] = {
+IMPUTATION_SPECIFICATIONS: dict[ImputationStrategy, dict[str, Any]] = {
     ImputationStrategy.NONE: {
         "name": "Native Missingness / No Imputation",
         "description": "Preserves unobserved positions as NaN or masked sentinels without synthetic values.",

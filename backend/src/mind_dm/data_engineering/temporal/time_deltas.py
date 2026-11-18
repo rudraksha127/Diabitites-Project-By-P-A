@@ -5,7 +5,7 @@ in seconds, minutes, hours, and days without losing precision.
 """
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple, Union
+
 import numpy as np
 import pandas as pd
 
@@ -23,7 +23,7 @@ class TimeDeltaCalculator:
     @classmethod
     def calculate_consecutive_deltas(
         cls,
-        timestamps: Union[List[datetime], pd.Series, np.ndarray],
+        timestamps: list[datetime] | pd.Series | np.ndarray,
         unit: str = "minutes",
     ) -> np.ndarray:
         """Compute consecutive step time differences Delta(t) = t_i - t_{i-1}.
@@ -53,10 +53,10 @@ class TimeDeltaCalculator:
     @classmethod
     def calculate_variable_specific_deltas(
         cls,
-        timestamps: Union[List[datetime], pd.Series, np.ndarray],
+        timestamps: list[datetime] | pd.Series | np.ndarray,
         observation_mask: np.ndarray,
         unit: str = "minutes",
-    ) -> Tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray]:
         """Compute elapsed time since previous VALID observation of that specific variable.
         
         Returns:
@@ -68,7 +68,7 @@ class TimeDeltaCalculator:
         is_first = np.zeros(n, dtype=bool)
 
         divisor = cls.TIME_UNIT_DIVISORS.get(unit, 60.0)
-        last_valid_dt: Optional[pd.Timestamp] = None
+        last_valid_dt: pd.Timestamp | None = None
 
         for i in range(n):
             t = dt_series.iloc[i]

@@ -3,13 +3,13 @@
 Tracks model versions, algorithmic capabilities, objective mappings, and parameter manifests.
 """
 
-from typing import Any, Dict, List
+from typing import Any
 
 
 class BoostingModelRegistry:
     """Central registry and capability directory for gradient boosting model families."""
 
-    _REGISTRY: Dict[str, Dict[str, Any]] = {
+    _REGISTRY: dict[str, dict[str, Any]] = {
         "xgboost": {
             "name": "Extreme Gradient Boosting",
             "developer": "Distributed (Deep) Machine Learning Community (DMLC)",
@@ -40,11 +40,11 @@ class BoostingModelRegistry:
     }
 
     @classmethod
-    def list_families(cls) -> List[str]:
+    def list_families(cls) -> list[str]:
         return list(cls._REGISTRY.keys())
 
     @classmethod
-    def list_registered_models(cls) -> List[str]:
+    def list_registered_models(cls) -> list[str]:
         """Return list of standard registered model-task pairs."""
         models = []
         for fam, info in cls._REGISTRY.items():
@@ -54,7 +54,7 @@ class BoostingModelRegistry:
 
 
     @classmethod
-    def get_metadata(cls, family: str) -> Dict[str, Any]:
+    def get_metadata(cls, family: str) -> dict[str, Any]:
         fam = family.lower()
         if fam not in cls._REGISTRY:
             raise KeyError(f"Boosting family '{family}' not found in registry.")

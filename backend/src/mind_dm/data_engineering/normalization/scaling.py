@@ -4,7 +4,8 @@ Provides fitted statistical scalers strictly trained on development/training par
 without leaking validation or test distributions.
 """
 
-from typing import Any, Dict, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 
 
@@ -14,7 +15,7 @@ class SplitAwareScaler:
     def __init__(self, method: str = "ROBUST") -> None:
         self.method = method.upper()
         self.is_fitted = False
-        self.params: Dict[str, Any] = {}
+        self.params: dict[str, Any] = {}
 
     def fit(self, values: np.ndarray) -> "SplitAwareScaler":
         """Fit scaler parameters on training data array."""
@@ -75,7 +76,7 @@ class SplitAwareScaler:
         orig[valid_mask] = (orig[valid_mask] * scale) + center
         return orig
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize fitted parameters."""
         return {
             "method": self.method,
@@ -84,7 +85,7 @@ class SplitAwareScaler:
         }
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> "SplitAwareScaler":
+    def from_dict(cls, data: dict[str, Any]) -> "SplitAwareScaler":
         """Reconstruct scaler from dictionary."""
         scaler = cls(method=data["method"])
         scaler.is_fitted = data["is_fitted"]

@@ -2,7 +2,6 @@
 Prompt 19/54: Optional feature projection prior to recurrent sequence encoding.
 """
 
-from typing import Optional
 import torch
 import torch.nn as nn
 

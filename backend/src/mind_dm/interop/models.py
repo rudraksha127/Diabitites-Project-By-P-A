@@ -26,8 +26,9 @@ Statutory Invariants & Governance Principles:
 from __future__ import annotations
 
 from enum import Enum
-from typing import Any, Dict, List, Optional
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Any
+
+from pydantic import BaseModel, Field
 
 from mind_dm.core.config import settings
 
@@ -55,30 +56,30 @@ class FhirCoding(BaseModel):
 
 class FhirCodeableConcept(BaseModel):
     """FHIR CodeableConcept element."""
-    coding: List[FhirCoding]
-    text: Optional[str] = None
+    coding: list[FhirCoding]
+    text: str | None = None
 
 
 class FhirReference(BaseModel):
     """FHIR Reference element."""
     reference: str
-    display: Optional[str] = None
+    display: str | None = None
 
 
 class FhirExtension(BaseModel):
     """FHIR Extension element."""
     url: str
-    valueString: Optional[str] = None
-    valueBoolean: Optional[bool] = None
-    valueDecimal: Optional[float] = None
-    valueDateTime: Optional[str] = None
+    valueString: str | None = None
+    valueBoolean: bool | None = None
+    valueDecimal: float | None = None
+    valueDateTime: str | None = None
 
 
 class FhirMeta(BaseModel):
     """FHIR Meta element with NRCeS profile URLs."""
     versionId: str = "1"
     lastUpdated: str
-    profile: List[str]
+    profile: list[str]
 
 
 # ============================================================================
@@ -90,10 +91,10 @@ class FhirPatient(BaseModel):
     resourceType: str = "Patient"
     id: str
     meta: FhirMeta
-    identifier: List[Dict[str, Any]]
+    identifier: list[dict[str, Any]]
     active: bool = True
-    name: List[Dict[str, Any]]
-    telecom: List[Dict[str, Any]]
+    name: list[dict[str, Any]]
+    telecom: list[dict[str, Any]]
     gender: str
     birthDate: str
 
@@ -104,16 +105,16 @@ class FhirObservation(BaseModel):
     id: str
     meta: FhirMeta
     status: str = "final"
-    category: List[FhirCodeableConcept]
+    category: list[FhirCodeableConcept]
     code: FhirCodeableConcept
     subject: FhirReference
     effectiveDateTime: str  # Tier 1: Biological draw time
     issued: str             # Tier 2: Laboratory sign-off time
-    performer: List[FhirReference]
-    valueQuantity: Optional[Dict[str, Any]] = None
-    valueString: Optional[str] = None
-    interpretation: Optional[List[FhirCodeableConcept]] = None
-    extension: Optional[List[FhirExtension]] = None
+    performer: list[FhirReference]
+    valueQuantity: dict[str, Any] | None = None
+    valueString: str | None = None
+    interpretation: list[FhirCodeableConcept] | None = None
+    extension: list[FhirExtension] | None = None
 
 
 class FhirMedicationStatement(BaseModel):
@@ -127,8 +128,8 @@ class FhirMedicationStatement(BaseModel):
     effectiveDateTime: str
     dateAsserted: str
     informationSource: FhirReference
-    dosage: List[Dict[str, Any]]
-    extension: List[FhirExtension]  # Carries 5-tier semantics & is_inferred_ingestion=False
+    dosage: list[dict[str, Any]]
+    extension: list[FhirExtension]  # Carries 5-tier semantics & is_inferred_ingestion=False
 
 
 class FhirProvenance(BaseModel):
@@ -136,17 +137,17 @@ class FhirProvenance(BaseModel):
     resourceType: str = "Provenance"
     id: str
     meta: FhirMeta
-    target: List[FhirReference]
+    target: list[FhirReference]
     recorded: str  # Tier 3: Server arrival time
-    agent: List[Dict[str, Any]]
-    signature: Optional[List[Dict[str, Any]]] = None
-    extension: Optional[List[FhirExtension]] = None
+    agent: list[dict[str, Any]]
+    signature: list[dict[str, Any]] | None = None
+    extension: list[FhirExtension] | None = None
 
 
 class FhirBundleEntry(BaseModel):
     """FHIR Bundle entry wrapper."""
     fullUrl: str
-    resource: Dict[str, Any]
+    resource: dict[str, Any]
 
 
 class FhirBundle(BaseModel):
@@ -154,11 +155,11 @@ class FhirBundle(BaseModel):
     resourceType: str = "Bundle"
     id: str
     meta: FhirMeta
-    identifier: Dict[str, Any]
+    identifier: dict[str, Any]
     type: str = "document"  # OPConsultNote document bundle
     timestamp: str
-    total: Optional[int] = None
-    entry: List[FhirBundleEntry]
+    total: int | None = None
+    entry: list[FhirBundleEntry]
 
 
 # ============================================================================
@@ -174,7 +175,7 @@ class AbdmStatusResponse(BaseModel):
         "STATUTORY ACCEPTANCE GATE: Mappings and conformance tests verified against NRCeS schemas. "
         "Official ABDM Stage 1-3 certification requires formal NHA Sandbox Bridge testing and clinical partner MOU."
     )
-    supported_milestones: List[str] = Field(
+    supported_milestones: list[str] = Field(
         default_factory=lambda: [
             "M1: ABHA Creation, Verification & Linking",
             "M2: Health Information Provider (HIP) Discovery & Data Transfer",
@@ -197,38 +198,38 @@ class AbhaVerificationResponse(BaseModel):
     abha_id: str
     is_valid_format: bool
     verification_status: str
-    abha_number: Optional[str] = None
-    abha_address: Optional[str] = None
+    abha_number: str | None = None
+    abha_address: str | None = None
     kyc_status: str
-    auth_methods: List[str]
+    auth_methods: list[str]
     message: str
 
 
 class HipDiscoveryRequest(BaseModel):
     """HIP patient discovery query from ABDM Gateway."""
     patient_phone: str = Field(..., description="E.164 patient phone number")
-    patient_name: Optional[str] = None
-    gender: Optional[str] = None
-    year_of_birth: Optional[int] = None
+    patient_name: str | None = None
+    gender: str | None = None
+    year_of_birth: int | None = None
 
 
 class HipDiscoveryResponse(BaseModel):
     """HIP patient match response."""
     matched: bool
-    patient_reference: Optional[str] = None
-    display_name: Optional[str] = None
-    care_contexts: List[Dict[str, str]]
+    patient_reference: str | None = None
+    display_name: str | None = None
+    care_contexts: list[dict[str, str]]
     message: str
 
 
 class FhirValidationRequest(BaseModel):
     """Payload to validate a FHIR resource or bundle against NRCeS profiles."""
-    resource: Dict[str, Any]
+    resource: dict[str, Any]
 
 
 class FhirValidationResponse(BaseModel):
     """Validation report against NRCeS FHIR profiles."""
     is_valid: bool
     profile_checked: str
-    issues_detected: List[str]
+    issues_detected: list[str]
     message: str

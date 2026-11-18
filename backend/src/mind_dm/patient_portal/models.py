@@ -12,10 +12,10 @@ is_diagnostic: false and require clinician review before clinical decisions.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
-import hashlib
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
@@ -56,20 +56,20 @@ class PatientVitalsReadingCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     patient_id: str = Field(..., description="Target patient UUID")
-    recorded_time: Optional[datetime] = Field(None, description="Observation time; defaults to UTC now")
-    glucose_mg_dl: Optional[float] = Field(None, ge=20.0, le=800.0, description="Capillary blood glucose in mg/dL")
-    meal_context: Optional[GlucoseMealContext] = Field(None, description="Meal context for SMBG measurement")
-    systolic_bp: Optional[int] = Field(None, ge=50, le=280, description="Systolic blood pressure (mmHg)")
-    diastolic_bp: Optional[int] = Field(None, ge=30, le=180, description="Diastolic blood pressure (mmHg)")
-    pulse_bpm: Optional[int] = Field(None, ge=30, le=220, description="Pulse rate (beats per minute)")
-    weight_kg: Optional[float] = Field(None, ge=20.0, le=300.0, description="Body weight (kg)")
-    symptoms: Optional[str] = Field(None, max_length=500, description="Patient-reported symptoms or physical notes")
+    recorded_time: datetime | None = Field(None, description="Observation time; defaults to UTC now")
+    glucose_mg_dl: float | None = Field(None, ge=20.0, le=800.0, description="Capillary blood glucose in mg/dL")
+    meal_context: GlucoseMealContext | None = Field(None, description="Meal context for SMBG measurement")
+    systolic_bp: int | None = Field(None, ge=50, le=280, description="Systolic blood pressure (mmHg)")
+    diastolic_bp: int | None = Field(None, ge=30, le=180, description="Diastolic blood pressure (mmHg)")
+    pulse_bpm: int | None = Field(None, ge=30, le=220, description="Pulse rate (beats per minute)")
+    weight_kg: float | None = Field(None, ge=20.0, le=300.0, description="Body weight (kg)")
+    symptoms: str | None = Field(None, max_length=500, description="Patient-reported symptoms or physical notes")
 
     @field_validator("recorded_time", mode="before")
     @classmethod
-    def parse_datetime(cls, v: Any) -> Optional[datetime]:
+    def parse_datetime(cls, v: Any) -> datetime | None:
         if v is None:
-            return datetime.now(timezone.utc)
+            return datetime.now(UTC)
         if isinstance(v, str):
             dt = datetime.fromisoformat(v.replace("Z", "+00:00"))
         elif isinstance(v, datetime):
@@ -77,7 +77,7 @@ class PatientVitalsReadingCreate(BaseModel):
         else:
             raise ValueError(f"Invalid timestamp: {v}")
         if dt.tzinfo is None:
-            return dt.replace(tzinfo=timezone.utc)
+            return dt.replace(tzinfo=UTC)
         return dt
 
 
@@ -88,13 +88,13 @@ class PatientVitalsReadingResponse(BaseModel):
     tenant_id: str
     recorded_time: str
     created_at: str
-    glucose_mg_dl: Optional[float] = None
-    meal_context: Optional[GlucoseMealContext] = None
-    systolic_bp: Optional[int] = None
-    diastolic_bp: Optional[int] = None
-    pulse_bpm: Optional[int] = None
-    weight_kg: Optional[float] = None
-    symptoms: Optional[str] = None
+    glucose_mg_dl: float | None = None
+    meal_context: GlucoseMealContext | None = None
+    systolic_bp: int | None = None
+    diastolic_bp: int | None = None
+    pulse_bpm: int | None = None
+    weight_kg: float | None = None
+    symptoms: str | None = None
     source: str = "PATIENT_REPORTED"
     is_certified_lab: bool = False
     review_status: DocumentReviewStatus = DocumentReviewStatus.PENDING_CLINICAL_REVIEW
@@ -110,16 +110,16 @@ class PatientAdherenceLogCreate(BaseModel):
 
     patient_id: str = Field(..., description="Target patient UUID")
     medication_name: str = Field(..., min_length=2, max_length=150, description="Name of prescribed medication")
-    scheduled_time: Optional[datetime] = Field(None, description="Scheduled intake time; defaults to now")
-    actual_taken_time: Optional[datetime] = Field(None, description="When dose was actually consumed")
+    scheduled_time: datetime | None = Field(None, description="Scheduled intake time; defaults to now")
+    actual_taken_time: datetime | None = Field(None, description="When dose was actually consumed")
     adherence_status: AdherenceStatus = Field(..., description="Intake compliance status")
-    dose_taken_mg: Optional[float] = Field(None, ge=0.0, description="Amount taken in milligrams")
-    reason_if_missed: Optional[str] = Field(None, max_length=300, description="Patient rationale if dose missed")
-    side_effects_reported: Optional[str] = Field(None, max_length=300, description="Reported adverse symptoms")
+    dose_taken_mg: float | None = Field(None, ge=0.0, description="Amount taken in milligrams")
+    reason_if_missed: str | None = Field(None, max_length=300, description="Patient rationale if dose missed")
+    side_effects_reported: str | None = Field(None, max_length=300, description="Reported adverse symptoms")
 
     @field_validator("scheduled_time", "actual_taken_time", mode="before")
     @classmethod
-    def parse_datetime(cls, v: Any) -> Optional[datetime]:
+    def parse_datetime(cls, v: Any) -> datetime | None:
         if v is None:
             return None
         if isinstance(v, str):
@@ -129,7 +129,7 @@ class PatientAdherenceLogCreate(BaseModel):
         else:
             raise ValueError(f"Invalid timestamp: {v}")
         if dt.tzinfo is None:
-            return dt.replace(tzinfo=timezone.utc)
+            return dt.replace(tzinfo=UTC)
         return dt
 
 
@@ -140,11 +140,11 @@ class PatientAdherenceLogResponse(BaseModel):
     tenant_id: str
     medication_name: str
     scheduled_time: str
-    actual_taken_time: Optional[str] = None
+    actual_taken_time: str | None = None
     adherence_status: AdherenceStatus
-    dose_taken_mg: Optional[float] = None
-    reason_if_missed: Optional[str] = None
-    side_effects_reported: Optional[str] = None
+    dose_taken_mg: float | None = None
+    reason_if_missed: str | None = None
+    side_effects_reported: str | None = None
     evidence_tier: str = "4_SELF_REPORT"
     is_inferred_ingestion: bool = False  # Preserving invariant: self-report != verified biological ingestion
     created_at: str
@@ -159,8 +159,8 @@ class PatientDocumentUploadCreate(BaseModel):
     document_type: DocumentType = Field(..., description="Document classification")
     mime_type: str = Field(..., description="MIME type, e.g. application/pdf, image/jpeg, image/png")
     file_bytes_base64: str = Field(..., description="Base64 encoded file payload")
-    lab_date: Optional[str] = Field(None, description="Report date indicated on document (YYYY-MM-DD)")
-    notes: Optional[str] = Field(None, max_length=500, description="Patient notes or context")
+    lab_date: str | None = Field(None, description="Report date indicated on document (YYYY-MM-DD)")
+    notes: str | None = Field(None, max_length=500, description="Patient notes or context")
 
 
 class PatientDocumentResponse(BaseModel):
@@ -175,7 +175,7 @@ class PatientDocumentResponse(BaseModel):
     sha256_checksum: str
     uploaded_at: str
     review_status: DocumentReviewStatus = DocumentReviewStatus.PENDING_CLINICAL_REVIEW
-    clinical_notes: Optional[str] = None
+    clinical_notes: str | None = None
     statutory_notice: str = (
         "Patient-uploaded document stored securely in sovereign Indian cloud vault. "
         "Requires clinician verification prior to clinical EHR incorporation."
@@ -188,8 +188,8 @@ class DpdpConsentPreferences(BaseModel):
     purpose_b_testing_reminders: bool = Field(True, description="Automated testing & visit alerts via SMS/WhatsApp")
     purpose_c_research_anonymized: bool = Field(False, description="De-identified research cohort contribution")
     caregiver_access_permitted: bool = Field(False, description="Designated family caregiver viewing access")
-    caregiver_name: Optional[str] = Field(None, description="Authorized caregiver name")
-    caregiver_phone_masked: Optional[str] = Field(None, description="Masked caregiver phone")
+    caregiver_name: str | None = Field(None, description="Authorized caregiver name")
+    caregiver_phone_masked: str | None = Field(None, description="Masked caregiver phone")
     last_updated_at: str
     notice: str = "Consent may be withdrawn or modified at any time under DPDP Act 2023 Section 6."
 
@@ -201,8 +201,8 @@ class UpdateConsentRequest(BaseModel):
     purpose_b_testing_reminders: bool
     purpose_c_research_anonymized: bool
     caregiver_access_permitted: bool = False
-    caregiver_name: Optional[str] = None
-    caregiver_phone_e164: Optional[str] = None
+    caregiver_name: str | None = None
+    caregiver_phone_e164: str | None = None
 
 
 class ActivePrescriptionView(BaseModel):
@@ -212,7 +212,7 @@ class ActivePrescriptionView(BaseModel):
     frequency: str
     route: str = "ORAL"
     prescribed_by: str
-    instructions: Optional[str] = None
+    instructions: str | None = None
     is_active: bool = True
 
 
@@ -225,12 +225,12 @@ class PatientPortalOverviewResponse(BaseModel):
     age: int
     gender: str
     primary_diabetologist: str
-    recent_readings: List[PatientVitalsReadingResponse] = Field(default_factory=list)
-    active_prescriptions: List[ActivePrescriptionView] = Field(default_factory=list)
-    recent_adherence_logs: List[PatientAdherenceLogResponse] = Field(default_factory=list)
-    recent_documents: List[PatientDocumentResponse] = Field(default_factory=list)
+    recent_readings: list[PatientVitalsReadingResponse] = Field(default_factory=list)
+    active_prescriptions: list[ActivePrescriptionView] = Field(default_factory=list)
+    recent_adherence_logs: list[PatientAdherenceLogResponse] = Field(default_factory=list)
+    recent_documents: list[PatientDocumentResponse] = Field(default_factory=list)
     consent_preferences: DpdpConsentPreferences
-    upcoming_followup: Optional[str] = None
+    upcoming_followup: str | None = None
     statutory_disclaimer: str = (
         "MIND-DM Patient Portal is an informational companion for personal tracking and "
         "communication with your doctor. It does NOT provide diagnosis, emergency triaging, "

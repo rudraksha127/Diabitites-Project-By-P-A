@@ -5,24 +5,26 @@ rate of change, robust envelopes, suspected artefacts, and quality distributions
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory, SignalQualityStatus
 from mind_dm.data_engineering.signal_quality.evidence_records import (
     ArtefactEvidenceRecord,
     ObservationQualityRecord,
 )
+from mind_dm.data_engineering.signal_quality.taxonomy import SignalQualityStatus
 
 
 class SignalQualityVisualizer:
     """Renders 12 publication-grade signal quality and artefact figures."""
 
-    def __init__(self, output_dir: Union[str, Path] = "reports/figures/signal_quality") -> None:
+    def __init__(self, output_dir: str | Path = "reports/figures/signal_quality") -> None:
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
         plt.style.use("seaborn-v0_8-whitegrid" if "seaborn-v0_8-whitegrid" in plt.style.available else "default")
@@ -30,7 +32,7 @@ class SignalQualityVisualizer:
     def plot_fig1_original_with_flagged_intervals(
         self,
         df_cgm: pd.DataFrame,
-        evidence_records: List[ArtefactEvidenceRecord],
+        evidence_records: list[ArtefactEvidenceRecord],
         time_col: str = "event_time",
         value_col: str = "glucose_canonical_value",
         filename: str = "fig1_cgm_flagged_intervals.png",
@@ -267,7 +269,7 @@ class SignalQualityVisualizer:
 
     def plot_fig9_quality_component_summary(
         self,
-        quality_records: List[ObservationQualityRecord],
+        quality_records: list[ObservationQualityRecord],
         filename: str = "fig9_quality_dimension_radar.png",
     ) -> Path:
         """Figure 9: Summary of average scores across 10 quality dimensions."""
@@ -349,7 +351,7 @@ class SignalQualityVisualizer:
     def plot_fig11_raw_vs_flagged_observation_view(
         self,
         df_cgm: pd.DataFrame,
-        quality_records: List[ObservationQualityRecord],
+        quality_records: list[ObservationQualityRecord],
         time_col: str = "event_time",
         value_col: str = "glucose_canonical_value",
         filename: str = "fig11_raw_vs_flagged_view.png",
@@ -393,7 +395,7 @@ class SignalQualityVisualizer:
 
     def plot_fig12_track_a_vs_track_b_quality_reports(
         self,
-        summary_stats: Dict[str, Any],
+        summary_stats: dict[str, Any],
         filename: str = "fig12_track_a_vs_b_quality.png",
     ) -> Path:
         """Figure 12: Quality distribution comparison between Track A and Track B."""

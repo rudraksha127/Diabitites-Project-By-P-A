@@ -4,7 +4,6 @@ Executes baseline imputation algorithms while preserving original raw observatio
 and generating explicit imputation masks for experimental auditing.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
@@ -16,7 +15,7 @@ class BaselineImputer:
     def forward_fill(
         values: np.ndarray,
         max_gap_steps: int = 2,
-    ) -> Tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray]:
         """Apply last observation carried forward (LOCF) within max_gap_steps.
         
         Args:
@@ -50,9 +49,9 @@ class BaselineImputer:
     @staticmethod
     def time_weighted_linear_interpolation(
         values: np.ndarray,
-        timestamps: Union[List[pd.Timestamp], pd.Series],
+        timestamps: list[pd.Timestamp] | pd.Series,
         max_gap_minutes: float = 45.0,
-    ) -> Tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray]:
         """Apply linear interpolation bounded by elapsed time gap.
         
         CRITICAL: Strictly permitted only for retrospective analysis.
@@ -90,7 +89,7 @@ class BaselineImputer:
     def median_impute(
         values: np.ndarray,
         training_median: float,
-    ) -> Tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray]:
         """Replace missing values with frozen training set median."""
         imputed = values.copy()
         was_imputed = np.isnan(values)

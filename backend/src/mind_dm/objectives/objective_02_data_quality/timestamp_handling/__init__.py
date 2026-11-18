@@ -4,9 +4,9 @@ from datetime import datetime, timedelta
 from typing import List
 
 
-def detect_sampling_irregularities(timestamps: List[datetime], expected_interval_min: float = 15.0) -> List[int]:
+def detect_sampling_irregularities(timestamps: list[datetime], expected_interval_min: float = 15.0) -> list[int]:
     """Identify indices where sampling delta departs significantly from nominal cadence."""
-    irregular_indices: List[int] = []
+    irregular_indices: list[int] = []
     nominal_delta = timedelta(minutes=expected_interval_min)
     tolerance = timedelta(minutes=expected_interval_min * 0.5)
 

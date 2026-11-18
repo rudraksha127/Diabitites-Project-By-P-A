@@ -4,8 +4,8 @@ Discretizes irregular continuous time series onto a uniform temporal grid with
 explicit unobserved masks, strict non-interpolation, and multi-value aggregation.
 """
 
-from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -33,7 +33,7 @@ class FixedGridAdapter:
         end_time: pd.Timestamp,
         time_col: str = "event_time",
         value_col: str = "glucose_canonical_value",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Align sequence observations to uniform regular grid slots.
         
         Args:
@@ -57,7 +57,7 @@ class FixedGridAdapter:
 
         x_grid = np.full(n_slots, np.nan, dtype=np.float64)
         m_grid = np.zeros(n_slots, dtype=np.int32)
-        orig_times: List[Optional[str]] = [None] * n_slots
+        orig_times: list[str | None] = [None] * n_slots
         bin_counts = np.zeros(n_slots, dtype=np.int32)
 
         if len(df_sequence) == 0:
@@ -74,8 +74,8 @@ class FixedGridAdapter:
         raw_times = pd.to_datetime(df_sequence[time_col])
         raw_vals = df_sequence[value_col].to_numpy(dtype=np.float64)
 
-        slot_values: Dict[int, List[float]] = {i: [] for i in range(n_slots)}
-        slot_orig_times: Dict[int, List[pd.Timestamp]] = {i: [] for i in range(n_slots)}
+        slot_values: dict[int, list[float]] = {i: [] for i in range(n_slots)}
+        slot_orig_times: dict[int, list[pd.Timestamp]] = {i: [] for i in range(n_slots)}
 
         for raw_t, raw_v in zip(raw_times, raw_vals):
             if pd.isna(raw_t) or pd.isna(raw_v):

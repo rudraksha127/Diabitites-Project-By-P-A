@@ -2,9 +2,10 @@
 Prompt 19/54: Serializes and reloads model state dictionaries, optimizer state, configs, and metadata.
 """
 
-from pathlib import Path
-from typing import Any, Dict, Optional, Tuple, Union
 import json
+from pathlib import Path
+from typing import Any
+
 import torch
 import torch.nn as nn
 
@@ -12,7 +13,7 @@ import torch.nn as nn
 class LSTMCheckpointManager:
     """Manages atomic saving and loading of model checkpoints with metadata."""
 
-    def __init__(self, checkpoints_dir: Union[str, Path] = Path("artifacts/models/lstm")):
+    def __init__(self, checkpoints_dir: str | Path = Path("artifacts/models/lstm")):
         self.checkpoints_dir = Path(checkpoints_dir)
         self.checkpoints_dir.mkdir(parents=True, exist_ok=True)
 
@@ -20,11 +21,11 @@ class LSTMCheckpointManager:
         self,
         model: nn.Module,
         model_name: str,
-        config: Dict[str, Any],
-        optimizer: Optional[torch.optim.Optimizer] = None,
+        config: dict[str, Any],
+        optimizer: torch.optim.Optimizer | None = None,
         epoch: int = 0,
         best_val_score: float = 0.0,
-        metadata: Optional[Dict[str, Any]] = None,
+        metadata: dict[str, Any] | None = None,
     ) -> Path:
         """Saves PyTorch model checkpoint (.pt) and accompanying metadata JSON."""
         ckpt_path = self.checkpoints_dir / f"{model_name}.pt"
@@ -57,9 +58,9 @@ class LSTMCheckpointManager:
     def load_checkpoint(
         self,
         model: nn.Module,
-        model_name_or_path: Union[str, Path],
+        model_name_or_path: str | Path,
         device: torch.device = torch.device("cpu"),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Loads state dictionary into model instance and returns checkpoint dict."""
         path = Path(model_name_or_path)
         if not path.exists():
@@ -76,6 +77,6 @@ class LSTMCheckpointManager:
 class GRUCheckpointManager(LSTMCheckpointManager):
     """Manages atomic saving and loading of GRU model checkpoints with metadata."""
 
-    def __init__(self, checkpoints_dir: Union[str, Path] = Path("artifacts/models/gru")):
+    def __init__(self, checkpoints_dir: str | Path = Path("artifacts/models/gru")):
         super().__init__(checkpoints_dir=checkpoints_dir)
 

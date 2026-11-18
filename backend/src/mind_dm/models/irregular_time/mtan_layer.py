@@ -14,7 +14,6 @@ MATHEMATICAL SPECIFICATION:
    H(tau_k) = sum_i attention_weight(t_i, tau_k) * (W_v * x_i)
 """
 
-from typing import Optional, Tuple
 import numpy as np
 import torch
 import torch.nn as nn
@@ -83,7 +82,7 @@ class MultiTimeAttentionLayer(nn.Module):
         x: torch.Tensor,
         timestamps: torch.Tensor,
         masks: torch.Tensor,
-        lengths: Optional[torch.Tensor] = None,
+        lengths: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """Forward pass computing continuous temporal attention.
         

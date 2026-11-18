@@ -11,17 +11,16 @@ import os
 import threading
 import time
 import uuid
-from datetime import datetime, timezone
-from typing import Any, Dict, Optional, Set
+from typing import Any
+
 import jwt
 
 from mind_dm.core.config import settings
 from mind_dm.security.models import (
-    Permission,
     ROLE_PERMISSIONS_MAP,
+    Permission,
     TokenPayload,
     UserRole,
-    UserSecurityContext,
 )
 
 
@@ -29,7 +28,7 @@ class PasswordService:
     """PBKDF2-HMAC-SHA256 password hashing with random salt generation."""
 
     @staticmethod
-    def hash_password(password: str, salt: Optional[str] = None) -> tuple[str, str]:
+    def hash_password(password: str, salt: str | None = None) -> tuple[str, str]:
         """Generate hash and salt for given plaintext password."""
         if not salt:
             salt = os.urandom(16).hex()
@@ -53,7 +52,7 @@ class TokenRevocationRegistry:
     """Thread-safe in-memory JTI revocation registry."""
 
     def __init__(self) -> None:
-        self._revoked_jtis: Dict[str, int] = {}
+        self._revoked_jtis: dict[str, int] = {}
         self._lock = threading.Lock()
 
     def revoke(self, jti: str, exp: int) -> None:
@@ -87,9 +86,9 @@ class TokenService:
     """JWT Token management service."""
 
     @staticmethod
-    def resolve_permissions(roles: list[UserRole]) -> Set[Permission]:
+    def resolve_permissions(roles: list[UserRole]) -> set[Permission]:
         """Aggregate atomic permissions across all assigned roles."""
-        perms: Set[Permission] = set()
+        perms: set[Permission] = set()
         for r in roles:
             perms.update(ROLE_PERMISSIONS_MAP.get(r, set()))
         return perms
@@ -104,7 +103,7 @@ class TokenService:
         mfa_verified: bool = False,
         expires_minutes: int = 60,
         is_break_glass: bool = False,
-        break_glass_ticket: Optional[str] = None,
+        break_glass_ticket: str | None = None,
     ) -> str:
         """Mint signed JWT access token with resolved permissions and tenant context."""
         now = int(time.time())
@@ -112,7 +111,7 @@ class TokenService:
         jti = f"jwt-{uuid.uuid4().hex}"
         permissions = cls.resolve_permissions(roles)
 
-        payload: Dict[str, Any] = {
+        payload: dict[str, Any] = {
             "sub": user_id,
             "email": email,
             "tenant_id": tenant_id,

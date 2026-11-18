@@ -16,8 +16,6 @@ means changing ``mind_dm.evaluation.calibration`` once, not five places.
 
 from __future__ import annotations
 
-from typing import Optional
-
 from mind_dm.evaluation.abstention import (
     AbstentionReason,
     DataSufficiencyEngine,
@@ -60,7 +58,7 @@ def default_clinical_thresholds() -> ClinicalWarningThresholds:
 class RiskPredictionService:
     """Scores a patient only when the longitudinal record supports it."""
 
-    def __init__(self, thresholds: Optional[ClinicalWarningThresholds] = None) -> None:
+    def __init__(self, thresholds: ClinicalWarningThresholds | None = None) -> None:
         self.thresholds = thresholds or default_clinical_thresholds()
         self.warning_engine = ClinicalWarningEngine(self.thresholds)
 

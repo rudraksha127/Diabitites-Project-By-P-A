@@ -4,8 +4,8 @@ Verifies that temporal sequence extraction introduces zero unexplained event los
 guarantees strict anti-leakage compliance, and preserves original timestamps.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
-import numpy as np
+from typing import Any
+
 import pandas as pd
 
 
@@ -15,10 +15,10 @@ class TemporalSequenceAuditor:
     @staticmethod
     def audit_sequence_information_preservation(
         source_df: pd.DataFrame,
-        sequence_dict: Dict[str, Any],
+        sequence_dict: dict[str, Any],
         time_col: str = "event_time",
         event_id_col: str = "event_id",
-    ) -> Tuple[bool, List[str]]:
+    ) -> tuple[bool, list[str]]:
         """Verify that a generated sequence accounts for all eligible source events without loss.
         
         Returns:
@@ -64,7 +64,7 @@ class TemporalSequenceAuditor:
         event_times: pd.Series,
         recorded_times: pd.Series,
         index_timestamp: pd.Timestamp,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Audit for temporal leakage when event occurrence differs from EHR documentation time."""
         t0 = pd.to_datetime(index_timestamp)
         e_times = pd.to_datetime(event_times)

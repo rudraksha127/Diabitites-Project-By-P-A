@@ -2,7 +2,6 @@
 Prompt 18/54: Provides automated early termination of unpromising trials.
 """
 
-from typing import Optional
 import optuna
 
 

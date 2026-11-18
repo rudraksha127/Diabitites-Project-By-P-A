@@ -7,15 +7,16 @@ Executes baseline models on the UCI 130 Inpatient dataset for:
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
-from mind_dm.models.baselines import (
-    RuleBasedEventClassifier,
-    LogisticRegressionBaseline,
-)
 from mind_dm.experiments.baselines.evaluation import BaselineEvaluator
+from mind_dm.models.baselines import (
+    LogisticRegressionBaseline,
+    RuleBasedEventClassifier,
+)
 
 
 class TrackBClassificationExperimentRunner:
@@ -24,7 +25,7 @@ class TrackBClassificationExperimentRunner:
     def __init__(self, data_root: Path = Path("data/model_ready")):
         self.data_root = data_root
 
-    def load_dataset(self, split: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    def load_dataset(self, split: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         feat_path = self.data_root / "track_b" / "uci_130" / split / "tabular_encounters.parquet"
         label_path = self.data_root / "labels" / "uci_130" / split / "prediction_labels.parquet"
 
@@ -37,9 +38,9 @@ class TrackBClassificationExperimentRunner:
 
     def run_experiments(
         self,
-        save_artifacts_dir: Optional[Path] = None,
-    ) -> List[Dict[str, Any]]:
-        all_results: List[Dict[str, Any]] = []
+        save_artifacts_dir: Path | None = None,
+    ) -> list[dict[str, Any]]:
+        all_results: list[dict[str, Any]] = []
 
         df_train_feat, df_train_labels = self.load_dataset("train")
         df_test_feat, df_test_labels = self.load_dataset("test")
@@ -144,7 +145,7 @@ class TrackBClassificationExperimentRunner:
                     "y_prob": probs,
                 })
 
-                def metric_fn(sub_df: pd.DataFrame) -> Dict[str, float]:
+                def metric_fn(sub_df: pd.DataFrame) -> dict[str, float]:
                     m = BaselineEvaluator.evaluate_classification(
                         sub_df["y_true"].to_numpy(),
                         sub_df["y_pred"].to_numpy(),

@@ -2,19 +2,20 @@
 Prompt 18/54: Audits Task B1 feasibility under optimization, preserving clinical validity invariants.
 """
 
-from typing import Dict, Any, List
+from typing import Any
+
 import numpy as np
 
-from mind_dm.optimization.study_manager import OptimizationStudyManager
-from mind_dm.optimization.objective_factory import BoostingObjectiveFactory
 from mind_dm.optimization.model_selection import BoostingModelSelector
+from mind_dm.optimization.objective_factory import BoostingObjectiveFactory
+from mind_dm.optimization.study_manager import OptimizationStudyManager
 
 
 class TrackBOptimizationRegressionRunner:
     """Audits Task B1 optimization eligibility and executes synthetic verification."""
 
     @staticmethod
-    def audit_task_b1_feasibility() -> Dict[str, Any]:
+    def audit_task_b1_feasibility() -> dict[str, Any]:
         return {
             "task_id": "TASK_B1",
             "task_name": "Longitudinal Outpatient HbA1c Trajectory Forecasting",
@@ -28,7 +29,7 @@ class TrackBOptimizationRegressionRunner:
         }
 
     @staticmethod
-    def run_synthetic_optimization_benchmark(n_trials: int = 5) -> Dict[str, Any]:
+    def run_synthetic_optimization_benchmark(n_trials: int = 5) -> dict[str, Any]:
         """Validates optimization machinery on synthetic longitudinal HbA1c schema."""
         np.random.seed(42)
         X_tr = np.random.randn(80, 5)

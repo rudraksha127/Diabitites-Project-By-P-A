@@ -1,0 +1,398 @@
+{
+  "$defs": {
+    "DataQualityStatus": {
+      "description": "Detailed observation-level data quality flag.",
+      "enum": [
+        "VALID_OBSERVED",
+        "SUSPECT_PISA_COMPRESSION",
+        "SUSPECT_SENSOR_JUMP",
+        "SENSOR_WARMUP",
+        "CALIBRATION_CYCLE",
+        "IMPUTED_SERIES",
+        "SIMULATED_MISSING",
+        "SYNTHETIC_NOISE",
+        "UNVERIFIED"
+      ],
+      "title": "DataQualityStatus",
+      "type": "string"
+    },
+    "EventSource": {
+      "description": "Originating recording device or system.",
+      "enum": [
+        "CONTINUOUS_SENSOR",
+        "POINT_OF_CARE_STRIP",
+        "HOSPITAL_LAB_EHR",
+        "PHYSICIAN_ORDER",
+        "PHARMACY_DISPENSING_LOG",
+        "ADMINISTRATIVE_DISCHARGE",
+        "PATIENT_SELF_REPORT",
+        "UNKNOWN"
+      ],
+      "title": "EventSource",
+      "type": "string"
+    },
+    "EventType": {
+      "description": "Canonical clinical event typology.",
+      "enum": [
+        "CGM_MEASUREMENT",
+        "LABORATORY_RESULT",
+        "MEDICATION_PRESCRIPTION",
+        "MEDICATION_ADMINISTRATION",
+        "MEDICATION_DISPENSING",
+        "MEDICATION_REFILL",
+        "MEDICATION_ADHERENCE",
+        "REGIMEN_CHANGE",
+        "DIAGNOSIS_RECORD",
+        "ENCOUNTER_EPISODE",
+        "OUTCOME_EVENT",
+        "SENSOR_STATE_CHANGE"
+      ],
+      "title": "EventType",
+      "type": "string"
+    },
+    "GlucoseUnit": {
+      "description": "Standardized and raw glucose units.",
+      "enum": [
+        "mg/dL",
+        "mmol/L"
+      ],
+      "title": "GlucoseUnit",
+      "type": "string"
+    },
+    "MissingnessTypology": {
+      "description": "Formal biomedical missingness category for missing or unmeasured data.",
+      "enum": [
+        "PRESENT",
+        "NOT_MEASURED",
+        "NOT_RECORDED",
+        "UNKNOWN",
+        "NOT_APPLICABLE",
+        "STRUCTURALLY_UNAVAILABLE",
+        "RESTRICTED",
+        "SENSOR_GAP",
+        "SOURCE_FAILURE",
+        "UNVERIFIED"
+      ],
+      "title": "MissingnessTypology",
+      "type": "string"
+    },
+    "ProvenanceType": {
+      "description": "Epistemic status of data points.",
+      "enum": [
+        "OBSERVED",
+        "IMPUTED",
+        "DERIVED",
+        "SIMULATED_CORRUPTION"
+      ],
+      "title": "ProvenanceType",
+      "type": "string"
+    },
+    "TimestampPrecision": {
+      "description": "Temporal precision of documented clinical timestamps.",
+      "enum": [
+        "EXACT_TIMESTAMP",
+        "MINUTE_ONLY",
+        "HOUR_ONLY",
+        "DATE_ONLY",
+        "MONTH_ONLY",
+        "YEAR_ONLY",
+        "UNKNOWN"
+      ],
+      "title": "TimestampPrecision",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Track A: Specialized Continuous Glucose Monitoring observation.",
+  "properties": {
+    "event_id": {
+      "description": "Unique event identifier (e.g. EVT-01HQ...)",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "patient_key": {
+      "description": "Foreign key linking to PatientRecord",
+      "title": "Patient Key",
+      "type": "string"
+    },
+    "source_dataset_id": {
+      "description": "Originating dataset identifier",
+      "title": "Source Dataset Id",
+      "type": "string"
+    },
+    "event_type": {
+      "$ref": "#/$defs/EventType",
+      "description": "Canonical clinical event category"
+    },
+    "event_time": {
+      "description": "Timestamp when clinical phenomenon or measurement occurred",
+      "format": "date-time",
+      "title": "Event Time",
+      "type": "string"
+    },
+    "recorded_time": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Timestamp when record was logged in source system",
+      "title": "Recorded Time"
+    },
+    "effective_start_time": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Start of active condition or medication window",
+      "title": "Effective Start Time"
+    },
+    "effective_end_time": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "End of active condition or medication window",
+      "title": "Effective End Time"
+    },
+    "timestamp_precision": {
+      "$ref": "#/$defs/TimestampPrecision",
+      "default": "MINUTE_ONLY",
+      "description": "Temporal resolution of the recorded timestamp"
+    },
+    "timezone_information": {
+      "default": "UNKNOWN",
+      "description": "Documented local timezone (e.g. Asia/Shanghai, UTC)",
+      "title": "Timezone Information",
+      "type": "string"
+    },
+    "event_source": {
+      "$ref": "#/$defs/EventSource",
+      "default": "UNKNOWN",
+      "description": "Hardware, clinical, or administrative source"
+    },
+    "source_record_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Traceability pointer in raw spreadsheet or table",
+      "title": "Source Record Reference"
+    },
+    "original_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unmodified recorded source value",
+      "title": "Original Value"
+    },
+    "original_unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unmodified recorded unit in source system",
+      "title": "Original Unit"
+    },
+    "canonical_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Harmonized standardized value",
+      "title": "Canonical Value"
+    },
+    "canonical_unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Harmonized UCUM clinical unit",
+      "title": "Canonical Unit"
+    },
+    "data_quality_status": {
+      "$ref": "#/$defs/DataQualityStatus",
+      "default": "VALID_OBSERVED",
+      "description": "Specific observation quality flag"
+    },
+    "missingness_status": {
+      "$ref": "#/$defs/MissingnessTypology",
+      "default": "PRESENT",
+      "description": "Formal missingness categorization"
+    },
+    "provenance_reference": {
+      "description": "Foreign key linking to ProvenanceRecord",
+      "title": "Provenance Reference",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "description": "Contract schema version",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sensor_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unique sensor serial or probe identifier",
+      "title": "Sensor Id"
+    },
+    "device_id": {
+      "default": "UNKNOWN",
+      "description": "Sensor model (e.g. Abbott FreeStyle Libre, Dexcom G4)",
+      "title": "Device Id",
+      "type": "string"
+    },
+    "glucose_original_value": {
+      "description": "Raw observed glucose reading",
+      "title": "Glucose Original Value",
+      "type": "number"
+    },
+    "glucose_original_unit": {
+      "$ref": "#/$defs/GlucoseUnit",
+      "description": "Source glucose unit (mg/dL or mmol/L)"
+    },
+    "glucose_canonical_value": {
+      "description": "Harmonized interstitial glucose in mg/dL (physiologically bounded: 20\u2013600)",
+      "maximum": 600.0,
+      "minimum": 20.0,
+      "title": "Glucose Canonical Value",
+      "type": "number"
+    },
+    "glucose_canonical_unit": {
+      "const": "mg/dL",
+      "default": "mg/dL",
+      "description": "Standardized glucose unit",
+      "title": "Glucose Canonical Unit",
+      "type": "string"
+    },
+    "source_sampling_interval_min": {
+      "default": 15.0,
+      "description": "Nominal sampling interval in minutes",
+      "title": "Source Sampling Interval Min",
+      "type": "number"
+    },
+    "rate_of_change": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "First derivative dG/dt in mg/dL/min",
+      "title": "Rate Of Change"
+    },
+    "acceleration": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Second derivative d^2G/dt^2 in mg/dL/min^2",
+      "title": "Acceleration"
+    },
+    "is_pisa_artefact": {
+      "default": false,
+      "description": "True if pressure-induced sensor attenuation suspected",
+      "title": "Is Pisa Artefact",
+      "type": "boolean"
+    },
+    "is_warmup_period": {
+      "default": false,
+      "description": "True if within initial sensor insertion warmup",
+      "title": "Is Warmup Period",
+      "type": "boolean"
+    },
+    "quality_tier": {
+      "default": "TIER_1_HIGH",
+      "description": "Sensor accuracy tier: TIER_1_HIGH, TIER_2_MODERATE, TIER_3_UNRELIABLE",
+      "title": "Quality Tier",
+      "type": "string"
+    },
+    "provenance_type": {
+      "$ref": "#/$defs/ProvenanceType",
+      "default": "OBSERVED",
+      "description": "OBSERVED, IMPUTED, or SIMULATED"
+    }
+  },
+  "required": [
+    "event_id",
+    "patient_key",
+    "source_dataset_id",
+    "event_type",
+    "event_time",
+    "provenance_reference",
+    "glucose_original_value",
+    "glucose_original_unit",
+    "glucose_canonical_value"
+  ],
+  "title": "CGMObservationRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

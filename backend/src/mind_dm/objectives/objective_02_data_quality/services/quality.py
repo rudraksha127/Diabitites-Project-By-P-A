@@ -18,8 +18,9 @@ one assessment, so Objective 02 cannot disagree with the shared engines.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from datetime import datetime
-from typing import Any, List, Optional, Sequence, Union
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -45,8 +46,8 @@ class DataQualityService:
 
     @staticmethod
     def assess_series(
-        timestamps: Sequence[Union[datetime, str]],
-        values: Sequence[Optional[float]],
+        timestamps: Sequence[datetime | str],
+        values: Sequence[float | None],
         patient_id: str = "unidentified",
         expected_interval_minutes: float = 15.0,
         min_valid_observations: int = MIN_VALID_OBSERVATIONS,
@@ -95,7 +96,7 @@ class DataQualityService:
                 / 3600.0
             )
 
-        gaps: List[dict[str, Any]] = GapDetector.detect_cgm_gaps(
+        gaps: list[dict[str, Any]] = GapDetector.detect_cgm_gaps(
             list(timestamps),
             expected_interval_minutes=expected_interval_minutes,
             gap_threshold_minutes=expected_interval_minutes * 1.25,
@@ -138,9 +139,9 @@ class DataQualityService:
         longest_gap_minutes: float,
         gap_count: int,
         min_valid_observations: int,
-    ) -> List[str]:
+    ) -> list[str]:
         """Describe the issues in clinician-readable language."""
-        notes: List[str] = []
+        notes: list[str] = []
 
         if n_valid < min_valid_observations:
             notes.append(

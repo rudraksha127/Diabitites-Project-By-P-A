@@ -13,9 +13,8 @@ Statutory Invariants & Acceptance Gates:
 
 from __future__ import annotations
 
-from typing import List, Optional
-from fastapi import APIRouter, Depends, Query, status
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Depends, Query
+from pydantic import BaseModel
 
 from mind_dm.clinical.models import (
     CdsAcknowledgeRequest,
@@ -34,7 +33,6 @@ from mind_dm.clinical.models import (
 from mind_dm.clinical.service import clinician_dashboard_service
 from mind_dm.core.logging import request_id_ctx
 from mind_dm.security.authorization import (
-    get_current_user,
     require_roles,
 )
 from mind_dm.security.models import UserRole, UserSecurityContext
@@ -44,10 +42,10 @@ router = APIRouter(prefix="/api/v1", tags=["Clinician Dashboard & Review Queue"]
 
 @router.get("/dashboard/queue", response_model=ReviewQueueResponse, summary="Get Outpatient Review Queue")
 def get_dashboard_review_queue(
-    priority: Optional[str] = Query(None, description="Filter by priority (HIGH_PRIORITY_REVIEW, etc.)"),
-    freshness: Optional[str] = Query(None, description="Filter by freshness category"),
-    status: Optional[str] = Query(None, description="Filter by queue item status"),
-    search: Optional[str] = Query(None, description="Filter by patient name, UHID, or phone"),
+    priority: str | None = Query(None, description="Filter by priority (HIGH_PRIORITY_REVIEW, etc.)"),
+    freshness: str | None = Query(None, description="Filter by freshness category"),
+    status: str | None = Query(None, description="Filter by queue item status"),
+    search: str | None = Query(None, description="Filter by patient name, UHID, or phone"),
     user: UserSecurityContext = Depends(
         require_roles(
             UserRole.ROLE_CLINICIAN_RMP,
@@ -207,7 +205,7 @@ def get_clinical_review(
 
 @router.get(
     "/patients/{patient_id}/clinical-reviews",
-    response_model=List[ClinicalReviewRecord],
+    response_model=list[ClinicalReviewRecord],
     summary="List Patient Clinical Reviews",
 )
 def list_patient_clinical_reviews(
@@ -219,7 +217,7 @@ def list_patient_clinical_reviews(
             UserRole.ROLE_CLINIC_ADMIN,
         )
     ),
-) -> List[ClinicalReviewRecord]:
+) -> list[ClinicalReviewRecord]:
     """List historical audited clinical review records for a patient in reverse chronological order."""
     return clinician_dashboard_service.list_patient_clinical_reviews(
         patient_id=patient_id,

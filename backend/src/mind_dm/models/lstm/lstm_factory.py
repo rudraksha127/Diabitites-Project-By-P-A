@@ -2,11 +2,10 @@
 Prompt 19/54: Creates standardized LSTM regressor or classifier instances from configurations.
 """
 
-from typing import Any, Dict, Union
-import torch.nn as nn
+from typing import Any
 
-from mind_dm.models.lstm.lstm_regressor import LSTMRegressor
 from mind_dm.models.lstm.lstm_classifier import LSTMClassifier
+from mind_dm.models.lstm.lstm_regressor import LSTMRegressor
 
 
 class LSTMModelFactory:
@@ -15,8 +14,8 @@ class LSTMModelFactory:
     @staticmethod
     def create_model(
         task_type: str,
-        config: Dict[str, Any],
-    ) -> Union[LSTMRegressor, LSTMClassifier]:
+        config: dict[str, Any],
+    ) -> LSTMRegressor | LSTMClassifier:
         """Instantiates and returns an LSTM regressor or classifier.
         
         Args:

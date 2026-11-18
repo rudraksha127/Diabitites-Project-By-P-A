@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -14,7 +14,7 @@ from mind_dm.objectives.objective_03_medication_response.services.response impor
     MedicationResponseService,
 )
 
-CHANGE_TIME = datetime(2026, 5, 1, 8, 0, tzinfo=timezone.utc)
+CHANGE_TIME = datetime(2026, 5, 1, 8, 0, tzinfo=UTC)
 
 
 def _series(start_offset_days: float, count: int, value: float) -> list[tuple[datetime, float]]:

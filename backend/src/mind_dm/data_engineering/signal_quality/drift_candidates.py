@@ -4,12 +4,11 @@ Monitors multi-day baseline shifts across continuous wear sessions
 without conflating genuine metabolic trends with sensor deterioration.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
-from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory, ValidationStatus
 from mind_dm.data_engineering.signal_quality.evidence_records import ArtefactEvidenceRecord
+from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory, ValidationStatus
 
 
 class SensorDriftDetector:
@@ -26,14 +25,14 @@ class SensorDriftDetector:
     def screen_events(
         self,
         values: np.ndarray,
-        timestamps: Union[List[pd.Timestamp], pd.Series, np.ndarray],
+        timestamps: list[pd.Timestamp] | pd.Series | np.ndarray,
         patient_key: str = "PATIENT",
         dataset_id: str = "SHANGHAI_CGM",
         track_id: str = "track_a",
-    ) -> List[ArtefactEvidenceRecord]:
+    ) -> list[ArtefactEvidenceRecord]:
         """Screen long multi-day sessions for monotonic baseline drift."""
         n = len(values)
-        records: List[ArtefactEvidenceRecord] = []
+        records: list[ArtefactEvidenceRecord] = []
         if n < 96:  # Less than 24 hours of 15-min points
             return records
 

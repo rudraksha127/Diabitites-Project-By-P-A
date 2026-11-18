@@ -7,10 +7,10 @@ Enforces:
 4. Precision classification: EXACT_SECOND, MINUTE_ONLY, HOUR_ONLY, DATE_ONLY.
 """
 
-from datetime import date, datetime, timezone, timedelta
-from enum import Enum
 import re
-from typing import Any, Dict, Optional, Tuple, Union
+from datetime import UTC, date, datetime, timedelta, timezone
+from enum import Enum
+from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from mind_dm.data.ingestion.models import DecoupledTimestamps
@@ -36,10 +36,10 @@ class TemporalNormalizer:
         "DEFAULT_INDIA": "Asia/Kolkata",
     }
 
-    def __init__(self, default_source_system: Optional[str] = None) -> None:
+    def __init__(self, default_source_system: str | None = None) -> None:
         self.default_source_system = default_source_system
 
-    def get_source_timezone(self, source_system: Optional[str]) -> Optional[ZoneInfo]:
+    def get_source_timezone(self, source_system: str | None) -> ZoneInfo | None:
         """Resolves official timezone for a named source system."""
         system_key = source_system or self.default_source_system
         if not system_key:
@@ -55,10 +55,10 @@ class TemporalNormalizer:
     def normalize_timestamp(
         self,
         raw_val: Any,
-        source_system: Optional[str] = None,
-        explicit_tz_name: Optional[str] = None,
+        source_system: str | None = None,
+        explicit_tz_name: str | None = None,
         require_verified_tz: bool = False,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Parses heterogeneous date/time into a timezone-aware UTC datetime and precision metadata."""
         if raw_val is None or (isinstance(raw_val, str) and not raw_val.strip()):
             return {
@@ -73,7 +73,7 @@ class TemporalNormalizer:
         # 1. Native datetime
         if isinstance(raw_val, datetime):
             if raw_val.tzinfo is not None:
-                utc_dt = raw_val.astimezone(timezone.utc)
+                utc_dt = raw_val.astimezone(UTC)
                 tz_name = str(raw_val.tzinfo)
                 assumed = False
             else:
@@ -87,11 +87,11 @@ class TemporalNormalizer:
                         "is_timezone_assumed": True,
                         "status": "UNVERIFIED_TIMEZONE_BLOCKED",
                     }
-                target_tz = target_tz or timezone.utc
+                target_tz = target_tz or UTC
                 localized = raw_val.replace(tzinfo=target_tz)
-                utc_dt = localized.astimezone(timezone.utc)
+                utc_dt = localized.astimezone(UTC)
                 tz_name = str(target_tz)
-                assumed = target_tz == timezone.utc and explicit_tz_name is None
+                assumed = target_tz == UTC and explicit_tz_name is None
 
             prec = PrecisionTier.MINUTE_ONLY if raw_val.second == 0 and raw_val.microsecond == 0 else PrecisionTier.EXACT_SECOND
             return {
@@ -105,11 +105,11 @@ class TemporalNormalizer:
 
         # 2. Native date (Date-only)
         if isinstance(raw_val, date) and not isinstance(raw_val, datetime):
-            target_tz = self._resolve_target_tz(source_system, explicit_tz_name) or timezone.utc
+            target_tz = self._resolve_target_tz(source_system, explicit_tz_name) or UTC
             midnight = datetime(raw_val.year, raw_val.month, raw_val.day, 0, 0, 0, tzinfo=target_tz)
             return {
                 "original_value": raw_val.isoformat(),
-                "utc_datetime": midnight.astimezone(timezone.utc),
+                "utc_datetime": midnight.astimezone(UTC),
                 "precision": PrecisionTier.DATE_ONLY,
                 "timezone_name": str(target_tz),
                 "is_timezone_assumed": False,
@@ -124,7 +124,7 @@ class TemporalNormalizer:
             epoch_sec = float(raw_str)
             if epoch_sec > 1e11:  # Milliseconds epoch
                 epoch_sec /= 1000.0
-            utc_dt = datetime.fromtimestamp(epoch_sec, tz=timezone.utc)
+            utc_dt = datetime.fromtimestamp(epoch_sec, tz=UTC)
             return {
                 "original_value": raw_str,
                 "utc_datetime": utc_dt,
@@ -149,7 +149,7 @@ class TemporalNormalizer:
             clean_iso = raw_str.replace("Z", "+00:00")
             parsed_dt = datetime.fromisoformat(clean_iso)
             if parsed_dt.tzinfo is not None:
-                utc_dt = parsed_dt.astimezone(timezone.utc)
+                utc_dt = parsed_dt.astimezone(UTC)
                 return {
                     "original_value": raw_str,
                     "utc_datetime": utc_dt,
@@ -169,15 +169,15 @@ class TemporalNormalizer:
                         "is_timezone_assumed": True,
                         "status": "UNVERIFIED_TIMEZONE_BLOCKED",
                     }
-                target_tz = target_tz or timezone.utc
+                target_tz = target_tz or UTC
                 localized = parsed_dt.replace(tzinfo=target_tz)
-                utc_dt = localized.astimezone(timezone.utc)
+                utc_dt = localized.astimezone(UTC)
                 return {
                     "original_value": raw_str,
                     "utc_datetime": utc_dt,
                     "precision": iso_prec,
                     "timezone_name": str(target_tz),
-                    "is_timezone_assumed": target_tz == timezone.utc and explicit_tz_name is None,
+                    "is_timezone_assumed": target_tz == UTC and explicit_tz_name is None,
                     "status": "SUCCESS",
                 }
         except ValueError:
@@ -197,14 +197,14 @@ class TemporalNormalizer:
         ]:
             try:
                 naive_dt = datetime.strptime(raw_str, fmt)
-                target_tz = self._resolve_target_tz(source_system, explicit_tz_name) or timezone.utc
+                target_tz = self._resolve_target_tz(source_system, explicit_tz_name) or UTC
                 localized = naive_dt.replace(tzinfo=target_tz)
                 return {
                     "original_value": raw_str,
-                    "utc_datetime": localized.astimezone(timezone.utc),
+                    "utc_datetime": localized.astimezone(UTC),
                     "precision": prec,
                     "timezone_name": str(target_tz),
-                    "is_timezone_assumed": target_tz == timezone.utc and explicit_tz_name is None,
+                    "is_timezone_assumed": target_tz == UTC and explicit_tz_name is None,
                     "status": "SUCCESS",
                 }
             except ValueError:
@@ -221,12 +221,12 @@ class TemporalNormalizer:
 
     def _resolve_target_tz(
         self,
-        source_system: Optional[str],
-        explicit_tz_name: Optional[str],
-    ) -> Optional[Union[timezone, ZoneInfo]]:
+        source_system: str | None,
+        explicit_tz_name: str | None,
+    ) -> timezone | ZoneInfo | None:
         if explicit_tz_name:
             if explicit_tz_name.upper() == "UTC":
-                return timezone.utc
+                return UTC
             try:
                 return ZoneInfo(explicit_tz_name)
             except ZoneInfoNotFoundError:
@@ -236,14 +236,14 @@ class TemporalNormalizer:
     def create_decoupled_timestamps(
         self,
         effective_raw: Any,
-        recorded_raw: Optional[Any] = None,
-        source_system: Optional[str] = None,
-        ingestion_clock: Optional[datetime] = None,
+        recorded_raw: Any | None = None,
+        source_system: str | None = None,
+        ingestion_clock: datetime | None = None,
     ) -> DecoupledTimestamps:
         """Constructs and validates DecoupledTimestamps object satisfying all temporal causality invariants."""
-        now_utc = ingestion_clock or datetime.now(timezone.utc)
+        now_utc = ingestion_clock or datetime.now(UTC)
         if now_utc.tzinfo is None:
-            now_utc = now_utc.replace(tzinfo=timezone.utc)
+            now_utc = now_utc.replace(tzinfo=UTC)
 
         eff_res = self.normalize_timestamp(effective_raw, source_system=source_system)
         eff_dt = eff_res.get("utc_datetime") or now_utc

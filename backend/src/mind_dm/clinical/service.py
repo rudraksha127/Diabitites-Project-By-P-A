@@ -20,14 +20,19 @@ Statutory Invariants & Acceptance Gates:
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import hashlib
 import re
 import threading
-from typing import Any, Dict, List, Optional, Tuple
 import uuid
+from datetime import UTC, datetime
+from typing import Any
 
-from mind_dm.api.errors import AppException, DataSufficiencyException, ForbiddenException, NotFoundException, ValidationException
+from mind_dm.api.errors import (
+    AppException,
+    ForbiddenException,
+    NotFoundException,
+    ValidationException,
+)
 from mind_dm.clinical.models import (
     ActiveMedicationSummary,
     CdsAcknowledgeRequest,
@@ -37,12 +42,9 @@ from mind_dm.clinical.models import (
     ClinicalReviewDisposition,
     ClinicalReviewExportReport,
     ClinicalReviewRecord,
-    ClinicalReviewResponse,
     ClinicalReviewStatus,
     ClinicalTier,
     DataFreshnessCategory,
-    FollowupActionItem,
-    FollowupInterval,
     HumanClinicalAction,
     ModelOutputSnapshot,
     PreVisitSummary,
@@ -57,11 +59,9 @@ from mind_dm.clinical.models import (
     TrajectoryGlance,
 )
 from mind_dm.core.config import settings
-from mind_dm.core.logging import logger
 from mind_dm.evaluation.abstention import (
     AbstentionReason,
     DataSufficiencyEngine,
-    DataSufficiencyReport,
     PredictionDeliveryStatus,
 )
 
@@ -94,11 +94,11 @@ class ClinicianDashboardService:
     def __init__(self) -> None:
         self._lock = threading.RLock()
         # In-memory storage keyed by tenant_id -> Dict[queue_id, QueueItem]
-        self._queues: Dict[str, Dict[str, QueueItem]] = {}
+        self._queues: dict[str, dict[str, QueueItem]] = {}
         # In-memory storage for CDS warnings keyed by warning_id
-        self._warnings: Dict[str, Dict[str, Any]] = {}
+        self._warnings: dict[str, dict[str, Any]] = {}
         # In-memory storage for formal clinical reviews keyed by tenant_id -> Dict[review_id, ClinicalReviewRecord]
-        self._clinical_reviews: Dict[str, Dict[str, ClinicalReviewRecord]] = {}
+        self._clinical_reviews: dict[str, dict[str, ClinicalReviewRecord]] = {}
         self._seed_default_queue()
 
     def _assert_non_causal_language(self, text: str) -> None:
@@ -117,7 +117,7 @@ class ClinicianDashboardService:
                 )
             )
 
-    def _categorize_freshness(self, days: Optional[float]) -> Tuple[DataFreshnessCategory, Optional[float]]:
+    def _categorize_freshness(self, days: float | None) -> tuple[DataFreshnessCategory, float | None]:
         """Categorize recency of longitudinal observations."""
         if days is None:
             return DataFreshnessCategory.NO_RECORDS, None
@@ -133,15 +133,15 @@ class ClinicianDashboardService:
     def get_review_queue(
         self,
         tenant_id: str,
-        priority_filter: Optional[str] = None,
-        freshness_filter: Optional[str] = None,
-        status_filter: Optional[str] = None,
-        search_query: Optional[str] = None,
+        priority_filter: str | None = None,
+        freshness_filter: str | None = None,
+        status_filter: str | None = None,
+        search_query: str | None = None,
     ) -> ReviewQueueResponse:
         """Retrieve the prioritized review queue for today's outpatient clinic."""
         with self._lock:
             tenant_queue = self._queues.setdefault(tenant_id, {})
-            items: List[QueueItem] = list(tenant_queue.values())
+            items: list[QueueItem] = list(tenant_queue.values())
 
             # Apply Search Query
             if search_query:
@@ -186,7 +186,7 @@ class ClinicianDashboardService:
 
             return ReviewQueueResponse(
                 tenant_id=tenant_id,
-                generated_at=datetime.now(timezone.utc).isoformat(),
+                generated_at=datetime.now(UTC).isoformat(),
                 summary=summary,
                 items=items,
             )
@@ -195,8 +195,8 @@ class ClinicianDashboardService:
         self,
         tenant_id: str,
         patient_id: str,
-        actor: Optional[UserSecurityContext] = None,
-        correlation_id: Optional[str] = None,
+        actor: UserSecurityContext | None = None,
+        correlation_id: str | None = None,
     ) -> PreVisitSummary:
         """Assemble the 30-Second Pre-Consultation Summary for the attending diabetologist."""
         with self._lock:
@@ -252,11 +252,11 @@ class ClinicianDashboardService:
                 latest_bp = f"{int(bp_obs[-1].canonical_value)}/84"
 
             # 5. Determine Freshness & Recency
-            recency_days: Optional[float] = None
+            recency_days: float | None = None
             if observations:
                 try:
                     last_eff = datetime.fromisoformat(observations[-1].effective_time.replace("Z", "+00:00"))
-                    recency_days = max(0.0, (datetime.now(timezone.utc) - last_eff).total_seconds() / 86400.0)
+                    recency_days = max(0.0, (datetime.now(UTC) - last_eff).total_seconds() / 86400.0)
                 except Exception:
                     recency_days = 45.0
 
@@ -457,7 +457,7 @@ class ClinicianDashboardService:
                 phone_masked=patient.phone_masked,
                 abha_id=patient.abha_id,
                 primary_diabetologist=patient.primary_diabetologist,
-                generated_at=datetime.now(timezone.utc).isoformat(),
+                generated_at=datetime.now(UTC).isoformat(),
                 trajectory_glance=glance,
                 cds_disposition=cds_disposition,
                 active_regimens=active_regimens_summary,
@@ -470,7 +470,7 @@ class ClinicianDashboardService:
         tenant_id: str,
         patient_id: str,
         actor: UserSecurityContext,
-        correlation_id: Optional[str] = None,
+        correlation_id: str | None = None,
     ) -> CdsEvaluateResponse:
         """Formal Non-Device CDS Evaluation (POL-CDS-01 / Invariant: RMP Only)."""
         with self._lock:
@@ -513,14 +513,14 @@ class ClinicianDashboardService:
                     "patient_id": patient_id,
                     "clinical_tier": disp.clinical_tier.value,
                     "status": "PENDING_ACK",
-                    "created_at": datetime.now(timezone.utc).isoformat(),
+                    "created_at": datetime.now(UTC).isoformat(),
                 }
 
             return CdsEvaluateResponse(
                 evaluation_id=eval_id,
                 patient_id=patient_id,
                 tenant_id=tenant_id,
-                evaluated_at=datetime.now(timezone.utc).isoformat(),
+                evaluated_at=datetime.now(UTC).isoformat(),
                 delivery_status=disp.delivery_status,
                 clinical_tier=disp.clinical_tier,
                 calibrated_risk_score=disp.calibrated_risk_score,
@@ -538,7 +538,7 @@ class ClinicianDashboardService:
         warning_id: str,
         req: CdsAcknowledgeRequest,
         actor: UserSecurityContext,
-        correlation_id: Optional[str] = None,
+        correlation_id: str | None = None,
     ) -> CdsAcknowledgeResponse:
         """Acknowledge or Override a CDS Warning Card (POL-CDS-02 / Invariant: RMP Only)."""
         with self._lock:
@@ -569,7 +569,7 @@ class ClinicianDashboardService:
 
             warning["status"] = req.disposition
             warning["acknowledged_by"] = actor.user_id
-            warning["acknowledged_at"] = datetime.now(timezone.utc).isoformat()
+            warning["acknowledged_at"] = datetime.now(UTC).isoformat()
             warning["clinical_rationale"] = req.clinical_rationale
 
             audit_entry = audit_ledger.record_event(
@@ -615,8 +615,8 @@ class ClinicianDashboardService:
         self,
         actor: UserSecurityContext,
         req: RecordReviewDispositionRequest,
-        client_ip: Optional[str] = None,
-        correlation_id: Optional[str] = None,
+        client_ip: str | None = None,
+        correlation_id: str | None = None,
     ) -> ClinicalReviewRecord:
         """Record formal clinician disposition, notes, and follow-up plan (V2-P41 / Invariant: RMP Only).
         
@@ -650,7 +650,7 @@ class ClinicianDashboardService:
                     )
 
             # Determine model snapshot (preserve model context separately)
-            eval_resp: Optional[CdsEvaluateResponse] = None
+            eval_resp: CdsEvaluateResponse | None = None
             if req.evaluation_id and req.evaluation_id in self._warnings:
                 w = self._warnings[req.evaluation_id]
                 eval_resp = w.get("eval_response")
@@ -690,7 +690,7 @@ class ClinicianDashboardService:
             else:
                 status = ClinicalReviewStatus.COMPLETED
 
-            now_iso = datetime.now(timezone.utc).isoformat()
+            now_iso = datetime.now(UTC).isoformat()
             review_id = f"rev-{uuid.uuid4().hex[:12]}"
 
             human_action = HumanClinicalAction(
@@ -788,7 +788,7 @@ class ClinicianDashboardService:
         self,
         patient_id: str,
         actor: UserSecurityContext,
-    ) -> List[ClinicalReviewRecord]:
+    ) -> list[ClinicalReviewRecord]:
         """List all clinical review records for a patient in chronological order."""
         with self._lock:
             tenant_reviews = self._clinical_reviews.get(actor.tenant_id, {})
@@ -822,7 +822,7 @@ class ClinicianDashboardService:
             status=record.status,
             model_snapshot=record.model_snapshot,
             human_action=record.human_action,
-            generated_at=datetime.now(timezone.utc).isoformat(),
+            generated_at=datetime.now(UTC).isoformat(),
             is_diagnostic=False,
             statutory_disclaimer=settings.NON_DEVICE_CDS_DISCLAIMER,
         )
@@ -830,7 +830,7 @@ class ClinicianDashboardService:
     def _seed_default_queue(self) -> None:
         """Seed realistic outpatient queue entries for demo and verification."""
         default_tenant = "tenant-apollo-01"
-        now_iso = datetime.now(timezone.utc).isoformat()
+        now_iso = datetime.now(UTC).isoformat()
 
         seeded_items = [
             QueueItem(

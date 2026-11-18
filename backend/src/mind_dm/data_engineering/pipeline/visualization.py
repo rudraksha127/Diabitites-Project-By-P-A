@@ -5,18 +5,18 @@ split-wise distributions, scaling transformations, and record reconciliations.
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 
 
 class PreprocessingVisualizer:
     """Renders 12 publication-grade figures for the integrated preprocessing pipeline."""
 
-    def __init__(self, output_dir: Union[str, Path] = "reports/figures/preprocessing") -> None:
+    def __init__(self, output_dir: str | Path = "reports/figures/preprocessing") -> None:
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
         plt.style.use("seaborn-v0_8-whitegrid" if "seaborn-v0_8-whitegrid" in plt.style.available else "default")

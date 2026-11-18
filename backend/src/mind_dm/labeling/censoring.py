@@ -3,7 +3,8 @@
 Evaluates right-censoring boundaries and competing risk events across prospective horizons.
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import pandas as pd
 
 from mind_dm.labeling.task_contract import LabelStatus
@@ -16,7 +17,7 @@ class CensoringHandler:
     def evaluate_cgm_right_censoring(
         sensor_max_time: pd.Timestamp,
         required_horizon_time: pd.Timestamp,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Check whether sensor telemetry terminates before target horizon."""
         if sensor_max_time < required_horizon_time:
             truncated_minutes = (required_horizon_time - sensor_max_time).total_seconds() / 60.0
@@ -37,8 +38,8 @@ class CensoringHandler:
     @staticmethod
     def evaluate_inpatient_competing_risks(
         discharge_disposition_id: int,
-        competing_risk_codes: List[int] = [11, 13, 14, 19, 20, 21],
-    ) -> Dict[str, Any]:
+        competing_risk_codes: list[int] = [11, 13, 14, 19, 20, 21],
+    ) -> dict[str, Any]:
         """Check for in-hospital mortality or hospice discharge acting as competing risks."""
         if discharge_disposition_id in competing_risk_codes:
             return {

@@ -6,7 +6,7 @@ in compliance with ADA 2026 Standards of Care and biostatistical protocols.
 
 from dataclasses import asdict, dataclass, field
 from enum import Enum
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 
 class TaskStatus(str, Enum):
@@ -64,22 +64,22 @@ class PredictionTaskContract:
     target_unit: str
     target_definition: str
     label_type: LabelType
-    positive_class: Optional[str]
-    negative_class: Optional[str]
-    exclusion_criteria: List[str]
+    positive_class: str | None
+    negative_class: str | None
+    exclusion_criteria: list[str]
     outcome_availability: str
     followup_requirements: str
     censoring_policy: str
     missing_outcome_policy: str
     validation_strategy: str
-    evaluation_metrics: List[str]
+    evaluation_metrics: list[str]
     clinical_reference: str
     approval_status: TaskStatus
     known_limitations: str
-    blocking_reason: Optional[str] = None
-    extra_metadata: Dict[str, Any] = field(default_factory=dict)
+    blocking_reason: str | None = None
+    extra_metadata: dict[str, Any] = field(default_factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Convert task contract to dictionary."""
         d = asdict(self)
         d["research_track"] = self.research_track.value

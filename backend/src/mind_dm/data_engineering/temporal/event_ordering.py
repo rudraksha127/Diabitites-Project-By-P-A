@@ -5,8 +5,8 @@ and sensor event streams without inventing artificial temporal resolution.
 """
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple, Union
-import numpy as np
+from typing import Any
+
 import pandas as pd
 
 
@@ -15,10 +15,10 @@ class TemporalEventSorter:
 
     @staticmethod
     def sort_canonical_events(
-        events: List[Dict[str, Any]],
+        events: list[dict[str, Any]],
         time_key: str = "event_time",
         tie_breaker_key: str = "event_id",
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Sort event dictionaries chronologically.
         
         Args:
@@ -32,7 +32,7 @@ class TemporalEventSorter:
         if not events:
             return []
 
-        def sort_key(item: Dict[str, Any]) -> Tuple[datetime, str]:
+        def sort_key(item: dict[str, Any]) -> tuple[datetime, str]:
             raw_t = item.get(time_key)
             if isinstance(raw_t, datetime):
                 dt = raw_t
@@ -48,7 +48,7 @@ class TemporalEventSorter:
         df: pd.DataFrame,
         time_col: str = "event_time",
         tie_breaker_col: str = "event_id",
-        patient_col: Optional[str] = "patient_key",
+        patient_col: str | None = "patient_key",
     ) -> pd.DataFrame:
         """Sort DataFrame chronologically while preserving all simultaneous events."""
         df_sorted = df.copy()
@@ -64,7 +64,7 @@ class TemporalEventSorter:
     def identify_simultaneous_events(
         df: pd.DataFrame,
         time_col: str = "event_time",
-        patient_col: Optional[str] = "patient_key",
+        patient_col: str | None = "patient_key",
     ) -> pd.DataFrame:
         """Identify groups of events occurring at the exact same timestamp."""
         group_cols = [time_col]

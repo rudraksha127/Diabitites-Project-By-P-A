@@ -14,11 +14,14 @@ from __future__ import annotations
 import json
 import logging
 import os
-from pathlib import Path
 import threading
-from typing import Any, Dict, List, Optional, Tuple
+from pathlib import Path
+from typing import Any
 
-import polars as pl
+try:
+    import polars as pl  # type: ignore[import-not-found,import-untyped]
+except ImportError:
+    import polars as pl  # type: ignore
 
 from mind_dm.data.dataset_models import (
     BenchmarkSummaryItem,
@@ -68,15 +71,15 @@ class DatasetService:
         logger.info(f"DatasetService initialized with data_root: {self._data_root}")
 
         # Cached DataFrames
-        self._df_shanghai_t2dm: Optional[pl.DataFrame] = None
-        self._df_shanghai_t1dm: Optional[pl.DataFrame] = None
-        self._df_uci_encounters: Optional[pl.DataFrame] = None
-        self._df_uci_medications: Optional[pl.DataFrame] = None
-        self._df_synth_india: Optional[pl.DataFrame] = None
+        self._df_shanghai_t2dm: pl.DataFrame | None = None
+        self._df_shanghai_t1dm: pl.DataFrame | None = None
+        self._df_uci_encounters: pl.DataFrame | None = None
+        self._df_uci_medications: pl.DataFrame | None = None
+        self._df_synth_india: pl.DataFrame | None = None
 
         # Cached summaries and patient indexes
-        self._summaries_cache: Dict[str, Dict[str, Any]] = {}
-        self._patient_index_cache: Dict[str, pl.DataFrame] = {}
+        self._summaries_cache: dict[str, dict[str, Any]] = {}
+        self._patient_index_cache: dict[str, pl.DataFrame] = {}
 
     # -----------------------------------------------------------------------
     # Lazy Loaders
@@ -136,7 +139,7 @@ class DatasetService:
     # Catalog & Global Statistics
     # -----------------------------------------------------------------------
 
-    def get_catalog(self) -> List[DatasetCatalogItem]:
+    def get_catalog(self) -> list[DatasetCatalogItem]:
         """Return the authoritative catalog of all registered datasets."""
         return [
             DatasetCatalogItem(
@@ -273,7 +276,7 @@ class DatasetService:
                     },
                     "quality_profile": {
                         "tiers": quality_tiers,
-                        "pisa_artefacts_filtered": len(df.filter(pl.col("is_pisa_artefact") == True)),
+                        "pisa_artefacts_filtered": len(df.filter(pl.col("is_pisa_artefact"))),
                     },
                 }
 
@@ -315,7 +318,7 @@ class DatasetService:
                     },
                     "quality_profile": {
                         "data_completeness": "100%",
-                        "pisa_artefacts_filtered": len(df.filter(pl.col("is_pisa_artefact") == True)),
+                        "pisa_artefacts_filtered": len(df.filter(pl.col("is_pisa_artefact"))),
                     },
                 }
 
@@ -552,9 +555,9 @@ class DatasetService:
         dataset_id: str,
         page: int = 1,
         page_size: int = 20,
-        search: Optional[str] = None,
-        filter_risk: Optional[str] = None,
-        sort_by: Optional[str] = None,
+        search: str | None = None,
+        filter_risk: str | None = None,
+        sort_by: str | None = None,
         sort_dir: str = "asc",
     ) -> PaginatedPatientsResponse:
         """Paginate and search patients across any dataset."""
@@ -624,7 +627,7 @@ class DatasetService:
         paged_df = idx.slice(offset, page_size)
 
         # Convert to Pydantic items
-        items: List[PatientSummaryItem] = []
+        items: list[PatientSummaryItem] = []
         for row in paged_df.to_dicts():
             p_id = row["patient_id"]
             row_ds = row.get("dataset_id", dataset_id)
@@ -698,7 +701,7 @@ class DatasetService:
     # Patient Detail Profile
     # -----------------------------------------------------------------------
 
-    def get_patient_detail(self, dataset_id: str, patient_id: str) -> Optional[Dict[str, Any]]:
+    def get_patient_detail(self, dataset_id: str, patient_id: str) -> dict[str, Any] | None:
         """Return rich clinical profile of any patient from any dataset."""
         dataset_id = dataset_id.upper()
         patient_id = patient_id.strip()
@@ -808,7 +811,7 @@ class DatasetService:
         patient_id: str,
         resolution: str = "raw",
         limit: int = 1500,
-    ) -> Optional[PatientTimeseriesResponse]:
+    ) -> PatientTimeseriesResponse | None:
         """Fetch and optionally downsample CGM telemetry for responsive chart plotting."""
         dataset_id = dataset_id.upper()
         if dataset_id not in ("SHANGHAI_T2DM", "SHANGHAI_T1DM"):
@@ -828,7 +831,7 @@ class DatasetService:
         tbr = float((len(gl.filter(gl < 70)) / recs) * 100)
 
         resolution = resolution.lower()
-        points: List[CgmTelemetryPoint] = []
+        points: list[CgmTelemetryPoint] = []
 
         if resolution in ("1h", "1hour", "hourly"):
             grouped = pat_df.group_by_dynamic("event_time", every="1h").agg([
@@ -894,11 +897,11 @@ class DatasetService:
     # Patient Encounters & Medications
     # -----------------------------------------------------------------------
 
-    def get_patient_encounters(self, dataset_id: str, patient_id: str) -> List[EncounterItem]:
+    def get_patient_encounters(self, dataset_id: str, patient_id: str) -> list[EncounterItem]:
         """Return all hospital or outpatient encounters for a patient."""
         dataset_id = dataset_id.upper()
         patient_id = patient_id.strip()
-        items: List[EncounterItem] = []
+        items: list[EncounterItem] = []
 
         if dataset_id == "UCI_130_HOSPITALS":
             df = self._get_uci_encounters()
@@ -950,11 +953,11 @@ class DatasetService:
 
         return items
 
-    def get_patient_medications(self, dataset_id: str, patient_id: str) -> List[MedicationItem]:
+    def get_patient_medications(self, dataset_id: str, patient_id: str) -> list[MedicationItem]:
         """Return full medication administrations and prescriptions for a patient."""
         dataset_id = dataset_id.upper()
         patient_id = patient_id.strip()
-        items: List[MedicationItem] = []
+        items: list[MedicationItem] = []
 
         if dataset_id == "UCI_130_HOSPITALS":
             df_med = self._get_uci_medications()
@@ -994,7 +997,7 @@ class DatasetService:
     # Research Model Benchmarks & Validation Results
     # -----------------------------------------------------------------------
 
-    def get_all_benchmarks(self) -> List[BenchmarkSummaryItem]:
+    def get_all_benchmarks(self) -> list[BenchmarkSummaryItem]:
         """Combine all 10 benchmark result manifests into a structured list."""
         manifests_dir = self._data_root / "manifests"
         benchmark_files = [
@@ -1010,12 +1013,12 @@ class DatasetService:
             ("V2-P35_EXTERNAL_VALIDATION_RESULTS.json", "V2-P35", "External Cohort Validation & Transferability", "Validation"),
         ]
 
-        results: List[BenchmarkSummaryItem] = []
+        results: list[BenchmarkSummaryItem] = []
         for filename, prompt_id, title, phase in benchmark_files:
             p = manifests_dir / filename
             if p.exists():
                 try:
-                    with open(p, "r", encoding="utf-8") as fp:
+                    with open(p, encoding="utf-8") as fp:
                         data = json.load(fp)
                         key_metrics = {}
                         if "frozen_candidate" in data:

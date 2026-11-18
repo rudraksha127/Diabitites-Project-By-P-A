@@ -8,7 +8,7 @@ token schemas, and security contexts.
 from __future__ import annotations
 
 import enum
-from typing import Dict, List, Optional, Set
+
 from pydantic import BaseModel, Field
 
 
@@ -43,7 +43,7 @@ class Permission(str, enum.Enum):
 
 
 # Role-to-Permissions Mapping (Authoritative RBAC Table)
-ROLE_PERMISSIONS_MAP: Dict[UserRole, Set[Permission]] = {
+ROLE_PERMISSIONS_MAP: dict[UserRole, set[Permission]] = {
     UserRole.ROLE_CLINICIAN_RMP: {
         Permission.PATIENT_READ,
         Permission.PATIENT_CREATE,
@@ -97,11 +97,11 @@ class UserSecurityContext(BaseModel):
     user_id: str
     email: str
     tenant_id: str
-    roles: List[UserRole]
-    permissions: Set[Permission]
+    roles: list[UserRole]
+    permissions: set[Permission]
     mfa_verified: bool = False
     is_break_glass: bool = False
-    break_glass_ticket: Optional[str] = None
+    break_glass_ticket: str | None = None
 
     def has_role(self, role: UserRole) -> bool:
         return role in self.roles
@@ -115,14 +115,14 @@ class TokenPayload(BaseModel):
     sub: str = Field(..., description="User unique subject ID")
     email: str = Field(..., description="User email address")
     tenant_id: str = Field(..., description="Organization tenant boundary UUID")
-    roles: List[str] = Field(..., description="Assigned roles")
-    permissions: List[str] = Field(..., description="Resolved permissions")
+    roles: list[str] = Field(..., description="Assigned roles")
+    permissions: list[str] = Field(..., description="Resolved permissions")
     mfa_verified: bool = Field(False, description="MFA second factor completed")
     jti: str = Field(..., description="Unique JWT token ID for revocation tracking")
     exp: int = Field(..., description="Expiration epoch timestamp")
     iat: int = Field(..., description="Issued at epoch timestamp")
     is_break_glass: bool = Field(False, description="Whether token is an ephemeral break-glass credential")
-    break_glass_ticket: Optional[str] = Field(None, description="Linked incident ticket ID")
+    break_glass_ticket: str | None = Field(None, description="Linked incident ticket ID")
 
 
 class Tenant(BaseModel):
@@ -143,7 +143,7 @@ class UserAccount(BaseModel):
     password_hash: str
     salt: str
     tenant_id: str
-    roles: List[UserRole]
+    roles: list[UserRole]
     is_active: bool = True
-    mfa_secret: Optional[str] = None
+    mfa_secret: str | None = None
     mfa_enabled: bool = True

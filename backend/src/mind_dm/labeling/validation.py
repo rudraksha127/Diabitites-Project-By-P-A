@@ -4,11 +4,7 @@ Cross-validates generated label tables against task contracts, physiological bou
 and biostatistical integrity standards.
 """
 
-from typing import Any, Dict, List, Tuple
-import numpy as np
 import pandas as pd
-
-from mind_dm.labeling.task_contract import LabelStatus
 
 
 class LabelValidator:
@@ -20,9 +16,9 @@ class LabelValidator:
         target_col: str,
         min_physio_mg_dl: float = 20.0,
         max_physio_mg_dl: float = 600.0,
-    ) -> Tuple[bool, List[str]]:
+    ) -> tuple[bool, list[str]]:
         """Validate continuous glucose regression target properties."""
-        errors: List[str] = []
+        errors: list[str] = []
         valid_vals = df_labels[target_col].dropna()
 
         if len(valid_vals) == 0:
@@ -43,9 +39,9 @@ class LabelValidator:
     def validate_binary_labels(
         df_labels: pd.DataFrame,
         target_col: str,
-    ) -> Tuple[bool, List[str]]:
+    ) -> tuple[bool, list[str]]:
         """Validate binary event classification labels."""
-        errors: List[str] = []
+        errors: list[str] = []
         valid_vals = df_labels[target_col].dropna().unique()
 
         invalid_vals = [v for v in valid_vals if v not in [0, 1, 0.0, 1.0]]

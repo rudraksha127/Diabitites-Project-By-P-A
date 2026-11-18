@@ -6,10 +6,12 @@ Provides:
    L1/L2 regularized, and inverse-prevalence class-weighted configurations.
 """
 
-from typing import Any, Dict, Optional, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
+
 from mind_dm.models.baselines.base import BaseBaselineModel
 
 
@@ -20,8 +22,8 @@ class RuleBasedEventClassifier(BaseBaselineModel):
         self,
         event_type: str = "hypoglycemia",  # "hypoglycemia", "hyperglycemia", "readmission", "severe_glycemia"
         threshold: float = 80.0,
-        feature_col: Optional[str] = None,
-        config: Optional[Dict[str, Any]] = None,
+        feature_col: str | None = None,
+        config: dict[str, Any] | None = None,
     ):
         super().__init__(
             model_id=f"BASELINE_RULE_BASED_{event_type.upper()}",
@@ -32,15 +34,15 @@ class RuleBasedEventClassifier(BaseBaselineModel):
         self.threshold = threshold
         self.feature_col = feature_col
 
-    def fit(self, X: Union[np.ndarray, pd.DataFrame], y: Optional[Union[np.ndarray, pd.Series]] = None) -> "RuleBasedEventClassifier":
+    def fit(self, X: np.ndarray | pd.DataFrame, y: np.ndarray | pd.Series | None = None) -> "RuleBasedEventClassifier":
         self.is_fitted = True
         return self
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         probs = self.predict_proba(X)[:, 1]
         return (probs >= 0.5).astype(int)
 
-    def predict_proba(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict_proba(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         n_samples = len(X)
         probs_pos = np.zeros(n_samples, dtype=float)
 
@@ -89,13 +91,13 @@ class LogisticRegressionBaseline(BaseBaselineModel):
 
     def __init__(
         self,
-        penalty: Optional[str] = "l2",
+        penalty: str | None = "l2",
         C: float = 1.0,
-        class_weight: Optional[Union[str, Dict]] = None,
+        class_weight: str | dict | None = None,
         solver: str = "lbfgs",
         max_iter: int = 1000,
         random_state: int = 42,
-        config: Optional[Dict[str, Any]] = None,
+        config: dict[str, Any] | None = None,
     ):
         model_name = "Logistic Regression"
         if penalty == "l1":
@@ -124,10 +126,10 @@ class LogisticRegressionBaseline(BaseBaselineModel):
             max_iter=self.max_iter,
             random_state=self.random_state,
         )
-        self.feature_names: Optional[list] = None
-        self.classes_: Optional[np.ndarray] = None
+        self.feature_names: list | None = None
+        self.classes_: np.ndarray | None = None
 
-    def fit(self, X: Union[np.ndarray, pd.DataFrame], y: Union[np.ndarray, pd.Series]) -> "LogisticRegressionBaseline":
+    def fit(self, X: np.ndarray | pd.DataFrame, y: np.ndarray | pd.Series) -> "LogisticRegressionBaseline":
         if isinstance(X, pd.DataFrame):
             self.feature_names = list(X.columns)
             X_arr = X.to_numpy(dtype=float)
@@ -156,7 +158,7 @@ class LogisticRegressionBaseline(BaseBaselineModel):
         self.is_fitted = True
         return self
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if not self.is_fitted:
             raise RuntimeError("Model must be fitted before predict.")
         if getattr(self, "_single_class", None) is not None:
@@ -167,7 +169,7 @@ class LogisticRegressionBaseline(BaseBaselineModel):
         clean_X = np.nan_to_num(X_arr, nan=0.0)
         return self.model.predict(clean_X)
 
-    def predict_proba(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict_proba(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if not self.is_fitted:
             raise RuntimeError("Model must be fitted before predict_proba.")
         n_samples = len(X)

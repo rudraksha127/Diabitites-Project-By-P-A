@@ -9,11 +9,10 @@ Implements transparent clinical heuristic rules and benchmark evaluation across:
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any
+
 import numpy as np
 import pandas as pd
-from pydantic import BaseModel, ConfigDict, Field
-from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import brier_score_loss, mean_absolute_error, mean_squared_error, roc_auc_score
 
 from mind_dm.models.baselines.base import BaseBaselineModel
@@ -44,7 +43,7 @@ class ClinicalHeuristicClassifier(BaseBaselineModel):
         self.feature_col = feature_col
         self.is_fitted = True
 
-    def fit(self, X: Any, y: Optional[Any] = None) -> "ClinicalHeuristicClassifier":
+    def fit(self, X: Any, y: Any | None = None) -> "ClinicalHeuristicClassifier":
         """Heuristic rules are parameter-free expert rules."""
         self._fitted = True
         return self
@@ -83,10 +82,10 @@ class BenchmarkMetricSummary:
     primary_metric_value: float
     ci_lower: float
     ci_upper: float
-    brier_score: Optional[float] = None
-    expected_calibration_error: Optional[float] = None
-    mae: Optional[float] = None
-    rmse: Optional[float] = None
+    brier_score: float | None = None
+    expected_calibration_error: float | None = None
+    mae: float | None = None
+    rmse: float | None = None
 
 
 class UnifiedBaselineBenchmarkRunner:
@@ -100,7 +99,7 @@ class UnifiedBaselineBenchmarkRunner:
         endpoint_name: str,
         y_true: np.ndarray,
         y_prob: np.ndarray,
-        patient_keys: Optional[List[str]] = None,
+        patient_keys: list[str] | None = None,
         n_bootstraps: int = 200,
         seed: int = 42,
     ) -> BenchmarkMetricSummary:

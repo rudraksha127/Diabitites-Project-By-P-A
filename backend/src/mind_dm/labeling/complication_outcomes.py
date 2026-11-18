@@ -4,8 +4,7 @@ Formalizes clinical outcome definitions and ICD-9 code criteria for Cardiovascul
 Kidney (B6), and Retinopathy (B7) incident outcomes, documenting feasibility gating.
 """
 
-from typing import Any, Dict, List, Optional
-import pandas as pd
+from typing import Any
 
 from mind_dm.labeling.task_contract import TaskStatus
 
@@ -13,7 +12,7 @@ from mind_dm.labeling.task_contract import TaskStatus
 class ComplicationOutcomeProtocol:
     """Outcome adjudication protocol and ICD-9 mapping for chronic diabetic complications."""
 
-    ICD9_REGISTRY: Dict[str, Dict[str, Any]] = {
+    ICD9_REGISTRY: dict[str, dict[str, Any]] = {
         "CARDIOVASCULAR": {
             "name": "Major Adverse Cardiovascular Events (MACE)",
             "primary_codes": ["410", "411", "412", "413", "414", "428", "430", "431", "433", "434", "436"],
@@ -44,7 +43,7 @@ class ComplicationOutcomeProtocol:
         is_longitudinal_outpatient: bool,
         has_baseline_washout: bool,
         has_post_discharge_surveillance: bool,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Audit dataset suitability for incident complication modeling."""
         if not (is_longitudinal_outpatient and has_baseline_washout and has_post_discharge_surveillance):
             return {

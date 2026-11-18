@@ -5,7 +5,7 @@ and stage validation contracts.
 """
 
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 
 class PipelineStage(str, Enum):
@@ -22,7 +22,7 @@ class PipelineStage(str, Enum):
     STAGE_09_MANIFEST_AND_LINEAGE = "STAGE_09_MANIFEST_AND_LINEAGE"
 
 
-STAGE_METADATA: Dict[PipelineStage, Dict[str, Any]] = {
+STAGE_METADATA: dict[PipelineStage, dict[str, Any]] = {
     PipelineStage.STAGE_01_SCHEMA_VALIDATION: {
         "name": "Dataset & Schema Validation",
         "upstream": [],

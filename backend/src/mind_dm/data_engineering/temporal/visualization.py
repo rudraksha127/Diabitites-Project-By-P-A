@@ -5,13 +5,13 @@ asynchronous timelines, and multi-model temporal representations without exposin
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import seaborn as sns
 
 
 class TemporalVisualizer:
@@ -58,7 +58,7 @@ class TemporalVisualizer:
 
     def plot_lookback_sequence_example(
         self,
-        timestamps: List[pd.Timestamp],
+        timestamps: list[pd.Timestamp],
         values: np.ndarray,
         index_timestamp: pd.Timestamp,
         lookback_hours: float = 24.0,
@@ -113,7 +113,7 @@ class TemporalVisualizer:
 
     def plot_sequence_length_distribution(
         self,
-        lengths: List[int],
+        lengths: list[int],
         max_len: int = 96,
         filename: str = "fig4_sequence_length_distribution.png",
     ) -> Path:

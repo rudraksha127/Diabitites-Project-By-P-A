@@ -10,7 +10,7 @@ Rigorously evaluates adult T2DM and T1DM research cohorts across:
 """
 
 from enum import Enum
-from typing import Any, Dict, List, Optional
+
 import numpy as np
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field
@@ -46,18 +46,18 @@ class CohortFeasibilityScorecard(BaseModel):
     total_events_or_records: int = Field(..., ge=1)
     primary_endpoint_name: str
     event_prevalence_pct: float = Field(..., ge=0.0, le=100.0)
-    
+
     # 5 Mandatory Dimensions
     repeated_outcome_coverage_pct: float = Field(..., ge=0.0, le=100.0)
     medication_event_coverage_pct: float = Field(..., ge=0.0, le=100.0)
     follow_up_duration_days_median: float = Field(..., ge=0.0)
     follow_up_duration_days_iqr: float = Field(..., ge=0.0)
-    subgroups: List[SubgroupAdequacyMetric]
-    
+    subgroups: list[SubgroupAdequacyMetric]
+
     # Decision Gate
     decision: FeasibilityDecisionEnum
     decision_rationale: str
-    mitigation_or_scope_adjustment: Optional[str] = None
+    mitigation_or_scope_adjustment: str | None = None
 
 
 class DataFeasibilityEvaluator:
@@ -95,7 +95,7 @@ class DataFeasibilityEvaluator:
         los_iqr = float(round(q75 - q25, 2))
 
         # 4. Subgroup adequacy
-        subgroups: List[SubgroupAdequacyMetric] = []
+        subgroups: list[SubgroupAdequacyMetric] = []
         if gender_col in df.columns:
             for gender_val, count in df[gender_col].value_counts().items():
                 pct = round((count / total_records) * 100.0, 2)
@@ -176,14 +176,14 @@ class DataFeasibilityEvaluator:
         df_dt = df.copy()
         if not pd.api.types.is_datetime64_any_dtype(df_dt[visit_date_col]):
             df_dt[visit_date_col] = pd.to_datetime(df_dt[visit_date_col], errors="coerce")
-        
+
         span_per_patient = df_dt.groupby(patient_col)[visit_date_col].agg(lambda s: (s.max() - s.min()).days)
         dur_median = float(round(span_per_patient.median(), 1)) if len(span_per_patient) > 0 else 0.0
         q75, q25 = np.percentile(span_per_patient.dropna(), [75, 25]) if len(span_per_patient) > 0 else (0.0, 0.0)
         dur_iqr = float(round(q75 - q25, 1))
 
         # 4. Subgroup adequacy
-        subgroups: List[SubgroupAdequacyMetric] = []
+        subgroups: list[SubgroupAdequacyMetric] = []
         if gender_col in df.columns:
             for gender_val, count in df[gender_col].value_counts().items():
                 pct = round((count / total_records) * 100.0, 2)

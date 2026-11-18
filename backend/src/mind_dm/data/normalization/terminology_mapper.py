@@ -4,7 +4,7 @@ Translates heterogeneous clinic laboratory codes, drug strings, and diagnoses in
 standard international vocabularies: LOINC, RxNorm, and ICD-10-CM.
 """
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 
 class TerminologyMapper:
@@ -68,13 +68,13 @@ class TerminologyMapper:
     }
 
     @classmethod
-    def map_analyte(cls, raw_name: str) -> Optional[Dict[str, Any]]:
+    def map_analyte(cls, raw_name: str) -> dict[str, Any] | None:
         """Maps raw lab analyte name to LOINC code and metadata."""
         clean = str(raw_name).lower().strip().replace("-", "_").replace(" ", "_")
         return cls.ANALYTE_MAP.get(clean)
 
     @classmethod
-    def map_medication(cls, raw_name: str) -> Optional[Dict[str, Any]]:
+    def map_medication(cls, raw_name: str) -> dict[str, Any] | None:
         """Maps raw medication name to standard RxNorm CUI and ATC code."""
         clean = str(raw_name).lower().strip()
         for k, v in cls.MEDICATION_MAP.items():
@@ -83,7 +83,7 @@ class TerminologyMapper:
         return None
 
     @classmethod
-    def map_diagnosis(cls, raw_code: str) -> Optional[Dict[str, Any]]:
+    def map_diagnosis(cls, raw_code: str) -> dict[str, Any] | None:
         """Maps ICD-9 diagnostic code to ICD-10-CM code and description."""
         clean = str(raw_code).strip()
         return cls.DIAGNOSIS_MAP.get(clean)

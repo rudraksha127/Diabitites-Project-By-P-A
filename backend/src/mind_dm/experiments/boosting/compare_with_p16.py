@@ -4,9 +4,10 @@ Computes absolute differences, relative percentage improvements, and margin vali
 across identical cohorts, tasks, and prediction horizons.
 """
 
-from pathlib import Path
-from typing import Any, Dict, List, Optional
 import json
+from pathlib import Path
+from typing import Any
+
 import pandas as pd
 
 
@@ -15,13 +16,13 @@ class BoostingP16Comparator:
 
     def __init__(self, p16_results_path: Path = Path("artifacts/baselines/baseline_benchmark_results.json")):
         self.p16_results_path = p16_results_path
-        self.p16_data: Dict[str, Any] = {}
+        self.p16_data: dict[str, Any] = {}
         if self.p16_results_path.exists():
-            with open(self.p16_results_path, "r", encoding="utf-8") as f:
+            with open(self.p16_results_path, encoding="utf-8") as f:
                 self.p16_data = json.load(f)
 
     def compare_track_a_regression(
-        self, p17_results: List[Dict[str, Any]]
+        self, p17_results: list[dict[str, Any]]
     ) -> pd.DataFrame:
         """Compare Track A continuous forecasting MAE and RMSE."""
         p16_reg = self.p16_data.get("track_a_regression_results", [])
@@ -66,7 +67,7 @@ class BoostingP16Comparator:
         return pd.DataFrame(comparisons)
 
     def compare_track_b_readmission(
-        self, p17_results: List[Dict[str, Any]]
+        self, p17_results: list[dict[str, Any]]
     ) -> pd.DataFrame:
         """Compare Track B 30-day readmission AUROC and AUPRC (Model A vs Model B)."""
         p16_cls = self.p16_data.get("track_b_classification_results", [])
@@ -104,7 +105,7 @@ class BoostingP16Comparator:
         return pd.DataFrame(comparisons)
 
     def compute_medication_feature_delta(
-        self, p17_results: List[Dict[str, Any]]
+        self, p17_results: list[dict[str, Any]]
     ) -> pd.DataFrame:
         """
         Quantifies the incremental value of medication features in Track B Readmission (Task B4).

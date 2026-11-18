@@ -6,7 +6,6 @@ ROLE_CLINIC_ADMIN with mandatory verified MFA.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
@@ -22,7 +21,7 @@ class AuditLogResponse(BaseModel):
     tenant_id: str
     total_entries: int
     chain_integrity_valid: bool
-    entries: List[AuditEntry]
+    entries: list[AuditEntry]
 
 
 @router.get(

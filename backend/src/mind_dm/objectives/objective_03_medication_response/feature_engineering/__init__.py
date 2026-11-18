@@ -1,10 +1,11 @@
 """Feature engineering subpackage for Objective 03 Medication Response."""
 
 from typing import Dict, List
+
 import numpy as np
 
 
-def compute_glycemic_variability_features(values: List[float]) -> Dict[str, float]:
+def compute_glycemic_variability_features(values: list[float]) -> dict[str, float]:
     """Compute standard glycemic variability metrics: mean, SD, and CV."""
     valid = [v for v in values if v is not None and not np.isnan(v)]
     if not valid:

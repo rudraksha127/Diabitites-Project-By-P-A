@@ -6,9 +6,9 @@ JTI revocation, and dual-custody break-glass emergency access.
 
 from __future__ import annotations
 
-import time
-from typing import Any, Dict, List, Optional
-from fastapi import APIRouter, Depends, Header, status
+from typing import Any
+
+from fastapi import APIRouter, Depends, Header
 from pydantic import BaseModel, Field
 
 from mind_dm.api.errors import ForbiddenException, UnauthorizedException, ValidationException
@@ -35,17 +35,17 @@ class UserProfileDto(BaseModel):
     name: str
     tenant_id: str
     tenant_name: str
-    roles: List[str]
+    roles: list[str]
 
 
 class AuthResponse(BaseModel):
     """Successful authentication token payload."""
-    access_token: Optional[str] = None
+    access_token: str | None = None
     token_type: str = "bearer"
     expires_in: int = 3600
     mfa_required: bool = False
-    session_token: Optional[str] = None
-    user: Optional[UserProfileDto] = None
+    session_token: str | None = None
+    user: UserProfileDto | None = None
 
 
 class MfaChallengeRequest(BaseModel):
@@ -223,9 +223,9 @@ def verify_mfa(req: MfaChallengeRequest) -> AuthResponse:
 
 @router.post("/logout", summary="Revoke Session Token")
 def logout(
-    authorization: Optional[str] = Header(None, alias="Authorization"),
+    authorization: str | None = Header(None, alias="Authorization"),
     user: UserSecurityContext = Depends(get_current_user),
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Revoke active JWT access token and register JTI in revocation blacklist."""
     req_id = request_id_ctx.get()
     token = authorization.split("Bearer ", 1)[1].strip() if authorization else ""

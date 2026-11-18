@@ -4,9 +4,11 @@ Fits a linear autoregressive model y_t = c + sum_{i=1}^p phi_i * y_{t-i}
 using ordinary least squares on lagged historical steps.
 """
 
-from typing import Any, Dict, Optional, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
+
 from mind_dm.models.baselines.base import BaseBaselineModel
 
 
@@ -19,7 +21,7 @@ class AutoregressiveBaseline(BaseBaselineModel):
         fit_intercept: bool = True,
         min_clamp_mgdl: float = 20.0,
         max_clamp_mgdl: float = 600.0,
-        config: Optional[Dict[str, Any]] = None,
+        config: dict[str, Any] | None = None,
     ):
         super().__init__(
             model_id="BASELINE_AUTOREGRESSIVE",
@@ -30,10 +32,10 @@ class AutoregressiveBaseline(BaseBaselineModel):
         self.fit_intercept = fit_intercept
         self.min_clamp_mgdl = min_clamp_mgdl
         self.max_clamp_mgdl = max_clamp_mgdl
-        self.coefficients: Optional[np.ndarray] = None
+        self.coefficients: np.ndarray | None = None
         self.intercept: float = 0.0
 
-    def _extract_lags(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def _extract_lags(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         """Extract the most recent p lagged steps."""
         if isinstance(X, pd.DataFrame):
             # If tabular features contain last p lags or summary
@@ -61,7 +63,7 @@ class AutoregressiveBaseline(BaseBaselineModel):
         else:
             raise TypeError(f"Unsupported input type {type(X)}")
 
-    def fit(self, X: Union[np.ndarray, pd.DataFrame], y: Optional[Union[np.ndarray, pd.Series]] = None) -> "AutoregressiveBaseline":
+    def fit(self, X: np.ndarray | pd.DataFrame, y: np.ndarray | pd.Series | None = None) -> "AutoregressiveBaseline":
         if y is None:
             raise ValueError("AutoregressiveBaseline requires target y for supervised training.")
 
@@ -95,7 +97,7 @@ class AutoregressiveBaseline(BaseBaselineModel):
         self.is_fitted = True
         return self
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if not self.is_fitted or self.coefficients is None:
             raise RuntimeError("Model must be fitted before calling predict.")
 

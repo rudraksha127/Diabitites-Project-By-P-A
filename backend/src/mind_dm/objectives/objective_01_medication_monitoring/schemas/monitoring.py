@@ -9,7 +9,6 @@ drift from the canonical 5-tier semantic hierarchy (ADR-005, ADR-023).
 from __future__ import annotations
 
 from datetime import datetime
-from typing import List, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -42,17 +41,17 @@ class MedicationMonitoringSnapshot(BaseModel):
     tenant_id: str
     total_events: int = Field(..., ge=0)
     active_regimens_count: int = Field(..., ge=0)
-    observation_start: Optional[datetime] = Field(
+    observation_start: datetime | None = Field(
         None, description="Earliest effective event time, if any events exist"
     )
-    observation_end: Optional[datetime] = Field(
+    observation_end: datetime | None = Field(
         None, description="Most recent effective event time, if any events exist"
     )
     observation_span_days: float = Field(
         ..., ge=0.0, description="Days between first and last effective event time"
     )
-    evidence_tier_coverage: List[EvidenceTierCoverage] = Field(default_factory=list)
-    observed_medications: List[str] = Field(
+    evidence_tier_coverage: list[EvidenceTierCoverage] = Field(default_factory=list)
+    observed_medications: list[str] = Field(
         default_factory=list, description="Distinct generic medication names, sorted"
     )
     has_direct_prescription_evidence: bool = Field(
@@ -61,7 +60,7 @@ class MedicationMonitoringSnapshot(BaseModel):
     has_verified_ingestion_evidence: bool = Field(
         ..., description="True when at least one Tier 5 (verified ingestion) event exists"
     )
-    monitoring_notes: List[str] = Field(
+    monitoring_notes: list[str] = Field(
         default_factory=list,
         description="Plain-language caveats a clinician should read with this snapshot",
     )

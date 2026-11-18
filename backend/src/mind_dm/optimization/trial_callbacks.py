@@ -2,31 +2,27 @@
 Prompt 18/54: Logs trial progression, tracks best objective values, and enforces early study stops.
 """
 
-from typing import List, Dict, Any, Optional
+from typing import Any
+
 import optuna
+
 from mind_dm.optimization.resource_monitor import OptimizationResourceMonitor
 
 
 class OptimizationProgressCallback:
     """Callback for tracking trial status, logging improvements, and checking resource ceilings."""
 
-    def __init__(self, resource_monitor: Optional[OptimizationResourceMonitor] = None, verbose: bool = False):
+    def __init__(self, resource_monitor: OptimizationResourceMonitor | None = None, verbose: bool = False):
         self.resource_monitor = resource_monitor
         self.verbose = verbose
-        self.best_value: Optional[float] = None
-        self.trial_history: List[Dict[str, Any]] = []
+        self.best_value: float | None = None
+        self.trial_history: list[dict[str, Any]] = []
 
     def __call__(self, study: optuna.Study, trial: optuna.trial.FrozenTrial) -> None:
         val = trial.value
         is_best = False
         if val is not None:
-            if self.best_value is None:
-                self.best_value = val
-                is_best = True
-            elif study.direction == optuna.study.StudyDirection.MINIMIZE and val < self.best_value:
-                self.best_value = val
-                is_best = True
-            elif study.direction == optuna.study.StudyDirection.MAXIMIZE and val > self.best_value:
+            if self.best_value is None or study.direction == optuna.study.StudyDirection.MINIMIZE and val < self.best_value or study.direction == optuna.study.StudyDirection.MAXIMIZE and val > self.best_value:
                 self.best_value = val
                 is_best = True
 

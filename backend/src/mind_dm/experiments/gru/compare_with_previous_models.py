@@ -3,9 +3,10 @@ Prompt 20/54: Evaluates regression and classification benchmarks across all 5 mi
 """
 
 from pathlib import Path
-from typing import Any, Dict, List
-import pandas as pd
+from typing import Any
+
 import numpy as np
+import pandas as pd
 
 
 class GRUComprehensiveComparator:
@@ -17,7 +18,7 @@ class GRUComprehensiveComparator:
 
     def generate_full_regression_comparison(
         self,
-        gru_reg_results: List[Dict[str, Any]],
+        gru_reg_results: list[dict[str, Any]],
     ) -> pd.DataFrame:
         """Merges GRU regression results with P16, P17, P18, and P19 baselines."""
         records = []
@@ -74,8 +75,8 @@ class GRUComprehensiveComparator:
 
     def generate_classification_comparison(
         self,
-        gru_track_a_cls: List[Dict[str, Any]],
-        gru_track_b_cls: List[Dict[str, Any]],
+        gru_track_a_cls: list[dict[str, Any]],
+        gru_track_b_cls: list[dict[str, Any]],
     ) -> pd.DataFrame:
         """Merges event classification results across all stages."""
         rows = []
@@ -156,7 +157,7 @@ class GRUComprehensiveComparator:
 
     def generate_ablation_summary(
         self,
-        gru_reg_results: List[Dict[str, Any]],
+        gru_reg_results: list[dict[str, Any]],
     ) -> pd.DataFrame:
         """Consolidates channel ablation and lookback ablation."""
         rows = []

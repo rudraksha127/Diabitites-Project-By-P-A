@@ -2,11 +2,12 @@
 Prompt 19/54: Recurrent model for clinical event risk prediction (hypoglycemia, hyperglycemia, readmission).
 """
 
-from typing import Any, Dict, Optional
+from typing import Any
+
 import torch
 
-from mind_dm.models.lstm.lstm_base import BaseLSTMModel
 from mind_dm.models.lstm.components.classification_head import ClassificationHead
+from mind_dm.models.lstm.lstm_base import BaseLSTMModel
 
 
 class LSTMClassifier(BaseLSTMModel):
@@ -18,8 +19,8 @@ class LSTMClassifier(BaseLSTMModel):
         hidden_dim: int = 64,
         num_layers: int = 1,
         dropout: float = 0.0,
-        projection_dim: Optional[int] = None,
-        head_hidden_dim: Optional[int] = None,
+        projection_dim: int | None = None,
+        head_hidden_dim: int | None = None,
         out_features: int = 1,
         use_packed_sequence: bool = False,
     ):
@@ -44,7 +45,7 @@ class LSTMClassifier(BaseLSTMModel):
     def forward(
         self,
         x: torch.Tensor,
-        lengths: Optional[torch.Tensor] = None,
+        lengths: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """Forward pass returning raw unnormalized logits for BCEWithLogitsLoss.
         
@@ -61,7 +62,7 @@ class LSTMClassifier(BaseLSTMModel):
     def predict_proba(
         self,
         x: torch.Tensor,
-        lengths: Optional[torch.Tensor] = None,
+        lengths: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """Inference method returning calibrated sigmoid probability estimates.
         
@@ -75,7 +76,7 @@ class LSTMClassifier(BaseLSTMModel):
         logits = self.forward(x, lengths=lengths)
         return torch.sigmoid(logits)
 
-    def get_config(self) -> Dict[str, Any]:
+    def get_config(self) -> dict[str, Any]:
         """Extends base configuration with classification head parameters."""
         cfg = super().get_config()
         cfg.update({

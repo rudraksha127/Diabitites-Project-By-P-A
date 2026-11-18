@@ -3,7 +3,8 @@
 Compiles, formats, and ranks baseline experimental results across tasks.
 """
 
-from typing import Any, Dict, List
+from typing import Any
+
 import pandas as pd
 
 
@@ -11,7 +12,7 @@ class BaselineComparisonManager:
     """Manages baseline performance comparisons and leaderboards."""
 
     @staticmethod
-    def build_track_a_regression_leaderboard(results: List[Dict[str, Any]]) -> pd.DataFrame:
+    def build_track_a_regression_leaderboard(results: list[dict[str, Any]]) -> pd.DataFrame:
         """Filter and format Track A continuous forecasting leaderboard."""
         rows = [r for r in results if r.get("track") == "track_a" and r.get("task_id") == "TASK_A1"]
         if not rows:
@@ -22,7 +23,7 @@ class BaselineComparisonManager:
         return df[avail_cols].sort_values(by=["dataset", "horizon_minutes", "mae"])
 
     @staticmethod
-    def build_track_a_classification_leaderboard(results: List[Dict[str, Any]]) -> pd.DataFrame:
+    def build_track_a_classification_leaderboard(results: list[dict[str, Any]]) -> pd.DataFrame:
         """Filter and format Track A event classification leaderboard."""
         rows = [r for r in results if r.get("track") == "track_a" and r.get("task_id") in ["TASK_A3", "TASK_A4"]]
         if not rows:
@@ -33,7 +34,7 @@ class BaselineComparisonManager:
         return df[avail_cols].sort_values(by=["dataset", "task_id", "horizon_minutes", "auprc"], ascending=[True, True, True, False])
 
     @staticmethod
-    def build_track_b_classification_leaderboard(results: List[Dict[str, Any]]) -> pd.DataFrame:
+    def build_track_b_classification_leaderboard(results: list[dict[str, Any]]) -> pd.DataFrame:
         """Filter and format Track B classification leaderboard (Model A vs Model B)."""
         rows = [r for r in results if r.get("track") == "track_b"]
         if not rows:

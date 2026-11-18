@@ -4,12 +4,11 @@ Identifies unphysiological flatlines, ADC freeze conditions, and sensor quantiza
 while distinguishing legitimate euglycemic nocturnal stability.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
-from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory, ValidationStatus
 from mind_dm.data_engineering.signal_quality.evidence_records import ArtefactEvidenceRecord
+from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory, ValidationStatus
 
 
 class PlateauDetector:
@@ -21,7 +20,7 @@ class PlateauDetector:
         min_duration_minutes: float = 60.0,
         variance_threshold: float = 0.05,
         allow_euglycemic_stability: bool = True,
-        euglycemic_stable_range: Tuple[float, float] = (80.0, 120.0),
+        euglycemic_stable_range: tuple[float, float] = (80.0, 120.0),
     ) -> None:
         self.min_consecutive = min_consecutive_identical
         self.min_duration_min = min_duration_minutes
@@ -32,14 +31,14 @@ class PlateauDetector:
     def screen_events(
         self,
         values: np.ndarray,
-        timestamps: Union[List[pd.Timestamp], pd.Series, np.ndarray],
+        timestamps: list[pd.Timestamp] | pd.Series | np.ndarray,
         patient_key: str = "PATIENT",
         dataset_id: str = "SHANGHAI_CGM",
         track_id: str = "track_a",
-    ) -> List[ArtefactEvidenceRecord]:
+    ) -> list[ArtefactEvidenceRecord]:
         """Screen observations for stuck values or abnormal flat segments."""
         n = len(values)
-        records: List[ArtefactEvidenceRecord] = []
+        records: list[ArtefactEvidenceRecord] = []
         if n < self.min_consecutive:
             return records
 

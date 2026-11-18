@@ -11,8 +11,6 @@ A model estimate is never returned as a diagnosis; ``is_diagnostic`` is fixed to
 
 from __future__ import annotations
 
-from typing import List, Optional
-
 from pydantic import BaseModel, ConfigDict, Field
 
 from mind_dm.evaluation.abstention import DataSufficiencyReport, PredictionDeliveryStatus
@@ -30,11 +28,11 @@ class DataSufficiencySummary(BaseModel):
     recency_days: float = Field(..., ge=0.0)
     has_baseline_hba1c: bool
     has_glucose: bool
-    rejection_reasons: List[str] = Field(default_factory=list)
+    rejection_reasons: list[str] = Field(default_factory=list)
     recommended_clinical_action: str
 
     @classmethod
-    def from_report(cls, report: DataSufficiencyReport) -> "DataSufficiencySummary":
+    def from_report(cls, report: DataSufficiencyReport) -> DataSufficiencySummary:
         """Convert the shared dataclass report into an API-friendly model."""
         return cls(
             is_sufficient=report.is_sufficient,
@@ -56,12 +54,12 @@ class RiskPredictionResult(BaseModel):
     patient_id: str
     calibrated_risk_probability: float = Field(..., ge=0.0, le=1.0)
     delivery_status: PredictionDeliveryStatus
-    warning_tier: Optional[WarningTier] = Field(
+    warning_tier: WarningTier | None = Field(
         None, description="None when the record is insufficient and scoring is withheld"
     )
-    alert_action: Optional[str] = None
-    recommended_followup_days: Optional[int] = Field(None, ge=0)
-    clinical_rationale: Optional[str] = None
+    alert_action: str | None = None
+    recommended_followup_days: int | None = Field(None, ge=0)
+    clinical_rationale: str | None = None
     data_sufficiency: DataSufficiencySummary
     is_diagnostic: bool = Field(default=False)
     statutory_watermark: str

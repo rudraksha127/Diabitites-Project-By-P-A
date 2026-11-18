@@ -5,8 +5,9 @@ topologies, elapsed times, and observation processes without exposing patient PH
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+
 import matplotlib
+
 matplotlib.use("Agg")  # Non-interactive headless backend
 import matplotlib.pyplot as plt
 import numpy as np
@@ -33,7 +34,7 @@ class MissingnessVisualizer:
 
     def plot_variable_missingness_rates(
         self,
-        rates_dict: Dict[str, float],
+        rates_dict: dict[str, float],
         filename: str = "fig1_variable_missingness_rates.png",
     ) -> Path:
         """Plot variable-wise missingness rates."""
@@ -59,7 +60,7 @@ class MissingnessVisualizer:
 
     def plot_consecutive_run_distribution(
         self,
-        run_lengths: List[int],
+        run_lengths: list[int],
         filename: str = "fig2_consecutive_missing_run_lengths.png",
     ) -> Path:
         """Plot distribution of consecutive missing run lengths."""
@@ -125,7 +126,7 @@ class MissingnessVisualizer:
         ax.hist(valid_deltas, bins=40, color="#7570b3", edgecolor="black", alpha=0.85)
         ax.set_xlabel(f"Elapsed Time Δ since Prior Observation ({time_unit})")
         ax.set_ylabel("Observation Count")
-        ax.set_title(f"MIND-DM: Empirical Distribution of Elapsed Time (Δ)")
+        ax.set_title("MIND-DM: Empirical Distribution of Elapsed Time (Δ)")
         ax.set_yscale("log")
 
         plt.tight_layout()
@@ -137,7 +138,7 @@ class MissingnessVisualizer:
     def plot_patient_observation_mask(
         self,
         mask_matrix: np.ndarray,
-        patient_labels: List[str],
+        patient_labels: list[str],
         filename: str = "fig5_patient_by_time_observation_mask.png",
     ) -> Path:
         """Plot patient-by-time observation grid for a cohort sample."""

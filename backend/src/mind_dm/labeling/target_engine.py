@@ -8,14 +8,12 @@ Enforces:
 4. Strict temporal decoupling: Features strictly t <= t_index; Targets strictly t > t_index.
 """
 
-from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Dict, List, Optional, Tuple
-import numpy as np
+
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field
 
-from mind_dm.labeling.task_contract import LabelStatus, LabelType, ResearchTrack
+from mind_dm.labeling.task_contract import LabelStatus, ResearchTrack
 
 
 class EndpointKind(str, Enum):
@@ -36,13 +34,13 @@ class LabelOutcomeRecord(BaseModel):
     endpoint_kind: EndpointKind
     index_time: pd.Timestamp
     forecast_horizon_seconds: float
-    target_value: Optional[float] = None
-    binary_label: Optional[int] = Field(None, ge=0, le=1)
+    target_value: float | None = None
+    binary_label: int | None = Field(None, ge=0, le=1)
     label_status: LabelStatus
-    event_timestamp: Optional[pd.Timestamp] = None
+    event_timestamp: pd.Timestamp | None = None
     observation_end_timestamp: pd.Timestamp
     is_censored: bool
-    censoring_reason: Optional[str] = None
+    censoring_reason: str | None = None
 
 
 class TargetEngineeringEngine:
@@ -61,7 +59,7 @@ class TargetEngineeringEngine:
         has_positive_event: bool,
         observation_end_time: pd.Timestamp,
         required_horizon_end_time: pd.Timestamp,
-    ) -> Tuple[LabelStatus, Optional[int], bool, Optional[str]]:
+    ) -> tuple[LabelStatus, int | None, bool, str | None]:
         """Enforces Acceptance Invariant: No absence-of-record equals negative.
         
         If no event is recorded:

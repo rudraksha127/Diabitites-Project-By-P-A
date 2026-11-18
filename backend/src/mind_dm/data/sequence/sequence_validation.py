@@ -2,7 +2,7 @@
 Prompt 19/54: Validates tensor integrity, dimension consistency, and temporal sanity.
 """
 
-from typing import Optional
+
 import torch
 
 
@@ -13,10 +13,10 @@ class SequenceValidationError(ValueError):
 
 def validate_sequence_tensor(
     x: torch.Tensor,
-    lengths: Optional[torch.Tensor] = None,
+    lengths: torch.Tensor | None = None,
     min_len: int = 1,
     max_len: int = 1000,
-    expected_dim: Optional[int] = None,
+    expected_dim: int | None = None,
 ) -> None:
     """Validates structural and numerical validity of sequential batch inputs.
     

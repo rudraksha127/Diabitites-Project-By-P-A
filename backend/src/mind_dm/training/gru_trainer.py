@@ -2,19 +2,16 @@
 Prompt 20/54: Robust, reproducible training loop with early stopping, gradient clipping, and metric logging.
 """
 
-from typing import Any, Callable, Dict, List, Optional, Tuple
 import time
+from typing import Any
+
 import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
-from mind_dm.training.early_stopping import EarlyStopping
 from mind_dm.training.checkpoint_manager import GRUCheckpointManager
-from mind_dm.training.training_metrics import (
-    compute_regression_metrics,
-    compute_classification_metrics,
-)
+from mind_dm.training.early_stopping import EarlyStopping
 
 
 class GRUTrainer:
@@ -24,14 +21,14 @@ class GRUTrainer:
         self,
         model: nn.Module,
         task_type: str = "regression",
-        criterion: Optional[nn.Module] = None,
-        optimizer: Optional[torch.optim.Optimizer] = None,
+        criterion: nn.Module | None = None,
+        optimizer: torch.optim.Optimizer | None = None,
         learning_rate: float = 1e-3,
         weight_decay: float = 1e-4,
         gradient_clip_norm: float = 1.0,
-        device: Optional[torch.device] = None,
-        early_stopping: Optional[EarlyStopping] = None,
-        checkpoint_manager: Optional[GRUCheckpointManager] = None,
+        device: torch.device | None = None,
+        early_stopping: EarlyStopping | None = None,
+        checkpoint_manager: GRUCheckpointManager | None = None,
         verbose: bool = False,
     ):
         self.device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -62,7 +59,7 @@ class GRUTrainer:
                 weight_decay=weight_decay,
             )
 
-    def train_epoch(self, dataloader: DataLoader) -> Tuple[float, float]:
+    def train_epoch(self, dataloader: DataLoader) -> tuple[float, float]:
         """Runs one full training epoch over dataloader."""
         self.model.train()
         total_loss = 0.0
@@ -96,7 +93,7 @@ class GRUTrainer:
         avg_grad_norm = total_grad_norm / max(1, total_batches)
         return avg_loss, avg_grad_norm
 
-    def evaluate(self, dataloader: DataLoader) -> Tuple[float, np.ndarray, np.ndarray]:
+    def evaluate(self, dataloader: DataLoader) -> tuple[float, np.ndarray, np.ndarray]:
         """Evaluates model across dataloader without computing gradients."""
         self.model.eval()
         total_loss = 0.0
@@ -136,12 +133,12 @@ class GRUTrainer:
         train_loader: DataLoader,
         val_loader: DataLoader,
         epochs: int = 50,
-        model_name: Optional[str] = None,
-        config: Optional[Dict[str, Any]] = None,
-        metadata: Optional[Dict[str, Any]] = None,
-    ) -> Dict[str, Any]:
+        model_name: str | None = None,
+        config: dict[str, Any] | None = None,
+        metadata: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
         """Trains model with validation evaluation and early stopping."""
-        history: Dict[str, List[Any]] = {
+        history: dict[str, list[Any]] = {
             "epoch": [],
             "train_loss": [],
             "val_loss": [],
@@ -204,7 +201,7 @@ class GRUTrainer:
             "total_epochs": len(history["epoch"]),
         }
 
-    def predict(self, test_loader: DataLoader) -> Tuple[np.ndarray, np.ndarray]:
+    def predict(self, test_loader: DataLoader) -> tuple[np.ndarray, np.ndarray]:
         """Computes predictions over a test dataset."""
         _, y_pred, y_true = self.evaluate(test_loader)
         return y_pred, y_true

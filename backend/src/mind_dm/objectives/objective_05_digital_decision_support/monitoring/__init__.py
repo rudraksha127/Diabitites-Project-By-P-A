@@ -1,10 +1,11 @@
 """Drift detection and operational monitoring subpackage for Objective 05."""
 
 from typing import Dict, List
+
 import numpy as np
 
 
-def detect_distributional_drift(baseline_distribution: List[float], current_distribution: List[float]) -> Dict[str, float]:
+def detect_distributional_drift(baseline_distribution: list[float], current_distribution: list[float]) -> dict[str, float]:
     """Calculate Kolmogorov-Smirnov drift proxy between baseline and serving distributions."""
     if not baseline_distribution or not current_distribution:
         return {"drift_detected": 0.0, "p_value_proxy": 1.0}

@@ -12,7 +12,6 @@ Statutory Notice & Acceptance Gates:
 
 from __future__ import annotations
 
-from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from mind_dm.api.errors import ForbiddenException
@@ -31,11 +30,10 @@ from mind_dm.patient_portal.service import patient_portal_service
 from mind_dm.security.authorization import get_current_user
 from mind_dm.security.models import UserRole, UserSecurityContext
 
-
 router = APIRouter(prefix="/api/v1/portal", tags=["Patient Contribution PWA"])
 
 
-def _resolve_target_patient_id(actor: UserSecurityContext, query_patient_id: Optional[str] = None) -> str:
+def _resolve_target_patient_id(actor: UserSecurityContext, query_patient_id: str | None = None) -> str:
     """Resolves target patient ID based on role and query parameters."""
     if actor.has_role(UserRole.ROLE_PATIENT_VIEWER):
         # Patient viewer is strictly pinned to own user/patient ID
@@ -50,7 +48,7 @@ def _resolve_target_patient_id(actor: UserSecurityContext, query_patient_id: Opt
 
 @router.get("/overview", response_model=PatientPortalOverviewResponse, summary="Get Patient Portal Overview")
 def get_portal_overview(
-    patient_id: Optional[str] = Query(None, description="Patient UUID for staff view; omitted for patient viewers"),
+    patient_id: str | None = Query(None, description="Patient UUID for staff view; omitted for patient viewers"),
     actor: UserSecurityContext = Depends(get_current_user),
 ) -> PatientPortalOverviewResponse:
     """Returns sub-second personal health overview for the responsive PWA."""
@@ -85,12 +83,12 @@ def record_vitals_reading(
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc))
 
 
-@router.get("/vitals", response_model=List[PatientVitalsReadingResponse], summary="List Self-Reported Vitals")
+@router.get("/vitals", response_model=list[PatientVitalsReadingResponse], summary="List Self-Reported Vitals")
 def list_vitals_readings(
-    patient_id: Optional[str] = Query(None, description="Target patient UUID"),
+    patient_id: str | None = Query(None, description="Target patient UUID"),
     limit: int = Query(50, ge=1, le=100),
     actor: UserSecurityContext = Depends(get_current_user),
-) -> List[PatientVitalsReadingResponse]:
+) -> list[PatientVitalsReadingResponse]:
     """Lists recent self-reported vitals and SMBG entries."""
     target_id = _resolve_target_patient_id(actor, patient_id)
     try:
@@ -121,12 +119,12 @@ def record_adherence_log(
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc))
 
 
-@router.get("/medications/adherence", response_model=List[PatientAdherenceLogResponse], summary="List Adherence Logs")
+@router.get("/medications/adherence", response_model=list[PatientAdherenceLogResponse], summary="List Adherence Logs")
 def list_adherence_logs(
-    patient_id: Optional[str] = Query(None, description="Target patient UUID"),
+    patient_id: str | None = Query(None, description="Target patient UUID"),
     limit: int = Query(50, ge=1, le=100),
     actor: UserSecurityContext = Depends(get_current_user),
-) -> List[PatientAdherenceLogResponse]:
+) -> list[PatientAdherenceLogResponse]:
     """Lists historical self-reported adherence logs."""
     target_id = _resolve_target_patient_id(actor, patient_id)
     try:
@@ -157,11 +155,11 @@ def upload_patient_document(
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc))
 
 
-@router.get("/documents", response_model=List[PatientDocumentResponse], summary="List Uploaded Documents")
+@router.get("/documents", response_model=list[PatientDocumentResponse], summary="List Uploaded Documents")
 def list_patient_documents(
-    patient_id: Optional[str] = Query(None, description="Target patient UUID"),
+    patient_id: str | None = Query(None, description="Target patient UUID"),
     actor: UserSecurityContext = Depends(get_current_user),
-) -> List[PatientDocumentResponse]:
+) -> list[PatientDocumentResponse]:
     """Lists uploaded reports and current clinical review statuses."""
     target_id = _resolve_target_patient_id(actor, patient_id)
     try:
@@ -176,7 +174,7 @@ def list_patient_documents(
 
 @router.get("/consent", response_model=DpdpConsentPreferences, summary="Get DPDP Consent Preferences")
 def get_consent_preferences(
-    patient_id: Optional[str] = Query(None, description="Target patient UUID"),
+    patient_id: str | None = Query(None, description="Target patient UUID"),
     actor: UserSecurityContext = Depends(get_current_user),
 ) -> DpdpConsentPreferences:
     """Retrieves patient DPDP Act 2023 granular consent preferences."""
@@ -194,7 +192,7 @@ def get_consent_preferences(
 @router.post("/consent", response_model=DpdpConsentPreferences, summary="Update DPDP Consent Preferences")
 def update_consent_preferences(
     req: UpdateConsentRequest,
-    patient_id: Optional[str] = Query(None, description="Target patient UUID"),
+    patient_id: str | None = Query(None, description="Target patient UUID"),
     actor: UserSecurityContext = Depends(get_current_user),
 ) -> DpdpConsentPreferences:
     """Updates DPDP Act 2023 granular consent settings."""

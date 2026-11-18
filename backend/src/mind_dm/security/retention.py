@@ -13,11 +13,10 @@ Methodology:
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
 import hashlib
 import threading
-from typing import Any, Dict, List, Optional
 import uuid
+from datetime import UTC, datetime, timedelta
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -55,9 +54,9 @@ class RetentionPolicyStatus(BaseModel):
     patient_id: str
     is_dissociated: bool
     status: str
-    last_encounter_date: Optional[str] = None
+    last_encounter_date: str | None = None
     statutory_retention_window_days: int = 1095  # 3 years NMC rule
-    retention_expiry_date: Optional[str] = None
+    retention_expiry_date: str | None = None
     eligible_for_hard_purge: bool
 
 
@@ -67,7 +66,7 @@ class CryptographicDissociationService:
     def __init__(self) -> None:
         self._lock = threading.RLock()
         # patient_id -> DissociationReceipt
-        self._dissociations: Dict[str, DissociationReceipt] = {}
+        self._dissociations: dict[str, DissociationReceipt] = {}
 
     def execute_cryptographic_dissociation(
         self,
@@ -98,7 +97,7 @@ class CryptographicDissociationService:
                 if req.patient_id in self._dissociations:
                     return self._dissociations[req.patient_id]
 
-                now = datetime.now(timezone.utc)
+                now = datetime.now(UTC)
                 now_iso = now.isoformat()
                 expiry_date = (now + timedelta(days=1095)).isoformat()  # 3 years retention
 
@@ -117,7 +116,7 @@ class CryptographicDissociationService:
 
             receipt_id = f"dissoc-{uuid.uuid4().hex[:12]}"
             audit_digest = hashlib.sha256(
-                f"{tenant_id}:{req.patient_id}:{pseudonym}:{now_iso}:{actor.user_id}".encode("utf-8")
+                f"{tenant_id}:{req.patient_id}:{pseudonym}:{now_iso}:{actor.user_id}".encode()
             ).hexdigest()
 
             receipt = DissociationReceipt(
@@ -152,7 +151,7 @@ class CryptographicDissociationService:
 
             return receipt
 
-    def get_dissociation_receipt(self, patient_id: str) -> Optional[DissociationReceipt]:
+    def get_dissociation_receipt(self, patient_id: str) -> DissociationReceipt | None:
         """Fetch existing dissociation receipt if present."""
         with self._lock:
             return self._dissociations.get(patient_id)

@@ -2,7 +2,7 @@
 Prompt 20/54: Predicts event log-odds (logits) from recurrent hidden states.
 """
 
-from typing import Optional
+
 import torch
 import torch.nn as nn
 
@@ -13,7 +13,7 @@ class ClassificationHead(nn.Module):
     def __init__(
         self,
         in_features: int,
-        hidden_dim: Optional[int] = None,
+        hidden_dim: int | None = None,
         out_features: int = 1,
         dropout: float = 0.0,
     ):

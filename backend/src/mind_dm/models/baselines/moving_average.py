@@ -4,9 +4,11 @@ Calculates the arithmetic average of glucose values over a specified
 historical lookback window [t0 - W, t0].
 """
 
-from typing import Any, Dict, Optional, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
+
 from mind_dm.models.baselines.base import BaseBaselineModel
 
 
@@ -15,9 +17,9 @@ class MovingAverageBaseline(BaseBaselineModel):
 
     def __init__(
         self,
-        window_size_points: Optional[int] = None,
+        window_size_points: int | None = None,
         feature_col: str = "mean_glucose",
-        config: Optional[Dict[str, Any]] = None,
+        config: dict[str, Any] | None = None,
     ):
         super().__init__(
             model_id="BASELINE_MOVING_AVERAGE",
@@ -27,11 +29,11 @@ class MovingAverageBaseline(BaseBaselineModel):
         self.window_size_points = window_size_points
         self.feature_col = feature_col
 
-    def fit(self, X: Union[np.ndarray, pd.DataFrame], y: Optional[Union[np.ndarray, pd.Series]] = None) -> "MovingAverageBaseline":
+    def fit(self, X: np.ndarray | pd.DataFrame, y: np.ndarray | pd.Series | None = None) -> "MovingAverageBaseline":
         self.is_fitted = True
         return self
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if isinstance(X, pd.DataFrame):
             if self.feature_col in X.columns:
                 vals = X[self.feature_col].to_numpy(dtype=float)

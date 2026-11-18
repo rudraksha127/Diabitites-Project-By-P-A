@@ -17,10 +17,11 @@ Enforces:
    - Observational risk estimation under practice patterns; zero causal drug efficacy claims.
 """
 
+import math
 from dataclasses import dataclass
 from enum import Enum
-import math
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from scipy.stats import beta
@@ -36,7 +37,7 @@ class MedicationEvidenceTier(str, Enum):
 
 
 # Observational evidence weights reflecting epistemic certainty of true patient intake
-MEDICATION_TIER_EVIDENCE_WEIGHTS: Dict[str, float] = {
+MEDICATION_TIER_EVIDENCE_WEIGHTS: dict[str, float] = {
     MedicationEvidenceTier.TIER_5_VERIFIED_INGESTION.value: 1.00,  # Sensor-verified ingestion
     MedicationEvidenceTier.TIER_3_ADMINISTRATION.value: 0.95,      # Clinician / nurse witnessed
     MedicationEvidenceTier.TIER_2_DISPENSING.value: 0.75,          # Pharmacy possession claim
@@ -45,7 +46,7 @@ MEDICATION_TIER_EVIDENCE_WEIGHTS: Dict[str, float] = {
 }
 
 # Standard Indian outpatient antidiabetic drug classes and keywords
-DRUG_CLASS_KEYWORDS: Dict[str, List[str]] = {
+DRUG_CLASS_KEYWORDS: dict[str, list[str]] = {
     "metformin": ["metformin", "glycomet", "cetapin", "gluformin"],
     "sglt2i": ["dapagliflozin", "empagliflozin", "canagliflozin", "forxiga", "jardiance"],
     "agi": ["voglibose", "acarbose", "volibo", "voglitor"],
@@ -70,7 +71,7 @@ class BetaBinomialAdherenceEstimate:
     credible_interval_95_high: float
     credible_interval_95_width: float
 
-    def to_dict(self) -> Dict[str, float]:
+    def to_dict(self) -> dict[str, float]:
         return {
             "observed_pdc": round(self.observed_pdc, 4),
             "observation_span_days": round(self.observation_span_days, 1),
@@ -150,7 +151,7 @@ class SemanticDiscordanceMetrics:
     self_report_to_dispense_ratio: float
     semantic_tier_entropy: float
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "tier1_prescription_count": self.tier1_prescription_count,
             "tier2_dispensing_count": self.tier2_dispensing_count,
@@ -172,7 +173,7 @@ class SemanticDiscordanceCalculator:
     @classmethod
     def calculate(
         cls,
-        tier_counts: Dict[str, int],
+        tier_counts: dict[str, int],
     ) -> SemanticDiscordanceMetrics:
         c1 = int(tier_counts.get(MedicationEvidenceTier.TIER_1_PRESCRIPTION.value, 0))
         c2 = int(tier_counts.get(MedicationEvidenceTier.TIER_2_DISPENSING.value, 0))
@@ -231,7 +232,7 @@ class MedicationTemporalIntervals:
     medication_switch_count: int
     mean_gap_between_med_events_days: float
 
-    def to_dict(self) -> Dict[str, float]:
+    def to_dict(self) -> dict[str, float]:
         return {
             "recency_days_since_last_event": round(self.recency_days_since_last_event, 1),
             "regimen_tenure_days": round(self.regimen_tenure_days, 1),
@@ -245,9 +246,9 @@ class MedicationFeaturePipeline:
     """Extracts multimodal longitudinal features preserving 5-tier semantics."""
 
     @classmethod
-    def identify_drug_classes(cls, medication_names: List[str]) -> Dict[str, int]:
+    def identify_drug_classes(cls, medication_names: list[str]) -> dict[str, int]:
         """Maps free-text or canonical brand/generic names to standard drug classes."""
-        flags: Dict[str, int] = {f"has_{cls_name}": 0 for cls_name in DRUG_CLASS_KEYWORDS}
+        flags: dict[str, int] = {f"has_{cls_name}": 0 for cls_name in DRUG_CLASS_KEYWORDS}
         clean_names = [str(n).lower() for n in medication_names if pd.notna(n)]
 
         for cls_name, keywords in DRUG_CLASS_KEYWORDS.items():
@@ -273,7 +274,7 @@ class MedicationFeaturePipeline:
         dbp_col: str = "diastolic_bp",
         age_col: str = "age",
         gender_col: str = "gender",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Extracts complete feature dictionary for one patient strictly adhering to t <= t_index."""
         if len(df_history) == 0:
             raise ValueError(f"Patient {patient_id} has empty pre-index history")
@@ -340,7 +341,7 @@ class MedicationFeaturePipeline:
         switch_count = max(0, distinct_meds - 1)
 
         # Assemble full multimodal feature payload
-        features: Dict[str, Any] = {
+        features: dict[str, Any] = {
             "patient_id": patient_id,
             # Clinical Channel
             "age": age,

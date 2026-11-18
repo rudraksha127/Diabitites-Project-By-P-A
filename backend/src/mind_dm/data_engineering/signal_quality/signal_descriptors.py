@@ -4,7 +4,6 @@ Computes mathematical, statistical, and dynamical descriptors from continuous
 and irregularly sampled physiological observations.
 """
 
-from typing import Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
@@ -15,7 +14,7 @@ class SignalDescriptorExtractor:
     @staticmethod
     def calculate_time_normalized_rate_of_change(
         values: np.ndarray,
-        timestamps: Union[List[pd.Timestamp], pd.Series, np.ndarray],
+        timestamps: list[pd.Timestamp] | pd.Series | np.ndarray,
         time_unit: str = "minutes",
     ) -> np.ndarray:
         """Calculate first-order time-normalized rate of change: ROC = Delta(x) / Delta(t).
@@ -53,7 +52,7 @@ class SignalDescriptorExtractor:
     @staticmethod
     def calculate_second_difference_curvature(
         values: np.ndarray,
-        timestamps: Union[List[pd.Timestamp], pd.Series, np.ndarray],
+        timestamps: list[pd.Timestamp] | pd.Series | np.ndarray,
         time_unit: str = "minutes",
     ) -> np.ndarray:
         """Calculate discrete second-order rate of change (acceleration/curvature)."""
@@ -82,7 +81,7 @@ class SignalDescriptorExtractor:
         values: np.ndarray,
         center_idx: int,
         window_size: int = 7,
-    ) -> Dict[str, float]:
+    ) -> dict[str, float]:
         """Compute robust descriptive statistics within a symmetric or causal neighborhood."""
         n = len(values)
         half_win = window_size // 2

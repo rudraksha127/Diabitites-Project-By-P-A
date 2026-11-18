@@ -10,10 +10,10 @@ Implements:
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
 import uuid
-from pydantic import BaseModel, ConfigDict, Field
+from datetime import UTC, datetime
+
+from pydantic import BaseModel, ConfigDict
 
 from mind_dm.security.audit import audit_ledger
 from mind_dm.security.models import UserRole, UserSecurityContext
@@ -28,9 +28,9 @@ class RoleCount(BaseModel):
 class PrivilegedUserSummary(BaseModel):
     user_id: str
     email: str
-    roles: List[str]
+    roles: list[str]
     mfa_enabled: bool
-    last_login_utc: Optional[str] = None
+    last_login_utc: str | None = None
 
 
 class AccessReviewReport(BaseModel):
@@ -43,8 +43,8 @@ class AccessReviewReport(BaseModel):
     reviewer_user_id: str
     total_users: int
     mfa_compliance_pct: float
-    role_distribution: List[RoleCount]
-    privileged_users: List[PrivilegedUserSummary]
+    role_distribution: list[RoleCount]
+    privileged_users: list[PrivilegedUserSummary]
     break_glass_elevations_count: int
     orphaned_accounts_count: int
     compliance_status: str = "COMPLIANT_LEAST_PRIVILEGE"
@@ -60,12 +60,12 @@ class AccessReviewService:
         actor: UserSecurityContext,
     ) -> AccessReviewReport:
         """Generate comprehensive access review report for the organization."""
-        now_iso = datetime.now(timezone.utc).isoformat()
+        now_iso = datetime.now(UTC).isoformat()
         users = user_store.list_users(tenant_id)
 
         # Count by role
-        role_counts: Dict[str, int] = {r.value: 0 for r in UserRole}
-        privileged_users: List[PrivilegedUserSummary] = []
+        role_counts: dict[str, int] = {r.value: 0 for r in UserRole}
+        privileged_users: list[PrivilegedUserSummary] = []
         mfa_compliant_count = 0
 
         for u in users:

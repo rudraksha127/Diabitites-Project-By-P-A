@@ -4,10 +4,10 @@ Safely stores invalid or unresolvable clinical records under strict access contr
 without exposing sensitive PHI or deleting audit records.
 """
 
-from datetime import datetime, timezone
 import json
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 
 class QuarantineManager:
@@ -16,7 +16,7 @@ class QuarantineManager:
     def __init__(self, quarantine_dir: Path = Path("data/quarantine")) -> None:
         self.quarantine_dir = quarantine_dir
         self.quarantine_dir.mkdir(parents=True, exist_ok=True)
-        self.quarantined_records: List[Dict[str, Any]] = []
+        self.quarantined_records: list[dict[str, Any]] = []
 
     def quarantine_record(
         self,
@@ -24,11 +24,11 @@ class QuarantineManager:
         source_ref: str,
         reason_code: str,
         details: str,
-        raw_payload_snippet: Optional[Dict[str, Any]] = None,
+        raw_payload_snippet: dict[str, Any] | None = None,
     ) -> None:
         """Route an unresolvable record to the quarantine registry."""
         entry = {
-            "quarantine_timestamp": datetime.now(timezone.utc).isoformat(),
+            "quarantine_timestamp": datetime.now(UTC).isoformat(),
             "dataset_id": dataset_id,
             "source_reference": source_ref,
             "reason_code": reason_code,
@@ -44,7 +44,7 @@ class QuarantineManager:
             json.dump(
                 {
                     "run_id": run_id,
-                    "generated_at": datetime.now(timezone.utc).isoformat(),
+                    "generated_at": datetime.now(UTC).isoformat(),
                     "total_quarantined": len(self.quarantined_records),
                     "records": self.quarantined_records,
                 },

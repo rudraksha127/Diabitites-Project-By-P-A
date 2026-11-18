@@ -8,8 +8,7 @@ Differentiates:
 """
 
 from enum import Enum
-import hashlib
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any
 
 
 class DuplicateClassification(str, Enum):
@@ -26,8 +25,8 @@ class DeduplicationEngine:
 
     @staticmethod
     def classify_pair(
-        rec_a: Dict[str, Any],
-        rec_b: Dict[str, Any],
+        rec_a: dict[str, Any],
+        rec_b: dict[str, Any],
     ) -> DuplicateClassification:
         """Classifies the clinical and provenance relationship between two records."""
         pat_a = rec_a.get("patient_id") or rec_a.get("patient_key")
@@ -61,8 +60,8 @@ class DeduplicationEngine:
     @classmethod
     def filter_batch(
         cls,
-        records: List[Dict[str, Any]],
-    ) -> Dict[str, Any]:
+        records: list[dict[str, Any]],
+    ) -> dict[str, Any]:
         """Separates valid unique events, repeated clinical measurements, and network duplicates.
         
         Returns:
@@ -71,12 +70,12 @@ class DeduplicationEngine:
                 - duplicate_transmissions: List of filtered duplicate records
                 - conflicting_records: List of records with conflicting values for audit
         """
-        seen_exact_signatures: Set[str] = set()
-        seen_timestamp_analyte: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
+        seen_exact_signatures: set[str] = set()
+        seen_timestamp_analyte: dict[tuple[str, str, str], dict[str, Any]] = {}
 
-        retained: List[Dict[str, Any]] = []
-        duplicates: List[Dict[str, Any]] = []
-        conflicts: List[Dict[str, Any]] = []
+        retained: list[dict[str, Any]] = []
+        duplicates: list[dict[str, Any]] = []
+        conflicts: list[dict[str, Any]] = []
 
         for rec in records:
             pat_id = str(rec.get("patient_id") or rec.get("patient_key") or "")

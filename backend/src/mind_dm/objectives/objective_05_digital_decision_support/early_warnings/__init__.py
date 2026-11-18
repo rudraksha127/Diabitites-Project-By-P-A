@@ -3,7 +3,7 @@
 from typing import Dict, List
 
 
-def evaluate_acute_glycemic_warnings(recent_cgm_values: List[float]) -> List[Dict[str, str]]:
+def evaluate_acute_glycemic_warnings(recent_cgm_values: list[float]) -> list[dict[str, str]]:
     """Flag immediate acute hypoglycemia (<70 mg/dL) or severe hyperglycemia (>250 mg/dL)."""
     alerts = []
     if not recent_cgm_values:

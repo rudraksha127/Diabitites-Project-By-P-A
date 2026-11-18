@@ -7,14 +7,15 @@ Create Date: 2026-11-08 13:00:00
 Conforms to V2-P37 chained audit ledger and V2-P39 zero-silent-drop quarantine invariants.
 """
 
-from typing import Sequence, Union
-from alembic import op
+from collections.abc import Sequence
+
 import sqlalchemy as sa
+from alembic import op
 
 revision: str = "002_audit_quarantine"
-down_revision: Union[str, None] = "001_canonical"
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | None = "001_canonical"
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:

@@ -20,9 +20,9 @@ Enforces:
 """
 
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 try:
     from catboost import CatBoostClassifier
@@ -68,7 +68,7 @@ class CohortValidationResult:
     domain_shift_severity: str  # "NONE", "MODERATE", "SEVERE"
     notes: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["validation_type"] = self.validation_type.value
         return data
@@ -89,7 +89,7 @@ class FalseAlertBurdenMetrics:
     negative_predictive_value_npv: float
     burden_acceptable: bool
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -100,16 +100,16 @@ class FormalResearchDecision:
     gate_id: str = "G6_INDEPENDENT_VALIDATION"
     phase_5_disposition: str = "PHASE_5_CLOSED_APPROVED"
     executive_summary: str = ""
-    performance_summary: Dict[str, Any] = field(default_factory=dict)
-    false_alert_burden_summary: Dict[str, Any] = field(default_factory=dict)
+    performance_summary: dict[str, Any] = field(default_factory=dict)
+    false_alert_burden_summary: dict[str, Any] = field(default_factory=dict)
     workflow_readiness_score: float = 0.92
-    mandatory_operational_conditions: List[str] = field(default_factory=list)
-    prohibited_deployment_modes: List[str] = field(default_factory=list)
+    mandatory_operational_conditions: list[str] = field(default_factory=list)
+    prohibited_deployment_modes: list[str] = field(default_factory=list)
     regulatory_classification: str = "Non-Device Clinical Decision Support (US FDA 520(o) | CDSCO MDR 2017)"
     is_diagnostic: bool = False
-    decision_timestamp: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    decision_timestamp: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["decision"] = self.decision.value
         return data
@@ -142,7 +142,7 @@ class ExternalValidationEngine:
         cls,
         cat_model: CatBoostClassifier,
         calibrator: ModelCalibrator,
-        features: List[str],
+        features: list[str],
         X_df: pd.DataFrame,
         y_arr: np.ndarray,
         cohort_name: str,
@@ -201,11 +201,11 @@ class ExternalValidationEngine:
         cls,
         cat_model: CatBoostClassifier,
         calibrator: ModelCalibrator,
-        features: List[str],
+        features: list[str],
         feat_df: pd.DataFrame,
         raw_df: pd.DataFrame,
         split_date: str = "2024-06-30",
-    ) -> Tuple[CohortValidationResult, CohortValidationResult]:
+    ) -> tuple[CohortValidationResult, CohortValidationResult]:
         """Evaluates prospective temporal split (Early Calendar Period vs Late Calendar Period)."""
         raw_dates = raw_df.groupby("patient_id")["effective_time"].max()
         early_pats = set(raw_dates[raw_dates <= split_date].index)
@@ -245,15 +245,15 @@ class ExternalValidationEngine:
         cls,
         cat_model: CatBoostClassifier,
         calibrator: ModelCalibrator,
-        features: List[str],
+        features: list[str],
         feat_df: pd.DataFrame,
-        test_patient_ids: List[str],
-    ) -> Dict[str, CohortValidationResult]:
+        test_patient_ids: list[str],
+    ) -> dict[str, CohortValidationResult]:
         """Evaluates synthetic multi-site healthcare stratifications (Metro vs Tier-2 vs Semi-Urban)."""
         test_df = feat_df[feat_df["patient_id"].isin(set(test_patient_ids))].copy()
 
         # Stratify by tenant / clinic hash
-        results: Dict[str, CohortValidationResult] = {}
+        results: dict[str, CohortValidationResult] = {}
         sites = [
             ("site_metro_tertiary", "Metro Tertiary Diabetes Institute", [0, 1]),
             ("site_tier2_regional", "Tier-2 Regional Specialty Clinic", [2, 3]),
@@ -288,7 +288,7 @@ class ExternalValidationEngine:
         cls,
         cat_model: CatBoostClassifier,
         calibrator: ModelCalibrator,
-        features: List[str],
+        features: list[str],
         n_samples: int = 500,
         random_seed: int = 42,
     ) -> CohortValidationResult:
@@ -352,22 +352,22 @@ class ExternalValidationEngine:
         cls,
         cat_model: CatBoostClassifier,
         calibrator: ModelCalibrator,
-        features: List[str],
+        features: list[str],
         X_test: pd.DataFrame,
         y_test: np.ndarray,
-        thresholds: List[Tuple[str, float]] = [
+        thresholds: list[tuple[str, float]] = [
             ("AMBER_ROUTINE_MONITORING", 0.10),
             ("ORANGE_EARLY_INTERVENTION", 0.40),
             ("RED_INTENSIVE_SPECIALIST", 0.75),
         ],
-    ) -> Dict[str, FalseAlertBurdenMetrics]:
+    ) -> dict[str, FalseAlertBurdenMetrics]:
         """Calculates clinician alert burden and false alarm frequencies per 100 consultations."""
         X_sub = X_test[features].copy()
         raw_probs = cat_model.predict_proba(X_sub)[:, 1]
         cal_probs = calibrator.calibrate(raw_probs, method=CalibrationMethod.TEMPERATURE)
         n = len(y_test)
 
-        metrics_dict: Dict[str, FalseAlertBurdenMetrics] = {}
+        metrics_dict: dict[str, FalseAlertBurdenMetrics] = {}
 
         for tier_name, thresh in thresholds:
             alerts = (cal_probs >= thresh).astype(int)
@@ -404,8 +404,8 @@ class ExternalValidationEngine:
     @classmethod
     def synthesize_formal_decision(
         cls,
-        validation_results: List[CohortValidationResult],
-        alert_burden: Dict[str, FalseAlertBurdenMetrics],
+        validation_results: list[CohortValidationResult],
+        alert_burden: dict[str, FalseAlertBurdenMetrics],
         workflow_readiness_score: float = 0.92,
     ) -> FormalResearchDecision:
         """Synthesizes all quantitative evidence and issues the formal Continue/Revise/Stop decision."""

@@ -5,14 +5,14 @@ physiological plausibility ranges, and referential integrity without deleting ex
 """
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 
 class ConsistencyValidator:
     """Enforces biomedical and structural validation rules on clinical records."""
 
     @staticmethod
-    def validate_cgm_consistency(rec: Dict[str, Any]) -> Tuple[str, Optional[str]]:
+    def validate_cgm_consistency(rec: dict[str, Any]) -> tuple[str, str | None]:
         """Validate Track A CGM observation record.
         
         Returns:
@@ -48,7 +48,7 @@ class ConsistencyValidator:
         return "VALID_RECORD", None
 
     @staticmethod
-    def validate_inpatient_encounter_consistency(rec: Dict[str, Any]) -> Tuple[str, Optional[str]]:
+    def validate_inpatient_encounter_consistency(rec: dict[str, Any]) -> tuple[str, str | None]:
         """Validate Track B hospital encounter record.
         
         Returns:

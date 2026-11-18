@@ -2,7 +2,7 @@
 Prompt 19/54: Maps terminal sequence embeddings to continuous clinical outcomes.
 """
 
-from typing import Optional
+
 import torch
 import torch.nn as nn
 
@@ -13,7 +13,7 @@ class RegressionHead(nn.Module):
     def __init__(
         self,
         in_features: int,
-        hidden_dim: Optional[int] = None,
+        hidden_dim: int | None = None,
         out_features: int = 1,
         dropout: float = 0.0,
     ):

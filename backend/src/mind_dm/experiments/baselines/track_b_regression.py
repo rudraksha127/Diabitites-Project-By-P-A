@@ -4,17 +4,18 @@ Audits continuous HbA1c regression (TASK_B1) and executes synthetic baseline val
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
+from mind_dm.experiments.baselines.evaluation import BaselineEvaluator
 from mind_dm.models.baselines import (
+    ElasticNetBaseline,
+    LassoRegressionBaseline,
     LinearRegressionBaseline,
     RidgeRegressionBaseline,
-    LassoRegressionBaseline,
-    ElasticNetBaseline,
 )
-from mind_dm.experiments.baselines.evaluation import BaselineEvaluator
 
 
 class TrackBRegressionExperimentRunner:
@@ -23,7 +24,7 @@ class TrackBRegressionExperimentRunner:
     def __init__(self, data_root: Path = Path("data/model_ready")):
         self.data_root = data_root
 
-    def audit_task_b1_feasibility(self) -> Dict[str, Any]:
+    def audit_task_b1_feasibility(self) -> dict[str, Any]:
         """Audit and document the blocked status of continuous outpatient HbA1c regression."""
         return {
             "task_id": "TASK_B1",
@@ -40,7 +41,7 @@ class TrackBRegressionExperimentRunner:
             "recommendation": "Maintain BLOCKED status until an outpatient longitudinal cohort (e.g. CPRD or UK Biobank) is integrated.",
         }
 
-    def run_synthetic_benchmark(self, n_samples: int = 500, random_seed: int = 42) -> List[Dict[str, Any]]:
+    def run_synthetic_benchmark(self, n_samples: int = 500, random_seed: int = 42) -> list[dict[str, Any]]:
         """Run statistical regression baselines on a controlled synthetic clinical dataset to verify model code."""
         rng = np.random.RandomState(random_seed)
         X = pd.DataFrame({

@@ -25,7 +25,7 @@ Statutory Invariants & Governance Principles:
 from __future__ import annotations
 
 from enum import Enum
-from typing import Any, Dict, List, Optional
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from mind_dm.clinical.models import ClinicalTier, SufficiencyStatus
@@ -86,7 +86,7 @@ class PinnedModelMetadata(BaseModel):
         0.849,
         description="Empirical non-conformity calibration quantile",
     )
-    cutoff_thresholds: Dict[str, float] = Field(
+    cutoff_thresholds: dict[str, float] = Field(
         default_factory=lambda: {
             "red_alert": 0.75,
             "amber_lower": 0.10,
@@ -95,7 +95,7 @@ class PinnedModelMetadata(BaseModel):
         description="Clinical warning tier cutoff boundaries",
     )
     feature_count: int = Field(36, description="Canonical input feature dimension")
-    feature_names: List[str] = Field(
+    feature_names: list[str] = Field(
         default_factory=lambda: [
             "age", "gender", "systolic_bp", "diastolic_bp", "baseline_hba1c",
             "mean_fasting_glucose", "std_fasting_glucose", "hba1c_drift_pre_index",
@@ -176,7 +176,7 @@ class FeatureVectorInput(BaseModel):
     regimen_tenure_days: float = Field(180.0, ge=0.0, le=3650.0)
     medication_switch_count: float = Field(1.0, ge=0.0, le=20.0)
 
-    def to_array(self) -> List[float]:
+    def to_array(self) -> list[float]:
         """Convert features to canonical ordered 36-element float list."""
         return [
             self.age, self.gender, self.systolic_bp, self.diastolic_bp, self.baseline_hba1c,
@@ -208,8 +208,8 @@ class FeatureAttributionGlance(BaseModel):
 
 class InferencePredictionRequest(BaseModel):
     """Payload for invoking model inference."""
-    patient_id: Optional[str] = Field(None, description="Optional patient ID to pull from longitudinal registry")
-    custom_features: Optional[FeatureVectorInput] = Field(None, description="Optional explicit feature overrides")
+    patient_id: str | None = Field(None, description="Optional patient ID to pull from longitudinal registry")
+    custom_features: FeatureVectorInput | None = Field(None, description="Optional explicit feature overrides")
     shadow_mode: bool = Field(True, description="Enforce shadow execution without clinical intervention")
 
 
@@ -221,17 +221,17 @@ class InferencePredictionResponse(BaseModel):
     calibrated_risk_score: float
     uncalibrated_risk_score: float
     clinical_tier: ClinicalTier
-    conformal_prediction_set: List[int]
+    conformal_prediction_set: list[int]
     conformal_confidence_level: float = Field(0.90, description="1 - alpha")
     is_conformal_singleton: bool
     is_sufficient: bool
     data_sufficiency_status: SufficiencyStatus
-    abstention_reasons: List[str]
+    abstention_reasons: list[str]
     approved_explanation: str
-    top_attributions: List[FeatureAttributionGlance]
+    top_attributions: list[FeatureAttributionGlance]
     latency_ms: float
     is_fallback: bool
-    fallback_reason: Optional[str] = None
+    fallback_reason: str | None = None
     shadow_mode: bool = True
     statutory_disclaimer: str = Field(
         settings.NON_DEVICE_CDS_DISCLAIMER,
@@ -253,11 +253,11 @@ class ShadowInferenceLogEntry(BaseModel):
     feature_hash: str = Field(..., description="SHA-256 fingerprint of the 36-feature vector")
     calibrated_risk_score: float
     clinical_tier: str
-    conformal_set: List[int]
+    conformal_set: list[int]
     latency_ms: float
     is_fallback: bool
     shadow_mode: bool = True
-    human_action: Optional[str] = None
+    human_action: str | None = None
     concordance_status: ConcordanceStatus = ConcordanceStatus.PENDING_REVIEW
     zero_phi_verified: bool = True
 

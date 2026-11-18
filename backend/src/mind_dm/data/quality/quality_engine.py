@@ -9,11 +9,10 @@ Implements:
 6. Clinician Anomaly Review Queue with auditable adjudication.
 """
 
-from datetime import datetime, timezone, timedelta
-from enum import Enum
-import math
-from typing import Any, Dict, List, Optional, Tuple, Union
 import uuid
+from datetime import datetime
+from enum import Enum
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -49,11 +48,11 @@ class AnomalyRecord(BaseModel):
     metric_name: str = Field(..., description="Analyte or sensor channel evaluated")
     raw_value: float = Field(..., description="Verbatim raw numerical measurement")
     anomaly_type: AnomalyType = Field(..., description="Classified artifact category")
-    diagnostic_evidence: Dict[str, Any] = Field(default_factory=dict, description="Supporting calculations")
+    diagnostic_evidence: dict[str, Any] = Field(default_factory=dict, description="Supporting calculations")
     is_value_mutated: bool = Field(False, description="Permanent invariant: raw values are never modified")
     review_status: str = Field("PENDING_REVIEW", description="PENDING_REVIEW, CONFIRMED_ARTIFACT, CLINICAL_TRUE_EVENT")
-    adjudicated_by: Optional[str] = Field(None, description="Clinician or auditor identifier")
-    adjudication_notes: Optional[str] = Field(None, description="Clinician rationale")
+    adjudicated_by: str | None = Field(None, description="Clinician or auditor identifier")
+    adjudication_notes: str | None = Field(None, description="Clinician rationale")
 
 
 class QualityEngine:
@@ -61,8 +60,8 @@ class QualityEngine:
 
     @staticmethod
     def compute_missingness_features(
-        values: Union[pd.Series, List[Any]],
-        timestamps: Union[pd.Series, List[datetime]],
+        values: pd.Series | list[Any],
+        timestamps: pd.Series | list[datetime],
     ) -> pd.DataFrame:
         """Constructs explicit missingness indicator masks and elapsed time deltas."""
         s_val = pd.Series(values)
@@ -99,7 +98,7 @@ class QualityEngine:
         return df
 
     @staticmethod
-    def compute_cadence_metrics(timestamps: List[datetime]) -> Dict[str, float]:
+    def compute_cadence_metrics(timestamps: list[datetime]) -> dict[str, float]:
         """Calculates sampling cadence, interval variance, and regularity index."""
         if len(timestamps) < 2:
             return {
@@ -136,7 +135,7 @@ class QualityEngine:
         patient_id: str,
         glucose_col: str = "glucose",
         time_col: str = "timestamp",
-    ) -> List[AnomalyRecord]:
+    ) -> list[AnomalyRecord]:
         """Detects nocturnal Pressure-Induced Sensor Attenuation (PISA) compression candidates.
         
         PISA Heuristic:
@@ -145,7 +144,7 @@ class QualityEngine:
         3. Recovery within 30-90 min: dG/dt > 2.0 mg/dL/min.
         4. No documented insulin bolus or meal.
         """
-        anomalies: List[AnomalyRecord] = []
+        anomalies: list[AnomalyRecord] = []
         if len(df_cgm) < 4:
             return anomalies
 
@@ -201,9 +200,9 @@ class QualityEngine:
         glucose_col: str = "glucose",
         time_col: str = "timestamp",
         max_physio_roc: float = 5.0,
-    ) -> List[AnomalyRecord]:
+    ) -> list[AnomalyRecord]:
         """Detects unphysiological glucose rate of change (|dG/dt| > 5.0 mg/dL/min)."""
-        anomalies: List[AnomalyRecord] = []
+        anomalies: list[AnomalyRecord] = []
         if len(df_cgm) < 2:
             return anomalies
 
@@ -241,7 +240,7 @@ class QualityEngine:
         metric: str,
         patient_id: str,
         timestamp: datetime,
-    ) -> Tuple[bool, Optional[AnomalyRecord]]:
+    ) -> tuple[bool, AnomalyRecord | None]:
         """Evaluates extreme physiological levels without statistical trimming.
         
         INVARIANT: Returns an AnomalyRecord for clinician awareness, but raw_value
@@ -284,17 +283,17 @@ class AnomalyReviewQueue:
     """In-memory auditable anomaly review staging queue for clinical oversight."""
 
     def __init__(self) -> None:
-        self.queue: Dict[str, AnomalyRecord] = {}
+        self.queue: dict[str, AnomalyRecord] = {}
 
     def enqueue(self, anomaly: AnomalyRecord) -> None:
         self.queue[anomaly.anomaly_id] = anomaly
 
-    def enqueue_batch(self, anomalies: List[AnomalyRecord]) -> int:
+    def enqueue_batch(self, anomalies: list[AnomalyRecord]) -> int:
         for anom in anomalies:
             self.enqueue(anom)
         return len(anomalies)
 
-    def list_pending(self, patient_id: Optional[str] = None) -> List[AnomalyRecord]:
+    def list_pending(self, patient_id: str | None = None) -> list[AnomalyRecord]:
         items = [a for a in self.queue.values() if a.review_status == "PENDING_REVIEW"]
         if patient_id:
             items = [a for a in items if a.patient_id == patient_id]

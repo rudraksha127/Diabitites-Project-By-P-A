@@ -5,7 +5,8 @@ Time-Below-Range (TBR), Time-Above-Range (TAR), and Glycemic CV,
 enforcing minimum observation coverage thresholds (>= 70%).
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -31,7 +32,7 @@ class CGMSummaryTargetGenerator:
         index_time: pd.Timestamp,
         window_hours: float = 2.0,
         nominal_step_min: float = 15.0,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Calculate TIR, TBR, TAR, and CV over (index_time, index_time + window_hours]."""
         end_time = index_time + pd.Timedelta(hours=window_hours)
         window_df = df_future[

@@ -3,10 +3,10 @@ Prompt 19/54: Datasets for Track A CGM sequences and Track B inpatient encounter
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
-import torch
 from torch.utils.data import Dataset
 
 
@@ -15,11 +15,11 @@ class CGMSequenceDataset(Dataset):
 
     def __init__(
         self,
-        tensors_npz_path: Union[str, Path],
-        labels_parquet_path: Union[str, Path],
+        tensors_npz_path: str | Path,
+        labels_parquet_path: str | Path,
         target_column: str = "target_glucose_30m",
-        channel_indices: Optional[List[int]] = None,
-        lookback_steps: Optional[int] = None,
+        channel_indices: list[int] | None = None,
+        lookback_steps: int | None = None,
     ):
         self.tensors_path = Path(tensors_npz_path)
         self.labels_path = Path(labels_parquet_path)
@@ -79,7 +79,7 @@ class CGMSequenceDataset(Dataset):
     def __len__(self) -> int:
         return len(self.valid_indices)
 
-    def __getitem__(self, idx: int) -> Dict[str, Any]:
+    def __getitem__(self, idx: int) -> dict[str, Any]:
         return {
             "sequence": self.x[idx],
             "label": float(self.targets[idx]),
@@ -101,10 +101,10 @@ class ClinicalSequenceDataset(Dataset):
 
     def __init__(
         self,
-        features_parquet_path: Union[str, Path],
-        labels_parquet_path: Union[str, Path],
+        features_parquet_path: str | Path,
+        labels_parquet_path: str | Path,
         target_column: str = "readmission_30d_target",
-        feature_columns: Optional[List[str]] = None,
+        feature_columns: list[str] | None = None,
         seq_len: int = 1,
     ):
         self.features_path = Path(features_parquet_path)
@@ -145,7 +145,7 @@ class ClinicalSequenceDataset(Dataset):
     def __len__(self) -> int:
         return len(self.valid_indices)
 
-    def __getitem__(self, idx: int) -> Dict[str, Any]:
+    def __getitem__(self, idx: int) -> dict[str, Any]:
         return {
             "sequence": self.x[idx],
             "label": float(self.targets[idx]),

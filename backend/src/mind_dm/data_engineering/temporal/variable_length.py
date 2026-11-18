@@ -4,7 +4,8 @@ Provides robust padding, attention masks, non-destructive truncation,
 and length-bucketed batching for variable-length clinical sequences.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 
 
@@ -17,7 +18,7 @@ class VariableLengthSequenceManager:
         max_length: int,
         pad_value: float = 0.0,
         pad_side: str = "right",
-    ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Pad a 1D sequence to max_length.
         
         Args:
@@ -58,7 +59,7 @@ class VariableLengthSequenceManager:
         seq: np.ndarray,
         max_length: int,
         mode: str = "tail",
-    ) -> Tuple[np.ndarray, Dict[str, Any]]:
+    ) -> tuple[np.ndarray, dict[str, Any]]:
         """Truncate sequence exceeding max_length while capturing complete truncation metadata.
         
         Args:
@@ -94,12 +95,12 @@ class VariableLengthSequenceManager:
 
     @staticmethod
     def bucket_by_length(
-        sequences: List[Dict[str, Any]],
-        bucket_boundaries: List[int] = [16, 32, 64, 96],
+        sequences: list[dict[str, Any]],
+        bucket_boundaries: list[int] = [16, 32, 64, 96],
         length_key: str = "sequence_length",
-    ) -> Dict[str, List[Dict[str, Any]]]:
+    ) -> dict[str, list[dict[str, Any]]]:
         """Group sequences into length buckets to optimize batching and minimize padding."""
-        buckets: Dict[str, List[Dict[str, Any]]] = {
+        buckets: dict[str, list[dict[str, Any]]] = {
             f"bucket_<={b}": [] for b in bucket_boundaries
         }
         buckets["bucket_overflow"] = []

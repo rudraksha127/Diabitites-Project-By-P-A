@@ -4,7 +4,8 @@ Evaluates empirical evidence for MCAR, MAR, and MNAR hypotheses across
 longitudinal observations while explicitly documenting epistemic boundaries.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -15,9 +16,9 @@ class MissingnessMechanismAnalyzer:
 
     @staticmethod
     def test_cgm_missingness_dependence_on_prior_state(
-        timestamps: Union[List[pd.Timestamp], pd.Series],
-        glucose_values: Union[List[float], pd.Series],
-    ) -> Dict[str, Any]:
+        timestamps: list[pd.Timestamp] | pd.Series,
+        glucose_values: list[float] | pd.Series,
+    ) -> dict[str, Any]:
         """Test whether continuous sensor missingness depends on prior observed glucose (MAR evidence).
         
         Evaluates whether glucose level at time t-1 predicts whether time t is observed.
@@ -68,7 +69,7 @@ class MissingnessMechanismAnalyzer:
         df: pd.DataFrame,
         covariate_col: str,
         missing_target_col: str,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Test association between a clinical covariate and missingness indicator using Chi-Square."""
         if covariate_col not in df.columns or missing_target_col not in df.columns:
             return {"status": "COLUMN_NOT_FOUND"}

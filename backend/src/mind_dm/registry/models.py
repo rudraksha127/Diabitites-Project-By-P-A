@@ -8,7 +8,8 @@ and longitudinal event timelines with 4-tier decoupled timestamps and source pro
 from __future__ import annotations
 
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 
@@ -64,11 +65,11 @@ class FreshnessStatus(str, Enum):
 
 class VitalsDto(BaseModel):
     """Clinical vital signs recorded during encounter or intake."""
-    systolic_bp: Optional[int] = Field(None, ge=40, le=300, description="Systolic Blood Pressure (mmHg)")
-    diastolic_bp: Optional[int] = Field(None, ge=30, le=200, description="Diastolic Blood Pressure (mmHg)")
-    pulse: Optional[int] = Field(None, ge=30, le=250, description="Pulse Rate (bpm)")
-    bmi: Optional[float] = Field(None, ge=10.0, le=80.0, description="Body Mass Index (kg/m2)")
-    weight_kg: Optional[float] = Field(None, ge=15.0, le=300.0, description="Body Weight (kg)")
+    systolic_bp: int | None = Field(None, ge=40, le=300, description="Systolic Blood Pressure (mmHg)")
+    diastolic_bp: int | None = Field(None, ge=30, le=200, description="Diastolic Blood Pressure (mmHg)")
+    pulse: int | None = Field(None, ge=30, le=250, description="Pulse Rate (bpm)")
+    bmi: float | None = Field(None, ge=10.0, le=80.0, description="Body Mass Index (kg/m2)")
+    weight_kg: float | None = Field(None, ge=15.0, le=300.0, description="Body Weight (kg)")
 
 
 class PatientCreate(BaseModel):
@@ -77,9 +78,9 @@ class PatientCreate(BaseModel):
     year_of_birth: int = Field(..., ge=1900, le=2026, description="Year of birth")
     biological_sex: BiologicalSex = Field(..., description="Biological sex (M/F/O)")
     phone_e164: str = Field(..., description="Indian or International E.164 phone number, e.g. +919876543210")
-    uhid: Optional[str] = Field(None, description="Universal Hospital Identifier / MRN")
-    abha_id: Optional[str] = Field(None, description="Ayushman Bharat Health Account (ABHA) address")
-    primary_diabetologist: Optional[str] = Field(None, description="Assigned clinician RMP name")
+    uhid: str | None = Field(None, description="Universal Hospital Identifier / MRN")
+    abha_id: str | None = Field(None, description="Ayushman Bharat Health Account (ABHA) address")
+    primary_diabetologist: str | None = Field(None, description="Assigned clinician RMP name")
 
 
 class PatientResponse(BaseModel):
@@ -87,18 +88,18 @@ class PatientResponse(BaseModel):
     id: str
     tenant_id: str
     full_name: str
-    name: Optional[str] = None
+    name: str | None = None
     year_of_birth: int
-    age: Optional[int] = None
+    age: int | None = None
     biological_sex: BiologicalSex
-    gender: Optional[str] = None
+    gender: str | None = None
     phone_masked: str
     phone_hash: str
     uhid: str
-    abha_id: Optional[str] = None
+    abha_id: str | None = None
     primary_diabetologist: str
     status: PatientStatus
-    merged_into_id: Optional[str] = None
+    merged_into_id: str | None = None
     created_at: str
     updated_at: str
 
@@ -180,9 +181,9 @@ class EncounterCreate(BaseModel):
     """Schema for documenting a clinical consultation encounter."""
     encounter_type: EncounterType = Field(default=EncounterType.AMBULATORY)
     encounter_date: str = Field(..., description="ISO 8601 date, e.g. 2026-11-07")
-    clinical_impression: Optional[str] = Field(None, max_length=500)
-    clinical_notes: Optional[str] = Field(None, max_length=5000)
-    vitals: Optional[VitalsDto] = None
+    clinical_impression: str | None = Field(None, max_length=500)
+    clinical_notes: str | None = Field(None, max_length=5000)
+    vitals: VitalsDto | None = None
 
 
 class EncounterResponse(BaseModel):
@@ -195,12 +196,12 @@ class EncounterResponse(BaseModel):
     encounter_type: EncounterType
     encounter_date: str
     status: EncounterStatus
-    clinical_impression: Optional[str] = None
-    clinical_notes: Optional[str] = None
-    vitals: Optional[VitalsDto] = None
+    clinical_impression: str | None = None
+    clinical_notes: str | None = None
+    vitals: VitalsDto | None = None
     is_signed: bool = False
-    signed_by: Optional[str] = None
-    signed_at: Optional[str] = None
+    signed_by: str | None = None
+    signed_at: str | None = None
 
 
 class TimelineEventResponse(BaseModel):
@@ -237,7 +238,7 @@ class PatientTimelineResponse(BaseModel):
     uhid: str
     full_name: str
     total_events: int
-    events: List[TimelineEventResponse]
+    events: list[TimelineEventResponse]
     is_diagnostic_device: bool = False
     disclaimer: str = (
         "Non-Device Clinical Decision Support. All historical values trace to source "

@@ -4,7 +4,6 @@ Validates mathematical consistency of (X, M, Delta) triples, checks privacy cons
 and enforces non-imputation invariants.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 
@@ -17,7 +16,7 @@ class MissingnessValidator:
         x: np.ndarray,
         m: np.ndarray,
         delta: np.ndarray,
-    ) -> Tuple[bool, List[str]]:
+    ) -> tuple[bool, list[str]]:
         """Validate mathematical alignment between values X, mask M, and elapsed time Delta.
         
         Rules:
@@ -54,7 +53,7 @@ class MissingnessValidator:
         values: np.ndarray,
         mask: np.ndarray,
         variable_name: str,
-    ) -> Tuple[bool, Optional[str]]:
+    ) -> tuple[bool, str | None]:
         """Confirm that valid zero measurements were not erroneously coded as missing."""
         zero_indices = np.where(values == 0.0)[0]
         if len(zero_indices) == 0:
@@ -71,8 +70,8 @@ class MissingnessValidator:
     def verify_non_imputation_invariant(
         original_df: pd.DataFrame,
         processed_df: pd.DataFrame,
-        eval_cols: List[str],
-    ) -> Tuple[bool, List[str]]:
+        eval_cols: list[str],
+    ) -> tuple[bool, list[str]]:
         """Verify that missing values in original_df were not filled or interpolated in processed_df."""
         violations = []
         for col in eval_cols:

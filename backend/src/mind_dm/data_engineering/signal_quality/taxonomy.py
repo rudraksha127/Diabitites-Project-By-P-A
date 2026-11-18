@@ -5,7 +5,7 @@ and evidence-driven observation statuses for diabetes management systems.
 """
 
 from enum import Enum
-from typing import Dict, Any
+from typing import Any
 
 
 class ArtefactCategory(str, Enum):
@@ -45,7 +45,7 @@ class ValidationStatus(str, Enum):
     REJECTED_AS_PHYSIOLOGICAL = "REJECTED_AS_PHYSIOLOGICAL"
 
 
-TAXONOMY_METADATA: Dict[ArtefactCategory, Dict[str, Any]] = {
+TAXONOMY_METADATA: dict[ArtefactCategory, dict[str, Any]] = {
     ArtefactCategory.CATEGORY_A_POTENTIAL_RANDOM_NOISE: {
         "name": "Potential Random Noise",
         "description": "Small irregular fluctuations arising from sensor electronics or interstitial micro-environment.",

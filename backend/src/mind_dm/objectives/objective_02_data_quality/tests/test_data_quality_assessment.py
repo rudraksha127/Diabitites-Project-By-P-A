@@ -7,7 +7,7 @@ including the adequacy decision and the clinician-facing notes.
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -15,7 +15,7 @@ from mind_dm.objectives.objective_02_data_quality.services.quality import (
     DataQualityService,
 )
 
-BASE_TIME = datetime(2026, 3, 1, 0, 0, tzinfo=timezone.utc)
+BASE_TIME = datetime(2026, 3, 1, 0, 0, tzinfo=UTC)
 
 
 def _grid(count: int, interval_minutes: int = 15) -> list[datetime]:

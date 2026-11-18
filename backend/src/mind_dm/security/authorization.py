@@ -8,7 +8,8 @@ and anti-IDOR/BOLA cross-tenant perimeter protection.
 from __future__ import annotations
 
 import contextvars
-from typing import Callable, List, Optional, Set
+from collections.abc import Callable
+
 from fastapi import Depends, Header
 
 from mind_dm.api.errors import ForbiddenException, UnauthorizedException
@@ -22,16 +23,16 @@ from mind_dm.security.models import (
 from mind_dm.security.tokens import TokenService
 
 # Context variables for server-side tenant and user binding
-tenant_context_ctx: contextvars.ContextVar[Optional[str]] = contextvars.ContextVar(
+tenant_context_ctx: contextvars.ContextVar[str | None] = contextvars.ContextVar(
     "tenant_context", default=None
 )
-user_context_ctx: contextvars.ContextVar[Optional[UserSecurityContext]] = contextvars.ContextVar(
+user_context_ctx: contextvars.ContextVar[UserSecurityContext | None] = contextvars.ContextVar(
     "user_context", default=None
 )
 
 
 def get_current_user(
-    authorization: Optional[str] = Header(None, alias="Authorization"),
+    authorization: str | None = Header(None, alias="Authorization"),
 ) -> UserSecurityContext:
     """Extract and cryptographically verify user identity from Bearer JWT.
 

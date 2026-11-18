@@ -4,12 +4,11 @@ Implements non-parametric median and MAD estimators robust to irregular spacing
 and extreme physiological excursions.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
-from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory, ValidationStatus
 from mind_dm.data_engineering.signal_quality.evidence_records import ArtefactEvidenceRecord
+from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory, ValidationStatus
 
 
 class RobustStatisticsDetector:
@@ -30,11 +29,11 @@ class RobustStatisticsDetector:
     def screen_events(
         self,
         values: np.ndarray,
-        timestamps: Union[List[pd.Timestamp], pd.Series, np.ndarray],
+        timestamps: list[pd.Timestamp] | pd.Series | np.ndarray,
         patient_key: str = "PATIENT",
         dataset_id: str = "SHANGHAI_CGM",
         track_id: str = "track_a",
-    ) -> Tuple[np.ndarray, np.ndarray, List[ArtefactEvidenceRecord]]:
+    ) -> tuple[np.ndarray, np.ndarray, list[ArtefactEvidenceRecord]]:
         """Screen observations using rolling Hampel identifier.
         
         Returns:
@@ -46,7 +45,7 @@ class RobustStatisticsDetector:
         n = len(values)
         medians = np.full(n, np.nan, dtype=np.float64)
         mads = np.full(n, np.nan, dtype=np.float64)
-        records: List[ArtefactEvidenceRecord] = []
+        records: list[ArtefactEvidenceRecord] = []
 
         if n < 3:
             return medians, mads, records

@@ -4,7 +4,8 @@ Formats temporal embeddings, attention masks, and patch projections
 for attention-based foundational time series architectures.
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import numpy as np
 
 
@@ -13,10 +14,10 @@ class TransformerSequenceAdapter:
 
     @staticmethod
     def format_batch(
-        sequence_list: List[Dict[str, Any]],
+        sequence_list: list[dict[str, Any]],
         max_length: int = 96,
         value_key: str = "glucose_scaled",
-        temporal_keys: List[str] = [
+        temporal_keys: list[str] = [
             "sin_time_of_day",
             "cos_time_of_day",
             "sin_day_of_week",
@@ -24,7 +25,7 @@ class TransformerSequenceAdapter:
             "relative_time_to_index",
             "log_delta_minutes",
         ],
-    ) -> Dict[str, np.ndarray]:
+    ) -> dict[str, np.ndarray]:
         """Assemble attention tensors and continuous temporal positional embeddings.
         
         Returns:

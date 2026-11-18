@@ -4,7 +4,8 @@ Flattens longitudinal sequences or formats clinical encounters into tabular matr
 with explicit missingness indicators, scaled continuous variables, and encoded categoricals.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -17,7 +18,7 @@ class TabularMLAdapter:
         sequence_values: np.ndarray,
         time_deltas: np.ndarray,
         quality_scores: np.ndarray,
-    ) -> Dict[str, float]:
+    ) -> dict[str, float]:
         """Compute summary statistical features across a lookback window."""
         valid_vals = sequence_values[~np.isnan(sequence_values)]
         if len(valid_vals) == 0:
@@ -64,14 +65,14 @@ class TabularMLAdapter:
     @staticmethod
     def transform_track_b_tabular(
         df_encounters: pd.DataFrame,
-        numeric_cols: List[str],
-        categorical_cols: List[str],
-        fitted_scalers: Optional[Dict[str, Any]] = None,
-        fitted_encoders: Optional[Dict[str, Any]] = None,
-    ) -> Tuple[np.ndarray, List[str]]:
+        numeric_cols: list[str],
+        categorical_cols: list[str],
+        fitted_scalers: dict[str, Any] | None = None,
+        fitted_encoders: dict[str, Any] | None = None,
+    ) -> tuple[np.ndarray, list[str]]:
         """Assemble scaled numeric and one-hot categorical features into a 2D matrix."""
-        feature_names: List[str] = []
-        feature_arrays: List[np.ndarray] = []
+        feature_names: list[str] = []
+        feature_arrays: list[np.ndarray] = []
 
         # Process numerics
         for col in numeric_cols:

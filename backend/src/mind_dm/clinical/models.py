@@ -14,7 +14,7 @@ Statutory Invariants & Acceptance Gates:
 from __future__ import annotations
 
 from enum import Enum
-from typing import Any, Dict, List, Optional
+
 from pydantic import BaseModel, Field
 
 from mind_dm.core.config import settings
@@ -79,20 +79,20 @@ class QueueItem(BaseModel):
     phone_masked: str = Field(..., description="Masked phone e.g. +91 98*** **410")
     appointment_time: str = Field(..., description="Scheduled appointment or check-in ISO time")
     queue_status: QueueItemStatus = Field(QueueItemStatus.CHECKED_IN, description="Operational status")
-    
+
     # Clinical Triage & Non-Device CDS State
     priority: ReviewQueuePriority = Field(..., description="Calculated queue priority")
     clinical_tier: ClinicalTier = Field(..., description="Clinical risk tier")
-    calibrated_risk_score: Optional[float] = Field(None, description="Temperature-calibrated risk probability (0.0 to 1.0)")
+    calibrated_risk_score: float | None = Field(None, description="Temperature-calibrated risk probability (0.0 to 1.0)")
     is_calibrated: bool = Field(True, description="Statutory assertion that risk is empirically calibrated")
     is_diagnostic: bool = Field(False, description="Permanent statutory non-diagnostic assertion")
-    
+
     # Longitudinal Data Quality & Freshness
-    freshness_days: Optional[float] = Field(None, description="Days elapsed since most recent lab observation")
+    freshness_days: float | None = Field(None, description="Days elapsed since most recent lab observation")
     freshness_category: DataFreshnessCategory = Field(..., description="Categorized temporal recency")
     data_sufficiency_status: SufficiencyStatus = Field(..., description="Sufficiency determination (BR-CDS-003)")
-    abstention_reason: Optional[str] = Field(None, description="Machine-readable abstention code if suppressed")
-    
+    abstention_reason: str | None = Field(None, description="Machine-readable abstention code if suppressed")
+
     # Approved Non-Diagnostic Language Explanation
     approved_clinical_reason: str = Field(
         ...,
@@ -102,11 +102,11 @@ class QueueItem(BaseModel):
         ...,
         description="Actionable next step for RMP or Care Coordinator",
     )
-    
+
     # Quick Clinical Snapshot
-    last_hba1c: Optional[float] = Field(None, description="Most recent HbA1c (%)")
-    last_egfr: Optional[float] = Field(None, description="Most recent eGFR (mL/min/1.73m²)")
-    last_bp: Optional[str] = Field(None, description="Most recent Blood Pressure (e.g. 138/84)")
+    last_hba1c: float | None = Field(None, description="Most recent HbA1c (%)")
+    last_egfr: float | None = Field(None, description="Most recent eGFR (mL/min/1.73m²)")
+    last_bp: str | None = Field(None, description="Most recent Blood Pressure (e.g. 138/84)")
     active_medications_count: int = Field(0, description="Count of currently active regimens")
     has_quarantine_items: bool = Field(False, description="Whether patient has unresolved quarantined records")
 
@@ -126,7 +126,7 @@ class ReviewQueueResponse(BaseModel):
     tenant_id: str
     generated_at: str
     summary: ReviewQueueSummary
-    items: List[QueueItem]
+    items: list[QueueItem]
     regulatory_classification: str = Field(
         "Non-Device Clinical Decision Support (US FDA 520(o) | CDSCO MDR 2017)",
         description="Statutory exemption classification",
@@ -137,16 +137,16 @@ class ReviewQueueResponse(BaseModel):
 
 class TrajectoryGlance(BaseModel):
     """Glanceable longitudinal metrics for the 30-second pre-visit summary."""
-    latest_hba1c: Optional[float] = None
-    baseline_hba1c: Optional[float] = None
-    hba1c_delta: Optional[float] = None
-    latest_hba1c_date: Optional[str] = None
-    latest_egfr: Optional[float] = None
-    latest_egfr_date: Optional[str] = None
-    egfr_slope_24m: Optional[float] = None
-    latest_bp: Optional[str] = None
-    mean_sbp_90d: Optional[float] = None
-    adherence_pdc_180d: Optional[float] = None
+    latest_hba1c: float | None = None
+    baseline_hba1c: float | None = None
+    hba1c_delta: float | None = None
+    latest_hba1c_date: str | None = None
+    latest_egfr: float | None = None
+    latest_egfr_date: str | None = None
+    egfr_slope_24m: float | None = None
+    latest_bp: str | None = None
+    mean_sbp_90d: float | None = None
+    adherence_pdc_180d: float | None = None
     adherence_gap_detected: bool = False
     freshness_category: DataFreshnessCategory = DataFreshnessCategory.NO_RECORDS
 
@@ -155,14 +155,14 @@ class CdsDisposition(BaseModel):
     """Clinical Decision Support disposition for the pre-visit summary."""
     delivery_status: str = Field(..., description="EVALUATED, QUALIFIED_UNCERTAIN, ABSTAINED, or NO_DATA")
     clinical_tier: ClinicalTier = Field(..., description="Clinical risk tier")
-    calibrated_risk_score: Optional[float] = Field(None, description="Calibrated risk probability")
-    conformal_prediction_set: List[int] = Field(default_factory=list, description="Conformal prediction set {0}, {1}, or {0, 1}")
+    calibrated_risk_score: float | None = Field(None, description="Calibrated risk probability")
+    conformal_prediction_set: list[int] = Field(default_factory=list, description="Conformal prediction set {0}, {1}, or {0, 1}")
     conformal_confidence_level: float = Field(0.90, description="1 - alpha")
     coverage_guarantee: str = Field("90% Empirical Coverage (Split Conformal)", description="Statistical guarantee")
     is_sufficient: bool = Field(..., description="Whether data meets BR-CDS-003")
-    abstention_reasons: List[str] = Field(default_factory=list, description="Machine-readable abstention reasons")
-    approved_reasons: List[str] = Field(default_factory=list, description="Approved non-causal plain-language drivers")
-    actionable_checklist: List[str] = Field(default_factory=list, description="Recommended clinical considerations")
+    abstention_reasons: list[str] = Field(default_factory=list, description="Machine-readable abstention reasons")
+    approved_reasons: list[str] = Field(default_factory=list, description="Approved non-causal plain-language drivers")
+    actionable_checklist: list[str] = Field(default_factory=list, description="Recommended clinical considerations")
     is_diagnostic: bool = Field(False, description="Permanent non-diagnostic assertion")
     statutory_watermark: str = Field(settings.NON_DEVICE_CDS_DISCLAIMER)
 
@@ -175,7 +175,7 @@ class ActiveMedicationSummary(BaseModel):
     evidence_tier: str
     is_inferred_ingestion: bool
     start_date: str
-    days_of_supply: Optional[int] = None
+    days_of_supply: int | None = None
 
 
 class RecentLabSummary(BaseModel):
@@ -199,17 +199,17 @@ class PreVisitSummary(BaseModel):
     age: int
     biological_sex: str
     phone_masked: str
-    abha_id: Optional[str] = None
+    abha_id: str | None = None
     primary_diabetologist: str
     generated_at: str
-    
+
     # Core Components
     trajectory_glance: TrajectoryGlance
     cds_disposition: CdsDisposition
-    active_regimens: List[ActiveMedicationSummary]
-    recent_labs: List[RecentLabSummary]
+    active_regimens: list[ActiveMedicationSummary]
+    recent_labs: list[RecentLabSummary]
     has_quarantine_records: bool = False
-    
+
     # Statutory Non-Device CDS Watermark
     regulatory_classification: str = Field(
         "Non-Device Clinical Decision Support (US FDA 520(o) | CDSCO MDR 2017)",
@@ -233,10 +233,10 @@ class CdsEvaluateResponse(BaseModel):
     evaluated_at: str
     delivery_status: str
     clinical_tier: ClinicalTier
-    calibrated_risk_score: Optional[float] = None
-    conformal_prediction_set: List[int] = Field(default_factory=list)
+    calibrated_risk_score: float | None = None
+    conformal_prediction_set: list[int] = Field(default_factory=list)
     conformal_confidence_level: float = 0.90
-    data_freshness_days: Optional[float] = None
+    data_freshness_days: float | None = None
     data_sufficiency_status: SufficiencyStatus
     approved_explanation: str
     actionable_pathway: str
@@ -247,7 +247,7 @@ class CdsEvaluateResponse(BaseModel):
 class CdsAcknowledgeRequest(BaseModel):
     """Request payload for acknowledging or overriding a CDS warning card."""
     disposition: str = Field(..., description="'ACKNOWLEDGED' or 'OVERRIDDEN'")
-    clinical_rationale: Optional[str] = Field(
+    clinical_rationale: str | None = Field(
         None,
         description="Mandatory justification when overriding alert (> 5 chars)",
     )
@@ -314,8 +314,8 @@ class ModelOutputSnapshot(BaseModel):
     evaluation_id: str
     model_version: str = "v2.0-parsimonious-champion"
     clinical_tier: ClinicalTier
-    calibrated_risk_score: Optional[float] = None
-    conformal_prediction_set: List[int] = Field(default_factory=list)
+    calibrated_risk_score: float | None = None
+    conformal_prediction_set: list[int] = Field(default_factory=list)
     conformal_confidence_level: float = 0.90
     data_sufficiency_status: SufficiencyStatus
     approved_explanation: str
@@ -333,20 +333,20 @@ class HumanClinicalAction(BaseModel):
     disposition: ClinicalReviewDisposition
     clinician_id: str
     clinician_name: str
-    clinician_registration_no: Optional[str] = None
-    clinical_rationale: Optional[str] = Field(
+    clinician_registration_no: str | None = None
+    clinical_rationale: str | None = Field(
         None,
         description="Mandatory justification when overriding or dismissing alert (min 10 chars)",
     )
-    clinical_impression_notes: Optional[str] = Field(
+    clinical_impression_notes: str | None = Field(
         None,
         max_length=4000,
         description="Physician impression, consultation notes, or counseling documentation",
     )
     followup_interval: FollowupInterval = FollowupInterval.MONTHS_3
-    followup_actions: List[FollowupActionItem] = Field(default_factory=list)
+    followup_actions: list[FollowupActionItem] = Field(default_factory=list)
     recorded_at: str
-    client_ip: Optional[str] = None
+    client_ip: str | None = None
 
 
 class ClinicalReviewRecord(BaseModel):
@@ -366,13 +366,13 @@ class ClinicalReviewRecord(BaseModel):
 class RecordReviewDispositionRequest(BaseModel):
     """Request payload for recording a clinician disposition and follow-up plan."""
     patient_id: str = Field(..., description="Target patient UUID")
-    evaluation_id: Optional[str] = Field(None, description="Referenced CDS evaluation ID")
+    evaluation_id: str | None = Field(None, description="Referenced CDS evaluation ID")
     disposition: ClinicalReviewDisposition = Field(..., description="Clinical action taken")
-    clinical_rationale: Optional[str] = Field(
+    clinical_rationale: str | None = Field(
         None,
         description="Mandatory clinical rationale when disposition is OVERRIDDEN or DISMISSED (>=10 chars)",
     )
-    clinical_impression_notes: Optional[str] = Field(
+    clinical_impression_notes: str | None = Field(
         None,
         max_length=4000,
         description="Consultation notes and clinical impressions",
@@ -381,7 +381,7 @@ class RecordReviewDispositionRequest(BaseModel):
         FollowupInterval.MONTHS_3,
         description="Recommended interval for next follow-up consult",
     )
-    followup_actions: List[FollowupActionItem] = Field(
+    followup_actions: list[FollowupActionItem] = Field(
         default_factory=list,
         description="Structured clinical action items and lab orders",
     )

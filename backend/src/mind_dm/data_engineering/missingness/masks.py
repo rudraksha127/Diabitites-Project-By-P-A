@@ -4,7 +4,6 @@ Generates mathematically defined observation indicators M(i, t, d) in {0, 1}
 while preserving fine-grained clinical missingness states S(i, t, d).
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
@@ -16,9 +15,9 @@ class MissingnessMaskGenerator:
 
     @staticmethod
     def generate_cgm_mask(
-        values: Union[List[Optional[float]], np.ndarray, pd.Series],
+        values: list[float | None] | np.ndarray | pd.Series,
         allow_zero: bool = False,
-    ) -> Tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray]:
         """Generate binary mask M and state array S for continuous glucose telemetry.
         
         Args:
@@ -57,16 +56,16 @@ class MissingnessMaskGenerator:
     @staticmethod
     def generate_multivariate_masks(
         df: pd.DataFrame,
-        variable_cols: List[str],
-        zero_allowed_cols: Optional[List[str]] = None,
-    ) -> Dict[str, Dict[str, np.ndarray]]:
+        variable_cols: list[str],
+        zero_allowed_cols: list[str] | None = None,
+    ) -> dict[str, dict[str, np.ndarray]]:
         """Generate variable-specific masks for a multivariate DataFrame.
         
         Returns:
             Dictionary mapping variable name to dict with 'mask' (M) and 'state' (S).
         """
         zero_allowed = set(zero_allowed_cols or [])
-        res: Dict[str, Dict[str, np.ndarray]] = {}
+        res: dict[str, dict[str, np.ndarray]] = {}
 
         for col in variable_cols:
             if col not in df.columns:

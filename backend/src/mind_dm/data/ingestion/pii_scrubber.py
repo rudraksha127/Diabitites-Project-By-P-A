@@ -11,8 +11,7 @@ Scans and redacts:
 
 import logging
 import re
-from typing import Any, Dict, List, Union
-
+from typing import Any
 
 # Precompiled regex patterns for sensitive identifiers
 INDIAN_PHONE_REGEX = re.compile(r"(?:\+91[\-\s]?)?[6-9]\d{9}\b")

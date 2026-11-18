@@ -19,7 +19,6 @@ from __future__ import annotations
 
 from collections import Counter
 from datetime import datetime
-from typing import List, Optional
 
 from mind_dm.medications.models import (
     MedicationEvidenceTier,
@@ -60,7 +59,7 @@ class MedicationMonitoringService:
             event.evidence_tier for event in events
         )
 
-        coverage: List[EvidenceTierCoverage] = [
+        coverage: list[EvidenceTierCoverage] = [
             EvidenceTierCoverage(
                 tier=tier,
                 event_count=count,
@@ -70,8 +69,8 @@ class MedicationMonitoringService:
         ]
 
         effective_times = sorted(event.timestamps.effective_time for event in events)
-        observation_start: Optional[datetime] = effective_times[0] if effective_times else None
-        observation_end: Optional[datetime] = effective_times[-1] if effective_times else None
+        observation_start: datetime | None = effective_times[0] if effective_times else None
+        observation_end: datetime | None = effective_times[-1] if effective_times else None
         span_days = 0.0
         if observation_start is not None and observation_end is not None:
             span_days = round(
@@ -113,9 +112,9 @@ class MedicationMonitoringService:
         tier_counts: Counter[MedicationEvidenceTier],
         span_days: float,
         min_interpretable_span_days: float,
-    ) -> List[str]:
+    ) -> list[str]:
         """Explain, in clinician-readable language, what the evidence can support."""
-        notes: List[str] = []
+        notes: list[str] = []
 
         if total_events == 0:
             notes.append(

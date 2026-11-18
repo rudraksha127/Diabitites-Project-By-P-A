@@ -2,7 +2,8 @@
 Prompt 19/54: Abstract recurrent model with strict input validation, projection, and causal encoding.
 """
 
-from typing import Any, Dict, Optional, Tuple
+from typing import Any
+
 import torch
 import torch.nn as nn
 
@@ -19,7 +20,7 @@ class BaseLSTMModel(nn.Module):
         hidden_dim: int = 64,
         num_layers: int = 1,
         dropout: float = 0.0,
-        projection_dim: Optional[int] = None,
+        projection_dim: int | None = None,
         use_packed_sequence: bool = False,
     ):
         super().__init__()
@@ -75,8 +76,8 @@ class BaseLSTMModel(nn.Module):
     def encode(
         self,
         x: torch.Tensor,
-        lengths: Optional[torch.Tensor] = None,
-    ) -> Tuple[torch.Tensor, torch.Tensor]:
+        lengths: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
         """Encodes temporal input sequence to terminal hidden state and full sequence.
         
         Args:
@@ -99,7 +100,7 @@ class BaseLSTMModel(nn.Module):
 
         return self.encoder(x, lengths=lengths)
 
-    def get_config(self) -> Dict[str, Any]:
+    def get_config(self) -> dict[str, Any]:
         """Returns serializable dictionary of model architectural hyperparameters."""
         return {
             "input_dim": self.input_dim,

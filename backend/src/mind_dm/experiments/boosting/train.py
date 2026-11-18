@@ -4,8 +4,10 @@ Prompt 17/54: Standalone training utility for gradient boosting models with
 early stopping, validation monitoring, and reproducible random state.
 """
 
-from typing import Dict, Any, Optional
+from typing import Any
+
 import numpy as np
+
 from mind_dm.models.boosting.base_boosting import BaseBoostingModel
 from mind_dm.models.boosting.model_factory import BoostingModelFactory
 
@@ -15,9 +17,9 @@ def train_boosting_model(
     task_type: str,
     X_train: np.ndarray,
     y_train: np.ndarray,
-    X_val: Optional[np.ndarray] = None,
-    y_val: Optional[np.ndarray] = None,
-    hyperparams: Optional[Dict[str, Any]] = None,
+    X_val: np.ndarray | None = None,
+    y_val: np.ndarray | None = None,
+    hyperparams: dict[str, Any] | None = None,
     random_state: int = 42
 ) -> BaseBoostingModel:
     """

@@ -5,7 +5,7 @@ for downstream neural sequence architectures.
 """
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple, Union
+
 import numpy as np
 import pandas as pd
 
@@ -14,7 +14,7 @@ class TemporalEncoder:
     """Computes stateless temporal encodings preserving absolute and relative time dynamics."""
 
     @staticmethod
-    def encode_time_of_day_cyclical(timestamps: Union[List[datetime], pd.Series]) -> Tuple[np.ndarray, np.ndarray]:
+    def encode_time_of_day_cyclical(timestamps: list[datetime] | pd.Series) -> tuple[np.ndarray, np.ndarray]:
         """Compute sinusoidal cyclical encodings for hour of the day (24-hour cycle).
         
         Returns:
@@ -29,7 +29,7 @@ class TemporalEncoder:
         return sin_hour, cos_hour
 
     @staticmethod
-    def encode_day_of_week_cyclical(timestamps: Union[List[datetime], pd.Series]) -> Tuple[np.ndarray, np.ndarray]:
+    def encode_day_of_week_cyclical(timestamps: list[datetime] | pd.Series) -> tuple[np.ndarray, np.ndarray]:
         """Compute sinusoidal cyclical encodings for day of the week (7-day cycle).
         
         Returns:
@@ -48,7 +48,7 @@ class TemporalEncoder:
 
     @staticmethod
     def encode_relative_time_from_index(
-        timestamps: Union[List[datetime], pd.Series],
+        timestamps: list[datetime] | pd.Series,
         index_timestamp: pd.Timestamp,
         unit: str = "minutes",
     ) -> np.ndarray:
@@ -72,7 +72,7 @@ class TemporalEncoder:
     @classmethod
     def generate_full_temporal_feature_matrix(
         cls,
-        timestamps: Union[List[datetime], pd.Series],
+        timestamps: list[datetime] | pd.Series,
         deltas: np.ndarray,
         index_timestamp: pd.Timestamp,
     ) -> pd.DataFrame:

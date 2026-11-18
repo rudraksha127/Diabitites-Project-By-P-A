@@ -4,7 +4,8 @@ Characterizes missingness structures: isolated, consecutive, block, intermittent
 time-dependent, and patient-specific topologies across clinical observation streams.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -13,13 +14,13 @@ class MissingnessTopologyAnalyzer:
     """Extracts run-length topologies and spatial-temporal missingness structures."""
 
     @staticmethod
-    def extract_missing_runs(mask: np.ndarray) -> List[Dict[str, int]]:
+    def extract_missing_runs(mask: np.ndarray) -> list[dict[str, int]]:
         """Identify runs of consecutive unobserved points (M == 0).
         
         Returns:
             List of dicts with 'start_idx', 'end_idx', and 'run_length'.
         """
-        runs: List[Dict[str, int]] = []
+        runs: list[dict[str, int]] = []
         n = len(mask)
         in_run = False
         start_idx = 0
@@ -52,7 +53,7 @@ class MissingnessTopologyAnalyzer:
         cls,
         mask: np.ndarray,
         block_threshold: int = 8,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Classify missingness runs into Isolated, Consecutive, and Block categories.
         
         Args:
@@ -109,9 +110,9 @@ class MissingnessTopologyAnalyzer:
         df: pd.DataFrame,
         patient_col: str,
         variable_col: str,
-        mask: Optional[np.ndarray] = None,
+        mask: np.ndarray | None = None,
         block_threshold: int = 8,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Aggregate topology metrics across a clinical patient cohort."""
         if mask is None:
             m = np.where(df[variable_col].isna(), 0, 1)
@@ -119,7 +120,7 @@ class MissingnessTopologyAnalyzer:
             m = mask
 
         patient_keys = df[patient_col].unique()
-        patient_summaries: List[Dict[str, Any]] = []
+        patient_summaries: list[dict[str, Any]] = []
 
         for pat in patient_keys:
             idx = df[df[patient_col] == pat].index.to_numpy()

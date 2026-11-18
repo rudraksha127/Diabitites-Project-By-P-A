@@ -4,23 +4,23 @@ Prompt 17/54: Standardized evaluation metrics computation for regression and
 classification tasks, conforming to clinical and statistical benchmark contracts.
 """
 
-from typing import Dict, Any, Tuple
+from typing import Any
+
 import numpy as np
 from sklearn.metrics import (
-    mean_absolute_error,
-    root_mean_squared_error,
-    r2_score,
-    roc_auc_score,
     average_precision_score,
+    balanced_accuracy_score,
     brier_score_loss,
     confusion_matrix,
     f1_score,
-    balanced_accuracy_score
+    mean_absolute_error,
+    r2_score,
+    roc_auc_score,
+    root_mean_squared_error,
 )
-from mind_dm.models.boosting.base_boosting import BaseBoostingModel
 
 
-def compute_clarke_error_grid(y_true: np.ndarray, y_pred: np.ndarray) -> Dict[str, float]:
+def compute_clarke_error_grid(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
     """
     Computes Clarke Error Grid Analysis Zone percentages (Zones A, B, A+B, C, D, E).
     """
@@ -99,7 +99,7 @@ def compute_expected_calibration_error(
 def evaluate_regression(
     y_true: np.ndarray,
     y_pred: np.ndarray
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     Standard regression evaluation reporting MAE, RMSE, MAPE, R2, and Clarke EGA.
     """
@@ -125,7 +125,7 @@ def evaluate_classification(
     y_true: np.ndarray,
     y_prob: np.ndarray,
     threshold: float = 0.5
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     Standard binary classification evaluation reporting AUROC, AUPRC, F1, Balanced Acc,
     Sensitivity, Specificity, Brier Score, and ECE.

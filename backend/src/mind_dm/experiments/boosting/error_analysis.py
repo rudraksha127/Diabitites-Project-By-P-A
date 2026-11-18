@@ -4,9 +4,9 @@ Prompt 17/54: Evaluates error patterns across prediction horizons, glycemic vari
 and glycemic control strata to identify failure modes and clinical vulnerabilities.
 """
 
-from typing import Dict, Any, List, Optional
+from typing import Any
+
 import numpy as np
-import pandas as pd
 
 
 class BoostingErrorAnalyzer:
@@ -19,8 +19,8 @@ class BoostingErrorAnalyzer:
 
     def analyze_horizon_decay(
         self,
-        results_by_horizon: Dict[int, Dict[str, Any]]
-    ) -> Dict[str, Any]:
+        results_by_horizon: dict[int, dict[str, Any]]
+    ) -> dict[str, Any]:
         """
         Analyzes performance degradation as prediction horizon extends (15m -> 30m -> 60m).
         Computes absolute degradation and percentage degradation across models.
@@ -51,7 +51,7 @@ class BoostingErrorAnalyzer:
         y_pred: np.ndarray,
         cv_values: np.ndarray,
         cv_threshold: float = 36.0
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         Stratifies errors by glycemic variability:
         - Low/Stable Glycemic Variability: CV < 36.0%
@@ -64,7 +64,7 @@ class BoostingErrorAnalyzer:
         low_cv_mask = cv_values < cv_threshold
         high_cv_mask = cv_values >= cv_threshold
 
-        def compute_stratum_metrics(mask: np.ndarray) -> Dict[str, float]:
+        def compute_stratum_metrics(mask: np.ndarray) -> dict[str, float]:
             if np.sum(mask) == 0:
                 return {"n_samples": 0, "mae": 0.0, "rmse": 0.0, "mape": 0.0}
             t = y_true[mask]
@@ -89,7 +89,7 @@ class BoostingErrorAnalyzer:
         self,
         y_true: np.ndarray,
         y_pred: np.ndarray
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         Stratifies error performance across physiological glucose zones:
         - Hypoglycemia: < 70 mg/dL
@@ -103,7 +103,7 @@ class BoostingErrorAnalyzer:
         eugly_mask = (y_true >= 70.0) & (y_true <= 180.0)
         hyper_mask = y_true > 180.0
 
-        def region_stats(mask: np.ndarray) -> Dict[str, float]:
+        def region_stats(mask: np.ndarray) -> dict[str, float]:
             if np.sum(mask) == 0:
                 return {"count": 0, "mae": 0.0, "bias": 0.0}
             t = y_true[mask]
@@ -122,10 +122,10 @@ class BoostingErrorAnalyzer:
 
     def analyze_feature_importances(
         self,
-        models_dict: Dict[str, Any],
-        feature_names: List[str],
+        models_dict: dict[str, Any],
+        feature_names: list[str],
         top_k: int = 15
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         Aggregates and ranks normalized feature importances across boosting algorithms.
         """

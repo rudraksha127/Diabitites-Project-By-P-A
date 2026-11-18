@@ -9,10 +9,9 @@ Enforces:
 
 import hashlib
 import json
-from dataclasses import asdict, dataclass
 from enum import Enum
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field
@@ -50,7 +49,7 @@ class FrozenTrackSplitArtifact(BaseModel):
     test_ratio: float = 0.15
     total_distinct_patients: int
     total_records: int
-    partitions: Dict[str, PartitionMetadata]
+    partitions: dict[str, PartitionMetadata]
     is_disjoint: bool
 
 
@@ -60,7 +59,7 @@ class FrozenSplitProtocol:
     MASTER_SEED: int = 42
 
     @classmethod
-    def compute_sha256(cls, items: List[Any]) -> str:
+    def compute_sha256(cls, items: list[Any]) -> str:
         """Compute SHA-256 digest of canonical sorted JSON representation."""
         str_repr = json.dumps(sorted([str(x) for x in items]), separators=(",", ":"))
         return hashlib.sha256(str_repr.encode("utf-8")).hexdigest()
@@ -68,12 +67,12 @@ class FrozenSplitProtocol:
     @classmethod
     def partition_patient_cohort(
         cls,
-        patient_ids: List[str],
+        patient_ids: list[str],
         train_ratio: float = 0.70,
         val_ratio: float = 0.15,
         test_ratio: float = 0.15,
         seed: int = MASTER_SEED,
-    ) -> Dict[SplitName, List[str]]:
+    ) -> dict[SplitName, list[str]]:
         """Splits unique patient identifiers into mutually exclusive partitions."""
         if not np.isclose(train_ratio + val_ratio + test_ratio, 1.0):
             raise ValueError(f"Split ratios must sum to 1.0 (got {train_ratio + val_ratio + test_ratio})")
@@ -125,7 +124,7 @@ class FrozenSplitProtocol:
             seed=seed,
         )
 
-        partitions: Dict[str, PartitionMetadata] = {}
+        partitions: dict[str, PartitionMetadata] = {}
         for split_enum, p_list in splits.items():
             split_df = df[df[patient_col].isin(p_list)]
             rec_count = len(split_df)
@@ -179,7 +178,7 @@ class FrozenSplitProtocol:
         train_scaler_scale: float,
         transformed_val_mean: float,
         transformed_test_mean: float,
-    ) -> Tuple[bool, Optional[str]]:
+    ) -> tuple[bool, str | None]:
         """Verifies that preprocessing parameters were strictly fit on train.
         
         If a scaler was improperly fit on test, the transformed test mean would equal 0.0.

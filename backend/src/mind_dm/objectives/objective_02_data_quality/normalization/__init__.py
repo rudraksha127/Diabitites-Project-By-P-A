@@ -1,10 +1,11 @@
 """Normalization subpackage for Objective 02."""
 
 from typing import List
+
 import numpy as np
 
 
-def robust_median_iqr_scale(values: List[float]) -> List[float]:
+def robust_median_iqr_scale(values: list[float]) -> list[float]:
     """Perform outlier-robust normalization using median and interquartile range."""
     valid = [v for v in values if v is not None and not np.isnan(v)]
     if not valid:

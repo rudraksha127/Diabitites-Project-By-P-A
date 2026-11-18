@@ -8,14 +8,12 @@ Prompt 10/54 — Canonical Data Transformation.
 """
 
 import argparse
-from datetime import datetime, timezone
-import hashlib
 import json
-import os
-from pathlib import Path
 import sys
-from typing import Any, Dict, List, Optional, Tuple
 import warnings
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
 
 # Suppress engine deprecation warnings
 warnings.filterwarnings("ignore")
@@ -29,14 +27,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 from mind_dm.data_engineering.canonical_schemas import (
     DataQualityStatus,
     EncounterType,
-    EventType,
     EventSource,
-    GlucoseUnit,
+    EventType,
     MissingnessTypology,
     ProvenanceType,
     RegimenChangeType,
     TimestampPrecision,
-    ValidationStatus,
 )
 from mind_dm.data_engineering.detect_duplicates import DuplicateDetector
 from mind_dm.data_engineering.harmonize_units import UnitHarmonizer
@@ -62,10 +58,10 @@ class TransformationPipeline:
     def __init__(
         self,
         config_path: Path = Path("configs/data_engineering/transformation_pipeline.yaml"),
-        canonical_base_override: Optional[Path] = None,
+        canonical_base_override: Path | None = None,
     ) -> None:
         self.config_path = config_path
-        with open(config_path, "r", encoding="utf-8") as f:
+        with open(config_path, encoding="utf-8") as f:
             self.config = yaml.safe_load(f)
 
         self.project_root = Path.cwd()
@@ -82,13 +78,13 @@ class TransformationPipeline:
         self.ts_normalizer_shanghai = TimestampNormalizer(default_timezone="Asia/Shanghai")
         self.ts_normalizer_uci = TimestampNormalizer(default_timezone="America/New_York")
 
-    def run(self, track: str = "all", max_files: Optional[int] = None) -> Dict[str, Any]:
+    def run(self, track: str = "all", max_files: int | None = None) -> dict[str, Any]:
         """Execute pipeline for selected track."""
-        run_id = f"RUN_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+        run_id = f"RUN_{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}"
         summary = {
             "run_id": run_id,
             "track": track,
-            "started_at": datetime.now(timezone.utc).isoformat(),
+            "started_at": datetime.now(UTC).isoformat(),
             "track_a": {},
             "track_b": {},
             "quarantine_count": 0,
@@ -101,7 +97,7 @@ class TransformationPipeline:
         if track in ["track_b", "all"]:
             summary["track_b"] = self.process_track_b()
 
-        summary["completed_at"] = datetime.now(timezone.utc).isoformat()
+        summary["completed_at"] = datetime.now(UTC).isoformat()
         summary["quarantine_count"] = len(self.quarantine_mgr.quarantined_records)
         summary["status"] = "SUCCESS"
 
@@ -117,7 +113,7 @@ class TransformationPipeline:
 
         return summary
 
-    def process_track_a(self, max_files: Optional[int] = None) -> Dict[str, Any]:
+    def process_track_a(self, max_files: int | None = None) -> dict[str, Any]:
         """Process Track A: Shanghai T1D and T2D Continuous Glucose Monitoring datasets."""
         res = {"datasets": {}}
         raw_shanghai_root = self.raw_base / "track_a" / "shanghai" / "extracted"
@@ -137,7 +133,7 @@ class TransformationPipeline:
             if max_files:
                 files = files[:max_files]
 
-            all_records: List[Dict[str, Any]] = []
+            all_records: list[dict[str, Any]] = []
             files_processed = 0
             raw_observations = 0
             quarantined_count = 0
@@ -178,8 +174,8 @@ class TransformationPipeline:
                 cgm_name = cgm_col[0]
                 date_name = date_col[0]
 
-                prev_dt: Optional[datetime] = None
-                prev_glucose: Optional[float] = None
+                prev_dt: datetime | None = None
+                prev_glucose: float | None = None
 
                 for row_idx, row in df.iterrows():
                     raw_observations += 1
@@ -220,7 +216,7 @@ class TransformationPipeline:
                     canon_val = unit_res["canonical_value"]
 
                     # Rate of change calculation
-                    roc: Optional[float] = None
+                    roc: float | None = None
                     if prev_dt is not None and prev_glucose is not None:
                         delta_t_min = (norm_dt - prev_dt).total_seconds() / 60.0
                         if 0 < delta_t_min <= 60.0:
@@ -310,7 +306,7 @@ class TransformationPipeline:
 
         return res
 
-    def process_track_b(self) -> Dict[str, Any]:
+    def process_track_b(self) -> dict[str, Any]:
         """Process Track B: UCI 130 10-Year Diabetes Inpatient Encounters."""
         raw_csv = self.raw_base / "track_b" / "uci_diabetes_130" / "extracted" / "diabetic_data.csv"
         out_dir = self.canonical_base / "track_b" / "uci_130"
@@ -322,8 +318,8 @@ class TransformationPipeline:
         df = pd.read_csv(raw_csv, dtype=str)
         total_raw_encounters = len(df)
 
-        encounter_records: List[Dict[str, Any]] = []
-        medication_records: List[Dict[str, Any]] = []
+        encounter_records: list[dict[str, Any]] = []
+        medication_records: list[dict[str, Any]] = []
         mortality_quarantine_count = 0
         los_invalid_count = 0
 

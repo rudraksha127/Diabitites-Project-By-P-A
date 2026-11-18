@@ -4,8 +4,8 @@ Extracts patient-level temporal observation sequences bounded strictly by lookba
 and enforces the fundamental As-Of-Time anti-leakage invariant.
 """
 
-from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -19,12 +19,12 @@ class HistoricalSequenceBuilder:
         index_timestamp: pd.Timestamp,
         lookback_hours: float = 24.0,
         time_col: str = "event_time",
-        recorded_time_col: Optional[str] = "recorded_time",
+        recorded_time_col: str | None = "recorded_time",
         value_col: str = "glucose_canonical_value",
         event_id_col: str = "event_id",
         patient_col: str = "patient_key",
         dataset_id: str = "SHANGHAI_T1DM",
-    ) -> Optional[Dict[str, Any]]:
+    ) -> dict[str, Any] | None:
         """Extract a single historical sequence preceding index timestamp t0 for Track A.
         
         Anti-Leakage Rule:
@@ -85,11 +85,11 @@ class HistoricalSequenceBuilder:
         stride_steps: int = 4,  # Stride 1 hour (4 x 15-min steps)
         min_steps_required: int = 16,
         time_col: str = "event_time",
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Generate sliding historical lookback windows across a continuous patient telemetry stream."""
         df_sorted = df_patient.sort_values(time_col).reset_index(drop=True)
         n = len(df_sorted)
-        windows: List[Dict[str, Any]] = []
+        windows: list[dict[str, Any]] = []
 
         if n < min_steps_required:
             return windows

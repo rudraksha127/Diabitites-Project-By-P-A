@@ -10,8 +10,9 @@ import hashlib
 import json
 import threading
 import uuid
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from datetime import UTC, datetime
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 from mind_dm.core.logging import scrub_phi
@@ -25,9 +26,9 @@ class AuditEntry(BaseModel):
     user_id: str = Field(..., description="Subject identity UUID")
     action: str = Field(..., description="Audited operation verb")
     resource_type: str = Field(..., description="Affected resource category")
-    resource_id: Optional[str] = Field(None, description="Specific resource identifier")
-    correlation_id: Optional[str] = Field(None, description="Request trace correlation ID")
-    details: Dict[str, Any] = Field(default_factory=dict, description="Metadata with PHI scrubbed")
+    resource_id: str | None = Field(None, description="Specific resource identifier")
+    correlation_id: str | None = Field(None, description="Request trace correlation ID")
+    details: dict[str, Any] = Field(default_factory=dict, description="Metadata with PHI scrubbed")
     prev_hash: str = Field(..., description="SHA-256 hash of preceding audit entry")
     entry_hash: str = Field(..., description="SHA-256 hash of this entry contents and prev_hash")
 
@@ -38,10 +39,10 @@ class AuditLedger:
     GENESIS_HASH = "0" * 64
 
     def __init__(self) -> None:
-        self._entries: List[AuditEntry] = []
+        self._entries: list[AuditEntry] = []
         self._lock = threading.Lock()
 
-    def _compute_hash(self, entry_dict: Dict[str, Any], prev_hash: str) -> str:
+    def _compute_hash(self, entry_dict: dict[str, Any], prev_hash: str) -> str:
         # Create deterministic canonical representation
         payload = {
             "entry_id": entry_dict["entry_id"],
@@ -64,18 +65,18 @@ class AuditLedger:
         user_id: str,
         action: str,
         resource_type: str,
-        resource_id: Optional[str] = None,
-        details: Optional[Dict[str, Any]] = None,
-        correlation_id: Optional[str] = None,
+        resource_id: str | None = None,
+        details: dict[str, Any] | None = None,
+        correlation_id: str | None = None,
     ) -> AuditEntry:
         """Append a new tamper-evident audit record to the ledger."""
         with self._lock:
             prev_hash = self._entries[-1].entry_hash if self._entries else self.GENESIS_HASH
             entry_id = f"aud-{uuid.uuid4().hex}"
-            now_iso = datetime.now(timezone.utc).isoformat()
+            now_iso = datetime.now(UTC).isoformat()
 
             # Ensure all text in details is scrubbed of PHI
-            clean_details: Dict[str, Any] = {}
+            clean_details: dict[str, Any] = {}
             if details:
                 for k, v in details.items():
                     if isinstance(v, str):
@@ -83,7 +84,7 @@ class AuditLedger:
                     else:
                         clean_details[k] = v
 
-            entry_dict: Dict[str, Any] = {
+            entry_dict: dict[str, Any] = {
                 "entry_id": entry_id,
                 "timestamp": now_iso,
                 "tenant_id": tenant_id,
@@ -133,9 +134,9 @@ class AuditLedger:
 
     def get_entries(
         self,
-        tenant_id: Optional[str] = None,
+        tenant_id: str | None = None,
         limit: int = 50,
-    ) -> List[AuditEntry]:
+    ) -> list[AuditEntry]:
         """Retrieve audit entries filtered by tenant boundary."""
         with self._lock:
             if tenant_id:

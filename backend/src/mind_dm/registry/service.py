@@ -13,12 +13,11 @@ import hmac
 import re
 import threading
 import uuid
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Tuple
+from datetime import UTC, datetime
+from typing import Any
 
 from mind_dm.api.errors import AppException, NotFoundException, ValidationException
 from mind_dm.registry.models import (
-    BiologicalSex,
     DuplicateCandidateResponse,
     DuplicateMatchType,
     DuplicateStatus,
@@ -39,10 +38,9 @@ from mind_dm.registry.models import (
     TimelineEventResponse,
     UnmergeRequest,
     UnmergeResponse,
-    VitalsDto,
 )
 from mind_dm.security.audit import audit_ledger
-from mind_dm.security.models import UserRole, UserSecurityContext
+from mind_dm.security.models import UserSecurityContext
 
 
 class PatientRegistryService:
@@ -51,11 +49,11 @@ class PatientRegistryService:
     def __init__(self) -> None:
         self._lock = threading.RLock()
         # Storage structures: keyed by tenant_id -> {id: obj}
-        self._patients: Dict[str, Dict[str, Dict[str, Any]]] = {}
-        self._encounters: Dict[str, Dict[str, Dict[str, Any]]] = {}
-        self._observations: Dict[str, Dict[str, List[Dict[str, Any]]]] = {}
-        self._duplicate_candidates: Dict[str, Dict[str, Dict[str, Any]]] = {}
-        self._tenant_salts: Dict[str, str] = {
+        self._patients: dict[str, dict[str, dict[str, Any]]] = {}
+        self._encounters: dict[str, dict[str, dict[str, Any]]] = {}
+        self._observations: dict[str, dict[str, list[dict[str, Any]]]] = {}
+        self._duplicate_candidates: dict[str, dict[str, dict[str, Any]]] = {}
+        self._tenant_salts: dict[str, str] = {
             "org-apollo-delhi": "salt_apollo_delhi_2026_secure_key",
             "org-max-gurgaon": "salt_max_gurgaon_2026_secure_key",
             "tenant-apollo-mumbai": "salt_apollo_mumbai_2026_secure_key",
@@ -90,8 +88,8 @@ class PatientRegistryService:
         tenant_id: str,
         payload: PatientCreate,
         actor: UserSecurityContext,
-        correlation_id: Optional[str] = None,
-    ) -> Tuple[PatientResponse, List[DuplicateCandidateResponse]]:
+        correlation_id: str | None = None,
+    ) -> tuple[PatientResponse, list[DuplicateCandidateResponse]]:
         """Register a new patient and scan for duplicate candidates (BR-REG-003 / BR-REG-004).
         
         INVIOLABLE ACCEPTANCE GATE:
@@ -104,7 +102,7 @@ class PatientRegistryService:
 
             phone_hash = self.compute_phone_hash(tenant_id, payload.phone_e164)
             phone_masked = self.mask_phone(payload.phone_e164)
-            current_time = datetime.now(timezone.utc).isoformat()
+            current_time = datetime.now(UTC).isoformat()
 
             new_patient_id = f"pat-{uuid.uuid4().hex[:8]}"
             uhid = payload.uhid or f"UHID-{tenant_id[:3].upper()}-{datetime.now().year}-{len(tenant_patients) + 1:04d}"
@@ -127,7 +125,7 @@ class PatientRegistryService:
             }
 
             # Scan existing active patients in this tenant for duplicate candidates
-            detected_candidates: List[DuplicateCandidateResponse] = []
+            detected_candidates: list[DuplicateCandidateResponse] = []
             for existing_id, existing in tenant_patients.items():
                 if existing.get("status") != PatientStatus.ACTIVE.value:
                     continue
@@ -215,15 +213,15 @@ class PatientRegistryService:
     def list_patients(
         self,
         tenant_id: str,
-        query: Optional[str] = None,
-        status: Optional[PatientStatus] = None,
+        query: str | None = None,
+        status: PatientStatus | None = None,
         limit: int = 50,
         offset: int = 0,
-    ) -> List[PatientResponse]:
+    ) -> list[PatientResponse]:
         """List and search patients for a given tenant."""
         with self._lock:
             tenant_patients = self._patients.get(tenant_id, {})
-            results: List[PatientResponse] = []
+            results: list[PatientResponse] = []
 
             for p in tenant_patients.values():
                 if status and p.get("status") != status.value:
@@ -254,13 +252,13 @@ class PatientRegistryService:
     def list_duplicate_candidates(
         self,
         tenant_id: str,
-        status: Optional[DuplicateStatus] = None,
-    ) -> List[DuplicateCandidateResponse]:
+        status: DuplicateStatus | None = None,
+    ) -> list[DuplicateCandidateResponse]:
         """List detected duplicate candidate pairs for human review."""
         with self._lock:
             tenant_dupes = self._duplicate_candidates.get(tenant_id, {})
             tenant_patients = self._patients.get(tenant_id, {})
-            candidates: List[DuplicateCandidateResponse] = []
+            candidates: list[DuplicateCandidateResponse] = []
 
             for c in tenant_dupes.values():
                 if status and c.get("status") != status.value:
@@ -287,7 +285,7 @@ class PatientRegistryService:
         tenant_id: str,
         req: MergeRequest,
         actor: UserSecurityContext,
-        correlation_id: Optional[str] = None,
+        correlation_id: str | None = None,
     ) -> MergeResponse:
         """Execute a human-confirmed patient merge (BR-REG-005).
         
@@ -315,7 +313,7 @@ class PatientRegistryService:
                     detail=f"Patient {req.source_patient_id} is already merged into {source.get('merged_into_id')}.",
                 )
 
-            merge_time = datetime.now(timezone.utc).isoformat()
+            merge_time = datetime.now(UTC).isoformat()
             merge_id = f"mrg-{uuid.uuid4().hex[:8]}"
 
             # Update source patient to MERGED status
@@ -382,7 +380,7 @@ class PatientRegistryService:
         tenant_id: str,
         req: UnmergeRequest,
         actor: UserSecurityContext,
-        correlation_id: Optional[str] = None,
+        correlation_id: str | None = None,
     ) -> UnmergeResponse:
         """Safely restore a merged patient record (Wrong-Patient Correction).
         
@@ -406,7 +404,7 @@ class PatientRegistryService:
                 )
 
             target_id = patient.get("merged_into_id")
-            unmerge_time = datetime.now(timezone.utc).isoformat()
+            unmerge_time = datetime.now(UTC).isoformat()
             unmerge_id = f"unmrg-{uuid.uuid4().hex[:8]}"
 
             # Restore patient
@@ -426,8 +424,8 @@ class PatientRegistryService:
             # Restore observations that originally belonged to this patient
             tenant_obs = self._observations.get(tenant_id, {})
             target_obs = tenant_obs.get(target_id, [])
-            kept_target_obs: List[Dict[str, Any]] = []
-            restored_source_obs: List[Dict[str, Any]] = []
+            kept_target_obs: list[dict[str, Any]] = []
+            restored_source_obs: list[dict[str, Any]] = []
 
             for obs in target_obs:
                 if obs.get("original_patient_id") == req.merged_patient_id:
@@ -470,7 +468,7 @@ class PatientRegistryService:
         encounter_id: str,
         req: ReassignEncounterRequest,
         actor: UserSecurityContext,
-        correlation_id: Optional[str] = None,
+        correlation_id: str | None = None,
     ) -> ReassignEncounterResponse:
         """Transfer an encounter from one patient to another (Wrong-Patient Record Correction)."""
         with self._lock:
@@ -488,7 +486,7 @@ class PatientRegistryService:
             if from_patient_id == req.target_patient_id:
                 raise ValidationException(detail="Encounter is already assigned to this target patient.")
 
-            reassign_time = datetime.now(timezone.utc).isoformat()
+            reassign_time = datetime.now(UTC).isoformat()
             encounter["patient_id"] = req.target_patient_id
 
             # Audit record
@@ -522,7 +520,7 @@ class PatientRegistryService:
         patient_id: str,
         payload: EncounterCreate,
         actor: UserSecurityContext,
-        correlation_id: Optional[str] = None,
+        correlation_id: str | None = None,
     ) -> EncounterResponse:
         """Document a consultation encounter for a patient."""
         with self._lock:
@@ -555,7 +553,7 @@ class PatientRegistryService:
             # If vitals were recorded, create observation rows on the timeline
             if payload.vitals:
                 tenant_obs = self._observations.setdefault(tenant_id, {}).setdefault(patient_id, [])
-                now_str = datetime.now(timezone.utc).isoformat()
+                now_str = datetime.now(UTC).isoformat()
                 if payload.vitals.systolic_bp:
                     tenant_obs.append({
                         "event_id": f"obs-{uuid.uuid4().hex[:8]}",
@@ -588,7 +586,7 @@ class PatientRegistryService:
 
             return EncounterResponse(**enc_record)
 
-    def list_encounters(self, tenant_id: str, patient_id: str) -> List[EncounterResponse]:
+    def list_encounters(self, tenant_id: str, patient_id: str) -> list[EncounterResponse]:
         """List all consultation encounters for a patient."""
         with self._lock:
             tenant_encounters = self._encounters.get(tenant_id, {})
@@ -605,7 +603,7 @@ class PatientRegistryService:
         tenant_id: str,
         patient_id: str,
         actor: UserSecurityContext,
-        correlation_id: Optional[str] = None,
+        correlation_id: str | None = None,
     ) -> PatientTimelineResponse:
         """Retrieve longitudinal event timeline with 4-tier timestamps, source provenance, and freshness.
         
@@ -621,9 +619,9 @@ class PatientRegistryService:
                 raise NotFoundException(detail=f"Patient {patient_id} not found in organization.")
 
             tenant_obs = self._observations.get(tenant_id, {}).get(patient_id, [])
-            now = datetime.now(timezone.utc)
+            now = datetime.now(UTC)
 
-            event_responses: List[TimelineEventResponse] = []
+            event_responses: list[TimelineEventResponse] = []
             for obs in tenant_obs:
                 eff_time_str = obs.get("effective_time")
                 try:

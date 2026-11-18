@@ -6,8 +6,6 @@ A single assessment object answers the question the rest of the pipeline needs:
 
 from __future__ import annotations
 
-from typing import List
-
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -34,7 +32,7 @@ class DataQualityAssessment(BaseModel):
     is_sufficient_for_analysis: bool = Field(
         ..., description="False when the series is too sparse or too short to interpret"
     )
-    quality_notes: List[str] = Field(
+    quality_notes: list[str] = Field(
         default_factory=list, description="Plain-language issues a clinician should read"
     )
     is_diagnostic: bool = Field(default=False)

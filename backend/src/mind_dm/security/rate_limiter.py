@@ -9,12 +9,10 @@ Provides:
 
 from __future__ import annotations
 
-from collections import defaultdict
-from dataclasses import dataclass
-from datetime import datetime, timezone
 import threading
 import time
-from typing import Dict, List, Optional, Tuple
+from collections import defaultdict
+from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
@@ -35,17 +33,17 @@ class SlidingWindowRateLimiter:
     def __init__(self) -> None:
         self._lock = threading.RLock()
         # key -> List of request timestamps (epoch floats)
-        self._requests: Dict[str, List[float]] = defaultdict(list)
+        self._requests: dict[str, list[float]] = defaultdict(list)
         # username/ip -> List of failed auth timestamps (epoch floats)
-        self._failed_auth_attempts: Dict[str, List[float]] = defaultdict(list)
+        self._failed_auth_attempts: dict[str, list[float]] = defaultdict(list)
         # username/ip -> lockout expiry timestamp
-        self._lockouts: Dict[str, float] = {}
+        self._lockouts: dict[str, float] = {}
 
     def check_rate_limit(
         self,
         identifier: str,
         tier: RateLimitTier = TIER_READ,
-    ) -> Tuple[bool, int, int]:
+    ) -> tuple[bool, int, int]:
         """Evaluate if an identifier is within rate limit for a specific tier.
         
         Returns:
@@ -86,7 +84,7 @@ class SlidingWindowRateLimiter:
         identifier: str,
         max_attempts: int = 5,
         lockout_duration_seconds: int = 900,  # 15 minutes
-    ) -> Tuple[bool, int]:
+    ) -> tuple[bool, int]:
         """Record a failed login attempt; triggers lockout if threshold is exceeded.
         
         Returns:
@@ -116,7 +114,7 @@ class SlidingWindowRateLimiter:
             self._failed_auth_attempts.pop(clean_id, None)
             self._lockouts.pop(clean_id, None)
 
-    def is_locked_out(self, identifier: str) -> Tuple[bool, int]:
+    def is_locked_out(self, identifier: str) -> tuple[bool, int]:
         """Check if an identifier is actively locked out."""
         now = time.time()
         clean_id = identifier.strip().lower()

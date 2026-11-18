@@ -3,8 +3,8 @@
 Records exact parameters, counts, and fingerprints for all experimental imputation runs.
 """
 
-from dataclasses import dataclass, asdict
-from typing import Any, Dict, Optional
+from dataclasses import asdict, dataclass
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -18,8 +18,8 @@ class ImputationAuditRecord:
     imputation_ratio: float
     max_gap_allowed: float
     unit: str
-    training_parameter: Optional[float] = None
+    training_parameter: float | None = None
     zero_raw_values_overwritten: bool = True
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)

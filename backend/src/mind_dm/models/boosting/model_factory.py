@@ -4,11 +4,18 @@ Instantiates standardized gradient boosting model wrappers across XGBoost, CatBo
 and LightGBM for regression and classification tasks.
 """
 
-from typing import Any, Dict, Optional
+from typing import Any
+
 from mind_dm.models.boosting.base_boosting import BaseBoostingModel
-from mind_dm.models.boosting.xgboost_model import XGBoostRegressorWrapper, XGBoostClassifierWrapper
-from mind_dm.models.boosting.catboost_model import CatBoostRegressorWrapper, CatBoostClassifierWrapper
-from mind_dm.models.boosting.lightgbm_model import LightGBMRegressorWrapper, LightGBMClassifierWrapper
+from mind_dm.models.boosting.catboost_model import (
+    CatBoostClassifierWrapper,
+    CatBoostRegressorWrapper,
+)
+from mind_dm.models.boosting.lightgbm_model import (
+    LightGBMClassifierWrapper,
+    LightGBMRegressorWrapper,
+)
+from mind_dm.models.boosting.xgboost_model import XGBoostClassifierWrapper, XGBoostRegressorWrapper
 
 
 class BoostingModelFactory:
@@ -17,9 +24,9 @@ class BoostingModelFactory:
     @staticmethod
     def create_regressor(
         model_family: str,
-        hyperparameters: Optional[Dict[str, Any]] = None,
-        min_clamp_mgdl: Optional[float] = 20.0,
-        max_clamp_mgdl: Optional[float] = 600.0,
+        hyperparameters: dict[str, Any] | None = None,
+        min_clamp_mgdl: float | None = 20.0,
+        max_clamp_mgdl: float | None = 600.0,
     ) -> BaseBoostingModel:
         family = model_family.lower()
         if family == "xgboost":
@@ -48,7 +55,7 @@ class BoostingModelFactory:
         cls,
         model_family: str,
         task_type: str,
-        hyperparams: Optional[Dict[str, Any]] = None,
+        hyperparams: dict[str, Any] | None = None,
         random_state: int = 42,
         **kwargs: Any,
     ) -> BaseBoostingModel:
@@ -76,7 +83,7 @@ class BoostingModelFactory:
     @staticmethod
     def create_classifier(
         model_family: str,
-        hyperparameters: Optional[Dict[str, Any]] = None,
+        hyperparameters: dict[str, Any] | None = None,
         use_class_weighting: bool = True,
     ) -> BaseBoostingModel:
         family = model_family.lower()
@@ -103,7 +110,7 @@ class BoostingModelFactory:
         cls,
         model_family: str,
         task_type: str,
-        hyperparams: Optional[Dict[str, Any]] = None,
+        hyperparams: dict[str, Any] | None = None,
         random_state: int = 42,
         **kwargs: Any,
     ) -> BaseBoostingModel:

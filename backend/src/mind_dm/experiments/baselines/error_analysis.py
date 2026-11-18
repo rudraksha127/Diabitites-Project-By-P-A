@@ -6,9 +6,11 @@ Provides:
 3. Patient-level error distributions and outlier characterization.
 """
 
-from typing import Any, Dict, List
+from typing import Any
+
 import numpy as np
 import pandas as pd
+
 from mind_dm.experiments.baselines.evaluation import BaselineEvaluator
 
 
@@ -16,7 +18,7 @@ class BaselineErrorAnalyzer:
     """Performs deep failure mode and error stratification analysis."""
 
     @staticmethod
-    def analyze_horizon_degradation(results: List[Dict[str, Any]]) -> pd.DataFrame:
+    def analyze_horizon_degradation(results: list[dict[str, Any]]) -> pd.DataFrame:
         """Measure performance decay across 15m, 30m, and 60m horizons."""
         rows = [r for r in results if r.get("task_id") == "TASK_A1"]
         if not rows:
@@ -39,7 +41,7 @@ class BaselineErrorAnalyzer:
         y_pred: np.ndarray,
         cv_col: str = "cv_glucose",
         cv_threshold: float = 36.0,  # Clinical threshold for high glycemic variability (ADA)
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Stratify errors by low glycemic variability (CV < 36%) vs high (CV >= 36%)."""
         if cv_col not in df_feat.columns:
             return {"error": f"{cv_col} not found"}

@@ -4,27 +4,27 @@ Computes comprehensive reliability dimensions and assigns auditable quality stat
 without modifying raw physiological observations.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
+from mind_dm.data_engineering.signal_quality.change_point_candidates import ChangePointDetector
+from mind_dm.data_engineering.signal_quality.drift_candidates import SensorDriftDetector
+from mind_dm.data_engineering.signal_quality.evidence_records import (
+    ArtefactEvidenceRecord,
+    ObservationQualityRecord,
+)
+from mind_dm.data_engineering.signal_quality.pisa_candidates import PISACandidateDetector
+from mind_dm.data_engineering.signal_quality.plateau_detection import PlateauDetector
+from mind_dm.data_engineering.signal_quality.rate_of_change import RateOfChangeDetector
+from mind_dm.data_engineering.signal_quality.robust_statistics import RobustStatisticsDetector
+from mind_dm.data_engineering.signal_quality.rolling_residuals import RollingResidualDetector
 from mind_dm.data_engineering.signal_quality.taxonomy import (
     ArtefactCategory,
     SignalQualityStatus,
     ValidationStatus,
 )
-from mind_dm.data_engineering.signal_quality.evidence_records import (
-    ArtefactEvidenceRecord,
-    ObservationQualityRecord,
-    QualityAuditSummary,
-)
-from mind_dm.data_engineering.signal_quality.rate_of_change import RateOfChangeDetector
-from mind_dm.data_engineering.signal_quality.robust_statistics import RobustStatisticsDetector
-from mind_dm.data_engineering.signal_quality.rolling_residuals import RollingResidualDetector
-from mind_dm.data_engineering.signal_quality.plateau_detection import PlateauDetector
-from mind_dm.data_engineering.signal_quality.change_point_candidates import ChangePointDetector
-from mind_dm.data_engineering.signal_quality.drift_candidates import SensorDriftDetector
-from mind_dm.data_engineering.signal_quality.pisa_candidates import PISACandidateDetector
 
 
 class SignalQualityAssessor:
@@ -32,7 +32,7 @@ class SignalQualityAssessor:
 
     def __init__(
         self,
-        config: Optional[Dict[str, Any]] = None,
+        config: dict[str, Any] | None = None,
     ) -> None:
         self.roc_detector = RateOfChangeDetector()
         self.robust_detector = RobustStatisticsDetector()
@@ -63,7 +63,7 @@ class SignalQualityAssessor:
         time_col: str = "event_time",
         patient_col: str = "patient_key",
         dataset_id: str = "SHANGHAI_CGM",
-    ) -> Tuple[List[ObservationQualityRecord], List[ArtefactEvidenceRecord]]:
+    ) -> tuple[list[ObservationQualityRecord], list[ArtefactEvidenceRecord]]:
         """Assess a complete patient CGM series across all detectors and quality dimensions.
         
         Args:
@@ -85,7 +85,7 @@ class SignalQualityAssessor:
         pat_key = str(df_sorted[patient_col].iloc[0]) if patient_col in df_sorted.columns else "PATIENT"
         n = len(values)
 
-        all_evidence: List[ArtefactEvidenceRecord] = []
+        all_evidence: list[ArtefactEvidenceRecord] = []
 
         # Run all specialized detectors
         roc_arr, roc_evidence = self.roc_detector.screen_events(
@@ -129,7 +129,7 @@ class SignalQualityAssessor:
             for ev in all_evidence
         ]
 
-        obs_records: List[ObservationQualityRecord] = []
+        obs_records: list[ObservationQualityRecord] = []
 
         for i in range(n):
             val = values[i]
@@ -190,7 +190,7 @@ class SignalQualityAssessor:
             s_time = 1.0
 
             # 8. Artefact suspicion: inspect overlapping pre-parsed evidence records
-            active_artefacts: List[ArtefactCategory] = [
+            active_artefacts: list[ArtefactCategory] = [
                 cat for (t_s, t_e, cat) in parsed_evidence if t_s <= t <= t_e
             ]
 
@@ -229,9 +229,7 @@ class SignalQualityAssessor:
             is_hyper = bool(val > 180.0)
 
             # Assign Status
-            if ArtefactCategory.CATEGORY_D_PRESSURE_INDUCED_ATTENUATION in active_artefacts:
-                assigned_status = SignalQualityStatus.SUSPECTED_ARTEFACT
-            elif (
+            if ArtefactCategory.CATEGORY_D_PRESSURE_INDUCED_ATTENUATION in active_artefacts or (
                 ArtefactCategory.CATEGORY_B_ISOLATED_SPIKE in active_artefacts
                 or ArtefactCategory.CATEGORY_C_ISOLATED_DROP in active_artefacts
             ):
@@ -275,7 +273,7 @@ class SignalQualityAssessor:
         self,
         df_encounters: pd.DataFrame,
         dataset_id: str = "UCI_130_INPATIENT",
-    ) -> Tuple[List[Dict[str, Any]], List[ArtefactEvidenceRecord]]:
+    ) -> tuple[list[dict[str, Any]], list[ArtefactEvidenceRecord]]:
         """Assess Track B inpatient encounter records for quality, validity, and inconsistencies.
         
         Evaluates:

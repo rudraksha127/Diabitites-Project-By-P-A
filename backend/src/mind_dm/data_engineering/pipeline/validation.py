@@ -4,7 +4,8 @@ Verifies disjoint patient split integrity, as-of-time historical lookback compli
 and tensor dimension validity.
 """
 
-from typing import Any, Dict, List, Set, Tuple
+from typing import Any
+
 import numpy as np
 
 
@@ -13,8 +14,8 @@ class PreprocessingValidator:
 
     @staticmethod
     def audit_patient_split_disjointness(
-        patient_splits: Dict[str, List[str]],
-    ) -> Tuple[bool, List[str]]:
+        patient_splits: dict[str, list[str]],
+    ) -> tuple[bool, list[str]]:
         """Verify zero patient overlap across train, validation, and test sets.
         
         Mandatory Invariant:
@@ -41,8 +42,8 @@ class PreprocessingValidator:
 
     @staticmethod
     def audit_sequence_anti_leakage(
-        sample_sequences: List[Dict[str, Any]],
-    ) -> Tuple[bool, List[str]]:
+        sample_sequences: list[dict[str, Any]],
+    ) -> tuple[bool, list[str]]:
         """Verify that every sequence observation satisfies t <= t0."""
         errors = []
         for seq in sample_sequences:
@@ -65,10 +66,10 @@ class PreprocessingValidator:
 
     @staticmethod
     def audit_tensor_shapes(
-        tensor_dict: Dict[str, np.ndarray],
+        tensor_dict: dict[str, np.ndarray],
         expected_batch_size: int,
         expected_seq_len: int,
-    ) -> Tuple[bool, List[str]]:
+    ) -> tuple[bool, list[str]]:
         """Verify that tensor batch dimensions match expectations."""
         errors = []
         for name, arr in tensor_dict.items():

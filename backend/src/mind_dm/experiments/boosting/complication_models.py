@@ -4,14 +4,14 @@ Audits Major Adverse Cardiovascular Events (TASK_B5), Diabetic Kidney Disease (T
 and Diabetic Retinopathy (TASK_B7) under Prompt 17.
 """
 
-from typing import Any, Dict, List
+from typing import Any
 
 
 class ComplicationBoostingAuditor:
     """Audits complication outcome tasks under gradient boosting implementations."""
 
     @staticmethod
-    def audit_complication_tasks() -> List[Dict[str, Any]]:
+    def audit_complication_tasks() -> list[dict[str, Any]]:
         return [
             {
                 "task_id": "TASK_B5",

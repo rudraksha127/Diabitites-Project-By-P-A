@@ -4,15 +4,15 @@ and 30-Day Readmission Risk (TASK_B4: Model A vs Model B) on UCI 130 inpatient c
 """
 
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Tuple
-import numpy as np
+from typing import Any
+
 import pandas as pd
 
-from mind_dm.optimization.study_manager import OptimizationStudyManager
-from mind_dm.optimization.objective_factory import BoostingObjectiveFactory
-from mind_dm.optimization.model_selection import BoostingModelSelector
-from mind_dm.models.boosting.model_factory import BoostingModelFactory
 from mind_dm.experiments.baselines.evaluation import BaselineEvaluator
+from mind_dm.models.boosting.model_factory import BoostingModelFactory
+from mind_dm.optimization.model_selection import BoostingModelSelector
+from mind_dm.optimization.objective_factory import BoostingObjectiveFactory
+from mind_dm.optimization.study_manager import OptimizationStudyManager
 
 
 class TrackBOptimizationClassificationRunner:
@@ -27,7 +27,7 @@ class TrackBOptimizationClassificationRunner:
         self.study_manager = OptimizationStudyManager(storage_dir=storage_dir)
         self.selector = BoostingModelSelector()
 
-    def load_split(self, split: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    def load_split(self, split: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         feat_path = self.data_root / "track_b" / "uci_130" / split / "tabular_encounters.parquet"
         label_path = self.data_root / "labels" / "uci_130" / split / "prediction_labels.parquet"
         if not feat_path.exists() or not label_path.exists():
@@ -36,10 +36,10 @@ class TrackBOptimizationClassificationRunner:
 
     def optimize_and_evaluate(
         self,
-        model_families: Optional[List[str]] = None,
+        model_families: list[str] | None = None,
         n_trials: int = 15,
-        save_artifacts_dir: Optional[Path] = None,
-    ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
+        save_artifacts_dir: Path | None = None,
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
         target_models = model_families or ["catboost", "xgboost", "lightgbm"]
 
         df_train_feat, df_train_labels = self.load_split("train")
@@ -50,9 +50,9 @@ class TrackBOptimizationClassificationRunner:
         med_cols = [c for c in df_train_feat.columns if any(m in c.lower() for m in med_keywords)]
         clinical_cols = [c for c in df_train_feat.columns if c not in med_cols]
 
-        study_summaries: List[Dict[str, Any]] = []
-        test_evaluations: List[Dict[str, Any]] = []
-        med_deltas: List[Dict[str, Any]] = []
+        study_summaries: list[dict[str, Any]] = []
+        test_evaluations: list[dict[str, Any]] = []
+        med_deltas: list[dict[str, Any]] = []
 
         # ----------------------------------------------------------------------
         # 1. TASK B3: Inpatient Severe Poor Glycemic Control
@@ -158,7 +158,7 @@ class TrackBOptimizationClassificationRunner:
         y_va_b4 = df_val_labels.loc[val_elig, target_b4].to_numpy(dtype=int)
         y_te_b4 = df_test_labels.loc[te_elig, target_b4].to_numpy(dtype=int)
 
-        b4_results_by_family: Dict[str, Dict[str, Dict[str, Any]]] = {}
+        b4_results_by_family: dict[str, dict[str, dict[str, Any]]] = {}
 
         for variant, feature_subset in [("MODEL_A_CLINICAL", clinical_cols), ("MODEL_B_MED_ENRICHED", df_train_feat.columns)]:
             X_tr = df_train_feat.loc[tr_elig, feature_subset].reset_index(drop=True)

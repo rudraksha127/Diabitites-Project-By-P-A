@@ -5,7 +5,7 @@ and distinct-patient counting. Strictly isolates Type 1 and Type 2 Diabetes coho
 """
 
 from enum import Enum
-from typing import Any, Dict, List, Optional, Set, Tuple
+
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -40,7 +40,7 @@ class CohortAttritionReport(BaseModel):
     primary_endpoint: str
     initial_records: int = Field(..., ge=0)
     initial_distinct_patients: int = Field(..., ge=0)
-    steps: List[AttritionStep]
+    steps: list[AttritionStep]
     final_records: int = Field(..., ge=0)
     final_distinct_patients: int = Field(..., ge=0)
     positive_event_count: int = Field(..., ge=0)
@@ -62,11 +62,11 @@ class CohortBuilder:
         num_lab_col: str = "num_lab_procedures",
         disp_col: str = "discharge_disposition_id",
         readmit_col: str = "readmitted",
-    ) -> Tuple[pd.DataFrame, CohortAttritionReport]:
+    ) -> tuple[pd.DataFrame, CohortAttritionReport]:
         """Filters UCI 130 inpatient dataset following the frozen P08/V2-P21 protocol."""
         initial_records = len(df)
         initial_patients = df[patient_col].nunique()
-        steps: List[AttritionStep] = []
+        steps: list[AttritionStep] = []
 
         curr_df = df.copy()
 
@@ -172,11 +172,11 @@ class CohortBuilder:
         visit_date_col: str = "visit_date",
         hba1c_col: str = "hba1c",
         min_visits: int = 3,
-    ) -> Tuple[pd.DataFrame, CohortAttritionReport]:
+    ) -> tuple[pd.DataFrame, CohortAttritionReport]:
         """Filters Synthetic Indian Outpatient T2DM Cohort enforcing longitudinal surveillance."""
         initial_records = len(df)
         initial_patients = df[patient_col].nunique()
-        steps: List[AttritionStep] = []
+        steps: list[AttritionStep] = []
 
         curr_df = df.copy()
 
@@ -253,7 +253,7 @@ class CohortBuilder:
         return curr_df, report
 
     @classmethod
-    def get_track_a_shanghai_summary(cls) -> Dict[str, CohortAttritionReport]:
+    def get_track_a_shanghai_summary(cls) -> dict[str, CohortAttritionReport]:
         """Returns frozen attrition reports for Shanghai T1DM vs T2DM CGM cohorts."""
         t1d_report = CohortAttritionReport(
             cohort_id=CohortIdentifier.TRACK_A1_SHANGHAI_T1D,

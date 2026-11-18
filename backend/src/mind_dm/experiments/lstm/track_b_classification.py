@@ -3,7 +3,8 @@ Prompt 19/54: Inpatient readmission (Task B4 Model A vs Model B) and acute sever
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import numpy as np
 import pandas as pd
 import torch
@@ -12,9 +13,9 @@ from torch.utils.data import DataLoader
 from mind_dm.data.sequence.lstm_dataset import ClinicalSequenceDataset
 from mind_dm.data.sequence.sequence_collate import LSTMSequenceCollator
 from mind_dm.models.lstm.lstm_classifier import LSTMClassifier
-from mind_dm.training.lstm_trainer import LSTMTrainer
-from mind_dm.training.early_stopping import EarlyStopping
 from mind_dm.training.checkpoint_manager import LSTMCheckpointManager
+from mind_dm.training.early_stopping import EarlyStopping
+from mind_dm.training.lstm_trainer import LSTMTrainer
 from mind_dm.training.training_metrics import compute_classification_metrics
 
 
@@ -25,7 +26,7 @@ class TrackBLSTMClassificationRunner:
         self,
         data_root: Path = Path("data/model_ready"),
         artifacts_dir: Path = Path("artifacts/models/lstm"),
-        device: Optional[torch.device] = None,
+        device: torch.device | None = None,
     ):
         self.data_root = data_root
         self.artifacts_dir = artifacts_dir
@@ -45,7 +46,7 @@ class TrackBLSTMClassificationRunner:
         epochs: int = 30,
         patience: int = 8,
         seed: int = 42,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Runs train-validation-test cycle for UCI 130 classification task."""
         torch.manual_seed(seed)
         np.random.seed(seed)

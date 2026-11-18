@@ -4,7 +4,7 @@ Provides bidirectional, verifiable mathematical conversions across glucose,
 glycated hemoglobin (HbA1c), creatinine, weight, and height.
 """
 
-from typing import Any, Dict, Optional, Tuple
+from typing import Any
 
 
 class UnitHarmonizer:
@@ -18,7 +18,7 @@ class UnitHarmonizer:
         cls,
         raw_val: Any,
         raw_unit: str,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Harmonize glucose measurement to canonical mg/dL."""
         unit_clean = raw_unit.strip().lower()
         try:
@@ -65,7 +65,7 @@ class UnitHarmonizer:
         cls,
         raw_val: Any,
         raw_unit: str,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Harmonize HbA1c to NGSP percentage (%) using Hoelzel Master Equation."""
         unit_clean = raw_unit.strip().lower()
         try:
@@ -113,7 +113,7 @@ class UnitHarmonizer:
         cls,
         raw_val: Any,
         raw_unit: str,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Harmonize serum creatinine to standard SI μmol/L."""
         unit_clean = raw_unit.strip().lower()
         try:

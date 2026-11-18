@@ -4,15 +4,15 @@ applies model selection policy, freezes best parameters, and evaluates on untouc
 """
 
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Tuple
-import numpy as np
+from typing import Any
+
 import pandas as pd
 
-from mind_dm.optimization.study_manager import OptimizationStudyManager
-from mind_dm.optimization.objective_factory import BoostingObjectiveFactory
-from mind_dm.optimization.model_selection import BoostingModelSelector
-from mind_dm.models.boosting.model_factory import BoostingModelFactory
 from mind_dm.experiments.baselines.evaluation import BaselineEvaluator
+from mind_dm.models.boosting.model_factory import BoostingModelFactory
+from mind_dm.optimization.model_selection import BoostingModelSelector
+from mind_dm.optimization.objective_factory import BoostingObjectiveFactory
+from mind_dm.optimization.study_manager import OptimizationStudyManager
 
 
 class TrackAOptimizationClassificationRunner:
@@ -27,7 +27,7 @@ class TrackAOptimizationClassificationRunner:
         self.study_manager = OptimizationStudyManager(storage_dir=storage_dir)
         self.selector = BoostingModelSelector()
 
-    def load_split(self, dataset_slug: str, split: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    def load_split(self, dataset_slug: str, split: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         feat_path = self.data_root / "track_a" / dataset_slug / split / "tabular_features.parquet"
         label_path = self.data_root / "labels" / dataset_slug / split / "prediction_labels.parquet"
         if not feat_path.exists() or not label_path.exists():
@@ -36,11 +36,11 @@ class TrackAOptimizationClassificationRunner:
 
     def optimize_and_evaluate(
         self,
-        datasets: Optional[List[str]] = None,
-        model_families: Optional[List[str]] = None,
+        datasets: list[str] | None = None,
+        model_families: list[str] | None = None,
         n_trials: int = 15,
-        save_artifacts_dir: Optional[Path] = None,
-    ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+        save_artifacts_dir: Path | None = None,
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         target_datasets = datasets or ["shanghai_t2dm"]
         target_models = model_families or ["xgboost", "catboost", "lightgbm"]
 
@@ -50,8 +50,8 @@ class TrackAOptimizationClassificationRunner:
             ("TASK_A4", "hyper_l1_event", "hyper_l1_event_30m", 30),
         ]
 
-        study_summaries: List[Dict[str, Any]] = []
-        test_evaluations: List[Dict[str, Any]] = []
+        study_summaries: list[dict[str, Any]] = []
+        test_evaluations: list[dict[str, Any]] = []
 
         for ds in target_datasets:
             df_train_feat, df_train_labels = self.load_split(ds, "train")

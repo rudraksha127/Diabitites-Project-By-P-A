@@ -4,11 +4,12 @@ Serializes preprocessed tensors, analytical tables, and JSON manifests
 with cryptographic SHA-256 checksums to guarantee full scientific reproducibility.
 """
 
-from datetime import datetime, timezone
 import hashlib
 import json
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -16,12 +17,12 @@ import pandas as pd
 class ModelReadyArtifactManager:
     """Serializes processed model-ready outputs and produces auditable manifests."""
 
-    def __init__(self, output_root: Union[str, Path] = "data/model_ready") -> None:
+    def __init__(self, output_root: str | Path = "data/model_ready") -> None:
         self.output_root = Path(output_root)
         self.output_root.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
-    def compute_file_sha256(file_path: Union[str, Path]) -> str:
+    def compute_file_sha256(file_path: str | Path) -> str:
         """Compute SHA-256 checksum of a file."""
         hasher = hashlib.sha256()
         with open(file_path, "rb") as f:
@@ -31,9 +32,9 @@ class ModelReadyArtifactManager:
 
     def save_track_a_artifacts(
         self,
-        cohort_results: Dict[str, Any],
+        cohort_results: dict[str, Any],
         dataset_slug: str = "shanghai_t1dm",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Save Track A tensors and tabular features to disk."""
         cohort_dir = self.output_root / "track_a" / dataset_slug
         cohort_dir.mkdir(parents=True, exist_ok=True)
@@ -83,9 +84,9 @@ class ModelReadyArtifactManager:
 
     def save_track_b_artifacts(
         self,
-        cohort_results: Dict[str, Any],
+        cohort_results: dict[str, Any],
         dataset_slug: str = "uci_130",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Save Track B matrix and features to disk."""
         cohort_dir = self.output_root / "track_b" / dataset_slug
         cohort_dir.mkdir(parents=True, exist_ok=True)
@@ -113,15 +114,15 @@ class ModelReadyArtifactManager:
 
     def generate_master_manifest(
         self,
-        track_a_manifests: Dict[str, Any],
-        track_b_manifests: Dict[str, Any],
-        pipeline_config: Dict[str, Any],
+        track_a_manifests: dict[str, Any],
+        track_b_manifests: dict[str, Any],
+        pipeline_config: dict[str, Any],
     ) -> Path:
         """Create global reproducible master manifest JSON."""
         manifest = {
             "pipeline_name": "MIND_DM_INTEGRATED_PREPROCESSING",
             "pipeline_version": "1.0.0",
-            "generation_timestamp": datetime.now(timezone.utc).isoformat(),
+            "generation_timestamp": datetime.now(UTC).isoformat(),
             "pipeline_config": pipeline_config,
             "track_a": track_a_manifests,
             "track_b": track_b_manifests,

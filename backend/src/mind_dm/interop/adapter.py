@@ -18,27 +18,20 @@ Statutory Invariants & Acceptance Gates:
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import re
 import threading
-from typing import Any, Dict, List, Optional
-import uuid
+from typing import Any
 
 from mind_dm.api.errors import (
-    AppException,
     ForbiddenException,
-    NotFoundException,
     ValidationException,
 )
-from mind_dm.core.config import settings
-from mind_dm.core.logging import logger
 from mind_dm.interop.mapping import (
-    FhirMappingEngine,
     NRCES_BUNDLE_PROFILE,
     NRCES_MEDICATION_STATEMENT_PROFILE,
     NRCES_OBSERVATION_PROFILE,
     NRCES_PATIENT_PROFILE,
-    NRCES_PROVENANCE_PROFILE,
+    FhirMappingEngine,
 )
 from mind_dm.interop.models import (
     AbdmConformanceStatus,
@@ -166,7 +159,7 @@ class AbdmFhirAdapterService:
         """Validate an arbitrary FHIR resource dictionary against NRCeS profile requirements."""
         res = req.resource
         res_type = res.get("resourceType")
-        issues: List[str] = []
+        issues: list[str] = []
 
         if not res_type:
             return FhirValidationResponse(
@@ -274,7 +267,7 @@ class AbdmFhirAdapterService:
         """Simulate ABDM M2 Health Information Provider (HIP) patient discovery by phone."""
         # Query patient registry by phone using compute_phone_hash
         phone_hash = patient_registry_service.compute_phone_hash(tenant_id, req.patient_phone)
-        matched_patient: Optional[Any] = None
+        matched_patient: Any | None = None
         with patient_registry_service._lock:
             for p_dict in patient_registry_service._patients.get(tenant_id, {}).values():
                 if p_dict.get("phone_hash") == phone_hash:

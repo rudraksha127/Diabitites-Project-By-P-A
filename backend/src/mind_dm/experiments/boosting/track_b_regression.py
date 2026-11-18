@@ -4,16 +4,17 @@ Audits continuous HbA1c regression (TASK_B1) and executes synthetic boosting val
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
+from mind_dm.experiments.baselines.evaluation import BaselineEvaluator
 from mind_dm.models.boosting import (
-    XGBoostRegressorWrapper,
     CatBoostRegressorWrapper,
     LightGBMRegressorWrapper,
+    XGBoostRegressorWrapper,
 )
-from mind_dm.experiments.baselines.evaluation import BaselineEvaluator
 
 
 class TrackBBoostingRegressionRunner:
@@ -22,7 +23,7 @@ class TrackBBoostingRegressionRunner:
     def __init__(self, data_root: Path = Path("data/model_ready")):
         self.data_root = data_root
 
-    def audit_task_b1_feasibility(self) -> Dict[str, Any]:
+    def audit_task_b1_feasibility(self) -> dict[str, Any]:
         """Audit and document the blocked status of continuous outpatient HbA1c regression under P17."""
         return {
             "task_id": "TASK_B1",
@@ -38,7 +39,7 @@ class TrackBBoostingRegressionRunner:
             "recommendation": "Maintain BLOCKED status until external longitudinal outpatient EHR data is linked.",
         }
 
-    def run_synthetic_benchmark(self, n_samples: int = 500, random_seed: int = 42) -> List[Dict[str, Any]]:
+    def run_synthetic_benchmark(self, n_samples: int = 500, random_seed: int = 42) -> list[dict[str, Any]]:
         """Run gradient boosting regressors on a controlled synthetic clinical dataset to verify model code."""
         rng = np.random.RandomState(random_seed)
         X = pd.DataFrame({

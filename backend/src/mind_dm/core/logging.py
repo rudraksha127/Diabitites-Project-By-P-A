@@ -12,11 +12,11 @@ import json
 import logging
 import re
 import sys
-from datetime import datetime, timezone
-from typing import Any, Dict, Optional
+from datetime import UTC, datetime
+from typing import Any
 
 # Context variable to hold the correlation ID per request
-request_id_ctx: contextvars.ContextVar[Optional[str]] = contextvars.ContextVar(
+request_id_ctx: contextvars.ContextVar[str | None] = contextvars.ContextVar(
     "request_id", default=None
 )
 
@@ -50,10 +50,10 @@ class StructuredJsonFormatter(logging.Formatter):
 
     def format(self, record: logging.LogRecord) -> str:
         req_id = request_id_ctx.get() or getattr(record, "request_id", None)
-        
+
         # Base structured payload
-        log_payload: Dict[str, Any] = {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+        log_payload: dict[str, Any] = {
+            "timestamp": datetime.now(UTC).isoformat(),
             "level": record.levelname,
             "logger": record.name,
             "message": scrub_phi(record.getMessage()),

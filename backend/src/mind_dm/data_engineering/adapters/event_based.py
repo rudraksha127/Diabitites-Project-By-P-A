@@ -4,7 +4,8 @@ Encodes episodic EHR records and inpatient encounters into discrete token stream
 with relative temporal offsets for Med-BERT and clinical language transformers.
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import numpy as np
 
 
@@ -13,11 +14,11 @@ class EventBasedModelAdapter:
 
     @staticmethod
     def format_encounter_tokens(
-        event_stream: List[Dict[str, Any]],
-        vocab_map: Dict[str, int],
+        event_stream: list[dict[str, Any]],
+        vocab_map: dict[str, int],
         max_tokens: int = 128,
         pad_token_id: int = 0,
-    ) -> Dict[str, np.ndarray]:
+    ) -> dict[str, np.ndarray]:
         """Convert list of clinical event dicts into token tensors.
         
         Args:

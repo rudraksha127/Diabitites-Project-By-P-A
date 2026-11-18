@@ -4,14 +4,20 @@ preventing data leakage and tracking generalization gaps.
 """
 
 import time
-from typing import Callable, Dict, Any, Optional
-import numpy as np
-import pandas as pd
-import optuna
-from sklearn.metrics import mean_absolute_error, root_mean_squared_error, roc_auc_score, average_precision_score
+from collections.abc import Callable
+from typing import Any
 
-from mind_dm.optimization.search_spaces import BoostingSearchSpaces
+import numpy as np
+import optuna
+from sklearn.metrics import (
+    average_precision_score,
+    mean_absolute_error,
+    roc_auc_score,
+    root_mean_squared_error,
+)
+
 from mind_dm.models.boosting.model_factory import BoostingModelFactory
+from mind_dm.optimization.search_spaces import BoostingSearchSpaces
 
 
 class BoostingObjectiveFactory:

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import re
-from typing import List, Optional, Tuple
+
 from pydantic import BaseModel, Field
 
 # Magic Bytes Signatures
@@ -47,8 +47,8 @@ class UploadInspectionResult(BaseModel):
     detected_mime: str
     file_size_bytes: int
     sha256_hash: str
-    threats_detected: List[str] = Field(default_factory=list)
-    rejection_reason: Optional[str] = None
+    threats_detected: list[str] = Field(default_factory=list)
+    rejection_reason: str | None = None
 
 
 class SecureUploadGuard:
@@ -58,10 +58,10 @@ class SecureUploadGuard:
     def inspect_file(
         content_bytes: bytes,
         declared_filename: str,
-        declared_mime: Optional[str] = None,
+        declared_mime: str | None = None,
     ) -> UploadInspectionResult:
         """Inspect file content bytes for magic-byte validity, polyglots, and script threats."""
-        threats: List[str] = []
+        threats: list[str] = []
         size_bytes = len(content_bytes)
 
         # 1. Size Check

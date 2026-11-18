@@ -4,7 +4,6 @@ Manages all official prediction task contracts for Track A and Track B,
 providing validation, filtering, and query APIs.
 """
 
-from typing import Dict, List, Optional
 from mind_dm.labeling.task_contract import (
     LabelType,
     PredictionTaskContract,
@@ -16,7 +15,7 @@ from mind_dm.labeling.task_contract import (
 class TaskRegistry:
     """Master registry of all defined MIND-DM prediction tasks."""
 
-    _TASKS: Dict[str, PredictionTaskContract] = {}
+    _TASKS: dict[str, PredictionTaskContract] = {}
 
     @classmethod
     def register(cls, contract: PredictionTaskContract) -> None:
@@ -31,27 +30,27 @@ class TaskRegistry:
         return cls._TASKS[task_id]
 
     @classmethod
-    def list_all(cls) -> List[PredictionTaskContract]:
+    def list_all(cls) -> list[PredictionTaskContract]:
         """List all registered task contracts."""
         return list(cls._TASKS.values())
 
     @classmethod
-    def list_by_track(cls, track: ResearchTrack) -> List[PredictionTaskContract]:
+    def list_by_track(cls, track: ResearchTrack) -> list[PredictionTaskContract]:
         """Filter tasks by research track."""
         return [t for t in cls._TASKS.values() if t.research_track == track]
 
     @classmethod
-    def list_by_status(cls, status: TaskStatus) -> List[PredictionTaskContract]:
+    def list_by_status(cls, status: TaskStatus) -> list[PredictionTaskContract]:
         """Filter tasks by approval status."""
         return [t for t in cls._TASKS.values() if t.approval_status == status]
 
     @classmethod
-    def list_active_tasks(cls) -> List[PredictionTaskContract]:
+    def list_active_tasks(cls) -> list[PredictionTaskContract]:
         """Return all active, executable tasks."""
         return cls.list_by_status(TaskStatus.ACTIVE)
 
     @classmethod
-    def get_feasibility_matrix(cls) -> Dict[str, Dict[str, str]]:
+    def get_feasibility_matrix(cls) -> dict[str, dict[str, str]]:
         """Return matrix of task feasibility and status."""
         return {
             task_id: {

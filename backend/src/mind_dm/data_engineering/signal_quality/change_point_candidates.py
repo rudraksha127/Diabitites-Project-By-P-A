@@ -4,12 +4,11 @@ Identifies abrupt structural level shifts and variance step-changes
 unsupported by prior physiological momentum.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
-from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory, ValidationStatus
 from mind_dm.data_engineering.signal_quality.evidence_records import ArtefactEvidenceRecord
+from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory, ValidationStatus
 
 
 class ChangePointDetector:
@@ -26,14 +25,14 @@ class ChangePointDetector:
     def screen_events(
         self,
         values: np.ndarray,
-        timestamps: Union[List[pd.Timestamp], pd.Series, np.ndarray],
+        timestamps: list[pd.Timestamp] | pd.Series | np.ndarray,
         patient_key: str = "PATIENT",
         dataset_id: str = "SHANGHAI_CGM",
         track_id: str = "track_a",
-    ) -> List[ArtefactEvidenceRecord]:
+    ) -> list[ArtefactEvidenceRecord]:
         """Detect abrupt structural mean level shifts between adjacent temporal blocks."""
         n = len(values)
-        records: List[ArtefactEvidenceRecord] = []
+        records: list[ArtefactEvidenceRecord] = []
         if n < 2 * self.min_segment:
             return records
 

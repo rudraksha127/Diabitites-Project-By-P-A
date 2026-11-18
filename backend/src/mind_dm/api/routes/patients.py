@@ -7,11 +7,10 @@ and longitudinal event timelines with 4-tier decoupled timestamps and source pro
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, Depends, Query, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
-from mind_dm.api.errors import AppException, NotFoundException, ValidationException
+from mind_dm.api.errors import AppException, NotFoundException
 from mind_dm.core.logging import request_id_ctx
 from mind_dm.registry.models import (
     DuplicateCandidateResponse,
@@ -33,7 +32,6 @@ from mind_dm.registry.service import patient_registry_service
 from mind_dm.security.audit import audit_ledger
 from mind_dm.security.authorization import (
     assert_tenant_isolation,
-    get_current_user,
     require_roles,
 )
 from mind_dm.security.models import UserRole, UserSecurityContext
@@ -45,7 +43,7 @@ class PatientRegisterResponse(BaseModel):
     """Registration response with created patient and any detected duplicate candidates."""
     patient: PatientResponse
     duplicate_warning: bool
-    duplicate_candidates: List[DuplicateCandidateResponse] = []
+    duplicate_candidates: list[DuplicateCandidateResponse] = []
 
 
 class SignEncounterResponse(BaseModel):
@@ -61,16 +59,16 @@ class SignEncounterResponse(BaseModel):
 # Patient Registry & Demographics Endpoints
 # ---------------------------------------------------------------------------
 
-@router.get("/patients", response_model=List[PatientResponse], summary="List & Search Patients")
+@router.get("/patients", response_model=list[PatientResponse], summary="List & Search Patients")
 def list_patients(
-    q: Optional[str] = Query(None, description="Search term for name, UHID, ABHA, or phone"),
-    status: Optional[PatientStatus] = Query(None, description="Filter by status (ACTIVE/MERGED)"),
+    q: str | None = Query(None, description="Search term for name, UHID, ABHA, or phone"),
+    status: PatientStatus | None = Query(None, description="Filter by status (ACTIVE/MERGED)"),
     limit: int = Query(50, ge=1, le=100),
     offset: int = Query(0, ge=0),
     user: UserSecurityContext = Depends(
         require_roles(UserRole.ROLE_CLINICIAN_RMP, UserRole.ROLE_CARE_COORDINATOR, UserRole.ROLE_CLINIC_ADMIN)
     ),
-) -> List[PatientResponse]:
+) -> list[PatientResponse]:
     """Search and list patients within the clinician's authenticated tenant organization."""
     return patient_registry_service.list_patients(
         tenant_id=user.tenant_id,
@@ -108,12 +106,12 @@ def register_patient(
     )
 
 
-@router.get("/patients/duplicates/pending", response_model=List[DuplicateCandidateResponse], summary="List Pending Duplicate Candidates")
+@router.get("/patients/duplicates/pending", response_model=list[DuplicateCandidateResponse], summary="List Pending Duplicate Candidates")
 def list_pending_duplicates(
     user: UserSecurityContext = Depends(
         require_roles(UserRole.ROLE_CLINICIAN_RMP, UserRole.ROLE_CLINIC_ADMIN)
     ),
-) -> List[DuplicateCandidateResponse]:
+) -> list[DuplicateCandidateResponse]:
     """Retrieve queue of duplicate candidate pairs flagged for clinical/administrative resolution."""
     return patient_registry_service.list_duplicate_candidates(
         tenant_id=user.tenant_id,
@@ -246,13 +244,13 @@ def get_patient_timeline(
 # Consultation Encounters & Wrong-Patient Correction
 # ---------------------------------------------------------------------------
 
-@router.get("/patients/{patient_id}/encounters", response_model=List[EncounterResponse], summary="List Patient Encounters")
+@router.get("/patients/{patient_id}/encounters", response_model=list[EncounterResponse], summary="List Patient Encounters")
 def list_encounters(
     patient_id: str,
     user: UserSecurityContext = Depends(
         require_roles(UserRole.ROLE_CLINICIAN_RMP, UserRole.ROLE_CARE_COORDINATOR)
     ),
-) -> List[EncounterResponse]:
+) -> list[EncounterResponse]:
     """List consultation encounters for a patient."""
     target_tenant = None
     with patient_registry_service._lock:

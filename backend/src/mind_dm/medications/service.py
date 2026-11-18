@@ -9,13 +9,12 @@ Quarantine Management (BR-MED-003).
 from __future__ import annotations
 
 import csv
-from datetime import datetime, timezone
 import hashlib
 import io
-import json
 import re
-from typing import Any, Dict, List, Optional, Tuple
 import uuid
+from datetime import UTC, datetime
+from typing import Any
 
 from mind_dm.core.logging import logger
 from mind_dm.medications.models import (
@@ -29,15 +28,14 @@ from mind_dm.medications.models import (
     MedicationEventType,
     MedicationEvidenceTier,
     PatientMedicationLedgerResponse,
+    QuarantinedRecordResponse,
     QuarantineReason,
     QuarantineStatus,
-    QuarantinedRecordResponse,
 )
 from mind_dm.security.audit import audit_ledger
 
-
 # Map 8-class evidence taxonomy to 5-tier semantic hierarchy (ADR-005, ADR-023)
-EVENT_TYPE_TO_TIER_MAP: Dict[MedicationEventType, MedicationEvidenceTier] = {
+EVENT_TYPE_TO_TIER_MAP: dict[MedicationEventType, MedicationEvidenceTier] = {
     MedicationEventType.PRESCRIPTION_ORDER: MedicationEvidenceTier.TIER_1_PRESCRIPTION,
     MedicationEventType.REGIMEN_START: MedicationEvidenceTier.TIER_1_PRESCRIPTION,
     MedicationEventType.DOSE_CHANGE: MedicationEvidenceTier.TIER_1_PRESCRIPTION,
@@ -55,7 +53,7 @@ def compute_event_idempotency_key(
     medication_name: str,
     event_type: str,
     effective_time_str: str,
-    dose_val: Optional[float],
+    dose_val: float | None,
 ) -> str:
     """Generate deterministic SHA-256 idempotency key for medication event."""
     normalized_token = (
@@ -74,31 +72,31 @@ class MedicationLedgerService:
 
     def __init__(self) -> None:
         # In-memory storage: tenant_id -> patient_id -> List[MedicationEventResponse]
-        self._patient_ledgers: Dict[str, Dict[str, List[MedicationEventResponse]]] = {}
+        self._patient_ledgers: dict[str, dict[str, list[MedicationEventResponse]]] = {}
         # tenant_id:idempotency_key -> event_id
-        self._idempotency_index: Dict[str, str] = {}
+        self._idempotency_index: dict[str, str] = {}
         # job_id -> ImportJobResponse
-        self._import_jobs: Dict[str, ImportJobResponse] = {}
+        self._import_jobs: dict[str, ImportJobResponse] = {}
         # quarantine_id -> QuarantinedRecordResponse
-        self._quarantined_records: Dict[str, QuarantinedRecordResponse] = {}
+        self._quarantined_records: dict[str, QuarantinedRecordResponse] = {}
 
     def record_medication_event(
         self,
         tenant_id: str,
         event_data: MedicationEventCreate,
         operator_user_id: str,
-        import_job_id: Optional[str] = None,
-        correlation_id: Optional[str] = None,
+        import_job_id: str | None = None,
+        correlation_id: str | None = None,
     ) -> MedicationEventResponse:
         """Record an individual medication event into the patient ledger with strict governance."""
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         effective = (
-            event_data.effective_time.replace(tzinfo=timezone.utc)
+            event_data.effective_time.replace(tzinfo=UTC)
             if event_data.effective_time.tzinfo is None
             else event_data.effective_time
         )
         recorded = (
-            event_data.recorded_time.replace(tzinfo=timezone.utc)
+            event_data.recorded_time.replace(tzinfo=UTC)
             if event_data.recorded_time and event_data.recorded_time.tzinfo is None
             else (event_data.recorded_time or effective)
         )
@@ -247,7 +245,7 @@ class MedicationLedgerService:
         tenant_id: str,
         csv_content: str,
         filename: str,
-        custom_mapping: Optional[FieldMappingConfig] = None,
+        custom_mapping: FieldMappingConfig | None = None,
     ) -> ImportPreviewResponse:
         """Analyze CSV content, validate rows, compute preview statistics, and propose mappings."""
         file_hash = hashlib.sha256(csv_content.encode("utf-8")).hexdigest()
@@ -256,9 +254,9 @@ class MedicationLedgerService:
 
         mapping = custom_mapping or self._auto_detect_mapping(detected_columns)
 
-        valid_rows: List[Dict[str, Any]] = []
+        valid_rows: list[dict[str, Any]] = []
         duplicate_rows_count = 0
-        quarantine_rows: List[Dict[str, Any]] = []
+        quarantine_rows: list[dict[str, Any]] = []
         seen_keys_in_batch = set()
 
         for idx, row in enumerate(reader, start=1):
@@ -312,9 +310,9 @@ class MedicationLedgerService:
         csv_content: str,
         filename: str,
         operator_user_id: str,
-        idempotency_key: Optional[str] = None,
-        field_mapping: Optional[FieldMappingConfig] = None,
-        correlation_id: Optional[str] = None,
+        idempotency_key: str | None = None,
+        field_mapping: FieldMappingConfig | None = None,
+        correlation_id: str | None = None,
     ) -> ImportJobResponse:
         """Execute batch import with idempotent deduplication and zero-silent-drop quarantine."""
         file_hash = hashlib.sha256(csv_content.encode("utf-8")).hexdigest()
@@ -331,10 +329,10 @@ class MedicationLedgerService:
         detected_columns = [c.strip() for c in (reader.fieldnames or [])]
         mapping = field_mapping or self._auto_detect_mapping(detected_columns)
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         imported_count = 0
         duplicate_count = 0
-        quarantine_records: List[QuarantinedRecordResponse] = []
+        quarantine_records: list[QuarantinedRecordResponse] = []
         seen_keys_in_batch = set()
 
         for idx, row in enumerate(reader, start=1):
@@ -413,7 +411,7 @@ class MedicationLedgerService:
             quarantined_records=quarantine_records,
             created_by=operator_user_id,
             created_at=now,
-            completed_at=datetime.now(timezone.utc),
+            completed_at=datetime.now(UTC),
             is_diagnostic=False,
         )
 
@@ -446,15 +444,15 @@ class MedicationLedgerService:
         action: str,  # 'RECONCILE' or 'DISMISS'
         operator_user_id: str,
         resolution_note: str,
-        corrected_event: Optional[MedicationEventCreate] = None,
-        correlation_id: Optional[str] = None,
+        corrected_event: MedicationEventCreate | None = None,
+        correlation_id: str | None = None,
     ) -> QuarantinedRecordResponse:
         """Resolve a quarantined record by re-ingesting with corrections or dismissing."""
         record = self._quarantined_records.get(quarantine_id)
         if not record:
             raise ValueError(f"Quarantine record '{quarantine_id}' not found")
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
 
         if action.upper() == "RECONCILE":
             if not corrected_event:
@@ -516,22 +514,22 @@ class MedicationLedgerService:
 
         return updated_record
 
-    def get_import_job(self, tenant_id: str, job_id: str) -> Optional[ImportJobResponse]:
+    def get_import_job(self, tenant_id: str, job_id: str) -> ImportJobResponse | None:
         """Fetch import job details."""
         job = self._import_jobs.get(job_id)
         if job and job.tenant_id == tenant_id:
             return job
         return None
 
-    def list_import_jobs(self, tenant_id: str) -> List[ImportJobResponse]:
+    def list_import_jobs(self, tenant_id: str) -> list[ImportJobResponse]:
         """List all import jobs for tenant."""
         return [job for job in self._import_jobs.values() if job.tenant_id == tenant_id]
 
-    def _auto_detect_mapping(self, columns: List[str]) -> FieldMappingConfig:
+    def _auto_detect_mapping(self, columns: list[str]) -> FieldMappingConfig:
         """Infer best column mapping using standard clinical alias patterns."""
         norm_cols = {col.lower().replace(" ", "_").replace("-", "_"): col for col in columns}
 
-        def find_best(aliases: List[str], default_val: str) -> str:
+        def find_best(aliases: list[str], default_val: str) -> str:
             for alias in aliases:
                 if alias in norm_cols:
                     return norm_cols[alias]
@@ -562,9 +560,9 @@ class MedicationLedgerService:
 
     def _validate_and_parse_row(
         self,
-        row: Dict[str, str],
+        row: dict[str, str],
         mapping: FieldMappingConfig,
-    ) -> Tuple[Optional[Dict[str, Any]], Optional[QuarantineReason], Optional[str]]:
+    ) -> tuple[dict[str, Any] | None, QuarantineReason | None, str | None]:
         """Validate an individual CSV row against canonical constraints."""
         patient_id = (row.get(mapping.patient_id_column) or "").strip()
         if not patient_id:
@@ -616,7 +614,7 @@ class MedicationLedgerService:
             )
 
         # Parse dose if present
-        dose_val: Optional[float] = None
+        dose_val: float | None = None
         raw_dose = (row.get(mapping.dose_column or "") or "").strip()
         if raw_dose:
             try:
@@ -650,14 +648,14 @@ class MedicationLedgerService:
         }
         return parsed, None, None
 
-    def _parse_iso_or_custom_date(self, date_str: str) -> Optional[datetime]:
+    def _parse_iso_or_custom_date(self, date_str: str) -> datetime | None:
         """Safely parse standard ISO 8601 or common clinic date formats into UTC datetime."""
         clean = date_str.strip().replace("Z", "+00:00")
         # Try isoformat
         try:
             dt = datetime.fromisoformat(clean)
             if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
+                dt = dt.replace(tzinfo=UTC)
             return dt
         except ValueError:
             pass
@@ -666,7 +664,7 @@ class MedicationLedgerService:
         for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%m/%d/%Y"):
             try:
                 dt = datetime.strptime(date_str.strip(), fmt)
-                return dt.replace(tzinfo=timezone.utc)
+                return dt.replace(tzinfo=UTC)
             except ValueError:
                 continue
 

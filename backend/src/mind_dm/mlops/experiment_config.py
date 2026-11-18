@@ -7,7 +7,8 @@ accidental data leakage.
 
 from enum import Enum
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -54,7 +55,7 @@ class DatasetConfig(BaseModel):
 
     dataset_name: str = Field(..., description="Candidate dataset name")
     dataset_version: str = Field(..., description="Release version")
-    manifest_path: Optional[str] = Field(None, description="Path to DatasetManifest JSON")
+    manifest_path: str | None = Field(None, description="Path to DatasetManifest JSON")
     cohort_definition: str = Field(..., description="Cohort inclusion description")
     population_type: str = Field(..., description="T1D, T2D, or mixed")
     access_tier: str = Field(..., description="Open, Controlled, or Credentialed DUA")
@@ -68,7 +69,7 @@ class PredictionTaskConfig(BaseModel):
     target_variable: str = Field(...)
     lookback_window_steps: int = Field(..., ge=1, description="Number of historical time-steps")
     forecast_horizon_steps: int = Field(..., ge=1, description="Steps forward to predict")
-    target_thresholds: Dict[str, float] = Field(default_factory=dict)
+    target_thresholds: dict[str, float] = Field(default_factory=dict)
 
 
 class PreprocessingConfig(BaseModel):
@@ -89,12 +90,12 @@ class PreprocessingConfig(BaseModel):
 class ModelHyperparameters(BaseModel):
     model_config = ConfigDict(frozen=True, extra="allow")
 
-    learning_rate: Optional[float] = None
-    batch_size: Optional[int] = None
-    max_epochs: Optional[int] = None
-    early_stopping_patience: Optional[int] = None
-    optimizer: Optional[str] = None
-    weight_decay: Optional[float] = None
+    learning_rate: float | None = None
+    batch_size: int | None = None
+    max_epochs: int | None = None
+    early_stopping_patience: int | None = None
+    optimizer: str | None = None
+    weight_decay: float | None = None
 
 
 class ModelConfig(BaseModel):
@@ -102,22 +103,22 @@ class ModelConfig(BaseModel):
 
     algorithm_name: str = Field(...)
     architecture_family: ArchitectureFamily = Field(...)
-    hyperparameters: Dict[str, Any] = Field(default_factory=dict)
+    hyperparameters: dict[str, Any] = Field(default_factory=dict)
 
 
 class EvaluationConfig(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     primary_metric: str = Field(..., description="Main metric for checkpoint selection")
-    regression_metrics: List[str] = Field(default_factory=list)
-    classification_metrics: List[str] = Field(default_factory=list)
+    regression_metrics: list[str] = Field(default_factory=list)
+    classification_metrics: list[str] = Field(default_factory=list)
     clarke_error_grid: bool = Field(False)
     parkes_error_grid: bool = Field(False)
     evaluate_calibration: bool = Field(True)
     conformal_prediction: bool = Field(True)
     conformal_alpha: float = Field(0.10, ge=0.01, le=0.5)
     bootstrap_iterations: int = Field(1000, ge=100)
-    subgroups: List[str] = Field(default_factory=list)
+    subgroups: list[str] = Field(default_factory=list)
 
 
 class ReproducibilityConfig(BaseModel):
@@ -144,7 +145,7 @@ class ExperimentConfig(BaseModel):
         """Load and validate an experiment configuration from a YAML file."""
         if not yaml_path.exists():
             raise FileNotFoundError(f"Configuration file not found: {yaml_path}")
-        with open(yaml_path, "r", encoding="utf-8") as f:
+        with open(yaml_path, encoding="utf-8") as f:
             raw_data = yaml.safe_load(f)
         return cls(**raw_data)
 

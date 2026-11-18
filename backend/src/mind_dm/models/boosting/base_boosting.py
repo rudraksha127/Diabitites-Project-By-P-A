@@ -7,7 +7,8 @@ feature importance extraction, and artifact serialization.
 
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import joblib
 import numpy as np
 import pandas as pd
@@ -21,21 +22,21 @@ class BaseBoostingModel(ABC):
         model_family: str,
         task_type: str,
         model_name: str,
-        hyperparameters: Optional[Dict[str, Any]] = None,
+        hyperparameters: dict[str, Any] | None = None,
     ):
         self.model_family = model_family  # 'xgboost', 'catboost', 'lightgbm'
         self.task_type = task_type        # 'regression', 'classification'
         self.model_name = model_name
         self.hyperparameters = hyperparameters or {}
         self.model: Any = None
-        self.feature_names_: List[str] = []
-        self.feature_importances_: Dict[str, float] = {}
+        self.feature_names_: list[str] = []
+        self.feature_importances_: dict[str, float] = {}
         self.is_fitted: bool = False
-        self.categorical_features_: List[str] = []
+        self.categorical_features_: list[str] = []
 
     def _prepare_inputs(
-        self, X: Union[np.ndarray, pd.DataFrame]
-    ) -> Tuple[np.ndarray, List[str]]:
+        self, X: np.ndarray | pd.DataFrame
+    ) -> tuple[np.ndarray, list[str]]:
         """Normalize inputs to NumPy array and extract or validate feature names."""
         if isinstance(X, pd.DataFrame):
             feature_names = list(X.columns)
@@ -54,32 +55,32 @@ class BaseBoostingModel(ABC):
     @abstractmethod
     def fit(
         self,
-        X: Union[np.ndarray, pd.DataFrame],
-        y: Union[np.ndarray, pd.Series],
-        eval_set: Optional[List[Tuple[Union[np.ndarray, pd.DataFrame], Union[np.ndarray, pd.Series]]]] = None,
-        early_stopping_rounds: Optional[int] = None,
+        X: np.ndarray | pd.DataFrame,
+        y: np.ndarray | pd.Series,
+        eval_set: list[tuple[np.ndarray | pd.DataFrame, np.ndarray | pd.Series]] | None = None,
+        early_stopping_rounds: int | None = None,
     ) -> "BaseBoostingModel":
         """Fit gradient boosting model on training partition."""
         pass
 
     @abstractmethod
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         """Generate point predictions for given inputs."""
         pass
 
-    def predict_proba(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict_proba(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         """Generate predicted class probabilities (classification only)."""
         if self.task_type != "classification":
             raise NotImplementedError(f"predict_proba is not supported for {self.task_type} tasks.")
         raise NotImplementedError("Subclass must implement predict_proba.")
 
-    def get_feature_importance_dict(self) -> Dict[str, float]:
+    def get_feature_importance_dict(self) -> dict[str, float]:
         """Return dictionary mapping feature name to normalized importance score."""
         if not self.is_fitted:
             raise RuntimeError("Model must be fitted before retrieving feature importances.")
         return dict(self.feature_importances_)
 
-    def save(self, filepath: Union[str, Path]) -> Path:
+    def save(self, filepath: str | Path) -> Path:
         """Serialize model artifact to disk."""
         path = Path(filepath)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -87,7 +88,7 @@ class BaseBoostingModel(ABC):
         return path
 
     @classmethod
-    def load(cls, filepath: Union[str, Path]) -> "BaseBoostingModel":
+    def load(cls, filepath: str | Path) -> "BaseBoostingModel":
         """Deserialize model artifact from disk."""
         path = Path(filepath)
         if not path.exists():

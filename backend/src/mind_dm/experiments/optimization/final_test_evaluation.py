@@ -2,10 +2,10 @@
 Prompt 18/54: Evaluates frozen optimal model configurations on untouched final test partitions.
 """
 
-from typing import Dict, Any, List
-import pandas as pd
-from mind_dm.models.boosting.model_factory import BoostingModelFactory
+from typing import Any
+
 from mind_dm.experiments.baselines.evaluation import BaselineEvaluator
+from mind_dm.models.boosting.model_factory import BoostingModelFactory
 
 
 class FinalTestEvaluator:
@@ -14,7 +14,7 @@ class FinalTestEvaluator:
     @staticmethod
     def evaluate_frozen_regressor(
         model_family: str,
-        frozen_params: Dict[str, Any],
+        frozen_params: dict[str, Any],
         X_train: Any,
         y_train: Any,
         X_val: Any,
@@ -22,7 +22,7 @@ class FinalTestEvaluator:
         X_test: Any,
         y_test: Any,
         random_state: int = 42,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Fits on train/val, evaluates strictly on test."""
         model = BoostingModelFactory.create_model(
             model_family=model_family,
@@ -38,7 +38,7 @@ class FinalTestEvaluator:
     @staticmethod
     def evaluate_frozen_classifier(
         model_family: str,
-        frozen_params: Dict[str, Any],
+        frozen_params: dict[str, Any],
         X_train: Any,
         y_train: Any,
         X_val: Any,
@@ -46,7 +46,7 @@ class FinalTestEvaluator:
         X_test: Any,
         y_test: Any,
         random_state: int = 42,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Fits on train/val, evaluates strictly on test."""
         model = BoostingModelFactory.create_model(
             model_family=model_family,

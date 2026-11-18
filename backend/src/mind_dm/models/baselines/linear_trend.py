@@ -4,9 +4,11 @@ Estimates local historical rate of change (slope) and extrapolates linearly
 to approved prospective prediction horizon t0 + H, bounded by physiological limits.
 """
 
-from typing import Any, Dict, Optional, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
+
 from mind_dm.models.baselines.base import BaseBaselineModel
 
 
@@ -20,7 +22,7 @@ class LinearTrendExtrapolation(BaseBaselineModel):
         trend_window_points: int = 6,  # Trailing 30 minutes (6 steps @ 5m)
         min_clamp_mgdl: float = 20.0,
         max_clamp_mgdl: float = 600.0,
-        config: Optional[Dict[str, Any]] = None,
+        config: dict[str, Any] | None = None,
     ):
         super().__init__(
             model_id="BASELINE_LINEAR_TREND",
@@ -33,11 +35,11 @@ class LinearTrendExtrapolation(BaseBaselineModel):
         self.min_clamp_mgdl = min_clamp_mgdl
         self.max_clamp_mgdl = max_clamp_mgdl
 
-    def fit(self, X: Union[np.ndarray, pd.DataFrame], y: Optional[Union[np.ndarray, pd.Series]] = None) -> "LinearTrendExtrapolation":
+    def fit(self, X: np.ndarray | pd.DataFrame, y: np.ndarray | pd.Series | None = None) -> "LinearTrendExtrapolation":
         self.is_fitted = True
         return self
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if isinstance(X, pd.DataFrame):
             # If tabular features contain last_glucose and either slope or rate of change
             if "last_glucose" in X.columns:

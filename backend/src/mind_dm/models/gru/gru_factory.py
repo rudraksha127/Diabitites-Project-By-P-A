@@ -2,11 +2,10 @@
 Prompt 20/54: Creates standardized GRU regressor or classifier instances from configurations.
 """
 
-from typing import Any, Dict, Union
-import torch.nn as nn
+from typing import Any
 
-from mind_dm.models.gru.gru_regressor import GRURegressor
 from mind_dm.models.gru.gru_classifier import GRUClassifier
+from mind_dm.models.gru.gru_regressor import GRURegressor
 
 
 class GRUModelFactory:
@@ -15,8 +14,8 @@ class GRUModelFactory:
     @staticmethod
     def create_model(
         task_type: str,
-        config: Dict[str, Any],
-    ) -> Union[GRURegressor, GRUClassifier]:
+        config: dict[str, Any],
+    ) -> GRURegressor | GRUClassifier:
         """Instantiates and returns a GRU regressor or classifier.
         
         Args:

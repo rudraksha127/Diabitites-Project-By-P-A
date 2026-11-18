@@ -4,7 +4,8 @@ Implements split-aware categorical feature encoders that assign unknown tokens
 to out-of-vocabulary levels occurring in validation or test partitions.
 """
 
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -16,10 +17,10 @@ class SplitAwareCategoricalEncoder:
         self.unknown_token = unknown_token
         self.mode = mode.upper()  # 'ONE_HOT' or 'ORDINAL'
         self.is_fitted = False
-        self.category_to_idx: Dict[str, int] = {}
-        self.idx_to_category: Dict[int, str] = {}
+        self.category_to_idx: dict[str, int] = {}
+        self.idx_to_category: dict[int, str] = {}
 
-    def fit(self, categories: Union[List[str], pd.Series, np.ndarray]) -> "SplitAwareCategoricalEncoder":
+    def fit(self, categories: list[str] | pd.Series | np.ndarray) -> "SplitAwareCategoricalEncoder":
         """Fit vocabulary on training categories."""
         unique_cats = sorted(list({str(c) for c in categories if pd.notna(c) and str(c) != ""}))
 
@@ -34,7 +35,7 @@ class SplitAwareCategoricalEncoder:
         self.is_fitted = True
         return self
 
-    def transform(self, categories: Union[List[str], pd.Series, np.ndarray]) -> np.ndarray:
+    def transform(self, categories: list[str] | pd.Series | np.ndarray) -> np.ndarray:
         """Encode categories into integers or one-hot vectors."""
         if not self.is_fitted:
             raise RuntimeError("SplitAwareCategoricalEncoder must be fitted before transforming.")
@@ -55,7 +56,7 @@ class SplitAwareCategoricalEncoder:
         one_hot[np.arange(n), idx_arr] = 1.0
         return one_hot
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize vocabulary."""
         return {
             "mode": self.mode,
@@ -65,7 +66,7 @@ class SplitAwareCategoricalEncoder:
         }
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> "SplitAwareCategoricalEncoder":
+    def from_dict(cls, data: dict[str, Any]) -> "SplitAwareCategoricalEncoder":
         """Reconstruct encoder from serialized dict."""
         encoder = cls(unknown_token=data["unknown_token"], mode=data["mode"])
         encoder.category_to_idx = data["category_to_idx"]

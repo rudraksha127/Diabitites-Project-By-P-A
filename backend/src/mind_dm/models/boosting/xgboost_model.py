@@ -4,7 +4,8 @@ Provides standardized integration with XGBoost for prospective continuous foreca
 and discrete glycemic/clinical event classification.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 import xgboost as xgb
@@ -24,11 +25,11 @@ class XGBoostRegressorWrapper(BaseBoostingModel):
         colsample_bytree: float = 0.8,
         reg_alpha: float = 0.1,
         reg_lambda: float = 1.0,
-        min_clamp_mgdl: Optional[float] = 20.0,
-        max_clamp_mgdl: Optional[float] = 600.0,
+        min_clamp_mgdl: float | None = 20.0,
+        max_clamp_mgdl: float | None = 600.0,
         random_state: int = 42,
         n_jobs: int = 4,
-        hyperparameters: Optional[Dict[str, Any]] = None,
+        hyperparameters: dict[str, Any] | None = None,
     ):
         params = dict(hyperparameters) if hyperparameters else {
             "n_estimators": n_estimators,
@@ -66,10 +67,10 @@ class XGBoostRegressorWrapper(BaseBoostingModel):
 
     def fit(
         self,
-        X: Union[np.ndarray, pd.DataFrame],
-        y: Union[np.ndarray, pd.Series],
-        eval_set: Optional[List[Tuple[Union[np.ndarray, pd.DataFrame], Union[np.ndarray, pd.Series]]]] = None,
-        early_stopping_rounds: Optional[int] = None,
+        X: np.ndarray | pd.DataFrame,
+        y: np.ndarray | pd.Series,
+        eval_set: list[tuple[np.ndarray | pd.DataFrame, np.ndarray | pd.Series]] | None = None,
+        early_stopping_rounds: int | None = None,
     ) -> "XGBoostRegressorWrapper":
         X_arr, feature_names = self._prepare_inputs(X)
         self.feature_names_ = feature_names
@@ -111,7 +112,7 @@ class XGBoostRegressorWrapper(BaseBoostingModel):
         self.is_fitted = True
         return self
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if not self.is_fitted:
             raise RuntimeError("Model must be fitted before predict.")
         X_arr, _ = self._prepare_inputs(X)
@@ -134,10 +135,10 @@ class XGBoostClassifierWrapper(BaseBoostingModel):
         reg_alpha: float = 0.1,
         reg_lambda: float = 1.0,
         use_scale_pos_weight: bool = True,
-        scale_pos_weight: Optional[float] = None,
+        scale_pos_weight: float | None = None,
         random_state: int = 42,
         n_jobs: int = 4,
-        hyperparameters: Optional[Dict[str, Any]] = None,
+        hyperparameters: dict[str, Any] | None = None,
     ):
         params = dict(hyperparameters) if hyperparameters else {
             "n_estimators": n_estimators,
@@ -175,10 +176,10 @@ class XGBoostClassifierWrapper(BaseBoostingModel):
 
     def fit(
         self,
-        X: Union[np.ndarray, pd.DataFrame],
-        y: Union[np.ndarray, pd.Series],
-        eval_set: Optional[List[Tuple[Union[np.ndarray, pd.DataFrame], Union[np.ndarray, pd.Series]]]] = None,
-        early_stopping_rounds: Optional[int] = None,
+        X: np.ndarray | pd.DataFrame,
+        y: np.ndarray | pd.Series,
+        eval_set: list[tuple[np.ndarray | pd.DataFrame, np.ndarray | pd.Series]] | None = None,
+        early_stopping_rounds: int | None = None,
     ) -> "XGBoostClassifierWrapper":
         X_arr, feature_names = self._prepare_inputs(X)
         self.feature_names_ = feature_names
@@ -230,13 +231,13 @@ class XGBoostClassifierWrapper(BaseBoostingModel):
         self.is_fitted = True
         return self
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if not self.is_fitted:
             raise RuntimeError("Model must be fitted before predict.")
         X_arr, _ = self._prepare_inputs(X)
         return self.model.predict(X_arr)
 
-    def predict_proba(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict_proba(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if not self.is_fitted:
             raise RuntimeError("Model must be fitted before predict_proba.")
         X_arr, _ = self._prepare_inputs(X)

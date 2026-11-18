@@ -4,7 +4,8 @@ Identifies, measures, and classifies temporal gaps across continuous and episodi
 """
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -14,17 +15,17 @@ class GapDetector:
 
     @staticmethod
     def detect_cgm_gaps(
-        timestamps: Union[List[datetime], pd.Series, np.ndarray],
+        timestamps: list[datetime] | pd.Series | np.ndarray,
         expected_interval_minutes: float = 15.0,
         gap_threshold_minutes: float = 20.0,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Detect gaps between consecutive observations exceeding threshold.
         
         Returns:
             List of detected gap records with start, end, duration, and classification.
         """
         dt_series = pd.Series(pd.to_datetime(timestamps)).sort_values().reset_index(drop=True)
-        gaps: List[Dict[str, Any]] = []
+        gaps: list[dict[str, Any]] = []
 
         if len(dt_series) < 2:
             return gaps
@@ -59,7 +60,7 @@ class GapDetector:
         return gaps
 
     @staticmethod
-    def summarize_gaps(gaps: List[Dict[str, Any]], total_observation_hours: float) -> Dict[str, Any]:
+    def summarize_gaps(gaps: list[dict[str, Any]], total_observation_hours: float) -> dict[str, Any]:
         """Aggregate gap statistics and compute wear time availability."""
         if not gaps:
             return {
@@ -76,7 +77,7 @@ class GapDetector:
         tot_gap_min = sum(durations)
         tot_gap_hrs = tot_gap_min / 60.0
 
-        classes: Dict[str, int] = {}
+        classes: dict[str, int] = {}
         for g in gaps:
             c = g["classification"]
             classes[c] = classes.get(c, 0) + 1

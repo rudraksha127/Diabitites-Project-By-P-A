@@ -16,14 +16,15 @@ Enforces:
    - All model outputs assert is_diagnostic: false under US FDA 520(o) and CDSCO Medical Device Rules 2017.
 """
 
-from dataclasses import asdict, dataclass
 import hashlib
 import json
 import time
-from typing import Any, Dict, List, Optional, Tuple
-from catboost import CatBoostClassifier
+from dataclasses import dataclass
+from typing import Any
+
 import numpy as np
 import pandas as pd
+from catboost import CatBoostClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
 
@@ -38,7 +39,7 @@ from mind_dm.models.fusion.medication_temporal_fusion import (
 class TuningTrialResult:
     """Evaluation metrics for a single validation tuning trial."""
     trial_id: str
-    params: Dict[str, Any]
+    params: dict[str, Any]
     train_auroc: float
     val_auroc: float
     val_auprc: float
@@ -50,7 +51,7 @@ class TuningTrialResult:
     brier_gate_passed: bool
     is_diagnostic: bool = False
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "trial_id": self.trial_id,
             "params": self.params,
@@ -70,18 +71,18 @@ class TuningTrialResult:
 @dataclass
 class MultiSeedStabilityResult:
     """Stability evaluation across repeated deterministic seeds."""
-    seed_list: List[int]
-    val_aurocs: List[float]
+    seed_list: list[int]
+    val_aurocs: list[float]
     val_auroc_mean: float
     val_auroc_std: float
-    val_auroc_ci95: Tuple[float, float]
-    val_briers: List[float]
+    val_auroc_ci95: tuple[float, float]
+    val_briers: list[float]
     val_brier_mean: float
-    val_eces: List[float]
+    val_eces: list[float]
     val_ece_mean: float
     is_stable: bool
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "seed_list": self.seed_list,
             "val_aurocs": [round(x, 4) for x in self.val_aurocs],
@@ -112,7 +113,7 @@ class AblationDropResult:
     delta_ece: float
     relative_importance_rank: int
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "ablated_channel": self.ablated_channel,
             "feature_count_before": self.feature_count_before,
@@ -142,7 +143,7 @@ class ComplexityCostProfile:
     aws_mumbai_cost_inr_per_10k: float
     maintenance_complexity_score: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "model_name": self.model_name,
             "tree_count": self.tree_count,
@@ -160,7 +161,7 @@ class ComplexityCostProfile:
 class ParsimonySelectionMemo:
     """Formal memorandum justifying candidate model selection under parsimony."""
     selected_trial_id: str
-    selected_params: Dict[str, Any]
+    selected_params: dict[str, Any]
     validation_auroc: float
     validation_brier: float
     validation_ece: float
@@ -170,7 +171,7 @@ class ParsimonySelectionMemo:
     selection_timestamp_iso: str
     status: str = "FROZEN_FOR_LOCKED_TEST_EVALUATION"
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "selected_trial_id": self.selected_trial_id,
             "selected_params": self.selected_params,
@@ -188,7 +189,7 @@ class ParsimonySelectionMemo:
 class ValidationOnlyTuningEngine:
     """Executes validation-only hyperparameter tuning, stability analysis, and frozen selection."""
 
-    DEFAULT_SEARCH_GRID: List[Dict[str, Any]] = [
+    DEFAULT_SEARCH_GRID: list[dict[str, Any]] = [
         # Candidate 1-4: Shallow trees (depth 3), varying iterations and learning rate
         {"iterations": 75, "depth": 3, "learning_rate": 0.03, "l2_leaf_reg": 3.0, "scale_pos_weight": 1.0},
         {"iterations": 100, "depth": 3, "learning_rate": 0.05, "l2_leaf_reg": 5.0, "scale_pos_weight": 1.0},
@@ -212,7 +213,7 @@ class ValidationOnlyTuningEngine:
     ]
 
     @classmethod
-    def compute_sha256_config(cls, params: Dict[str, Any]) -> str:
+    def compute_sha256_config(cls, params: dict[str, Any]) -> str:
         """Computes deterministic 16-character SHA-256 hash of configuration."""
         str_repr = json.dumps(params, sort_keys=True, separators=(",", ":"))
         return hashlib.sha256(str_repr.encode("utf-8")).hexdigest()[:16]
@@ -224,10 +225,10 @@ class ValidationOnlyTuningEngine:
         y_train: pd.Series,
         X_val: pd.DataFrame,
         y_val: pd.Series,
-        grid: Optional[List[Dict[str, Any]]] = None,
-        feature_cols: Optional[List[str]] = None,
+        grid: list[dict[str, Any]] | None = None,
+        feature_cols: list[str] | None = None,
         random_seed: int = 42,
-    ) -> List[TuningTrialResult]:
+    ) -> list[TuningTrialResult]:
         """Executes predeclared grid search evaluated exclusively on the validation set."""
         search_grid = grid or cls.DEFAULT_SEARCH_GRID
         cols = feature_cols or FEATURE_CHANNELS[AblationVariant.FUSED_MEDICATION_AWARE.value]
@@ -235,7 +236,7 @@ class ValidationOnlyTuningEngine:
         X_tr = X_train[cols].copy()
         X_va = X_val[cols].copy()
 
-        trials: List[TuningTrialResult] = []
+        trials: list[TuningTrialResult] = []
 
         for idx, params in enumerate(search_grid):
             trial_id = f"TRIAL_{idx+1:02d}"
@@ -300,9 +301,9 @@ class ValidationOnlyTuningEngine:
         y_train: pd.Series,
         X_val: pd.DataFrame,
         y_val: pd.Series,
-        best_params: Dict[str, Any],
-        seeds: Optional[List[int]] = None,
-        feature_cols: Optional[List[str]] = None,
+        best_params: dict[str, Any],
+        seeds: list[int] | None = None,
+        feature_cols: list[str] | None = None,
     ) -> MultiSeedStabilityResult:
         """Evaluates chosen configuration across repeated deterministic seeds on validation."""
         seed_list = seeds or [42, 101, 2024, 777, 999]
@@ -310,9 +311,9 @@ class ValidationOnlyTuningEngine:
         X_tr = X_train[cols].copy()
         X_va = X_val[cols].copy()
 
-        val_aurocs: List[float] = []
-        val_briers: List[float] = []
-        val_eces: List[float] = []
+        val_aurocs: list[float] = []
+        val_briers: list[float] = []
+        val_eces: list[float] = []
 
         for s in seed_list:
             clf = CatBoostClassifier(
@@ -364,8 +365,8 @@ class ValidationOnlyTuningEngine:
         y_train: pd.Series,
         X_val: pd.DataFrame,
         y_val: pd.Series,
-        best_params: Dict[str, Any],
-    ) -> List[AblationDropResult]:
+        best_params: dict[str, Any],
+    ) -> list[AblationDropResult]:
         """Ablates each functional feature channel and measures impact on validation performance."""
         all_cols = FEATURE_CHANNELS[AblationVariant.FUSED_MEDICATION_AWARE.value]
 
@@ -426,7 +427,7 @@ class ValidationOnlyTuningEngine:
         base_brier = float(brier_score_loss(y_val, probs_full))
         base_ece = compute_expected_calibration_error(probs_full, y_val.values)
 
-        results: List[AblationDropResult] = []
+        results: list[AblationDropResult] = []
 
         for ch_name, ch_cols in channels.items():
             rem_cols = [c for c in all_cols if c not in ch_cols]
@@ -475,7 +476,7 @@ class ValidationOnlyTuningEngine:
         X_train: pd.DataFrame,
         y_train: pd.Series,
         X_val: pd.DataFrame,
-        candidate_params: Dict[str, Any],
+        candidate_params: dict[str, Any],
         model_name: str = "Frozen CatBoost Candidate",
     ) -> ComplexityCostProfile:
         """Profiles runtime, memory footprint, tree leaves, and AWS Mumbai cost model."""
@@ -520,7 +521,7 @@ class ValidationOnlyTuningEngine:
     @classmethod
     def apply_parsimony_selection(
         cls,
-        trials: List[TuningTrialResult],
+        trials: list[TuningTrialResult],
         tolerance_margin: float = 0.003,
     ) -> ParsimonySelectionMemo:
         """Enforces Acceptance Gate: Keep simpler model if added complexity does not show robust practical benefit.
@@ -582,8 +583,8 @@ class ValidationOnlyTuningEngine:
         X_test: pd.DataFrame,
         y_test: pd.Series,
         frozen_memo: ParsimonySelectionMemo,
-        comparator_baseline_params: Optional[Dict[str, Any]] = None,
-    ) -> Dict[str, Any]:
+        comparator_baseline_params: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
         """Performs strictly ONE-TIME test evaluation of the frozen candidate against comparator baseline."""
         all_cols = FEATURE_CHANNELS[AblationVariant.FUSED_MEDICATION_AWARE.value]
         base_cols = FEATURE_CHANNELS[AblationVariant.MEDICATION_EVENT.value]

@@ -2,7 +2,8 @@
 Prompt 19/54: Strict validation, inference execution, and clinical safety guardrails.
 """
 
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
+
 import numpy as np
 import torch
 import torch.nn as nn
@@ -18,9 +19,9 @@ class LSTMInferenceEngine:
         model: nn.Module,
         model_name: str,
         task_type: str,
-        horizon_minutes: Optional[int] = None,
+        horizon_minutes: int | None = None,
         model_version: str = "1.0.0",
-        device: Optional[torch.device] = None,
+        device: torch.device | None = None,
     ):
         self.device = device or torch.device("cpu")
         self.model = model.to(self.device)
@@ -32,9 +33,9 @@ class LSTMInferenceEngine:
 
     def predict_sequence(
         self,
-        sequence: Union[np.ndarray, torch.Tensor],
-        valid_length: Optional[int] = None,
-    ) -> Dict[str, Any]:
+        sequence: np.ndarray | torch.Tensor,
+        valid_length: int | None = None,
+    ) -> dict[str, Any]:
         """Runs safe inference on a single sequence [seq_len, num_features] or batch [batch, seq, feat].
         
         Clinical Guardrails:

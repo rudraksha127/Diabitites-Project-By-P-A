@@ -14,14 +14,16 @@ CRITICAL ARCHITECTURAL INVARIANTS:
    reconstruction fidelity and downstream clinical decision support discrimination.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.experimental import enable_iterative_imputer  # noqa: F401
 from sklearn.impute import IterativeImputer, KNNImputer, SimpleImputer
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     average_precision_score,
     brier_score_loss,
@@ -29,11 +31,8 @@ from sklearn.metrics import (
     mean_squared_error,
     roc_auc_score,
 )
-from sklearn.linear_model import LogisticRegression
 
 from mind_dm.data_engineering.imputation.baseline_methods import BaselineImputer
-from mind_dm.data_engineering.imputation.provenance import ImputationAuditRecord
-from mind_dm.data_engineering.imputation.registry import ImputationStrategy
 
 
 class MissingnessMechanism(str, Enum):
@@ -55,7 +54,7 @@ class ReconstructionMetrics:
     rmse: float
     nrmse: float  # Normalized RMSE (RMSE / standard deviation of ground truth)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "strategy": self.strategy,
             "mechanism": self.mechanism,
@@ -73,13 +72,13 @@ class DownstreamRiskMetrics:
     strategy: str
     task_identifier: str
     model_type: str
-    auroc: Optional[float] = None
-    auprc: Optional[float] = None
-    brier_score: Optional[float] = None
-    rmse: Optional[float] = None
+    auroc: float | None = None
+    auprc: float | None = None
+    brier_score: float | None = None
+    rmse: float | None = None
     sample_retention_rate: float = 1.0
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "strategy": self.strategy,
             "task_identifier": self.task_identifier,
@@ -102,10 +101,10 @@ class MissingnessInjector:
     @staticmethod
     def inject_mcar(
         df: pd.DataFrame,
-        target_cols: List[str],
+        target_cols: list[str],
         missing_rate: float = 0.20,
         seed: int = 42,
-    ) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    ) -> tuple[pd.DataFrame, pd.DataFrame]:
         """Inject Missing Completely At Random (MCAR) across target columns.
         
         Returns:
@@ -132,13 +131,13 @@ class MissingnessInjector:
     @staticmethod
     def inject_mar(
         df: pd.DataFrame,
-        target_cols: List[str],
+        target_cols: list[str],
         condition_col: str,
         threshold_quantile: float = 0.50,
         missing_rate_high: float = 0.40,
         missing_rate_low: float = 0.05,
         seed: int = 42,
-    ) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    ) -> tuple[pd.DataFrame, pd.DataFrame]:
         """Inject Missing At Random (MAR) where missingness depends on condition_col."""
         rng = np.random.RandomState(seed)
         df_masked = df.copy()
@@ -167,7 +166,7 @@ class MissingnessInjector:
         burst_len: int = 4,
         missing_rate: float = 0.20,
         seed: int = 42,
-    ) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    ) -> tuple[pd.DataFrame, pd.DataFrame]:
         """Inject contiguous burst dropouts (e.g. sensor loss, sleep compression)."""
         rng = np.random.RandomState(seed)
         df_masked = df.copy()
@@ -203,7 +202,7 @@ class BaseBenchmarkImputer(BaseEstimator, TransformerMixin):
     def __init__(self, strategy_name: str):
         self.strategy_name = strategy_name
         self.is_fitted_ = False
-        self.fitted_partition_id_: Optional[str] = None
+        self.fitted_partition_id_: str | None = None
 
     def assert_fit_on_train_only(self, partition_name: str) -> None:
         """Enforces that imputer is never fit on validation or test sets."""
@@ -220,7 +219,7 @@ class CompleteCaseAnalysis:
     def __init__(self):
         self.strategy_name = "COMPLETE_CASE"
 
-    def filter(self, X: pd.DataFrame, y: np.ndarray) -> Tuple[pd.DataFrame, np.ndarray, float]:
+    def filter(self, X: pd.DataFrame, y: np.ndarray) -> tuple[pd.DataFrame, np.ndarray, float]:
         """Filters complete cases and returns retained dataset and retention rate."""
         valid_mask = ~X.isna().any(axis=1)
         retention_rate = float(valid_mask.mean())
@@ -233,7 +232,7 @@ class MedianModeImputer(BaseBenchmarkImputer):
     def __init__(self):
         super().__init__("MEDIAN_MEAN")
         self.imputer_ = SimpleImputer(strategy="median")
-        self.columns_: Optional[List[str]] = None
+        self.columns_: list[str] | None = None
 
     def fit(self, X: pd.DataFrame, y=None, partition_name: str = "train") -> "MedianModeImputer":
         self.assert_fit_on_train_only(partition_name)
@@ -256,7 +255,7 @@ class BoundedLOCFImputer(BaseBenchmarkImputer):
     def __init__(self, max_gap_steps: int = 2):
         super().__init__("FORWARD_FILL_LOCF")
         self.max_gap_steps = max_gap_steps
-        self.train_medians_: Optional[pd.Series] = None
+        self.train_medians_: pd.Series | None = None
 
     def fit(self, X: pd.DataFrame, y=None, partition_name: str = "train") -> "BoundedLOCFImputer":
         self.assert_fit_on_train_only(partition_name)
@@ -265,7 +264,7 @@ class BoundedLOCFImputer(BaseBenchmarkImputer):
         self.fitted_partition_id_ = partition_name
         return self
 
-    def transform(self, X: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    def transform(self, X: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         """Returns tuple of (imputed_df, was_imputed_mask_df)."""
         if not self.is_fitted_:
             raise RuntimeError("Imputer must be fitted before transform.")
@@ -298,7 +297,7 @@ class MissingIndicatorAugmenter(BaseBenchmarkImputer):
         super().__init__("INDICATOR_MASK_AUGMENTATION")
         self.base_strategy = base_strategy
         self.base_imputer_ = SimpleImputer(strategy=base_strategy)
-        self.feature_names_: Optional[List[str]] = None
+        self.feature_names_: list[str] | None = None
 
     def fit(self, X: pd.DataFrame, y=None, partition_name: str = "train") -> "MissingIndicatorAugmenter":
         self.assert_fit_on_train_only(partition_name)
@@ -328,7 +327,7 @@ class MICEIterativeImputer(BaseBenchmarkImputer):
         self.max_iter = max_iter
         self.seed = seed
         self.imputer_ = IterativeImputer(max_iter=max_iter, random_state=seed, sample_posterior=False)
-        self.columns_: Optional[List[str]] = None
+        self.columns_: list[str] | None = None
 
     def fit(self, X: pd.DataFrame, y=None, partition_name: str = "train") -> "MICEIterativeImputer":
         self.assert_fit_on_train_only(partition_name)
@@ -352,7 +351,7 @@ class KNNImputerWrapper(BaseBenchmarkImputer):
         super().__init__("KNN_IMPUTATION")
         self.n_neighbors = n_neighbors
         self.imputer_ = KNNImputer(n_neighbors=n_neighbors)
-        self.columns_: Optional[List[str]] = None
+        self.columns_: list[str] | None = None
 
     def fit(self, X: pd.DataFrame, y=None, partition_name: str = "train") -> "KNNImputerWrapper":
         self.assert_fit_on_train_only(partition_name)
@@ -455,7 +454,7 @@ class ImputationBenchmarkEngine:
         strategy_name: str,
         task_id: str,
         model_type: str = "LogisticRegression",
-        scale_pos_weight: Optional[float] = None,
+        scale_pos_weight: float | None = None,
     ) -> DownstreamRiskMetrics:
         """Trains downstream classifier on imputed train and evaluates on imputed validation."""
         if len(X_train_imp) == 0 or len(X_val_imp) == 0:
@@ -520,11 +519,11 @@ class ImputationBenchmarkEngine:
     def run_reconstruction_benchmark(
         cls,
         clean_df: pd.DataFrame,
-        target_cols: List[str],
-        condition_col: Optional[str] = None,
+        target_cols: list[str],
+        condition_col: str | None = None,
         missing_rate: float = 0.20,
         seed: int = 42,
-    ) -> List[ReconstructionMetrics]:
+    ) -> list[ReconstructionMetrics]:
         """Runs comparative reconstruction benchmark across MCAR, MAR, and Burst Dropout."""
         results = []
 
@@ -581,7 +580,7 @@ class ImputationBenchmarkEngine:
         X_val: pd.DataFrame,
         y_val: np.ndarray,
         task_id: str = "TASK_B1_READMIT",
-    ) -> List[DownstreamRiskMetrics]:
+    ) -> list[DownstreamRiskMetrics]:
         """Runs downstream risk classification comparing imputation strategies under identical splits."""
         metrics_list = []
         scale_pos = float((y_train == 0).sum() / max(1, (y_train == 1).sum()))
@@ -650,7 +649,7 @@ class ImputationBenchmarkEngine:
         return metrics_list
 
 
-def assert_no_universal_imputation_claim() -> Dict[str, str]:
+def assert_no_universal_imputation_claim() -> dict[str, str]:
     """Statutory architectural invariant: formally rejects universal imputation.
     
     Returns justified multi-modal assignment matrix.

@@ -4,8 +4,8 @@ Computes time-since-last-valid-observation Delta(i, t, d) using actual
 chronological timestamp differences without inventing synthetic temporal intervals.
 """
 
-from datetime import datetime, date
-from typing import Any, Dict, List, Optional, Tuple, Union
+from datetime import datetime
+
 import numpy as np
 import pandas as pd
 
@@ -15,10 +15,10 @@ class ElapsedTimeCalculator:
 
     @staticmethod
     def calculate_cgm_elapsed_time(
-        timestamps: Union[List[datetime], pd.Series, np.ndarray],
+        timestamps: list[datetime] | pd.Series | np.ndarray,
         mask: np.ndarray,
         time_unit: str = "minutes",
-    ) -> Tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray]:
         """Compute elapsed time Delta since prior valid observation for a single time series.
         
         Args:
@@ -36,7 +36,7 @@ class ElapsedTimeCalculator:
         is_first = np.zeros(n, dtype=bool)
 
         dt_series = pd.Series(pd.to_datetime(timestamps))
-        last_valid_dt: Optional[pd.Timestamp] = None
+        last_valid_dt: pd.Timestamp | None = None
 
         unit_divisors = {
             "seconds": 1.0,
@@ -74,16 +74,16 @@ class ElapsedTimeCalculator:
         df: pd.DataFrame,
         patient_col: str,
         time_col: str,
-        variable_masks: Dict[str, np.ndarray],
+        variable_masks: dict[str, np.ndarray],
         time_unit: str = "minutes",
-    ) -> Dict[str, np.ndarray]:
+    ) -> dict[str, np.ndarray]:
         """Calculate elapsed times grouped by patient key for multiple variables.
         
         Returns:
             Dictionary mapping variable name to aligned delta array.
         """
         n = len(df)
-        res_deltas: Dict[str, np.ndarray] = {
+        res_deltas: dict[str, np.ndarray] = {
             var: np.zeros(n, dtype=np.float64) for var in variable_masks
         }
 

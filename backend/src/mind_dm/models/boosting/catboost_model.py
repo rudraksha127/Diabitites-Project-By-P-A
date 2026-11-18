@@ -4,10 +4,11 @@ Provides standardized integration with CatBoost for prospective continuous forec
 and discrete glycemic/clinical event classification.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
+import catboost as cb
 import numpy as np
 import pandas as pd
-import catboost as cb
 
 from mind_dm.models.boosting.base_boosting import BaseBoostingModel
 
@@ -21,11 +22,11 @@ class CatBoostRegressorWrapper(BaseBoostingModel):
         learning_rate: float = 0.05,
         depth: int = 5,
         l2_leaf_reg: float = 3.0,
-        min_clamp_mgdl: Optional[float] = 20.0,
-        max_clamp_mgdl: Optional[float] = 600.0,
+        min_clamp_mgdl: float | None = 20.0,
+        max_clamp_mgdl: float | None = 600.0,
         random_seed: int = 42,
         thread_count: int = 4,
-        hyperparameters: Optional[Dict[str, Any]] = None,
+        hyperparameters: dict[str, Any] | None = None,
     ):
         params = dict(hyperparameters) if hyperparameters else {
             "iterations": iterations,
@@ -60,10 +61,10 @@ class CatBoostRegressorWrapper(BaseBoostingModel):
 
     def fit(
         self,
-        X: Union[np.ndarray, pd.DataFrame],
-        y: Union[np.ndarray, pd.Series],
-        eval_set: Optional[List[Tuple[Union[np.ndarray, pd.DataFrame], Union[np.ndarray, pd.Series]]]] = None,
-        early_stopping_rounds: Optional[int] = None,
+        X: np.ndarray | pd.DataFrame,
+        y: np.ndarray | pd.Series,
+        eval_set: list[tuple[np.ndarray | pd.DataFrame, np.ndarray | pd.Series]] | None = None,
+        early_stopping_rounds: int | None = None,
     ) -> "CatBoostRegressorWrapper":
         X_arr, feature_names = self._prepare_inputs(X)
         self.feature_names_ = feature_names
@@ -103,7 +104,7 @@ class CatBoostRegressorWrapper(BaseBoostingModel):
         self.is_fitted = True
         return self
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if not self.is_fitted:
             raise RuntimeError("Model must be fitted before predict.")
         X_arr, _ = self._prepare_inputs(X)
@@ -122,12 +123,12 @@ class CatBoostClassifierWrapper(BaseBoostingModel):
         learning_rate: float = 0.05,
         depth: int = 5,
         l2_leaf_reg: float = 3.0,
-        scale_pos_weight: Optional[float] = None,
+        scale_pos_weight: float | None = None,
         use_auto_class_weights: bool = True,
         auto_class_weights: str = "Balanced",
         random_seed: int = 42,
         thread_count: int = 4,
-        hyperparameters: Optional[Dict[str, Any]] = None,
+        hyperparameters: dict[str, Any] | None = None,
     ):
         params = dict(hyperparameters) if hyperparameters else {
             "iterations": iterations,
@@ -166,10 +167,10 @@ class CatBoostClassifierWrapper(BaseBoostingModel):
 
     def fit(
         self,
-        X: Union[np.ndarray, pd.DataFrame],
-        y: Union[np.ndarray, pd.Series],
-        eval_set: Optional[List[Tuple[Union[np.ndarray, pd.DataFrame], Union[np.ndarray, pd.Series]]]] = None,
-        early_stopping_rounds: Optional[int] = None,
+        X: np.ndarray | pd.DataFrame,
+        y: np.ndarray | pd.Series,
+        eval_set: list[tuple[np.ndarray | pd.DataFrame, np.ndarray | pd.Series]] | None = None,
+        early_stopping_rounds: int | None = None,
     ) -> "CatBoostClassifierWrapper":
         X_arr, feature_names = self._prepare_inputs(X)
         self.feature_names_ = feature_names
@@ -213,13 +214,13 @@ class CatBoostClassifierWrapper(BaseBoostingModel):
         self.is_fitted = True
         return self
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if not self.is_fitted:
             raise RuntimeError("Model must be fitted before predict.")
         X_arr, _ = self._prepare_inputs(X)
         return self.model.predict(X_arr)
 
-    def predict_proba(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict_proba(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if not self.is_fitted:
             raise RuntimeError("Model must be fitted before predict_proba.")
         X_arr, _ = self._prepare_inputs(X)

@@ -1,10 +1,11 @@
 """Imputation subpackage for Objective 02."""
 
 from typing import List
+
 import numpy as np
 
 
-def forward_fill_bounded(values: List[float], max_fill_steps: int = 4) -> List[float]:
+def forward_fill_bounded(values: list[float], max_fill_steps: int = 4) -> list[float]:
     """Forward-fill missing slots up to a physiological horizon limit."""
     out = list(values)
     fill_count = 0

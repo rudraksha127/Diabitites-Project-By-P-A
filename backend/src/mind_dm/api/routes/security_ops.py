@@ -9,14 +9,12 @@ Endpoints for:
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
 from fastapi import APIRouter, Depends, Path, status
 
 from mind_dm.security.access_review import AccessReviewReport, access_review_service
 from mind_dm.security.authorization import get_current_user, require_mfa, require_roles
 from mind_dm.security.disaster_recovery import (
     BackupManifest,
-    DisasterRecoveryService,
     DrRestoreDrillReport,
     disaster_recovery_service,
 )
@@ -105,13 +103,13 @@ def execute_restore_drill(
 
 @router.get(
     "/dr/backups",
-    response_model=List[BackupManifest],
+    response_model=list[BackupManifest],
     summary="List Sovereign Backups for Tenant",
     status_code=status.HTTP_200_OK,
 )
 def list_backups(
     actor: UserSecurityContext = Depends(require_roles(UserRole.ROLE_CLINIC_ADMIN)),
-) -> List[BackupManifest]:
+) -> list[BackupManifest]:
     """List encrypted sovereign backups for the caller tenant."""
     return disaster_recovery_service.list_backups(tenant_id=actor.tenant_id)
 
@@ -140,7 +138,7 @@ def get_access_review(
 )
 def reset_rate_limit(
     actor: UserSecurityContext = Depends(require_roles(UserRole.ROLE_CLINIC_ADMIN)),
-) -> Dict[str, str]:
+) -> dict[str, str]:
     """Operational / test helper to reset rate limiter states."""
     rate_limiter.reset()
     return {"status": "RATE_LIMITERS_RESET", "tenant_id": actor.tenant_id}

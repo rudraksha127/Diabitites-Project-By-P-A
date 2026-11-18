@@ -18,8 +18,8 @@ Safety rules enforced here
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from datetime import datetime, timedelta
-from typing import List, Optional, Sequence, Tuple
 
 from mind_dm.evaluation.explainability import assert_non_causal_language
 from mind_dm.objectives.objective_03_medication_response.schemas.response import (
@@ -36,7 +36,7 @@ class MedicationResponseService:
 
     @staticmethod
     def compare_windows(
-        observations: Sequence[Tuple[datetime, float]],
+        observations: Sequence[tuple[datetime, float]],
         change_time: datetime,
         medication_name: str,
         patient_id: str = "unidentified",
@@ -95,8 +95,8 @@ class MedicationResponseService:
             mean_value=MedicationResponseService._mean(after_values),
         )
 
-        absolute_change: Optional[float] = None
-        relative_change_pct: Optional[float] = None
+        absolute_change: float | None = None
+        relative_change_pct: float | None = None
         if before.mean_value is not None and after.mean_value is not None:
             absolute_change = round(after.mean_value - before.mean_value, 4)
             if before.mean_value != 0:
@@ -138,7 +138,7 @@ class MedicationResponseService:
         )
 
     @staticmethod
-    def _mean(values: Sequence[float]) -> Optional[float]:
+    def _mean(values: Sequence[float]) -> float | None:
         if not values:
             return None
         return round(sum(values) / len(values), 4)
@@ -150,8 +150,8 @@ class MedicationResponseService:
         window_days: float,
         before: ObservationWindow,
         after: ObservationWindow,
-        absolute_change: Optional[float],
-        relative_change_pct: Optional[float],
+        absolute_change: float | None,
+        relative_change_pct: float | None,
         is_interpretable: bool,
         min_observations_per_window: int,
     ) -> str:
@@ -179,7 +179,7 @@ class MedicationResponseService:
         )
 
     @staticmethod
-    def _caveats(is_interpretable: bool) -> List[str]:
+    def _caveats(is_interpretable: bool) -> list[str]:
         caveats = [
             "Comparison is observational: adherence, dose timing, diet, activity and "
             "concurrent medication changes are not controlled for.",

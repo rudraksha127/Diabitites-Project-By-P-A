@@ -4,7 +4,8 @@ Maps heterogeneous source missing-value tokens into the canonical 10-tier
 MissingnessTypology contract without imputing or altering true distributions.
 """
 
-from typing import Any, Dict, Optional, Tuple
+from typing import Any
+
 from mind_dm.data_engineering.canonical_schemas import MissingnessTypology
 
 
@@ -18,7 +19,7 @@ class MissingCodeNormalizer:
         cls,
         field_name: str,
         raw_val: Any,
-    ) -> Tuple[Any, MissingnessTypology]:
+    ) -> tuple[Any, MissingnessTypology]:
         """Normalize UCI 130 missing values."""
         if raw_val is None:
             return None, MissingnessTypology.NOT_RECORDED
@@ -44,7 +45,7 @@ class MissingCodeNormalizer:
         cls,
         field_name: str,
         raw_val: Any,
-    ) -> Tuple[Any, MissingnessTypology]:
+    ) -> tuple[Any, MissingnessTypology]:
         """Normalize Shanghai CGM event tokens."""
         if raw_val is None:
             if field_name == "glucose":

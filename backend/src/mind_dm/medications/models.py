@@ -11,10 +11,10 @@ and CDSCO Medical Device Rules 2017. All medication records maintain is_diagnost
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
-import hashlib
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
@@ -87,7 +87,7 @@ class DecoupledTimestamps(BaseModel):
         else:
             raise ValueError(f"Invalid timestamp: {v}")
         if dt.tzinfo is None:
-            return dt.replace(tzinfo=timezone.utc)
+            return dt.replace(tzinfo=UTC)
         return dt
 
 
@@ -95,22 +95,22 @@ class MedicationEventCreate(BaseModel):
     """Payload to record an individual medication event into the patient ledger."""
     patient_id: str = Field(..., description="Target patient unique identifier")
     medication_name: str = Field(..., min_length=2, description="Generic drug name (e.g. Metformin)")
-    brand_name: Optional[str] = Field(None, description="Commercial brand name (e.g. Glycomet)")
-    rxnorm_cui: Optional[str] = Field(None, description="Standard RxNorm Concept Unique Identifier")
-    atc_code: Optional[str] = Field(None, description="WHO ATC anatomical chemical code (e.g. A10BA02)")
-    drug_class: Optional[str] = Field(None, description="Pharmacological class (e.g. Biguanide, SGLT2i)")
+    brand_name: str | None = Field(None, description="Commercial brand name (e.g. Glycomet)")
+    rxnorm_cui: str | None = Field(None, description="Standard RxNorm Concept Unique Identifier")
+    atc_code: str | None = Field(None, description="WHO ATC anatomical chemical code (e.g. A10BA02)")
+    drug_class: str | None = Field(None, description="Pharmacological class (e.g. Biguanide, SGLT2i)")
     event_type: MedicationEventType = Field(..., description="Class in 8-part evidence taxonomy")
     effective_time: datetime = Field(..., description="When the order, dispense, or intake took place")
-    recorded_time: Optional[datetime] = Field(None, description="When recorded in clinic EHR / pharmacy")
-    dose: Optional[float] = Field(None, ge=0.0, description="Dose numerical amount")
-    dose_unit: Optional[str] = Field("mg", description="UCUM standardized unit (e.g. mg, units, ml)")
-    frequency: Optional[str] = Field(None, description="Dosing frequency (e.g. QD, BID, TID, QHS)")
-    route: Optional[str] = Field("ORAL", description="Administration route (ORAL, SUBCUTANEOUS, etc.)")
-    duration_days: Optional[int] = Field(None, ge=1, description="Prescribed duration in days")
+    recorded_time: datetime | None = Field(None, description="When recorded in clinic EHR / pharmacy")
+    dose: float | None = Field(None, ge=0.0, description="Dose numerical amount")
+    dose_unit: str | None = Field("mg", description="UCUM standardized unit (e.g. mg, units, ml)")
+    frequency: str | None = Field(None, description="Dosing frequency (e.g. QD, BID, TID, QHS)")
+    route: str | None = Field("ORAL", description="Administration route (ORAL, SUBCUTANEOUS, etc.)")
+    duration_days: int | None = Field(None, ge=1, description="Prescribed duration in days")
     source_system: str = Field("CLINIC_EHR", description="Originating source system")
-    prescriber_name: Optional[str] = Field(None, description="Treating Registered Medical Practitioner")
-    prescriber_reg_no: Optional[str] = Field(None, description="State Medical Council RMP Registration No.")
-    reason_for_change: Optional[str] = Field(None, description="Clinical rationale for dose change or stop")
+    prescriber_name: str | None = Field(None, description="Treating Registered Medical Practitioner")
+    prescriber_reg_no: str | None = Field(None, description="State Medical Council RMP Registration No.")
+    reason_for_change: str | None = Field(None, description="Clinical rationale for dose change or stop")
     confidence_score: float = Field(1.0, ge=0.0, le=1.0, description="Confidence in recorded event (1.0 = direct)")
 
 
@@ -120,27 +120,27 @@ class MedicationEventResponse(BaseModel):
     patient_id: str
     tenant_id: str
     medication_name: str
-    brand_name: Optional[str] = None
-    rxnorm_cui: Optional[str] = None
-    atc_code: Optional[str] = None
-    drug_class: Optional[str] = None
+    brand_name: str | None = None
+    rxnorm_cui: str | None = None
+    atc_code: str | None = None
+    drug_class: str | None = None
     event_type: MedicationEventType
     evidence_tier: MedicationEvidenceTier
     timestamps: DecoupledTimestamps
-    dose: Optional[float] = None
-    dose_unit: Optional[str] = None
-    frequency: Optional[str] = None
-    route: Optional[str] = None
-    duration_days: Optional[int] = None
+    dose: float | None = None
+    dose_unit: str | None = None
+    frequency: str | None = None
+    route: str | None = None
+    duration_days: int | None = None
     source_system: str
-    prescriber_name: Optional[str] = None
-    prescriber_reg_no: Optional[str] = None
-    reason_for_change: Optional[str] = None
+    prescriber_name: str | None = None
+    prescriber_reg_no: str | None = None
+    reason_for_change: str | None = None
     is_active: bool
     is_inferred_ingestion: bool = False  # INVARIANT: never inferred from prescription or dispensing
     confidence_score: float
     provenance_hash: str
-    import_job_id: Optional[str] = None
+    import_job_id: str | None = None
     idempotency_key: str
     created_at: datetime
     is_diagnostic: bool = False
@@ -152,7 +152,7 @@ class PatientMedicationLedgerResponse(BaseModel):
     tenant_id: str
     total_events: int
     active_regimens_count: int
-    events: List[MedicationEventResponse]
+    events: list[MedicationEventResponse]
     is_diagnostic: bool = False
     statutory_disclaimer: str = (
         "Non-Device Clinical Decision Support. Medication event records are descriptive "
@@ -168,12 +168,12 @@ class FieldMappingConfig(BaseModel):
     medication_name_column: str = Field("medication_name", description="CSV column for Medication Name")
     event_type_column: str = Field("event_type", description="CSV column for Event Type / Action")
     effective_date_column: str = Field("effective_date", description="CSV column for Effective Timestamp")
-    dose_column: Optional[str] = Field("dose", description="CSV column for Dosage Amount")
-    dose_unit_column: Optional[str] = Field("dose_unit", description="CSV column for Dosage Unit")
-    frequency_column: Optional[str] = Field("frequency", description="CSV column for Frequency / Sig")
-    route_column: Optional[str] = Field("route", description="CSV column for Route")
-    source_system_column: Optional[str] = Field("source_system", description="CSV column for Source System")
-    brand_name_column: Optional[str] = Field("brand_name", description="CSV column for Brand Name")
+    dose_column: str | None = Field("dose", description="CSV column for Dosage Amount")
+    dose_unit_column: str | None = Field("dose_unit", description="CSV column for Dosage Unit")
+    frequency_column: str | None = Field("frequency", description="CSV column for Frequency / Sig")
+    route_column: str | None = Field("route", description="CSV column for Route")
+    source_system_column: str | None = Field("source_system", description="CSV column for Source System")
+    brand_name_column: str | None = Field("brand_name", description="CSV column for Brand Name")
 
 
 class QuarantinedRecordResponse(BaseModel):
@@ -181,14 +181,14 @@ class QuarantinedRecordResponse(BaseModel):
     quarantine_id: str
     job_id: str
     row_index: int
-    patient_identifier: Optional[str] = None
-    raw_payload: Dict[str, Any]
+    patient_identifier: str | None = None
+    raw_payload: dict[str, Any]
     reason_code: QuarantineReason
     diagnostic_message: str
     status: QuarantineStatus
-    reconciled_by: Optional[str] = None
-    reconciled_at: Optional[datetime] = None
-    resolution_note: Optional[str] = None
+    reconciled_by: str | None = None
+    reconciled_at: datetime | None = None
+    resolution_note: str | None = None
     created_at: datetime
 
 
@@ -196,24 +196,24 @@ class ImportPreviewResponse(BaseModel):
     """Preview analysis returned prior to executing batch import."""
     filename: str
     file_hash_sha256: str
-    detected_columns: List[str]
+    detected_columns: list[str]
     suggested_mapping: FieldMappingConfig
     total_rows_detected: int
     valid_rows_count: int
     duplicate_rows_count: int
     quarantine_rows_count: int
-    sample_valid_rows: List[Dict[str, Any]]
-    sample_quarantine_rows: List[Dict[str, Any]]
+    sample_valid_rows: list[dict[str, Any]]
+    sample_quarantine_rows: list[dict[str, Any]]
     is_diagnostic: bool = False
 
 
 class ImportExecuteRequest(BaseModel):
     """Payload to confirm and commit a previously analyzed batch import."""
-    file_content_base64: Optional[str] = Field(None, description="Base64 encoded CSV / XLSX content")
-    csv_text: Optional[str] = Field(None, description="Raw CSV plain text content")
+    file_content_base64: str | None = Field(None, description="Base64 encoded CSV / XLSX content")
+    csv_text: str | None = Field(None, description="Raw CSV plain text content")
     filename: str = Field(..., description="Original filename (e.g. clinic_meds_jan2026.csv)")
-    idempotency_key: Optional[str] = Field(None, description="Unique client key or SHA-256 for idempotency")
-    field_mapping: Optional[FieldMappingConfig] = Field(default_factory=FieldMappingConfig)
+    idempotency_key: str | None = Field(None, description="Unique client key or SHA-256 for idempotency")
+    field_mapping: FieldMappingConfig | None = Field(default_factory=FieldMappingConfig)
 
 
 class ImportJobResponse(BaseModel):
@@ -228,16 +228,16 @@ class ImportJobResponse(BaseModel):
     imported_count: int
     duplicate_count: int
     quarantined_count: int
-    quarantined_records: List[QuarantinedRecordResponse] = Field(default_factory=list)
+    quarantined_records: list[QuarantinedRecordResponse] = Field(default_factory=list)
     created_by: str
     created_at: datetime
-    completed_at: Optional[datetime] = None
-    error_summary: Optional[str] = None
+    completed_at: datetime | None = None
+    error_summary: str | None = None
     is_diagnostic: bool = False
 
 
 class ReconcileQuarantineRequest(BaseModel):
     """Payload to resolve a quarantined medication record."""
     action: str = Field(..., description="'RECONCILE' to re-ingest with corrected data, or 'DISMISS'")
-    corrected_data: Optional[MedicationEventCreate] = Field(None, description="Corrected event payload")
+    corrected_data: MedicationEventCreate | None = Field(None, description="Corrected event payload")
     resolution_note: str = Field(..., min_length=5, description="Clinical or administrative justification")

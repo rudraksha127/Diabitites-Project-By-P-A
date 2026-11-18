@@ -2,8 +2,8 @@
 Prompt 18/54: Formats trial summaries, computes comparative gains, and prepares experiment reports.
 """
 
-from pathlib import Path
-from typing import Dict, Any, List
+from typing import Any
+
 import pandas as pd
 
 
@@ -11,7 +11,7 @@ class OptimizationReportGenerator:
     """Generates structured comparison reports and study summaries."""
 
     @staticmethod
-    def generate_study_summary_table(study_summaries: List[Dict[str, Any]]) -> pd.DataFrame:
+    def generate_study_summary_table(study_summaries: list[dict[str, Any]]) -> pd.DataFrame:
         rows = []
         for s in study_summaries:
             rows.append({
@@ -28,8 +28,8 @@ class OptimizationReportGenerator:
 
     @staticmethod
     def compare_p17_vs_p18(
-        p17_results: List[Dict[str, Any]],
-        p18_results: List[Dict[str, Any]],
+        p17_results: list[dict[str, Any]],
+        p18_results: list[dict[str, Any]],
         task_type: str = "regression"
     ) -> pd.DataFrame:
         """Compares baseline P17 metrics against optimized P18 metrics on matched test sets."""

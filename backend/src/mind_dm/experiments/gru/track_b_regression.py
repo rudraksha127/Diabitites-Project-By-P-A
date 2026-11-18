@@ -2,22 +2,23 @@
 Prompt 20/54: Audits Task B1 as BLOCKED on clinical EHR and verifies pipeline compliance via synthetic harness.
 """
 
-from typing import Any, Dict
+from typing import Any
+
 import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
+from mind_dm.data.sequence.sequence_collate import LSTMSequenceCollator
 from mind_dm.models.gru.gru_regressor import GRURegressor
 from mind_dm.training.gru_trainer import GRUTrainer
 from mind_dm.training.training_metrics import compute_regression_metrics
-from mind_dm.data.sequence.sequence_collate import LSTMSequenceCollator
 
 
 class TrackBGRURegressionRunner:
     """Manages Task B1 feasibility audit and synthetic software interface verification."""
 
     @staticmethod
-    def audit_task_b1_feasibility() -> Dict[str, Any]:
+    def audit_task_b1_feasibility() -> dict[str, Any]:
         """Formally audits Task B1 longitudinal HbA1c trajectory regression on UCI 130."""
         return {
             "task_id": "TASK_B1",
@@ -32,7 +33,7 @@ class TrackBGRURegressionRunner:
             "invariant_reference": "GRAVITAS Invariant 6: Report truth over intent",
         }
 
-    def run_synthetic_verification(self, seed: int = 42) -> Dict[str, Any]:
+    def run_synthetic_verification(self, seed: int = 42) -> dict[str, Any]:
         """Runs a synthetic verification test ensuring recurrent multi-step regression interface compliance."""
         torch.manual_seed(seed)
         np.random.seed(seed)

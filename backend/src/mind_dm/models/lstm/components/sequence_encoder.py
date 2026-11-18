@@ -2,7 +2,7 @@
 Prompt 19/54: Strict causal recurrent sequence encoding with valid-length terminal state extraction.
 """
 
-from typing import Optional, Tuple
+
 import torch
 import torch.nn as nn
 from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
@@ -53,8 +53,8 @@ class LSTMSequenceEncoder(nn.Module):
     def forward(
         self,
         x: torch.Tensor,
-        lengths: Optional[torch.Tensor] = None,
-    ) -> Tuple[torch.Tensor, torch.Tensor]:
+        lengths: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
         """Encodes sequences and extracts the valid last hidden state for each batch item.
         
         Args:

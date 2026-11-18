@@ -1,6 +1,7 @@
 """MIND-DM: Multi-Channel Medication-Aware Temporal Fusion Package (V2-P29)."""
 
 from mind_dm.models.fusion.medication_channel import (
+    MEDICATION_TIER_EVIDENCE_WEIGHTS,
     BetaBinomialAdherenceEngine,
     BetaBinomialAdherenceEstimate,
     MedicationEvidenceTier,
@@ -8,13 +9,12 @@ from mind_dm.models.fusion.medication_channel import (
     MedicationTemporalIntervals,
     SemanticDiscordanceCalculator,
     SemanticDiscordanceMetrics,
-    MEDICATION_TIER_EVIDENCE_WEIGHTS,
 )
 from mind_dm.models.fusion.medication_temporal_fusion import (
+    FEATURE_CHANNELS,
     AblationBenchmarkEngine,
     AblationMetricsRecord,
     AblationVariant,
-    FEATURE_CHANNELS,
     MedicationTemporalFusionModel,
     compute_expected_calibration_error,
 )

@@ -4,7 +4,8 @@ Evaluates acute inpatient poor glycemic control (Task B3) and medication-aware
 30-day readmission risk (Task B4), while formally logging feasibility barriers for Task B1.
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -15,7 +16,7 @@ class InpatientGlycemicTargetGenerator:
     """Evaluates acute inpatient glycemic control and readmission targets."""
 
     @staticmethod
-    def evaluate_severe_glycemic_control(df_encounter: pd.Series) -> Dict[str, Any]:
+    def evaluate_severe_glycemic_control(df_encounter: pd.Series) -> dict[str, Any]:
         """Evaluate Task B3: Severe poor glycemic control during admission.
         
         Definition: Recorded serum glucose > 300 mg/dL or a1c_result > 8%.
@@ -40,8 +41,8 @@ class InpatientGlycemicTargetGenerator:
     @staticmethod
     def evaluate_medication_aware_readmission(
         df_encounter: pd.Series,
-        mortality_discharge_codes: List[int] = [11, 13, 14, 19, 20, 21],
-    ) -> Dict[str, Any]:
+        mortality_discharge_codes: list[int] = [11, 13, 14, 19, 20, 21],
+    ) -> dict[str, Any]:
         """Evaluate Task B4: 30-day unplanned readmission outcome."""
         disposition_id = df_encounter.get("discharge_disposition_id", -1)
         try:

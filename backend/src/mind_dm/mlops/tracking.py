@@ -7,10 +7,10 @@ between development runs, baselines, and gated final evaluations.
 
 import json
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 
 class RunType(str, Enum):
@@ -34,23 +34,23 @@ class LocalRunRecord:
         self.run_dir.mkdir(parents=True, exist_ok=True)
         (self.run_dir / "artifacts").mkdir(exist_ok=True)
 
-        self.start_time = datetime.now(timezone.utc).isoformat()
-        self.end_time: Optional[str] = None
+        self.start_time = datetime.now(UTC).isoformat()
+        self.end_time: str | None = None
         self.status = "RUNNING"
-        self.params: Dict[str, Any] = {}
-        self.metrics: Dict[str, float] = {}
-        self.tags: Dict[str, str] = {
+        self.params: dict[str, Any] = {}
+        self.metrics: dict[str, float] = {}
+        self.tags: dict[str, str] = {
             "run_type": run_type.value,
             "experiment_id": experiment_id,
         }
-        self.artifacts: List[str] = []
+        self.artifacts: list[str] = []
         self._save_state()
 
     def log_param(self, key: str, value: Any) -> None:
         self.params[key] = value
         self._save_state()
 
-    def log_params(self, params: Dict[str, Any]) -> None:
+    def log_params(self, params: dict[str, Any]) -> None:
         self.params.update(params)
         self._save_state()
 
@@ -58,7 +58,7 @@ class LocalRunRecord:
         self.metrics[key] = float(value)
         self._save_state()
 
-    def log_metrics(self, metrics: Dict[str, float]) -> None:
+    def log_metrics(self, metrics: dict[str, float]) -> None:
         for k, v in metrics.items():
             self.metrics[k] = float(v)
         self._save_state()
@@ -78,7 +78,7 @@ class LocalRunRecord:
 
     def end(self, status: str = "COMPLETED") -> None:
         self.status = status
-        self.end_time = datetime.now(timezone.utc).isoformat()
+        self.end_time = datetime.now(UTC).isoformat()
         self._save_state()
 
     def _save_state(self) -> None:
@@ -105,7 +105,7 @@ class ExperimentTracker:
         self.tracking_dir = tracking_dir
         self.experiment_name = experiment_name
         self.tracking_dir.mkdir(parents=True, exist_ok=True)
-        self.active_run: Optional[LocalRunRecord] = None
+        self.active_run: LocalRunRecord | None = None
         self._mlflow_active = False
 
         # Attempt MLflow connection if installed
@@ -122,8 +122,8 @@ class ExperimentTracker:
         self,
         experiment_id: str,
         run_type: RunType,
-        run_name: Optional[str] = None,
-        config: Optional[Any] = None
+        run_name: str | None = None,
+        config: Any | None = None
     ) -> str:
         """Start a new experiment run, enforcing run-type categorization."""
         run_id = f"{run_type.value}_{uuid.uuid4().hex[:10]}"
@@ -150,7 +150,7 @@ class ExperimentTracker:
             raise RuntimeError("No active experiment run. Call start_run() first.")
         self.active_run.log_param(key, value)
 
-    def log_params(self, params: Dict[str, Any]) -> None:
+    def log_params(self, params: dict[str, Any]) -> None:
         if not self.active_run:
             raise RuntimeError("No active experiment run. Call start_run() first.")
         self.active_run.log_params(params)
@@ -160,7 +160,7 @@ class ExperimentTracker:
             raise RuntimeError("No active experiment run. Call start_run() first.")
         self.active_run.log_metric(key, value)
 
-    def log_metrics(self, metrics: Dict[str, float]) -> None:
+    def log_metrics(self, metrics: dict[str, float]) -> None:
         if not self.active_run:
             raise RuntimeError("No active experiment run. Call start_run() first.")
         self.active_run.log_metrics(metrics)

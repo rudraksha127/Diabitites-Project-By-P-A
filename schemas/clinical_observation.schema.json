@@ -1,0 +1,355 @@
+{
+  "$defs": {
+    "DataQualityStatus": {
+      "description": "Detailed observation-level data quality flag.",
+      "enum": [
+        "VALID_OBSERVED",
+        "SUSPECT_PISA_COMPRESSION",
+        "SUSPECT_SENSOR_JUMP",
+        "SENSOR_WARMUP",
+        "CALIBRATION_CYCLE",
+        "IMPUTED_SERIES",
+        "SIMULATED_MISSING",
+        "SYNTHETIC_NOISE",
+        "UNVERIFIED"
+      ],
+      "title": "DataQualityStatus",
+      "type": "string"
+    },
+    "EventSource": {
+      "description": "Originating recording device or system.",
+      "enum": [
+        "CONTINUOUS_SENSOR",
+        "POINT_OF_CARE_STRIP",
+        "HOSPITAL_LAB_EHR",
+        "PHYSICIAN_ORDER",
+        "PHARMACY_DISPENSING_LOG",
+        "ADMINISTRATIVE_DISCHARGE",
+        "PATIENT_SELF_REPORT",
+        "UNKNOWN"
+      ],
+      "title": "EventSource",
+      "type": "string"
+    },
+    "EventType": {
+      "description": "Canonical clinical event typology.",
+      "enum": [
+        "CGM_MEASUREMENT",
+        "LABORATORY_RESULT",
+        "MEDICATION_PRESCRIPTION",
+        "MEDICATION_ADMINISTRATION",
+        "MEDICATION_DISPENSING",
+        "MEDICATION_REFILL",
+        "MEDICATION_ADHERENCE",
+        "REGIMEN_CHANGE",
+        "DIAGNOSIS_RECORD",
+        "ENCOUNTER_EPISODE",
+        "OUTCOME_EVENT",
+        "SENSOR_STATE_CHANGE"
+      ],
+      "title": "EventType",
+      "type": "string"
+    },
+    "MissingnessTypology": {
+      "description": "Formal biomedical missingness category for missing or unmeasured data.",
+      "enum": [
+        "PRESENT",
+        "NOT_MEASURED",
+        "NOT_RECORDED",
+        "UNKNOWN",
+        "NOT_APPLICABLE",
+        "STRUCTURALLY_UNAVAILABLE",
+        "RESTRICTED",
+        "SENSOR_GAP",
+        "SOURCE_FAILURE",
+        "UNVERIFIED"
+      ],
+      "title": "MissingnessTypology",
+      "type": "string"
+    },
+    "TimestampPrecision": {
+      "description": "Temporal precision of documented clinical timestamps.",
+      "enum": [
+        "EXACT_TIMESTAMP",
+        "MINUTE_ONLY",
+        "HOUR_ONLY",
+        "DATE_ONLY",
+        "MONTH_ONLY",
+        "YEAR_ONLY",
+        "UNKNOWN"
+      ],
+      "title": "TimestampPrecision",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Track B: Inpatient laboratory chemistry or physiological observation.",
+  "properties": {
+    "event_id": {
+      "description": "Unique event identifier (e.g. EVT-01HQ...)",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "patient_key": {
+      "description": "Foreign key linking to PatientRecord",
+      "title": "Patient Key",
+      "type": "string"
+    },
+    "source_dataset_id": {
+      "description": "Originating dataset identifier",
+      "title": "Source Dataset Id",
+      "type": "string"
+    },
+    "event_type": {
+      "$ref": "#/$defs/EventType",
+      "description": "Canonical clinical event category"
+    },
+    "event_time": {
+      "description": "Timestamp when clinical phenomenon or measurement occurred",
+      "format": "date-time",
+      "title": "Event Time",
+      "type": "string"
+    },
+    "recorded_time": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Timestamp when record was logged in source system",
+      "title": "Recorded Time"
+    },
+    "effective_start_time": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Start of active condition or medication window",
+      "title": "Effective Start Time"
+    },
+    "effective_end_time": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "End of active condition or medication window",
+      "title": "Effective End Time"
+    },
+    "timestamp_precision": {
+      "$ref": "#/$defs/TimestampPrecision",
+      "default": "MINUTE_ONLY",
+      "description": "Temporal resolution of the recorded timestamp"
+    },
+    "timezone_information": {
+      "default": "UNKNOWN",
+      "description": "Documented local timezone (e.g. Asia/Shanghai, UTC)",
+      "title": "Timezone Information",
+      "type": "string"
+    },
+    "event_source": {
+      "$ref": "#/$defs/EventSource",
+      "default": "UNKNOWN",
+      "description": "Hardware, clinical, or administrative source"
+    },
+    "source_record_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Traceability pointer in raw spreadsheet or table",
+      "title": "Source Record Reference"
+    },
+    "original_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unmodified recorded source value",
+      "title": "Original Value"
+    },
+    "original_unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unmodified recorded unit in source system",
+      "title": "Original Unit"
+    },
+    "canonical_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Harmonized standardized value",
+      "title": "Canonical Value"
+    },
+    "canonical_unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Harmonized UCUM clinical unit",
+      "title": "Canonical Unit"
+    },
+    "data_quality_status": {
+      "$ref": "#/$defs/DataQualityStatus",
+      "default": "VALID_OBSERVED",
+      "description": "Specific observation quality flag"
+    },
+    "missingness_status": {
+      "$ref": "#/$defs/MissingnessTypology",
+      "default": "PRESENT",
+      "description": "Formal missingness categorization"
+    },
+    "provenance_reference": {
+      "description": "Foreign key linking to ProvenanceRecord",
+      "title": "Provenance Reference",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "description": "Contract schema version",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "measurement_name": {
+      "description": "Analyte or measurement name (e.g. A1Cresult, max_glu_serum, creatinine)",
+      "title": "Measurement Name",
+      "type": "string"
+    },
+    "loinc_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Standard LOINC identifier (e.g. 4548-4 for HbA1c)",
+      "title": "Loinc Code"
+    },
+    "measurement_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Local hospital or source system measurement code",
+      "title": "Measurement Code"
+    },
+    "reference_range": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Documented laboratory reference interval",
+      "title": "Reference Range"
+    },
+    "measurement_method": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Assay or method (e.g. HPLC, ENZYMATIC_ASSAY)",
+      "title": "Measurement Method"
+    },
+    "specimen_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Biological specimen (SERUM, PLASMA, WHOLE_BLOOD, URINE)",
+      "title": "Specimen Type"
+    },
+    "observation_status": {
+      "default": "FINAL",
+      "description": "FINAL, PRELIMINARY, NOT_ORDERED",
+      "title": "Observation Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "patient_key",
+    "source_dataset_id",
+    "event_type",
+    "event_time",
+    "provenance_reference",
+    "measurement_name"
+  ],
+  "title": "ClinicalObservationRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

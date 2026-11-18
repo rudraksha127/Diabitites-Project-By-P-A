@@ -4,12 +4,13 @@ Encapsulates complete sets of split-fitted scalers and encoders per track
 to guarantee frozen, reproducible validation and test evaluation.
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
-from mind_dm.data_engineering.normalization.scaling import SplitAwareScaler
 from mind_dm.data_engineering.normalization.encoders import SplitAwareCategoricalEncoder
+from mind_dm.data_engineering.normalization.scaling import SplitAwareScaler
 
 
 class TrackAFittedTransformers:
@@ -34,7 +35,7 @@ class TrackAFittedTransformers:
         self.is_fitted = True
         return self
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize state."""
         return {
             "glucose_scaler": self.glucose_scaler.to_dict(),
@@ -47,15 +48,15 @@ class TrackBFittedTransformers:
     """Manages frozen scalers and encoders for Track B inpatient features."""
 
     def __init__(self) -> None:
-        self.numeric_scalers: Dict[str, SplitAwareScaler] = {}
-        self.categorical_encoders: Dict[str, SplitAwareCategoricalEncoder] = {}
+        self.numeric_scalers: dict[str, SplitAwareScaler] = {}
+        self.categorical_encoders: dict[str, SplitAwareCategoricalEncoder] = {}
         self.is_fitted = False
 
     def fit_train_data(
         self,
         df_train: pd.DataFrame,
-        numeric_cols: List[str],
-        categorical_cols: List[str],
+        numeric_cols: list[str],
+        categorical_cols: list[str],
     ) -> "TrackBFittedTransformers":
         """Fit all scalers and encoders on training partition."""
         for col in numeric_cols:
@@ -73,7 +74,7 @@ class TrackBFittedTransformers:
         self.is_fitted = True
         return self
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize state."""
         return {
             "numeric_scalers": {k: v.to_dict() for k, v in self.numeric_scalers.items()},

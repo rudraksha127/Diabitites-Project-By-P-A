@@ -4,13 +4,11 @@ Computes detection metrics against labeled benchmarks and audits
 100% preservation of genuine clinical extreme events.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
-import numpy as np
-import pandas as pd
+from typing import Any
 
-from mind_dm.data_engineering.signal_quality.taxonomy import ArtefactCategory
+import numpy as np
+
 from mind_dm.data_engineering.signal_quality.evidence_records import (
-    ArtefactEvidenceRecord,
     ObservationQualityRecord,
 )
 
@@ -23,7 +21,7 @@ class DetectorValidator:
         ground_truth_labels: np.ndarray,
         predicted_labels: np.ndarray,
         monitoring_duration_days: float = 1.0,
-    ) -> Dict[str, float]:
+    ) -> dict[str, float]:
         """Compute standard detection metrics for labeled benchmark evaluation.
         
         Args:
@@ -62,10 +60,10 @@ class DetectorValidator:
 
     @staticmethod
     def audit_clinical_extreme_preservation(
-        observations: List[ObservationQualityRecord],
+        observations: list[ObservationQualityRecord],
         hypo_threshold: float = 70.0,
         hyper_threshold: float = 250.0,
-    ) -> Tuple[bool, Dict[str, Any]]:
+    ) -> tuple[bool, dict[str, Any]]:
         """Verify that 100% of true clinical extremes remain preserved in data stream.
         
         Mandatory Safety Invariant:

@@ -7,8 +7,6 @@ treating clinician retains authority.
 
 from __future__ import annotations
 
-from typing import List
-
 from pydantic import BaseModel, ConfigDict, Field
 
 from mind_dm.evaluation.calibration import WarningTier
@@ -23,11 +21,11 @@ class DecisionSupportCard(BaseModel):
     warning_tier: WarningTier
     calibrated_risk_probability: float = Field(..., ge=0.0, le=1.0)
     headline: str = Field(..., description="One-line, non-causal tier summary")
-    contributing_evidence: List[str] = Field(
+    contributing_evidence: list[str] = Field(
         default_factory=list, description="Observational evidence items, no causal claims"
     )
     data_sufficiency_note: str
-    clinician_actions: List[str] = Field(default_factory=list)
+    clinician_actions: list[str] = Field(default_factory=list)
     clinician_authority_statement: str = Field(
         default=(
             "The treating Registered Medical Practitioner retains full clinical authority. "

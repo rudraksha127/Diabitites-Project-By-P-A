@@ -4,7 +4,8 @@ Constructs unified (X, M, Delta, Q, S) multidimensional representations
 supporting both regularized dense tensor architectures and irregular event stream frameworks.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -20,7 +21,7 @@ class MissingnessRepresentationEngine:
         value_col: str,
         time_col: str,
         expected_interval_minutes: float = 15.0,
-    ) -> Dict[str, np.ndarray]:
+    ) -> dict[str, np.ndarray]:
         """Construct regularized (X, M, Delta, S) vectors for a patient time series.
         
         Args:
@@ -47,7 +48,7 @@ class MissingnessRepresentationEngine:
         delta = np.zeros(n, dtype=np.float64)
         s = np.full(n, 8, dtype=np.int32)  # 8 = SENSOR_GAP default
 
-        last_valid_time: Optional[pd.Timestamp] = None
+        last_valid_time: pd.Timestamp | None = None
 
         for i in range(n):
             val = x[i]
@@ -84,20 +85,20 @@ class MissingnessRepresentationEngine:
         encounters_df: pd.DataFrame,
         patient_col: str,
         encounter_id_col: str,
-        feature_cols: List[str],
-    ) -> List[Dict[str, Any]]:
+        feature_cols: list[str],
+    ) -> list[dict[str, Any]]:
         """Construct sparse irregular event tuples for episodic encounters (Track B).
         
         Returns:
             List of structured encounter dictionaries with per-variable masks and state tags.
         """
-        events: List[Dict[str, Any]] = []
+        events: list[dict[str, Any]] = []
 
         for _, row in encounters_df.iterrows():
             pat_id = row[patient_col]
             enc_id = row[encounter_id_col]
 
-            var_payload: Dict[str, Any] = {}
+            var_payload: dict[str, Any] = {}
             for col in feature_cols:
                 raw_val = row.get(col)
                 if raw_val is None or pd.isna(raw_val) or str(raw_val).strip() in ["?", "None", ""]:

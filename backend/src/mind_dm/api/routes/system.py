@@ -6,9 +6,10 @@ and the frozen authoritative API route inventory.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
-from typing import Any, Dict, List
-from fastapi import APIRouter, status
+from datetime import UTC, datetime
+from typing import Any
+
+from fastapi import APIRouter
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 
@@ -39,7 +40,7 @@ class SystemInfo(BaseModel):
         settings.CLOUD_REGION,
         description="DPDP Act 2023 sovereign hosting region (Cloudflare Edge & Zoho Cloud India Data Centers)",
     )
-    privacy_compliance: List[str] = Field(
+    privacy_compliance: list[str] = Field(
         default_factory=lambda: [
             "Digital Personal Data Protection Act, 2023 (India)",
             "NMC Regulations 2023 (3-Year Medical Record Retention)",
@@ -54,7 +55,7 @@ class RouteEntry(BaseModel):
     method: str
     path: str
     controller: str
-    required_roles: List[str]
+    required_roles: list[str]
     policy_id: str
     rate_limit: str
     idempotency: bool
@@ -62,7 +63,7 @@ class RouteEntry(BaseModel):
 
 
 # Authoritative 20-Endpoint Matrix from V2-P11_ENDPOINT_MATRIX.md
-FROZEN_ROUTE_MATRIX: List[Dict[str, Any]] = [
+FROZEN_ROUTE_MATRIX: list[dict[str, Any]] = [
     {"method": "POST", "path": "/api/v1/auth/login", "controller": "api.auth.login", "required_roles": ["PUBLIC"], "policy_id": "NONE", "rate_limit": "10/min/IP", "idempotency": False, "data_class": "Sensitive"},
     {"method": "POST", "path": "/api/v1/auth/mfa/challenge", "controller": "api.auth.verify_mfa", "required_roles": ["MFA_PENDING"], "policy_id": "POL-AUT-01", "rate_limit": "5/min/user", "idempotency": False, "data_class": "Sensitive"},
     {"method": "POST", "path": "/api/v1/auth/logout", "controller": "api.auth.logout", "required_roles": ["AUTHENTICATED"], "policy_id": "POL-AUT-02", "rate_limit": "60/min", "idempotency": False, "data_class": "Telemetry"},
@@ -91,7 +92,7 @@ def get_health() -> HealthStatus:
     """Return basic application health."""
     return HealthStatus(
         status="healthy",
-        timestamp=datetime.now(timezone.utc).isoformat(),
+        timestamp=datetime.now(UTC).isoformat(),
         version=settings.APP_VERSION,
         environment=settings.ENVIRONMENT.value,
     )
@@ -102,7 +103,7 @@ def get_liveness() -> HealthStatus:
     """Kubernetes / Container liveness check."""
     return HealthStatus(
         status="live",
-        timestamp=datetime.now(timezone.utc).isoformat(),
+        timestamp=datetime.now(UTC).isoformat(),
         version=settings.APP_VERSION,
         environment=settings.ENVIRONMENT.value,
     )
@@ -113,7 +114,7 @@ def get_readiness() -> HealthStatus:
     """Readiness check verifying backend service availability."""
     return HealthStatus(
         status="ready",
-        timestamp=datetime.now(timezone.utc).isoformat(),
+        timestamp=datetime.now(UTC).isoformat(),
         version=settings.APP_VERSION,
         environment=settings.ENVIRONMENT.value,
     )
@@ -125,8 +126,8 @@ def get_system_info() -> SystemInfo:
     return SystemInfo()
 
 
-@router.get("/api/v1/system/routes", response_model=List[RouteEntry], summary="Authoritative API route inventory")
-def get_route_inventory() -> List[RouteEntry]:
+@router.get("/api/v1/system/routes", response_model=list[RouteEntry], summary="Authoritative API route inventory")
+def get_route_inventory() -> list[RouteEntry]:
     """Return the frozen 20-endpoint matrix conforming to V2-P11."""
     return [RouteEntry(**entry) for entry in FROZEN_ROUTE_MATRIX]
 

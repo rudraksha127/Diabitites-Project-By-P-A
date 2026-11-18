@@ -23,19 +23,16 @@ Statutory Invariants & Acceptance Gates:
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import hashlib
 import hmac
 import math
 import re
 import threading
 import time
-from typing import Any, Dict, List, Optional, Tuple
 import uuid
+from datetime import UTC, datetime
 
 from mind_dm.api.errors import (
-    AppException,
-    DataSufficiencyException,
     ForbiddenException,
     NotFoundException,
     ValidationException,
@@ -43,12 +40,6 @@ from mind_dm.api.errors import (
 from mind_dm.clinical.models import ClinicalTier, SufficiencyStatus
 from mind_dm.core.config import settings
 from mind_dm.core.logging import logger
-from mind_dm.evaluation.abstention import (
-    AbstentionReason,
-    DataSufficiencyEngine,
-    DataSufficiencyReport,
-    PredictionDeliveryStatus,
-)
 from mind_dm.inference.models import (
     ConcordanceAnalyticsResponse,
     ConcordanceStatus,
@@ -92,10 +83,10 @@ class InferenceGatewayService:
         self._start_time = time.time()
 
         # In-memory shadow audit ledger: tenant_id -> List[ShadowInferenceLogEntry]
-        self._shadow_logs: Dict[str, List[ShadowInferenceLogEntry]] = {}
+        self._shadow_logs: dict[str, list[ShadowInferenceLogEntry]] = {}
 
         # Tenant salts for HMAC pseudonymization
-        self._tenant_salts: Dict[str, bytes] = {}
+        self._tenant_salts: dict[str, bytes] = {}
 
         # Pinned metadata instance
         self._metadata = PinnedModelMetadata()
@@ -162,7 +153,7 @@ class InferenceGatewayService:
         serialized = ",".join(f"{x:.4f}" for x in arr)
         return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
 
-    def _run_parsimonious_inference(self, features: FeatureVectorInput) -> Tuple[float, float, List[FeatureAttributionGlance]]:
+    def _run_parsimonious_inference(self, features: FeatureVectorInput) -> tuple[float, float, list[FeatureAttributionGlance]]:
         """Run in-process parsimonious model inference (Depth 3 GBDT + Temperature Scaling).
         
         Evaluates the 36-feature vector using the parsimonious champion architecture
@@ -240,7 +231,7 @@ class InferenceGatewayService:
         self,
         features: FeatureVectorInput,
         fallback_reason: str,
-    ) -> Tuple[float, float, ClinicalTier, List[int], List[FeatureAttributionGlance]]:
+    ) -> tuple[float, float, ClinicalTier, list[int], list[FeatureAttributionGlance]]:
         """Graceful fallback heuristic when model fails or circuit breaker is active.
         
         Ensures the core EHR application continues functioning seamlessly without 500 errors.
@@ -280,7 +271,7 @@ class InferenceGatewayService:
         tenant_id: str,
         req: InferencePredictionRequest,
         actor: UserSecurityContext,
-        correlation_id: Optional[str] = None,
+        correlation_id: str | None = None,
     ) -> InferencePredictionResponse:
         """Execute model inference with data sufficiency gate, conformal bounds, and resilient fallback."""
         start_mono = time.perf_counter()
@@ -291,7 +282,7 @@ class InferenceGatewayService:
         patient_id = req.patient_id or "ANON-SIMULATED-PATIENT"
         is_sufficient = True
         sufficiency_status = SufficiencyStatus.SUFFICIENT
-        abstention_reasons: List[str] = []
+        abstention_reasons: list[str] = []
 
         # If an actual patient ID is provided, verify sufficiency against the patient registry
         if req.patient_id and req.patient_id != "ANON-SIMULATED-PATIENT":
@@ -327,7 +318,7 @@ class InferenceGatewayService:
         uncalibrated_p = 0.05
         tier = ClinicalTier.GREEN
         conf_set = [0]
-        attributions: List[FeatureAttributionGlance] = []
+        attributions: list[FeatureAttributionGlance] = []
 
         if not is_sufficient:
             # Automatic Abstention Gate
@@ -403,7 +394,7 @@ class InferenceGatewayService:
 
         shadow_entry = ShadowInferenceLogEntry(
             log_id=f"shdw-{uuid.uuid4().hex[:12]}",
-            timestamp=datetime.now(timezone.utc).isoformat(),
+            timestamp=datetime.now(UTC).isoformat(),
             tenant_id=tenant_id,
             pseudonymized_patient_id=pseudo_patient_id,
             model_version=self._metadata.model_version,
@@ -455,7 +446,7 @@ class InferenceGatewayService:
         tenant_id: str,
         patient_id: str,
         human_action: str,  # "ACKNOWLEDGED", "OVERRIDDEN", "DISMISSED", "DEFERRED"
-    ) -> Optional[ShadowInferenceLogEntry]:
+    ) -> ShadowInferenceLogEntry | None:
         """Link treating physician action to latest shadow log entry for concordance tracking."""
         pseudo_id = self.pseudonymize_patient_id(tenant_id, patient_id)
         with self._lock:
@@ -484,8 +475,8 @@ class InferenceGatewayService:
         tenant_id: str,
         actor: UserSecurityContext,
         limit: int = 50,
-        clinical_tier: Optional[str] = None,
-    ) -> List[ShadowInferenceLogEntry]:
+        clinical_tier: str | None = None,
+    ) -> list[ShadowInferenceLogEntry]:
         """Query shadow execution logs (Zero PHI, role-gated to RMP, Safety Officer, Admin)."""
         # Role gating
         allowed_roles = {

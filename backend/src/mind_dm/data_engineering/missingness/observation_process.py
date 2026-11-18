@@ -4,7 +4,8 @@ Analyzes monitoring intensity, sampling frequency changes, and informative
 observation dynamics across clinical trajectories.
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -14,12 +15,12 @@ class ObservationProcessAnalyzer:
 
     @staticmethod
     def analyze_post_event_monitoring_intensity(
-        timestamps: Union[List[pd.Timestamp], pd.Series],
-        glucose_values: Union[List[float], pd.Series],
+        timestamps: list[pd.Timestamp] | pd.Series,
+        glucose_values: list[float] | pd.Series,
         hypo_threshold: float = 70.0,
         hyper_threshold: float = 180.0,
         window_minutes: float = 120.0,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Analyze whether acute glycemic excursions alter subsequent monitoring frequency.
         
         Evaluates sampling density in the post-event window following hypoglycemia or hyperglycemia.
@@ -37,7 +38,7 @@ class ObservationProcessAnalyzer:
         hyper_indices = df[df["glucose"] > hyper_threshold].index.tolist()
         euglycemic_indices = df[(df["glucose"] >= hypo_threshold) & (df["glucose"] <= hyper_threshold)].index.tolist()
 
-        def compute_post_window_counts(indices: List[int]) -> List[int]:
+        def compute_post_window_counts(indices: list[int]) -> list[int]:
             counts = []
             for idx in indices:
                 t0 = df.loc[idx, "timestamp"]
@@ -67,7 +68,7 @@ class ObservationProcessAnalyzer:
         los_col: str = "length_of_stay_days",
         a1c_col: str = "a1c_result",
         num_labs_col: str = "num_lab_procedures",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Examine how inpatient laboratory testing intensity varies across care settings."""
         df = encounters_df.copy()
         total_encounters = len(df)
@@ -77,7 +78,7 @@ class ObservationProcessAnalyzer:
         a1c_test_rate = len(a1c_tested) / max(total_encounters, 1)
 
         # Testing rate by admission urgency
-        subgroup_rates: Dict[str, Any] = {}
+        subgroup_rates: dict[str, Any] = {}
         if admission_type_col in df.columns:
             for adm_type, grp in df.groupby(admission_type_col):
                 grp_tested = grp[grp[a1c_col].notna() & ~grp[a1c_col].astype(str).str.lower().isin(["none", "nan", ""])]

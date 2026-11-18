@@ -7,7 +7,8 @@ Implements:
 4. Patient-level clustered bootstrap for 95% empirical confidence intervals.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from sklearn.metrics import (
@@ -25,7 +26,6 @@ from sklearn.metrics import (
     r2_score,
     recall_score,
     roc_auc_score,
-    roc_curve,
 )
 
 
@@ -37,7 +37,7 @@ class BaselineEvaluator:
         y_true: np.ndarray,
         y_pred: np.ndarray,
         units: str = "mg/dL",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Compute comprehensive continuous trajectory forecasting metrics."""
         y_t = np.asarray(y_true, dtype=float)
         y_p = np.asarray(y_pred, dtype=float)
@@ -81,7 +81,7 @@ class BaselineEvaluator:
         }
 
     @staticmethod
-    def _compute_clarke_ega(y_true: np.ndarray, y_pred: np.ndarray) -> Tuple[float, float]:
+    def _compute_clarke_ega(y_true: np.ndarray, y_pred: np.ndarray) -> tuple[float, float]:
         """Evaluate percentage in Clarke Error Grid Zone A and Zone B."""
         n = len(y_true)
         if n == 0:
@@ -110,8 +110,8 @@ class BaselineEvaluator:
     def evaluate_classification(
         y_true: np.ndarray,
         y_pred: np.ndarray,
-        y_prob: Optional[np.ndarray] = None,
-    ) -> Dict[str, Any]:
+        y_prob: np.ndarray | None = None,
+    ) -> dict[str, Any]:
         """Compute comprehensive binary event classification metrics."""
         y_t = np.asarray(y_true, dtype=int)
         y_p = np.asarray(y_pred, dtype=int)
@@ -214,13 +214,13 @@ class BaselineEvaluator:
         n_bootstrap: int = 1000,
         alpha: float = 0.05,
         random_seed: int = 42,
-    ) -> Dict[str, Tuple[float, float]]:
+    ) -> dict[str, tuple[float, float]]:
         """Patient-level bootstrap resampling to compute 95% empirical confidence intervals."""
         rng = np.random.RandomState(random_seed)
         unique_patients = df_eval[patient_col].unique()
         n_patients = len(unique_patients)
 
-        bootstrap_metrics: Dict[str, List[float]] = {}
+        bootstrap_metrics: dict[str, list[float]] = {}
 
         for _ in range(n_bootstrap):
             sampled_patients = rng.choice(unique_patients, size=n_patients, replace=True)

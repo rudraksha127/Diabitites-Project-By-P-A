@@ -4,8 +4,8 @@ Enforces strict disambiguation between true clinical negatives, censored outcome
 and unobserved measurement gaps in compliance with biostatistical integrity.
 """
 
-from typing import Any, Dict, List, Optional
-import numpy as np
+from typing import Any
+
 import pandas as pd
 
 from mind_dm.labeling.task_contract import LabelStatus
@@ -38,7 +38,7 @@ class NegativeLabelValidator:
         df_labels: pd.DataFrame,
         status_column: str,
         target_column: str,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Verify that no CENSORED or INSUFFICIENT_OBSERVATION records were coerced to 0."""
         invalid_negative_mask = (
             df_labels[status_column].isin([LabelStatus.CENSORED.value, LabelStatus.INSUFFICIENT_OBSERVATION.value])

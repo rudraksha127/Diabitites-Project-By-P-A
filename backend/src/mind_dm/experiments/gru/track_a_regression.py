@@ -3,20 +3,20 @@ Prompt 20/54: Multi-horizon continuous glucose regression with channel and lookb
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 import numpy as np
-import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 
 from mind_dm.data.sequence.lstm_dataset import CGMSequenceDataset
 from mind_dm.data.sequence.sequence_collate import LSTMSequenceCollator
-from mind_dm.models.gru.gru_regressor import GRURegressor
-from mind_dm.training.gru_trainer import GRUTrainer
-from mind_dm.training.early_stopping import EarlyStopping
-from mind_dm.training.checkpoint_manager import GRUCheckpointManager
-from mind_dm.training.training_metrics import compute_regression_metrics
 from mind_dm.experiments.boosting.evaluate import compute_clarke_error_grid
+from mind_dm.models.gru.gru_regressor import GRURegressor
+from mind_dm.training.checkpoint_manager import GRUCheckpointManager
+from mind_dm.training.early_stopping import EarlyStopping
+from mind_dm.training.gru_trainer import GRUTrainer
+from mind_dm.training.training_metrics import compute_regression_metrics
 
 
 class TrackAGRURegressionRunner:
@@ -26,7 +26,7 @@ class TrackAGRURegressionRunner:
         self,
         data_root: Path = Path("data/model_ready"),
         artifacts_dir: Path = Path("artifacts/models/gru"),
-        device: Optional[torch.device] = None,
+        device: torch.device | None = None,
     ):
         self.data_root = data_root
         self.artifacts_dir = artifacts_dir
@@ -38,8 +38,8 @@ class TrackAGRURegressionRunner:
         self,
         dataset_slug: str = "shanghai_t2dm",
         horizon_minutes: int = 30,
-        channel_indices: Optional[List[int]] = None,
-        lookback_steps: Optional[int] = None,
+        channel_indices: list[int] | None = None,
+        lookback_steps: int | None = None,
         hidden_dim: int = 64,
         num_layers: int = 1,
         dropout: float = 0.1,
@@ -48,7 +48,7 @@ class TrackAGRURegressionRunner:
         epochs: int = 35,
         patience: int = 8,
         seed: int = 42,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Runs train-validation-test cycle for a single horizon and dataset."""
         torch.manual_seed(seed)
         np.random.seed(seed)

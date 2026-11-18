@@ -2,7 +2,8 @@
 Prompt 20/54: Abstract recurrent model with strict input validation, projection, and causal encoding.
 """
 
-from typing import Any, Dict, Optional, Tuple
+from typing import Any
+
 import torch
 import torch.nn as nn
 
@@ -19,7 +20,7 @@ class BaseGRUModel(nn.Module):
         hidden_dim: int = 64,
         num_layers: int = 1,
         dropout: float = 0.0,
-        projection_dim: Optional[int] = None,
+        projection_dim: int | None = None,
         use_packed_sequence: bool = False,
     ):
         super().__init__()
@@ -75,8 +76,8 @@ class BaseGRUModel(nn.Module):
     def encode(
         self,
         x: torch.Tensor,
-        lengths: Optional[torch.Tensor] = None,
-    ) -> Tuple[torch.Tensor, torch.Tensor]:
+        lengths: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
         """Encodes temporal input sequence to terminal hidden state and full sequence.
         
         Args:
@@ -99,7 +100,7 @@ class BaseGRUModel(nn.Module):
 
         return self.encoder(x, lengths=lengths)
 
-    def count_parameters(self) -> Dict[str, int]:
+    def count_parameters(self) -> dict[str, int]:
         """Returns counts of total, trainable, and non-trainable parameters."""
         total = sum(p.numel() for p in self.parameters())
         trainable = sum(p.numel() for p in self.parameters() if p.requires_grad)
@@ -109,7 +110,7 @@ class BaseGRUModel(nn.Module):
             "non_trainable_parameters": total - trainable,
         }
 
-    def get_config(self) -> Dict[str, Any]:
+    def get_config(self) -> dict[str, Any]:
         """Serializes architecture configuration to dictionary."""
         return {
             "model_type": "GRU",

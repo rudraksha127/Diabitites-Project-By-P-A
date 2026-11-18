@@ -4,7 +4,6 @@ Validates that no future information leaks into historical predictors, that all 
 horizons satisfy t > t0, and that patient splits remain strictly isolated.
 """
 
-from typing import Any, Dict, List, Optional, Set, Tuple
 import pandas as pd
 
 
@@ -15,10 +14,10 @@ class LabelLeakageAuditor:
     def audit_temporal_boundary(
         lookback_timestamps: pd.Series,
         index_time: pd.Timestamp,
-        target_timestamps: Optional[pd.Series] = None,
-    ) -> Tuple[bool, List[str]]:
+        target_timestamps: pd.Series | None = None,
+    ) -> tuple[bool, list[str]]:
         """Verify that lookback timestamps are <= index_time and target timestamps are > index_time."""
-        errors: List[str] = []
+        errors: list[str] = []
 
         # Check lookback
         future_in_lookback = lookback_timestamps[lookback_timestamps > index_time]
@@ -40,12 +39,12 @@ class LabelLeakageAuditor:
 
     @staticmethod
     def audit_patient_split_isolation(
-        train_patient_keys: Set[str],
-        val_patient_keys: Set[str],
-        test_patient_keys: Set[str],
-    ) -> Tuple[bool, List[str]]:
+        train_patient_keys: set[str],
+        val_patient_keys: set[str],
+        test_patient_keys: set[str],
+    ) -> tuple[bool, list[str]]:
         """Verify disjointness of labeled patient cohorts."""
-        errors: List[str] = []
+        errors: list[str] = []
 
         tv = train_patient_keys.intersection(val_patient_keys)
         tt = train_patient_keys.intersection(test_patient_keys)

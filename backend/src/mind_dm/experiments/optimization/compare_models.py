@@ -2,9 +2,10 @@
 Prompt 18/54: Compares Statistical Baselines, Default Boosting, and Optimized Boosting Models.
 """
 
-from pathlib import Path
-from typing import Dict, Any, List, Optional
 import json
+from pathlib import Path
+from typing import Any
+
 import pandas as pd
 
 
@@ -20,14 +21,14 @@ class OptimizationStageComparator:
         self.p17_data = self._load_json(p17_path)
 
     @staticmethod
-    def _load_json(p: Path) -> Dict[str, Any]:
+    def _load_json(p: Path) -> dict[str, Any]:
         if p.exists():
-            with open(p, "r", encoding="utf-8") as f:
+            with open(p, encoding="utf-8") as f:
                 return json.load(f)
         return {}
 
     def compare_track_a_regression(
-        self, p18_test_results: List[Dict[str, Any]]
+        self, p18_test_results: list[dict[str, Any]]
     ) -> pd.DataFrame:
         p16_reg = self.p16_data.get("track_a_regression_results", [])
         p17_reg = self.p17_data.get("track_a_regression_results", [])
@@ -77,7 +78,7 @@ class OptimizationStageComparator:
         return pd.DataFrame(comparisons)
 
     def compare_track_b_readmission(
-        self, p18_test_results: List[Dict[str, Any]]
+        self, p18_test_results: list[dict[str, Any]]
     ) -> pd.DataFrame:
         p16_cls = self.p16_data.get("track_b_classification_results", [])
         p17_cls = self.p17_data.get("track_b_classification_results", [])

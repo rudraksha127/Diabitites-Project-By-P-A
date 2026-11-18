@@ -5,9 +5,9 @@ SYNTH_INDIA_T2D, partner clinic CSVs) into standardized RawRecord payloads for t
 Event Pipeline. Strictly classifies medication orders as Tier 1 (Prescription) or Tier 2 (Dispense).
 """
 
-from datetime import datetime, timezone
-from pathlib import Path
-from typing import Any, Dict, List, Optional
+from datetime import UTC, datetime
+from typing import Any
+
 import pandas as pd
 
 from mind_dm.data.ingestion.models import MedicationTier, RawRecord
@@ -36,14 +36,14 @@ class EHRAdapter:
 
     def parse_outpatient_row(
         self,
-        row: Dict[str, Any],
+        row: dict[str, Any],
         source_file: str,
         row_idx: int,
-    ) -> List[RawRecord]:
+    ) -> list[RawRecord]:
         """Expands a single wide clinical row into granular RawRecord events."""
-        records: List[RawRecord] = []
+        records: list[RawRecord] = []
         pat_id = str(row.get("patient_id") or row.get("patient_key") or f"PAT_{row_idx}")
-        ts_str = str(row.get("visit_date") or row.get("encounter_date") or row.get("timestamp") or datetime.now(timezone.utc).isoformat())
+        ts_str = str(row.get("visit_date") or row.get("encounter_date") or row.get("timestamp") or datetime.now(UTC).isoformat())
 
         # 1. Laboratory Observations: HbA1c
         if "hba1c" in row and row["hba1c"] is not None and not pd.isna(row["hba1c"]):
@@ -208,9 +208,9 @@ class EHRAdapter:
         self,
         df: pd.DataFrame,
         source_file: str,
-    ) -> List[RawRecord]:
+    ) -> list[RawRecord]:
         """Converts an EHR DataFrame into a flattened stream of RawRecord objects."""
-        all_records: List[RawRecord] = []
+        all_records: list[RawRecord] = []
         for idx, row in df.iterrows():
             row_dict = row.to_dict()
             all_records.extend(self.parse_outpatient_row(row_dict, source_file, int(idx)))

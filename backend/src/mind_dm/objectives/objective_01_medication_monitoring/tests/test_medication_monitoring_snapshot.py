@@ -6,7 +6,7 @@ are covered by ``backend/tests/medications/``.
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -21,7 +21,7 @@ from mind_dm.objectives.objective_01_medication_monitoring.services.monitoring i
     MedicationMonitoringService,
 )
 
-BASE_TIME = datetime(2026, 1, 1, 9, 0, tzinfo=timezone.utc)
+BASE_TIME = datetime(2026, 1, 1, 9, 0, tzinfo=UTC)
 
 
 def _timestamps(effective_time: datetime) -> DecoupledTimestamps:

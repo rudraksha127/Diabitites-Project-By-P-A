@@ -4,8 +4,8 @@ Constructs unified (X, M, Delta, S, Q) tensor representations for continuous
 and irregular clinical sequences without zero-as-missing confusion.
 """
 
-from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -22,7 +22,7 @@ class MaskedIrregularSequenceBuilder:
         time_col: str = "event_time",
         quality_col: str = "data_quality_status",
         time_unit: str = "minutes",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Construct Representation B for a single sequence.
         
         Returns:

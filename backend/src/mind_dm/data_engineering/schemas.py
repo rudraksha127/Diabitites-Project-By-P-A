@@ -6,7 +6,7 @@ evaluations, and warning events.
 
 from datetime import datetime
 from enum import Enum
-from typing import Dict, List, Optional
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -69,9 +69,9 @@ class PatientIdentityRecord(BaseModel):
     pseudonym_id: str = Field(..., description="HMAC-SHA256 salted research identifier")
     dataset_source: str = Field(..., description="Originating dataset source")
     cohort_type: str = Field(..., description="Type 1 Diabetes, Type 2 Diabetes, or Control")
-    baseline_age: Optional[float] = Field(None, ge=0.0, le=125.0)
-    sex: Optional[str] = Field(None)
-    enrollment_timestamp: Optional[datetime] = Field(None)
+    baseline_age: float | None = Field(None, ge=0.0, le=125.0)
+    sex: str | None = Field(None)
+    enrollment_timestamp: datetime | None = Field(None)
 
 
 class CanonicalCGMRecord(BaseModel):
@@ -85,9 +85,9 @@ class CanonicalCGMRecord(BaseModel):
     raw_unit: GlucoseUnit = Field(..., description="Original unit in source dataset")
     provenance_type: DataProvenanceType = Field(DataProvenanceType.OBSERVED)
     sensor_hardware: SensorHardware = Field(SensorHardware.UNKNOWN)
-    
-    rate_of_change: Optional[float] = Field(None, description="dG/dt in mg/dL/min")
-    acceleration: Optional[float] = Field(None, description="d^2G/dt^2 in mg/dL/min^2")
+
+    rate_of_change: float | None = Field(None, description="dG/dt in mg/dL/min")
+    acceleration: float | None = Field(None, description="d^2G/dt^2 in mg/dL/min^2")
     is_pisa_artefact: bool = Field(False, description="True if compression artefact")
     is_warmup_period: bool = Field(False, description="True if within initial sensor warmup")
     quality_tier: QualityTier = Field(QualityTier.TIER_1_HIGH)
@@ -115,12 +115,12 @@ class CanonicalMedicationEvent(BaseModel):
     timestamp: datetime = Field(..., description="Event timestamp")
     record_type: MedicationRecordType = Field(..., description="Prescription vs Dispensing vs Adherence")
     atc_code: str = Field(..., description="WHO ATC code (e.g., A10BA02)")
-    rxnorm_cui: Optional[str] = Field(None)
+    rxnorm_cui: str | None = Field(None)
     drug_class: str = Field(..., description="Standardized class (Metformin, SGLT2i, etc.)")
     drug_name: str = Field(..., description="Generic pharmaceutical name")
-    daily_dose_mg: Optional[float] = Field(None, ge=0.0)
-    days_supply: Optional[int] = Field(None, ge=0)
-    possession_ratio_pdc: Optional[float] = Field(None, ge=0.0, le=1.0)
+    daily_dose_mg: float | None = Field(None, ge=0.0)
+    days_supply: int | None = Field(None, ge=0)
+    possession_ratio_pdc: float | None = Field(None, ge=0.0, le=1.0)
 
 
 class GlucoseForecastOutput(BaseModel):
@@ -131,15 +131,15 @@ class GlucoseForecastOutput(BaseModel):
     prediction_timestamp: datetime = Field(..., description="Index time t0")
     horizon_minutes: int = Field(..., description="Forecast horizon: 30, 45, or 60 min")
     target_timestamp: datetime = Field(..., description="Target time t0 + horizon")
-    
+
     predicted_glucose_mg_dl: float = Field(...)
     conformal_lower_bound: float = Field(...)
     conformal_upper_bound: float = Field(...)
     epistemic_uncertainty: float = Field(...)
     aleatoric_uncertainty: float = Field(...)
-    
+
     task_e_abstained: bool = Field(False)
-    abstention_reason: Optional[str] = Field(None)
+    abstention_reason: str | None = Field(None)
     model_version_id: str = Field(...)
 
 
@@ -155,36 +155,10 @@ class ActionableWarningEvent(BaseModel):
     severity: AlertSeverity = Field(...)
     clinical_event_type: str = Field(...)
     trigger_rule: str = Field(...)
-    contributing_factors: List[str] = Field(default_factory=list)
+    contributing_factors: list[str] = Field(default_factory=list)
     acknowledged_by_clinician: bool = Field(False)
-    clinician_action_taken: Optional[str] = Field(None)
+    clinician_action_taken: str | None = Field(None)
 
 
 # Canonical Schema Re-exports (Prompt 09)
-from mind_dm.data_engineering.canonical_schemas import (
-    AdherenceEvidenceEvent,
-    ClinicalObservationRecord,
-    DataQualityRecord,
-    DataQualityStatus,
-    DeviceSensorRecord,
-    DiagnosisRecord,
-    EncounterRecord,
-    EncounterType,
-    EventBase,
-    EventSource,
-    EventType,
-    MedicationAdministrationEvent,
-    MedicationDispensingEvent,
-    MissingnessTypology,
-    OutcomeRecord,
-    PatientRecord,
-    PrescriptionEvent,
-    ProvenanceRecord,
-    ProvenanceType,
-    RefillEvent,
-    RegimenChangeEvent,
-    RegimenChangeType,
-    TimestampPrecision,
-    ValidationStatus,
-)
 

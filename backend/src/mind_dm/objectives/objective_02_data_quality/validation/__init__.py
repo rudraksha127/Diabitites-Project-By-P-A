@@ -3,7 +3,7 @@
 from typing import Dict, List, Tuple
 
 
-def validate_cgm_series_contract(timestamps: List, values: List[float]) -> Tuple[bool, List[str]]:
+def validate_cgm_series_contract(timestamps: list, values: list[float]) -> tuple[bool, list[str]]:
     """Validate series length alignment and basic physiological integrity."""
     errors = []
     if len(timestamps) != len(values):

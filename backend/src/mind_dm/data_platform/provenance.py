@@ -6,9 +6,10 @@ and verification tools to guarantee zero clinical data leakage and complete data
 
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -19,7 +20,7 @@ class FileInventoryItem(BaseModel):
     relative_path: str = Field(..., description="Relative path from dataset root")
     sha256_hash: str = Field(..., description="SHA-256 hex digest of the file")
     size_bytes: int = Field(..., ge=0, description="Size of the file in bytes")
-    last_modified_utc: Optional[str] = Field(None, description="ISO 8601 modification timestamp")
+    last_modified_utc: str | None = Field(None, description="ISO 8601 modification timestamp")
 
 
 class DatasetManifest(BaseModel):
@@ -37,17 +38,17 @@ class DatasetManifest(BaseModel):
     cohort_definition: str = Field(..., description="Target clinical population and setting")
     research_track: str = Field(..., description="TRACK_A_CGM or TRACK_B_T2D")
     preprocessing_version: str = Field("0.1.0", description="Harmonization pipeline version")
-    
-    file_inventory: List[FileInventoryItem] = Field(default_factory=list)
+
+    file_inventory: list[FileInventoryItem] = Field(default_factory=list)
     total_size_bytes: int = Field(0, ge=0)
-    known_limitations: List[str] = Field(default_factory=list)
-    
+    known_limitations: list[str] = Field(default_factory=list)
+
     # Privacy Safeguards
     contains_no_raw_phi: bool = Field(
         ...,
         description="Mandatory certification: Manifest and files contain zero raw un-salted PHI/PII"
     )
-    created_at_utc: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    created_at_utc: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
 
 
 def compute_file_sha256(filepath: Path, chunk_size: int = 65536) -> str:
@@ -73,14 +74,14 @@ def generate_dataset_manifest(
     cohort_definition: str,
     research_track: str,
     dataset_dir: Path,
-    known_limitations: Optional[List[str]] = None,
+    known_limitations: list[str] | None = None,
     contains_no_raw_phi: bool = True
 ) -> DatasetManifest:
     """Scan a local dataset directory and generate an immutable DatasetManifest."""
     if not dataset_dir.exists() or not dataset_dir.is_dir():
         raise FileNotFoundError(f"Dataset directory not found: {dataset_dir}")
 
-    inventory: List[FileInventoryItem] = []
+    inventory: list[FileInventoryItem] = []
     total_size = 0
 
     for file_path in sorted(dataset_dir.rglob("*")):
@@ -88,7 +89,7 @@ def generate_dataset_manifest(
             rel_path = str(file_path.relative_to(dataset_dir)).replace("\\", "/")
             file_size = file_path.stat().st_size
             file_hash = compute_file_sha256(file_path)
-            mod_time = datetime.fromtimestamp(file_path.stat().st_mtime, tz=timezone.utc).isoformat()
+            mod_time = datetime.fromtimestamp(file_path.stat().st_mtime, tz=UTC).isoformat()
 
             inventory.append(
                 FileInventoryItem(
@@ -117,9 +118,9 @@ def generate_dataset_manifest(
     )
 
 
-def verify_manifest_integrity(manifest: DatasetManifest, base_dir: Path) -> Dict[str, Any]:
+def verify_manifest_integrity(manifest: DatasetManifest, base_dir: Path) -> dict[str, Any]:
     """Verify that all files in a manifest exist on disk and match their SHA-256 hashes."""
-    results: Dict[str, Any] = {
+    results: dict[str, Any] = {
         "verified": True,
         "missing_files": [],
         "hash_mismatches": [],
@@ -157,6 +158,6 @@ def load_manifest_json(manifest_path: Path) -> DatasetManifest:
     """Load and validate a manifest from a JSON file."""
     if not manifest_path.exists():
         raise FileNotFoundError(f"Manifest not found: {manifest_path}")
-    with open(manifest_path, "r", encoding="utf-8") as f:
+    with open(manifest_path, encoding="utf-8") as f:
         data = json.load(f)
     return DatasetManifest(**data)

@@ -2,28 +2,27 @@
 Prompt 19/54: Metric calculation for clinical regression and classification models.
 """
 
-from typing import Any, Dict
 import numpy as np
 from sklearn.metrics import (
+    accuracy_score,
+    average_precision_score,
+    brier_score_loss,
+    confusion_matrix,
+    f1_score,
+    log_loss,
     mean_absolute_error,
     mean_squared_error,
-    r2_score,
-    roc_auc_score,
-    average_precision_score,
-    accuracy_score,
     precision_score,
+    r2_score,
     recall_score,
-    f1_score,
-    brier_score_loss,
-    log_loss,
-    confusion_matrix,
+    roc_auc_score,
 )
 
 
 def compute_regression_metrics(
     y_true: np.ndarray,
     y_pred: np.ndarray,
-) -> Dict[str, float]:
+) -> dict[str, float]:
     """Computes standard clinical regression metrics."""
     mae = float(mean_absolute_error(y_true, y_pred))
     mse = float(mean_squared_error(y_true, y_pred))
@@ -45,7 +44,7 @@ def compute_classification_metrics(
     y_true: np.ndarray,
     y_prob: np.ndarray,
     threshold: float = 0.5,
-) -> Dict[str, float]:
+) -> dict[str, float]:
     """Computes comprehensive binary classification metrics."""
     y_prob_clipped = np.clip(y_prob, 1e-7, 1.0 - 1e-7)
     y_pred_binary = (y_prob >= threshold).astype(int)

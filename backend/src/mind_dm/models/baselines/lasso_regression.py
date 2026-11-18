@@ -3,10 +3,12 @@
 L1-regularized linear model for sparse feature selection in clinical features.
 """
 
-from typing import Any, Dict, Optional, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import Lasso
+
 from mind_dm.models.baselines.base import BaseBaselineModel
 
 
@@ -18,9 +20,9 @@ class LassoRegressionBaseline(BaseBaselineModel):
         alpha: float = 0.1,
         fit_intercept: bool = True,
         max_iter: int = 2000,
-        min_clamp: Optional[float] = 20.0,
-        max_clamp: Optional[float] = 600.0,
-        config: Optional[Dict[str, Any]] = None,
+        min_clamp: float | None = 20.0,
+        max_clamp: float | None = 600.0,
+        config: dict[str, Any] | None = None,
     ):
         super().__init__(
             model_id="BASELINE_LASSO_REGRESSION",
@@ -33,9 +35,9 @@ class LassoRegressionBaseline(BaseBaselineModel):
         self.min_clamp = min_clamp
         self.max_clamp = max_clamp
         self.model = Lasso(alpha=self.alpha, fit_intercept=fit_intercept, max_iter=max_iter)
-        self.feature_names: Optional[list] = None
+        self.feature_names: list | None = None
 
-    def fit(self, X: Union[np.ndarray, pd.DataFrame], y: Union[np.ndarray, pd.Series]) -> "LassoRegressionBaseline":
+    def fit(self, X: np.ndarray | pd.DataFrame, y: np.ndarray | pd.Series) -> "LassoRegressionBaseline":
         if isinstance(X, pd.DataFrame):
             self.feature_names = list(X.columns)
             X_arr = X.to_numpy(dtype=float)
@@ -51,7 +53,7 @@ class LassoRegressionBaseline(BaseBaselineModel):
         self.is_fitted = True
         return self
 
-    def predict(self, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    def predict(self, X: np.ndarray | pd.DataFrame) -> np.ndarray:
         if not self.is_fitted:
             raise RuntimeError("Model must be fitted before predict.")
         X_arr = X.to_numpy(dtype=float) if isinstance(X, pd.DataFrame) else np.asarray(X, dtype=float)

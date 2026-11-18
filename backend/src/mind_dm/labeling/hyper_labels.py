@@ -5,7 +5,8 @@ distinguishing Above Range (>180 mg/dL) from Markedly Elevated (>250 mg/dL) epis
 evaluating sustained criteria, and enforcing negative label integrity.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -35,7 +36,7 @@ class HyperglycemiaLabelGenerator:
         index_time: pd.Timestamp,
         window_minutes: float = 60.0,
         nominal_step_min: float = 15.0,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Evaluate hyperglycemia events occurring within (index_time, index_time + window_minutes]."""
         end_time = index_time + pd.Timedelta(minutes=window_minutes)
         window_df = df_future[

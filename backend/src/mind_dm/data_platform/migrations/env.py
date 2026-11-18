@@ -4,11 +4,12 @@ Supports both offline SQL script generation and online transactional execution
 with PostgreSQL Row-Level Security (RLS) enforcement.
 """
 
-from logging.config import fileConfig
 import os
 import sys
-from sqlalchemy import engine_from_config, pool
+from logging.config import fileConfig
+
 from alembic import context
+from sqlalchemy import engine_from_config, pool
 
 # Ensure src/ is on sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../")))
