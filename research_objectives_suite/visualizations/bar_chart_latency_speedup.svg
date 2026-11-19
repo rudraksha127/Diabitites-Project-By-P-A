@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <defs>
+        <filter id="hBarShadow" x="-5%" y="-5%" width="110%" height="110%">
+            <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-opacity="0.15"/>
+        </filter>
+    </defs>
+
+    <text x="360" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Inference Latency Comparison: Traditional vs. MIND-DM Engine</text>
+    <text x="360" y="48" text-anchor="middle" font-size="12" fill="#7f8c8d">Logarithmic Scale: Enabling real-time point-of-care decision support (< 50ms Clinical SLA)</text>
+    
+        <!-- Legacy Hospital Batch Pipeline -->
+        <text x="148" y="91" text-anchor="end" font-size="11" font-weight="600" fill="#34495e">Legacy Hospital Batch Pipeline</text>
+        <rect x="160" y="68" width="484.41245036856157" height="36" rx="4" fill="#e74c3c" filter="url(#hBarShadow)" />
+        <text x="654.4124503685616" y="91" font-size="11" font-weight="bold" fill="#e74c3c">5,000 ms (Overnight)</text>
+        
+        <!-- Deep Sequence Transformer (PatchTST) -->
+        <text x="148" y="143" text-anchor="end" font-size="11" font-weight="600" fill="#34495e">Deep Sequence Transformer (PatchTST)</text>
+        <rect x="160" y="120" width="346.73040591404816" height="36" rx="4" fill="#e67e22" filter="url(#hBarShadow)" />
+        <text x="516.7304059140481" y="143" font-size="11" font-weight="bold" fill="#e67e22">120 ms</text>
+        
+        <!-- Recurrent Neural Network (LSTM/GRU) -->
+        <text x="148" y="195" text-anchor="end" font-size="11" font-weight="600" fill="#34495e">Recurrent Neural Network (LSTM/GRU)</text>
+        <rect x="160" y="172" width="310.5230636709042" height="36" rx="4" fill="#f39c12" filter="url(#hBarShadow)" />
+        <text x="480.5230636709042" y="195" font-size="11" font-weight="bold" fill="#f39c12">45 ms</text>
+        
+        <!-- Random Forest Ensemble (200 trees) -->
+        <text x="148" y="247" text-anchor="end" font-size="11" font-weight="600" fill="#34495e">Random Forest Ensemble (200 trees)</text>
+        <rect x="160" y="224" width="137.97618968382153" height="36" rx="4" fill="#3498db" filter="url(#hBarShadow)" />
+        <text x="307.97618968382153" y="247" font-size="11" font-weight="bold" fill="#3498db">0.42 ms</text>
+        
+        <!-- MIND-DM Production Risk Engine (FastAPI) -->
+        <text x="148" y="299" text-anchor="end" font-size="11" font-weight="600" fill="#34495e">MIND-DM Production Risk Engine (FastAPI)</text>
+        <rect x="160" y="276" width="76.7626488943152" height="36" rx="4" fill="#27ae60" filter="url(#hBarShadow)" />
+        <text x="246.7626488943152" y="299" font-size="11" font-weight="bold" fill="#27ae60">0.08 ms (Sub-millisecond!)</text>
+        
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <defs>
+        <filter id="donutShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="1" dy="3" stdDeviation="4" flood-opacity="0.12"/>
+        </filter>
+    </defs>
+
+    <text x="320" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Clarke Error Grid Clinical Accuracy (60-Min Forecast)</text>
+    <text x="320" y="52" text-anchor="middle" font-size="12" fill="#7f8c8d">Combined Zone A + B = 98.8% Clinical Safety (ISO 15197 / FDA Threshold: 95%)</text>
+    <path d="
+            M 220 80
+            A 140 140 0 1 1 132.123209419302 111.0152777806167
+            L 169.78469109674398 157.72301587463812
+            A 80 80 0 1 0 220 140
+            Z
+        " fill="#27ae60" filter="url(#donutShadow)" stroke="#ffffff" stroke-width="2" /><path d="
+            M 132.123209419302 111.0152777806167
+            A 140 140 0 0 1 209.45424722608942 80.39775396351405
+            L 213.97385555776538 140.2272879791509
+            A 80 80 0 0 0 169.78469109674398 157.72301587463812
+            Z
+        " fill="#2980b9" filter="url(#donutShadow)" stroke="#ffffff" stroke-width="2" /><path d="
+            M 209.45424722608942 80.39775396351405
+            A 140 140 0 0 1 219.12035984482176 80.0027634801408
+            L 219.49734848275529 140.00157913150903
+            A 80 80 0 0 0 213.97385555776538 140.2272879791509
+            Z
+        " fill="#f39c12" filter="url(#donutShadow)" stroke="#ffffff" stroke-width="2" /><path d="
+            M 219.12035984482176 80.0027634801408
+            A 140 140 0 0 1 219.99999999999997 80
+            L 219.99999999999997 140
+            A 80 80 0 0 0 219.49734848275529 140.00157913150903
+            Z
+        " fill="#e74c3c" filter="url(#donutShadow)" stroke="#ffffff" stroke-width="2" />
+    <text x="220" y="212" text-anchor="middle" font-size="28" font-weight="bold" fill="#27ae60">98.8%</text>
+    <text x="220" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#7f8c8d">Zone A + B Safe</text>
+    <text x="220" y="250" text-anchor="middle" font-size="10" fill="#95a5a6">FDA Compliant</text>
+    
+        <rect x="420" y="120" width="16" height="16" rx="3" fill="#27ae60" />
+        <text x="444" y="133" font-size="13" font-weight="bold" fill="#2c3e50">Zone A: Clinically Accurate (89.2%)</text>
+        <text x="444" y="148" font-size="10.5" fill="#7f8c8d">Correct therapeutic decision</text>
+        
+        <rect x="420" y="176" width="16" height="16" rx="3" fill="#2980b9" />
+        <text x="444" y="189" font-size="13" font-weight="bold" fill="#2c3e50">Zone B: Benign / Safe Error (9.6%)</text>
+        <text x="444" y="204" font-size="10.5" fill="#7f8c8d">No clinical harm</text>
+        
+        <rect x="420" y="232" width="16" height="16" rx="3" fill="#f39c12" />
+        <text x="444" y="245" font-size="13" font-weight="bold" fill="#2c3e50">Zone C: Over-correction Error (1.1%)</text>
+        <text x="444" y="260" font-size="10.5" fill="#7f8c8d">Unnecessary minor adjustment</text>
+        
+        <rect x="420" y="288" width="16" height="16" rx="3" fill="#e74c3c" />
+        <text x="444" y="301" font-size="13" font-weight="bold" fill="#2c3e50">Zone D: Failure to Detect (0.1%)</text>
+        <text x="444" y="316" font-size="10.5" fill="#7f8c8d">Delayed detection</text>
+        
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+    <defs>
+        <linearGradient id="oldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e74c3c" />
+            <stop offset="100%" stop-color="#c0392b" />
+        </linearGradient>
+        <linearGradient id="newGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2ecc71" />
+            <stop offset="100%" stop-color="#27ae60" />
+        </linearGradient>
+        <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+        </filter>
+    </defs>
+    
+    <!-- Title -->
+    <text x="400" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">ROC-AUC Discrimination: Old Baselines vs. MIND-DM Multi-Objective GBDT</text>
+    <text x="400" y="50" text-anchor="middle" font-size="12" fill="#7f8c8d">Evaluated across all 6 clinical datasets (DS1 to DS6) under identical stratified test splits</text>
+
+    <!-- Legend -->
+    <rect x="480" y="20" width="16" height="16" rx="3" fill="url(#oldGrad)" />
+    <text x="504" y="33" font-size="12" fill="#333" font-weight="600">Old / Traditional Baseline</text>
+    <rect x="650" y="20" width="16" height="16" rx="3" fill="url(#newGrad)" />
+    <text x="674" y="33" font-size="12" fill="#333" font-weight="600">MIND-DM Architecture</text>
+
+    <!-- Grid lines & Y-axis -->
+    <g>
+        <line x1="70" y1="400" x2="760" y2="400" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="404" text-anchor="end" font-size="11" fill="#7f8c8d">0.50</text>
+        <line x1="70" y1="332" x2="760" y2="332" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="336" text-anchor="end" font-size="11" fill="#7f8c8d">0.60</text>
+        <line x1="70" y1="264" x2="760" y2="264" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="268" text-anchor="end" font-size="11" fill="#7f8c8d">0.70</text>
+        <line x1="70" y1="196.00000000000006" x2="760" y2="196.00000000000006" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="200.00000000000006" text-anchor="end" font-size="11" fill="#7f8c8d">0.80</text>
+        <line x1="70" y1="128.00000000000006" x2="760" y2="128.00000000000006" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="132.00000000000006" text-anchor="end" font-size="11" fill="#7f8c8d">0.90</text>
+        <line x1="70" y1="60.00000000000006" x2="760" y2="60.00000000000006" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="64.00000000000006" text-anchor="end" font-size="11" fill="#7f8c8d">1.00</text></g><text transform="rotate(-90)" x="-230" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="#2c3e50">Discrimination (ROC-AUC)</text>
+        <!-- DS1: UCI 130 Hospitals -->
+        <rect x="87.25" y="323.84000000000003" width="36.800000000000004" height="76.16" rx="4" fill="url(#oldGrad)" filter="url(#shadow)" />
+        <text x="105.65" y="317.84000000000003" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">0.612</text>
+        
+        <rect x="130.05" y="274.88" width="36.800000000000004" height="125.12000000000003" rx="4" fill="url(#newGrad)" filter="url(#shadow)" />
+        <text x="148.45000000000002" y="268.88" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">0.684</text>
+        
+        <text x="127.5" y="422" text-anchor="middle" font-size="10.5" font-weight="600" fill="#34495e">DS1</text>
+        <text x="127.5" y="436" text-anchor="middle" font-size="9" fill="#7f8c8d"> UCI 130 Hospitals</text>
+        
+        <!-- DS2: Kaggle 100k Outpatient -->
+        <rect x="202.25" y="125.27999999999997" width="36.800000000000004" height="274.72" rx="4" fill="url(#oldGrad)" filter="url(#shadow)" />
+        <text x="220.65" y="119.27999999999997" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">0.904</text>
+        
+        <rect x="245.05" y="85.16000000000003" width="36.800000000000004" height="314.84" rx="4" fill="url(#newGrad)" filter="url(#shadow)" />
+        <text x="263.45" y="79.16000000000003" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">0.963</text>
+        
+        <text x="242.5" y="422" text-anchor="middle" font-size="10.5" font-weight="600" fill="#34495e">DS2</text>
+        <text x="242.5" y="436" text-anchor="middle" font-size="9" fill="#7f8c8d"> Kaggle 100k Outpatient</text>
+        
+        <!-- DS3: MIMIC-IV 431k ICU -->
+        <rect x="317.25" y="235.44" width="36.800000000000004" height="164.56" rx="4" fill="url(#oldGrad)" filter="url(#shadow)" />
+        <text x="335.65" y="229.44" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">0.742</text>
+        
+        <rect x="360.05" y="145.68" width="36.800000000000004" height="254.32" rx="4" fill="url(#newGrad)" filter="url(#shadow)" />
+        <text x="378.45" y="139.68" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">0.874</text>
+        
+        <text x="357.5" y="422" text-anchor="middle" font-size="10.5" font-weight="600" fill="#34495e">DS3</text>
+        <text x="357.5" y="436" text-anchor="middle" font-size="9" fill="#7f8c8d"> MIMIC-IV 431k ICU</text>
+        
+        <!-- DS4: Shanghai CGM Cohort -->
+        <rect x="432.25" y="187.83999999999997" width="36.800000000000004" height="212.16000000000003" rx="4" fill="url(#oldGrad)" filter="url(#shadow)" />
+        <text x="450.65" y="181.83999999999997" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">0.812</text>
+        
+        <rect x="475.05" y="95.36000000000001" width="36.800000000000004" height="304.64" rx="4" fill="url(#newGrad)" filter="url(#shadow)" />
+        <text x="493.45" y="89.36000000000001" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">0.948</text>
+        
+        <text x="472.5" y="422" text-anchor="middle" font-size="10.5" font-weight="600" fill="#34495e">DS4</text>
+        <text x="472.5" y="436" text-anchor="middle" font-size="9" fill="#7f8c8d"> Shanghai CGM Cohort</text>
+        
+        <!-- DS5: DiaTrend Wearable -->
+        <rect x="547.25" y="219.79999999999998" width="36.800000000000004" height="180.20000000000002" rx="4" fill="url(#oldGrad)" filter="url(#shadow)" />
+        <text x="565.65" y="213.79999999999998" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">0.765</text>
+        
+        <rect x="590.05" y="133.44" width="36.800000000000004" height="266.56" rx="4" fill="url(#newGrad)" filter="url(#shadow)" />
+        <text x="608.4499999999999" y="127.44" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">0.892</text>
+        
+        <text x="587.5" y="422" text-anchor="middle" font-size="10.5" font-weight="600" fill="#34495e">DS5</text>
+        <text x="587.5" y="436" text-anchor="middle" font-size="9" fill="#7f8c8d"> DiaTrend Wearable</text>
+        
+        <!-- DS6: SYNTH_INDIA T2D -->
+        <rect x="662.25" y="167.44000000000003" width="36.800000000000004" height="232.55999999999997" rx="4" fill="url(#oldGrad)" filter="url(#shadow)" />
+        <text x="680.65" y="161.44000000000003" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">0.842</text>
+        
+        <rect x="705.05" y="89.24000000000001" width="36.800000000000004" height="310.76" rx="4" fill="url(#newGrad)" filter="url(#shadow)" />
+        <text x="723.4499999999999" y="83.24000000000001" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">0.957</text>
+        
+        <text x="702.5" y="422" text-anchor="middle" font-size="10.5" font-weight="600" fill="#34495e">DS6</text>
+        <text x="702.5" y="436" text-anchor="middle" font-size="9" fill="#7f8c8d"> SYNTH_INDIA T2D</text>
+        
+</svg>

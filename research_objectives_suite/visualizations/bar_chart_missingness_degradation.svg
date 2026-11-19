@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <defs>
+        <filter id="lineShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.2"/>
+        </filter>
+    </defs>
+
+    <text x="380" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Macro F1 Degradation vs. Clinical Missingness Rate (Objective 02)</text>
+    <text x="380" y="50" text-anchor="middle" font-size="12" fill="#7f8c8d">Stress-testing resilience: Native NaN Branch Routing vs. Median Imputation</text>
+
+    <!-- Legend -->
+    <circle cx="370" cy="28" r="5" fill="#e74c3c" />
+    <text x="380" y="32" font-size="11" fill="#333">Logistic Regression (-10.5%)</text>
+    
+    <circle cx="530" cy="28" r="5" fill="#f39c12" />
+    <text x="540" y="32" font-size="11" fill="#333">Random Forest (-8.2%)</text>
+
+    <circle cx="670" cy="28" r="5" fill="#27ae60" />
+    <text x="680" y="32" font-size="11" fill="#333" font-weight="bold">MIND-DM XGBoost (-4.8%)</text>
+
+    <!-- Grid lines -->
+    <g>
+        <line x1="70" y1="380" x2="720" y2="380" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="384" text-anchor="end" font-size="11" fill="#7f8c8d">0.70</text>
+        <line x1="70" y1="315.99999999999994" x2="720" y2="315.99999999999994" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="319.99999999999994" text-anchor="end" font-size="11" fill="#7f8c8d">0.75</text>
+        <line x1="70" y1="251.9999999999999" x2="720" y2="251.9999999999999" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="255.9999999999999" text-anchor="end" font-size="11" fill="#7f8c8d">0.80</text>
+        <line x1="70" y1="187.99999999999983" x2="720" y2="187.99999999999983" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="191.99999999999983" text-anchor="end" font-size="11" fill="#7f8c8d">0.85</text>
+        <line x1="70" y1="123.99999999999977" x2="720" y2="123.99999999999977" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="127.99999999999977" text-anchor="end" font-size="11" fill="#7f8c8d">0.90</text></g><text transform="rotate(-90)" x="-220" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="#2c3e50">Macro F1-Score</text>
+    <path d="M 70 203.35999999999999 L 232.5 223.84 L 395 243.03999999999988 L 557.5 286.55999999999995 L 720 337.76" fill="none" stroke="#e74c3c" stroke-width="2.5" stroke-dasharray="4,4" />
+    <path d="M 70 139.35999999999993 L 232.5 153.43999999999994 L 395 168.79999999999995 L 557.5 204.64 L 720 245.59999999999988" fill="none" stroke="#f39c12" stroke-width="2.5" />
+    <path d="M 70 116.31999999999994 L 232.5 123.99999999999989 L 395 132.95999999999992 L 557.5 152.15999999999994 L 720 176.47999999999996" fill="none" stroke="#27ae60" stroke-width="3.5" filter="url(#lineShadow)" />
+    
+        <circle cx="70" cy="203.35999999999999" r="4" fill="#e74c3c" />
+        <circle cx="70" cy="139.35999999999993" r="4" fill="#f39c12" />
+        <circle cx="70" cy="116.31999999999994" r="5.5" fill="#27ae60" stroke="#fff" stroke-width="1.5" />
+        
+        <text x="70" y="106.31999999999994" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#27ae60">0.906</text>
+        <text x="70" y="219.35999999999999" text-anchor="middle" font-size="9" fill="#c0392b">0.838</text>
+        
+        <text x="70" y="402" text-anchor="middle" font-size="11" font-weight="600" fill="#34495e">0% (Clean)</text>
+        
+        <circle cx="232.5" cy="223.84" r="4" fill="#e74c3c" />
+        <circle cx="232.5" cy="153.43999999999994" r="4" fill="#f39c12" />
+        <circle cx="232.5" cy="123.99999999999989" r="5.5" fill="#27ae60" stroke="#fff" stroke-width="1.5" />
+        
+        <text x="232.5" y="113.99999999999989" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#27ae60">0.900</text>
+        <text x="232.5" y="239.84" text-anchor="middle" font-size="9" fill="#c0392b">0.822</text>
+        
+        <text x="232.5" y="402" text-anchor="middle" font-size="11" font-weight="600" fill="#34495e">5% Missing</text>
+        
+        <circle cx="395" cy="243.03999999999988" r="4" fill="#e74c3c" />
+        <circle cx="395" cy="168.79999999999995" r="4" fill="#f39c12" />
+        <circle cx="395" cy="132.95999999999992" r="5.5" fill="#27ae60" stroke="#fff" stroke-width="1.5" />
+        
+        <text x="395" y="122.95999999999992" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#27ae60">0.893</text>
+        <text x="395" y="259.03999999999985" text-anchor="middle" font-size="9" fill="#c0392b">0.807</text>
+        
+        <text x="395" y="402" text-anchor="middle" font-size="11" font-weight="600" fill="#34495e">10% Missing</text>
+        
+        <circle cx="557.5" cy="286.55999999999995" r="4" fill="#e74c3c" />
+        <circle cx="557.5" cy="204.64" r="4" fill="#f39c12" />
+        <circle cx="557.5" cy="152.15999999999994" r="5.5" fill="#27ae60" stroke="#fff" stroke-width="1.5" />
+        
+        <text x="557.5" y="142.15999999999994" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#27ae60">0.878</text>
+        <text x="557.5" y="302.55999999999995" text-anchor="middle" font-size="9" fill="#c0392b">0.773</text>
+        
+        <text x="557.5" y="402" text-anchor="middle" font-size="11" font-weight="600" fill="#34495e">20% Missing</text>
+        
+        <circle cx="720" cy="337.76" r="4" fill="#e74c3c" />
+        <circle cx="720" cy="245.59999999999988" r="4" fill="#f39c12" />
+        <circle cx="720" cy="176.47999999999996" r="5.5" fill="#27ae60" stroke="#fff" stroke-width="1.5" />
+        
+        <text x="720" y="166.47999999999996" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#27ae60">0.859</text>
+        <text x="720" y="353.76" text-anchor="middle" font-size="9" fill="#c0392b">0.733</text>
+        
+        <text x="720" y="402" text-anchor="middle" font-size="11" font-weight="600" fill="#34495e">30% (Severe)</text>
+        
+</svg>

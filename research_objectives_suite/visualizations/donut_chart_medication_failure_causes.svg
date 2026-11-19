@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <defs>
+        <filter id="donutShadow2" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="1" dy="3" stdDeviation="4" flood-opacity="0.12"/>
+        </filter>
+    </defs>
+
+    <text x="320" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">SHAP Breakdown: Leading Causes of Medication Non-Response</text>
+    <text x="320" y="52" text-anchor="middle" font-size="12" fill="#7f8c8d">Physiological and behavioral drivers granting a 60-Day Clinical Lead Time (Objective 03)</text>
+    <path d="
+            M 220 80
+            A 140 140 0 0 1 315.83659483001645 322.0556078389976
+            L 274.7637684742951 278.3174901937129
+            A 80 80 0 0 0 220 140
+            Z
+        " fill="#e74c3c" filter="url(#donutShadow2)" stroke="#ffffff" stroke-width="2" /><path d="
+            M 315.83659483001645 322.0556078389976
+            A 140 140 0 0 1 86.85208771867852 263.26237921249265
+            L 143.9154786963877 244.7213595499958
+            A 80 80 0 0 0 274.7637684742951 278.3174901937129
+            Z
+        " fill="#e67e22" filter="url(#donutShadow2)" stroke="#ffffff" stroke-width="2" /><path d="
+            M 86.85208771867852 263.26237921249265
+            A 140 140 0 0 1 124.16340516998355 117.94439216100243
+            L 165.23623152570488 161.6825098062871
+            A 80 80 0 0 0 143.9154786963877 244.7213595499958
+            Z
+        " fill="#9b59b6" filter="url(#donutShadow2)" stroke="#ffffff" stroke-width="2" /><path d="
+            M 124.16340516998355 117.94439216100243
+            A 140 140 0 0 1 219.99999999999997 80
+            L 219.99999999999997 140
+            A 80 80 0 0 0 165.23623152570488 161.6825098062871
+            Z
+        " fill="#34495e" filter="url(#donutShadow2)" stroke="#ffffff" stroke-width="2" />
+    <text x="220" y="212" text-anchor="middle" font-size="24" font-weight="bold" fill="#e74c3c">Day 30</text>
+    <text x="220" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#7f8c8d">Early Warning</text>
+    <text x="220" y="250" text-anchor="middle" font-size="10" fill="#95a5a6">+60d Lead Time</text>
+    
+        <rect x="400" y="110" width="16" height="16" rx="3" fill="#e74c3c" />
+        <text x="424" y="123" font-size="12" font-weight="bold" fill="#2c3e50">30-Day FBG Velocity Slope (38%)</text>
+        <text x="424" y="138" font-size="10" fill="#7f8c8d">Inadequate receptor response / SU burnout</text>
+        
+        <rect x="400" y="166" width="16" height="16" rx="3" fill="#e67e22" />
+        <text x="424" y="179" font-size="12" font-weight="bold" fill="#2c3e50">Medication Adherence Gap (PDC < 80%) (32%)</text>
+        <text x="424" y="194" font-size="10" fill="#7f8c8d">Digital pharmacy refill gaps</text>
+        
+        <rect x="400" y="222" width="16" height="16" rx="3" fill="#9b59b6" />
+        <text x="424" y="235" font-size="12" font-weight="bold" fill="#2c3e50">Glycemic Volatility (CV > 36%) (18%)</text>
+        <text x="424" y="250" font-size="10" fill="#7f8c8d">Postprandial unmitigated excursions</text>
+        
+        <rect x="400" y="278" width="16" height="16" rx="3" fill="#34495e" />
+        <text x="424" y="291" font-size="12" font-weight="bold" fill="#2c3e50">Severe Baseline HbA1c (> 10%) (12%)</text>
+        <text x="424" y="306" font-size="10" fill="#7f8c8d">Requires prompt dual/triple therapy</text>
+        
+</svg>
