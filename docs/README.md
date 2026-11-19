@@ -2,6 +2,14 @@
 
 Welcome to the **MIND-DM** (*Medication-Aware Longitudinal Diabetes Management*) Master Documentation Suite.
 
+> [!IMPORTANT]
+> **Dedicated Research Objectives Suite:**  
+> All 5 core research objectives (O1 to O5), executable experiment scripts, interactive Google Colab/Jupyter notebooks, benchmark reports, and multi-dataset cross-validation results are organized in the dedicated workspace directory:  
+> 🔗 **[`../research_objectives_suite/README.md`](../research_objectives_suite/README.md)**  
+> 📊 **Multi-Dataset Cross-Validation Matrix:** [`../research_objectives_suite/CROSS_DATASET_BENCHMARK_MATRIX.md`](../research_objectives_suite/CROSS_DATASET_BENCHMARK_MATRIX.md)
+
+---
+
 MIND-DM is a clinical research and decision-support engineering platform designed to assist Registered Medical Practitioners (RMPs) in monitoring, predicting, and reviewing glycemic volatility, medication adherence, and complication risks in adult Type 2 Diabetes Mellitus (T2DM).
 
 ---

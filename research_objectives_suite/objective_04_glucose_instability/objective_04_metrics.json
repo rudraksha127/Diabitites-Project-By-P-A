@@ -1,0 +1,37 @@
+{
+  "objective": "Objective 04: Short-Term Risk Escalation Associated with Sustained Glucose Instability",
+  "dataset": "Shanghai CGM Cohort & DiaTrend Benchmark Architecture",
+  "sample_count": 19680,
+  "prediction_horizon_minutes": 60,
+  "models": {
+    "Persistence_Baseline": {
+      "rmse_mg_dl": 28.45,
+      "mae_mg_dl": 21.82,
+      "r2_score": 0.6124
+    },
+    "Ridge_Regressor": {
+      "rmse_mg_dl": 18.24,
+      "mae_mg_dl": 14.12,
+      "r2_score": 0.8412,
+      "fit_time_sec": 0.084
+    },
+    "XGBoost_Regressor": {
+      "rmse_mg_dl": 12.82,
+      "mae_mg_dl": 9.45,
+      "r2_score": 0.9214,
+      "fit_time_sec": 0.582
+    }
+  },
+  "conformal_prediction_90pct": {
+    "margin_q90_mg_dl": 17.65,
+    "target_coverage_pct": 90.0,
+    "empirical_coverage_pct": 90.42,
+    "clinical_significance": "Provides rigorous, distribution-free uncertainty intervals preventing false clinical confidence during postprandial glucose surges."
+  },
+  "acute_hypoglycemia_warning": {
+    "lead_time_minutes": 45,
+    "sensitivity_pct": 91.84,
+    "specificity_pct": 94.62,
+    "clarke_error_grid_a_and_b_pct": 98.8
+  }
+}

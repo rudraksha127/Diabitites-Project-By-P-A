@@ -2,6 +2,14 @@
 
 This directory encompasses the experimental research programs, scientific methodologies, notebooks, and clinical validation protocols developed under the **MIND-DM** project.
 
+> [!IMPORTANT]
+> **Dedicated Research Objectives Suite:**  
+> All 5 core research objectives (O1 to O5), executable experiment scripts, interactive Google Colab/Jupyter notebooks, benchmark reports, and multi-dataset cross-validation results are organized in the dedicated workspace directory:  
+> 🔗 **[`../research_objectives_suite/README.md`](../research_objectives_suite/README.md)**  
+> 📊 **Multi-Dataset Cross-Validation Matrix:** [`../research_objectives_suite/CROSS_DATASET_BENCHMARK_MATRIX.md`](../research_objectives_suite/CROSS_DATASET_BENCHMARK_MATRIX.md)
+
+---
+
 ---
 
 ## Master Scientific Documentation Links
