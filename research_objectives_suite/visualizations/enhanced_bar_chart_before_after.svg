@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <defs>
+        <linearGradient id="beforeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#95a5a6"/>
+            <stop offset="100%" stop-color="#7f8c8d"/>
+        </linearGradient>
+        <linearGradient id="afterGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3498db"/>
+            <stop offset="100%" stop-color="#2980b9"/>
+        </linearGradient>
+        <filter id="bShadow" x="-5%" y="-5%" width="110%" height="110%">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+        </filter>
+    </defs>
+
+    <text x="420" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Objective-by-Objective Concrete Improvements: Before vs. After Novel Algorithms</text>
+    <text x="420" y="52" text-anchor="middle" font-size="12" fill="#7f8c8d">Demonstrating measurable algorithmic performance gains across all 5 research targets</text>
+
+    <!-- Legend -->
+    <rect x="510" y="22" width="16" height="16" rx="3" fill="url(#beforeGrad)" />
+    <text x="534" y="35" font-size="12" fill="#333" font-weight="600">Initial Standard Baseline</text>
+    <rect x="690" y="22" width="16" height="16" rx="3" fill="url(#afterGrad)" />
+    <text x="714" y="35" font-size="12" fill="#333" font-weight="600">Enhanced Custom Algo</text>
+    
+        <line x1="70" y1="400" x2="800" y2="400" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="404" text-anchor="end" font-size="11" fill="#7f8c8d">0.00</text>
+        <line x1="70" y1="345" x2="800" y2="345" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="349" text-anchor="end" font-size="11" fill="#7f8c8d">0.25</text>
+        <line x1="70" y1="290" x2="800" y2="290" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="294" text-anchor="end" font-size="11" fill="#7f8c8d">0.50</text>
+        <line x1="70" y1="235" x2="800" y2="235" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="239" text-anchor="end" font-size="11" fill="#7f8c8d">0.75</text>
+        <line x1="70" y1="180" x2="800" y2="180" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="184" text-anchor="end" font-size="11" fill="#7f8c8d">1.00</text>
+        <line x1="70" y1="125" x2="800" y2="125" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="129" text-anchor="end" font-size="11" fill="#7f8c8d">1.25</text>
+        <line x1="70" y1="70" x2="800" y2="70" stroke="#ecf0f1" stroke-width="1.2" />
+        <text x="60" y="74" text-anchor="end" font-size="11" fill="#7f8c8d">1.50</text>
+        <!-- O1: Multi-Drug Risk -->
+        <rect x="93.36" y="364.58" width="46.72" height="35.42" rx="4" fill="url(#beforeGrad)" filter="url(#bShadow)" />
+        <text x="116.72" y="358.58" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#7f8c8d">0.161</text>
+
+        <rect x="146.07999999999998" y="329.6" width="46.72" height="70.4" rx="4" fill="url(#afterGrad)" filter="url(#bShadow)" />
+        <text x="169.44" y="323.6" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2980b9">0.320</text>
+
+        <!-- Gain Badge -->
+        <rect x="117" y="303.6" width="52" height="16" rx="8" fill="#e8f8f5" stroke="#27ae60" stroke-width="1" />
+        <text x="143" y="315.6" text-anchor="middle" font-size="9" font-weight="bold" fill="#27ae60">+98.8%</text>
+
+        <text x="143" y="422" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">O1</text>
+        <text x="143" y="438" text-anchor="middle" font-size="9.5" fill="#7f8c8d">Inpatient Readmission F1</text>
+        
+        <!-- O2: Noise & Missingness -->
+        <rect x="239.36" y="211.02" width="46.72" height="188.98" rx="4" fill="url(#beforeGrad)" filter="url(#bShadow)" />
+        <text x="262.72" y="205.02" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#7f8c8d">0.859</text>
+
+        <rect x="292.08000000000004" y="200.02" width="46.72" height="199.98" rx="4" fill="url(#afterGrad)" filter="url(#bShadow)" />
+        <text x="315.44000000000005" y="194.02" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2980b9">0.909</text>
+
+        <!-- Gain Badge -->
+        <rect x="263" y="174.02" width="52" height="16" rx="8" fill="#e8f8f5" stroke="#27ae60" stroke-width="1" />
+        <text x="289" y="186.02" text-anchor="middle" font-size="9" font-weight="bold" fill="#27ae60">+5.8%</text>
+
+        <text x="289" y="422" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">O2</text>
+        <text x="289" y="438" text-anchor="middle" font-size="9.5" fill="#7f8c8d">Macro F1 @ 30% Missing</text>
+        
+        <!-- O3: Early Non-Response -->
+        <rect x="385.36" y="212.12" width="46.72" height="187.88" rx="4" fill="url(#beforeGrad)" filter="url(#bShadow)" />
+        <text x="408.72" y="206.12" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#7f8c8d">0.854</text>
+
+        <rect x="438.08000000000004" y="194.95999999999998" width="46.72" height="205.04000000000002" rx="4" fill="url(#afterGrad)" filter="url(#bShadow)" />
+        <text x="461.44000000000005" y="188.95999999999998" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2980b9">0.932</text>
+
+        <!-- Gain Badge -->
+        <rect x="409" y="168.95999999999998" width="52" height="16" rx="8" fill="#e8f8f5" stroke="#27ae60" stroke-width="1" />
+        <text x="435" y="180.95999999999998" text-anchor="middle" font-size="9" font-weight="bold" fill="#27ae60">+9.1%</text>
+
+        <text x="435" y="422" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">O3</text>
+        <text x="435" y="438" text-anchor="middle" font-size="9.5" fill="#7f8c8d">Failure Detection Recall</text>
+        
+        <!-- O4: CGM 60m Forecast -->
+        <rect x="531.36" y="203.76" width="46.72" height="196.24" rx="4" fill="url(#beforeGrad)" filter="url(#bShadow)" />
+        <text x="554.72" y="197.76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#7f8c8d">0.892</text>
+
+        <rect x="584.08" y="189.24" width="46.72" height="210.76" rx="4" fill="url(#afterGrad)" filter="url(#bShadow)" />
+        <text x="607.44" y="183.24" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2980b9">0.958</text>
+
+        <!-- Gain Badge -->
+        <rect x="555" y="163.24" width="52" height="16" rx="8" fill="#e8f8f5" stroke="#27ae60" stroke-width="1" />
+        <text x="581" y="175.24" text-anchor="middle" font-size="9" font-weight="bold" fill="#27ae60">+7.4%</text>
+
+        <text x="581" y="422" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">O4</text>
+        <text x="581" y="438" text-anchor="middle" font-size="9.5" fill="#7f8c8d">Clarke Zone A Exact %</text>
+        
+        <!-- O5: Decision System -->
+        <rect x="677.36" y="214.76" width="46.72" height="185.24" rx="4" fill="url(#beforeGrad)" filter="url(#bShadow)" />
+        <text x="700.72" y="208.76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#7f8c8d">0.842</text>
+
+        <rect x="730.08" y="95.30000000000001" width="46.72" height="304.7" rx="4" fill="url(#afterGrad)" filter="url(#bShadow)" />
+        <text x="753.44" y="89.30000000000001" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2980b9">1.385</text>
+
+        <!-- Gain Badge -->
+        <rect x="701" y="69.30000000000001" width="52" height="16" rx="8" fill="#e8f8f5" stroke="#27ae60" stroke-width="1" />
+        <text x="727" y="81.30000000000001" text-anchor="middle" font-size="9" font-weight="bold" fill="#27ae60">+64.5%</text>
+
+        <text x="727" y="422" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">O5</text>
+        <text x="727" y="438" text-anchor="middle" font-size="9.5" fill="#7f8c8d">Throughput (k QPS)</text>
+        
+</svg>

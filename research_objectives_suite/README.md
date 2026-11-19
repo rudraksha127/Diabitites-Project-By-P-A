@@ -13,7 +13,21 @@ This dedicated suite compiles the experimental code, interactive Jupyter/Colab n
 ```
 research_objectives_suite/
 ├── README.md                                      <-- (This master index & research synthesis)
+├── ENHANCED_CUSTOM_ALGORITHMS_AND_BENCHMARKS.md  <-- (Novel Custom Algorithm Formulations & Upgrades)
+├── COMPARATIVE_ANALYSIS_AND_VISUAL_BENCHMARKS.md <-- (Traditional vs. MIND-DM Facts, Figures & Charts)
 ├── CROSS_DATASET_BENCHMARK_MATRIX.md             <-- (Unified performance across DS1–DS6)
+├── enhanced_benchmarks_metrics.json              <-- (Deterministic JSON metrics across all novel algos)
+├── run_enhanced_benchmarks.js                    <-- (Automated runner for enhanced benchmarks)
+├── generate_enhanced_visualizations.js           <-- (Publication SVG vector chart generator)
+├── visualizations/                               <-- (High-resolution publication vector graphics)
+│   ├── bar_chart_performance_comparison.svg
+│   ├── donut_chart_clarke_error_grid.svg
+│   ├── donut_chart_medication_failure_causes.svg
+│   ├── bar_chart_missingness_degradation.svg
+│   ├── bar_chart_latency_speedup.svg
+│   ├── enhanced_radar_chart_algorithm_comparison.svg
+│   ├── enhanced_bar_chart_before_after.svg
+│   └── enhanced_cgm_conformal_dynamics.svg
 ├── colab_notebooks/                              <-- (Reference Google Colab notebooks from research team)
 │   ├── 01_kaggle_diabetes_missingness_stress_test.ipynb
 │   └── 02_mimic_iv_inpatient_mortality_evaluation.ipynb
